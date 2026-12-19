@@ -1,7 +1,8 @@
 # Case study: a pre-submission loan-file check built with a banker
 
-*Updated 12 Dec 2026. The officer test (A1), the buyer conversations (A2) and the "explain it back" test (A4) have
-not been run yet; their results will be added to [section 8](#8-tests-still-to-run) when they are, whatever they show.*
+*Updated 20 Dec 2026 (Project 2, Weeks 14–17: [section 10](#10-project-2-weeks-1417-from-a-file-to-a-hosted-governed-service)).
+The officer test (A1), the buyer conversations (A2) and the "explain it back" test (A4) have not been run yet; their
+results will be added to [section 8](#8-tests-still-to-run) when they are, whatever they show.*
 
 ## 1. Summary
 
@@ -160,13 +161,44 @@ and governance mapped to RBI's model-risk guidance (final since 3 Dec 2026) and 
 [control by control, with the gaps a one-person project can't close](governance.md). It was first planned to start only after A1 and A2; it
 started earlier as a portfolio build, because the skills it needs are worth building whatever the officers say. A1 and
 A2 now decide only whether this becomes a pilot. If A1 fails, Project 2 rests on a premise officers did not back, and
-this page will say so. The pre-check as it stood before Project 2 is tagged
+this page will say so. What Project 2 built is in [section 10](#10-project-2-weeks-1417-from-a-file-to-a-hosted-governed-service).
+The pre-check as it stood before Project 2 is tagged
 [`v1b-1.0`](https://github.com/anuragthakur73/origination-precheck/tree/v1b-1.0).
 
 ## 9. Limits
 
 - **Not proven:** that officers at other banks have the same problem and would use it weekly; that it catches what an
   officer working from memory misses; that any bank would pay for it.
-- **Not in scope:** the credit decision or any prediction of approval; real customer data; reading documents.
+- **Not in scope:** the credit decision or any prediction of approval; real customer data; sanction and disbursement.
+  (Reading salary slips and ITRs came in with Project 2, on synthetic documents only: section 10.)
 - **Known weak spots:** name masking misses lowercase names and a name with no person verb; the model sends about 1 run
   in 3 of some borderline notes to the officer. The demo's example files use recorded model answers, not a live model.
+
+## 10. Project 2, Weeks 14–17: from a file to a hosted, governed service
+
+The pre-check took a finished loan file. Project 2 builds what comes before it and around it: an application that
+moves through states, income read from documents with the officer confirming every field, a (mock) credit bureau, the
+governance a bank's model-risk team would ask for, and a hosted service. It still never makes or predicts the credit
+decision, and it stops before sanction and disbursement.
+
+| Week | Built | What showed it works |
+|---|---|---|
+| 14 | Applications with states and an event log; the pre-check as an endpoint | The endpoint's report equals the command line's on every golden file |
+| 15 | Salary slips read by a model or by OCR + rules, compared; ITRs (model); the officer confirms every field; a mock bureau whose open loans the officer decides one by one | On 18 held-out slips in new layouts: model 270 / 270 values right (3 runs, about USD 0.0002 a slip); OCR 38 / 90, never wrong but mostly blank. No reader's value reaches the file unconfirmed |
+| 16 | An inventory of every component (5 count as models under RBI's final model-risk guidance), a kill switch per model that always falls back to the officer, an audit view, image retention, and a [control-by-control mapping](governance.md) to RBI's guidance | The build fails if code uses a model, version or switch the inventory lacks; 25 controls mapped: 10 met, 9 partial, 5 gaps, 1 not applicable |
+| 17 | Hosted on Fly.io with an API key per named user and rate limits; 1A private behind a service token; kill switches through the service, logged with who and why; notes cleared with the images | One live run, kept beside the [demo video](demo/origination-precheck-demo.mp4): a home-loan file with notes, Eligible, 13 of 13 rules, 15.9 s, USD 0.0021 of model calls; the bureau switched off, refused, switched back on |
+
+What changed it, and the lessons:
+
+| What happened | What changed | Lesson |
+|---|---|---|
+| Designing the masking switch: simply removing the notes would have made a notes rule pass ("nothing shown") | Masking off replaces the notes with a notice, so the officer decides | A kill switch must fall back to a person, never to a pass |
+| OCR read the figures but its rules couldn't find them on new layouts | Kept as the private option; the model reader is off by default because it sends whole images out | Measure on layouts the rules never saw; a perfect score on the training slips proved nothing |
+| Hosted, the first masking call after an idle wake never finished inside the 30 s wait | The model loads before 1A opens, and 1A stays on: the log measured 30.5 s to load on the host, against 1.5 s locally | Measure on the machine it runs on |
+| A test of two people pressing a switch at once let both through | Every database read now takes the lock | Concurrency bugs appear when a hot path gains a read; test the race, not the call |
+| A hosting claim (an Indian region) came from a secondary site | Checked against the host's own list: there is none; Singapore | Check the primary source before a claim reaches a decision |
+| Notes were stored as typed, names included; masking applied only to what reached a model | Notes are cleared 30 days after closing, and the old text is overwritten on disk | Masking what leaves is not the same as not keeping it |
+
+Still not shown: cost per application from the host's own bill (Week 17, waiting for a few days of usage); independent
+validation and a bank approver for the models (one person can't be both builder and validator); a bias assessment;
+alerts when a switch is turned on; and, as before, that officers outside one bank want it (section 8).
