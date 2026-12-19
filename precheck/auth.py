@@ -18,7 +18,8 @@ import collections, contextvars, hashlib, json, os, secrets, sys, threading, tim
 from fastapi import HTTPException, Request
 
 ACTOR: contextvars.ContextVar[str] = contextvars.ContextVar("actor", default="officer")
-PUBLIC = {"/health", "/docs", "/openapi.json", "/docs/oauth2-redirect", "/redoc"}
+PUBLIC = {"/health", "/docs", "/openapi.json", "/docs/oauth2-redirect", "/redoc",
+          "/ui", "/ui/app.js"}               # the officer page and its script hold no data (ADR-019)
 ROLES = {"officer", "admin"}
 
 def by() -> str:

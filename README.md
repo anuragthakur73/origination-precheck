@@ -231,7 +231,9 @@ after a change to `golden/build.py` ([list of golden files and how to review one
 - **Hosted, by key only.** Live on Fly.io (Singapore) since 18 Dec 2026 at `https://origination-precheck.fly.dev`: an
   API key per named user and rate limits; 1A has no public address and needs a service token
   ([deploy guide](docs/deploy.md), ADR-017). There is no public demo login; the open demo is static files on GitHub
-  Pages. Synthetic data only.
+  Pages. With a key, the officer page at `https://origination-precheck.fly.dev/ui` runs a file through the live
+  service in a browser: create, change the figures or notes, pre-check, answer its questions, read the report
+  ([ADR-019](docs/adr/019-officer-page.md)); slips, the bureau and kill switches stay API-only. Synthetic data only.
 - **Links to RBI pages.** Reports link to the RBI paragraph each rule follows. RBI's website terms (checked
   11 Dec 2026) ask for written notice before linking to its home page and for prior permission before linking to
   other pages; no permission has been sought. Decision (10 Dec 2026): keep the links on the public pages and record

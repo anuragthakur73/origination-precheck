@@ -45,17 +45,18 @@ def test_no_key_wrong_key_401_and_nothing_changes(store):
 
 def test_every_data_route_needs_a_key(store):
     c = _c(store)
-    open_ = {"/health", "/docs", "/openapi.json", "/docs/oauth2-redirect", "/redoc"}
+    open_ = {"/health", "/docs", "/openapi.json", "/docs/oauth2-redirect", "/redoc",
+             "/ui", "/ui/app.js"}                                        # the officer page holds no data (ADR-019)
     checked = []
     for route in c.app.routes:
         path = getattr(route, "path", "")
         if path in open_ or not getattr(route, "methods", None):
             continue
-        url = path.replace("{aid}", "x").replace("{doc}", "d").replace("{applicant}", "0")
+        url = path.replace("{aid}", "x").replace("{doc}", "d").replace("{applicant}", "0").replace("{gid}", "F01")
         for m in route.methods - {"HEAD", "OPTIONS"}:
             assert c.request(m, url).status_code in (401, 429), (m, path)   # 429 once 20 keyless calls are counted
             checked.append(path)
-    assert len(checked) >= 23                                              # every data route and /me, 18 Dec
+    assert len(checked) >= 26                                              # every data route and /me; +3 for the page's (20 Dec)
 
 def test_health_and_docs_are_open(store):
     c = _c(store)

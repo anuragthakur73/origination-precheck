@@ -33,7 +33,7 @@ Status: **met** (built and tested here), **partial** (built, with a stated limit
 | Third-party model (Anthropic) | 43–47 | 111–129 (117: accountability stays) | Model fixed in code; a new model or prompt fails the inventory test; recorded runs replayed offline | `tests/test_governance.py`, recordings | partial: no contract, audit rights or exit plan (para 45) |
 | Change log and versions | 40 | 100, 109 | Prompt and rules versions tied to the inventory; git history; ADRs | `tests/test_governance.py` | met |
 | Decision and exception records | 34 | — | Banker decisions with dates in ADRs; golden files signed `reviewed_by`; officer reasons on record (bonus month, closing) | ADRs, `golden/` | met |
-| Documentation, traceability | 23, 52 | 100 | ADR-001 to ADR-018; the audit view traces every figure to its document or bureau line and the officer ([ADR-016](adr/016-audit-and-retention.md)) | `tests/test_audit_retention.py` | met |
+| Documentation, traceability | 23, 52 | 100 | ADR-001 to ADR-019; the audit view traces every figure to its document or bureau line and the officer ([ADR-016](adr/016-audit-and-retention.md)) | `tests/test_audit_retention.py` | met |
 | Explainability | 49(1) | 150 | Every check cites its rule and policy version; a judgement shows the model's answer and citation | golden gate | met for the pre-check |
 | Hallucination control | 49(2) | — | Readers copy, code converts; unsure = blank; judgement checks: anything but a cited, unhedged answer goes to the officer | `tests/test_readers.py`, `tests/test_judge.py` | met |
 | Output variation | 49(5) | — | Each reader run 3 times on the same images | recordings: same values every run | met (measured) |

@@ -68,6 +68,12 @@ Then one application end to end, F01 with notes, so 1A's masking runs over the p
 documents_pending, upload the file, move to ready_for_precheck, run the pre-check. It must come back 200 with a report
 (a 503 naming /v1/mask means 1A was not reached or not ready: see 1A's log).
 
+## Using it in a browser
+
+Open `https://origination-precheck.fly.dev/ui` and sign in with your key (it stays in the page's memory; reloading signs
+you out). Create an application, empty or from a golden file, change the figures or notes, run the pre-check, answer
+its questions and read the report (ADR-019). Give each officer their own key (section 2), so every change names them.
+
 ## Operating
 - **Kill switch (normal way, ADR-018):** `POST /governance/switches/KILL_SWITCH_MODEL_READER` with
   `{"on": true, "reason": "..."}` and your key: no restart, recorded with who and why. Anyone signed in can turn one on;

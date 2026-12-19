@@ -25,6 +25,7 @@
 # Errors: 404 no such application; 409 the state or version doesn't allow it (Refused: reload, or move the
 # application first); 422 the data is invalid (malformed file, identity field). A refused change changes nothing.
 # Every write names the version it was read at, so two officers editing at once can't overwrite each other.
+#   GET /ui  the officer page: sign in with your key, pre-check a file, read the report (Week 18 S1, ADR-019)
 # Auth (Week 17, ADR-017): one API key per named user (precheck/auth.py); every change is recorded as by that user.
 # Without users (local runs, tests) auth is off and changes are by "officer": bind it to 127.0.0.1 only. GET /health is
 # open (the host's check); GET /me says who you are. LOANPRECHECK_RETENTION_DAILY=1 runs the retention job (ADR-016) at
@@ -46,7 +47,7 @@ from typing import Any, Literal
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field
-from precheck import application as A, audit, auth, bureau as B, documents as D, governance, graph as G, killswitch, readers as R
+from precheck import application as A, audit, auth, bureau as B, documents as D, governance, graph as G, killswitch, officer_ui, readers as R
 from precheck.flow import Rejected, _set
 from precheck.onea import HttpOneA, MaskUnavailable
 from precheck.rules import SnapshotRules
@@ -504,4 +505,5 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         """Every change made through the service, newest first."""
         return {"changes": store.switch_log(limit)}
 
+    officer_ui.add(api, rules=rules, get_application=_get)     # the officer page (Week 18 S1, ADR-019)
     return api

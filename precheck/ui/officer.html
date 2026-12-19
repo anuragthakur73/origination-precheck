@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Bank loan pre-check · officer page</title>
+<style>
+  :root { --ink:#1d1d1b; --quiet:#5f5e5a; --line:#d8d6cf; --bg:#faf9f6; --card:#fff; --accent:#1f5f99; --bad:#a32d2d; --good:#2f6b2f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:16px 24px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:20px; }
+  .banner { margin:8px 0 0; color:var(--quiet); font-size:13px; }
+  main { max-width:1100px; margin:0 auto; padding:16px 24px 48px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin:16px 0; }
+  h2 { font-size:16px; margin:0 0 12px; }
+  label { display:block; font-size:13px; color:var(--quiet); margin:8px 0 2px; }
+  input, select, textarea, button { font:inherit; }
+  input, select, textarea { padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; max-width:100%; }
+  textarea { width:100%; }
+  button { padding:6px 12px; border:1px solid var(--accent); border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; margin:8px 8px 0 0; }
+  button.quiet { background:#fff; color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; }
+  .row > div { min-width:180px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:4px 16px; }
+  .msg { padding:8px 12px; border-radius:6px; margin:12px 0; white-space:pre-wrap; }
+  .msg.err { background:#fbebeb; color:var(--bad); }
+  .msg.ok { background:#e5f4e4; color:var(--good); }
+  .quietline { color:var(--quiet); font-size:13px; }
+  .hidden { display:none !important; }
+  iframe { width:100%; height:80vh; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  pre { background:#f4f3ef; padding:12px; border-radius:6px; overflow:auto; max-height:60vh; font-size:12.5px; }
+  .q { border-top:1px solid var(--line); padding:8px 0; }
+  .tag { font-size:12px; color:var(--quiet); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Demo Bank loan pre-check · officer page</h1>
+  <p class="banner">Demo Bank is fictional and every file must be synthetic: never type a real customer's name, PAN, Aadhaar,
+    phone or address. The pre-check lists what is pending and which rules fail; it never makes or predicts the credit decision.</p>
+</header>
+<main>
+  <div id="msg" class="msg hidden" role="alert"></div>
+
+  <section id="signin">
+    <h2>Sign in</h2>
+    <p class="quietline">Use the API key you were given. It stays in this page's memory only: it is not saved, and reloading the page signs you out.</p>
+    <div class="row">
+      <div><label for="key">API key</label><input id="key" type="password" autocomplete="off" spellcheck="false" size="48"></div>
+      <div><button id="signin-btn">Sign in</button></div>
+    </div>
+  </section>
+
+  <div id="main" class="hidden">
+    <section>
+      <div class="row" style="justify-content:space-between">
+        <div id="who" class="quietline"></div>
+        <div><button id="signout" class="quiet">Sign out</button></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>New application</h2>
+      <div class="row">
+        <div><label for="new-product">Loan type</label>
+          <select id="new-product">
+            <option value="home_loan">Home loan</option>
+            <option value="vehicle_loan">Car loan</option>
+            <option value="lap">Loan against property</option>
+          </select></div>
+        <div><label for="new-example">Start from</label><select id="new-example"></select></div>
+        <div><label for="new-ason">Check as on</label><input id="new-ason" type="date"></div>
+        <div><button id="create">Create</button></div>
+      </div>
+      <p class="quietline">Starting from an example copies a reviewed synthetic file (golden file) that you can then change.
+        Demo Bank's car and LAP policies take effect on 1 Jan 2027, so check those as on that date or later.</p>
+    </section>
+
+    <section>
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">Applications</h2>
+        <div><button id="refresh" class="quiet">Refresh</button></div>
+      </div>
+      <table><thead><tr><th>Application</th><th>Loan type</th><th>State</th><th>Last pre-check</th><th>Updated</th><th></th></tr></thead>
+        <tbody id="apps"></tbody></table>
+    </section>
+
+    <section id="app" class="hidden">
+      <h2 id="app-title"></h2>
+      <p id="app-state" class="quietline"></p>
+
+      <div id="edit">
+        <h2>The file</h2>
+        <div class="row">
+          <div><label for="load-example">Replace with an example</label><select id="load-example"></select></div>
+          <div><button id="load" class="quiet">Load into this file</button></div>
+        </div>
+        <div id="figs" class="grid"></div>
+        <label for="notes">Officer's notes (masked by the policy service before any model reads them; no names or numbers that identify anyone)</label>
+        <textarea id="notes" rows="3" maxlength="2000"></textarea>
+        <details><summary class="quietline">The whole loan file (JSON), for anything not shown above</summary>
+          <textarea id="json" rows="16" spellcheck="false"></textarea></details>
+        <button id="save">Save the file</button>
+      </div>
+
+      <div>
+        <button id="run">Run the pre-check</button>
+        <button id="back" class="quiet">Send back to edit</button>
+        <button id="submit" class="quiet">Mark ready to submit</button>
+        <button id="audit" class="quiet">Audit view</button>
+      </div>
+      <div class="row">
+        <div><label for="outcome">Close as</label>
+          <select id="outcome"><option value="withdrawn">Withdrawn</option><option value="declined">Declined</option>
+            <option value="submitted">Submitted</option></select></div>
+        <div><label for="reason">Reason (no names or identifiers)</label><input id="reason" size="40" maxlength="200"></div>
+        <div><button id="close" class="quiet">Close the application</button></div>
+      </div>
+
+      <div id="questions" class="hidden">
+        <h2>The pre-check needs these facts</h2>
+        <p class="quietline">Answer what you know; tick "not available yet" for the rest. Your answers are recorded as typed by you.</p>
+        <div id="qlist"></div>
+        <button id="answer">Send the answers</button>
+      </div>
+
+      <div id="report-wrap" class="hidden">
+        <h2>Report</h2>
+        <iframe id="report" title="Pre-check report" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+      </div>
+      <div id="audit-wrap" class="hidden"><h2>Audit view</h2><pre id="audit-out"></pre></div>
+    </section>
+  </div>
+</main>
+<script src="/ui/app.js"></script>
+</body>
+</html>
