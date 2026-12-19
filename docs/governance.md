@@ -33,14 +33,14 @@ Status: **met** (built and tested here), **partial** (built, with a stated limit
 | Third-party model (Anthropic) | 43–47 | 111–129 (117: accountability stays) | Model fixed in code; a new model or prompt fails the inventory test; recorded runs replayed offline | `tests/test_governance.py`, recordings | partial: no contract, audit rights or exit plan (para 45) |
 | Change log and versions | 40 | 100, 109 | Prompt and rules versions tied to the inventory; git history; ADRs | `tests/test_governance.py` | met |
 | Decision and exception records | 34 | — | Banker decisions with dates in ADRs; golden files signed `reviewed_by`; officer reasons on record (bonus month, closing) | ADRs, `golden/` | met |
-| Documentation, traceability | 23, 52 | 100 | ADR-001 to ADR-016; the audit view traces every figure to its document or bureau line and the officer ([ADR-016](adr/016-audit-and-retention.md)) | `tests/test_audit_retention.py` | met |
+| Documentation, traceability | 23, 52 | 100 | ADR-001 to ADR-018; the audit view traces every figure to its document or bureau line and the officer ([ADR-016](adr/016-audit-and-retention.md)) | `tests/test_audit_retention.py` | met |
 | Explainability | 49(1) | 150 | Every check cites its rule and policy version; a judgement shows the model's answer and citation | golden gate | met for the pre-check |
 | Hallucination control | 49(2) | — | Readers copy, code converts; unsure = blank; judgement checks: anything but a cited, unhedged answer goes to the officer | `tests/test_readers.py`, `tests/test_judge.py` | met |
 | Output variation | 49(5) | — | Each reader run 3 times on the same images | recordings: same values every run | met (measured) |
 | Bias and fairness | 49(3) | Sutra: fairness | — | — | **gap**: synthetic data has no real population to test |
 | Data and concept drift | 49(6) | — | Officer's changes counted per reader (`/governance/readers`) | `tests/test_audit_retention.py` | partial: counted, no threshold or alert |
 | Stress, adversarial, red-teaming | 50(i) | — | Scanned and dim-photo slip images; prompts say text in an image is content, not instructions | slip sets | partial: no red-team or injection test set |
-| Override, suspension, deactivation tested | 50(ii) | 162–164 | Six kill switches, each falling back to the officer; a drill test per switch ([ADR-015](adr/015-kill-switches.md)) | `tests/test_killswitches.py` | met |
+| Override, suspension, deactivation tested | 50(ii) | 162–164 | Six kill switches, each falling back to the officer; a drill test per switch ([ADR-015](adr/015-kill-switches.md)); set through the service by anyone signed in, undone only by an admin, every change logged with who and why ([ADR-018](adr/018-switch-endpoint.md)) | `tests/test_killswitches.py` | met |
 | Generative / agentic safeguards | 54 | 137–145, 157 | Readers have no tools and a fixed output schema; the LangGraph workflow can only ask the officer | code | partial: no prompt-injection tests |
 | Human oversight, override, kill switch | 56 | 40–43, 101–103 | The officer confirms every field and decides every bureau loan; nothing a reader says reaches the file unconfirmed | `tests/test_documents.py`, `tests/test_bureau.py` | met |
 | Automation bias | 57 | — | Kept / changed per reader, read beside measured accuracy | `/governance/readers` | partial: measured, no action threshold |
@@ -56,7 +56,8 @@ Status: **met** (built and tested here), **partial** (built, with a stated limit
 3. **Images go to a third-party model.** The OCR reader keeps them in-house but finds only 42% of fields on new layouts. A
    later option (not built): OCR in-house, mask the text, then a model finds the fields.
 4. **No red-team or prompt-injection test set**, and no incident process.
-5. **Who turned a switch on is not recorded** by this service (a switch is a Fly secret; Fly's own log shows who set it),
-   and nothing alerts. Every other change now names its user (ADR-017, Week 17); the switch endpoint is next (decision C).
+5. **Nothing alerts when a switch is turned on.** Who turned it on, when and why is now recorded for switches set
+   through the service ([ADR-018](adr/018-switch-endpoint.md)); one set by environment or file is shown but its author
+   is only in the host's log.
 6. **Retention**: whether a salary slip is a record the PMLA rules keep for 10 years, and the bank's own period for loan
    documents, are for a bank's compliance team ([ADR-016](adr/016-audit-and-retention.md)).

@@ -69,9 +69,13 @@ documents_pending, upload the file, move to ready_for_precheck, run the pre-chec
 (a 503 naming /v1/mask means 1A was not reached or not ready: see 1A's log).
 
 ## Operating
-- **Kill switch:** `fly secrets set KILL_SWITCH_MODEL_READER=1 -a origination-precheck` (or `KILL_SWITCH=1` for all); the
+- **Kill switch (normal way, ADR-018):** `POST /governance/switches/KILL_SWITCH_MODEL_READER` with
+  `{"on": true, "reason": "..."}` and your key: no restart, recorded with who and why. Anyone signed in can turn one on;
+  only an admin can turn it back off (`"on": false`). History: `GET /governance/switches/log`.
+- **Kill switch (operator's way, also when the service is unreachable):**
+  `fly secrets set KILL_SWITCH_MODEL_READER=1 -a origination-precheck` (or `KILL_SWITCH=1` for all); the
   machine restarts with it. Off: `fly secrets unset ...`. `GET /governance/switches` shows the state. Fly's activity log
-  shows who set it; this service does not yet (next patch, decision C).
+  shows who set it; this service shows the switch as set by "environment", and cannot undo it.
 - **Rotating the 1A token:** make a new `$t`, set it on 1A, then on this service (calls fail closed in between).
 - **Logs:** `fly logs -a <app>`. 1A's audit logs are on its volume (`/data/logs`).
 - **Cost:** `fly dashboard` → Billing → usage. Both machines are always on (1A since 18 Dec 2026; see section 1).

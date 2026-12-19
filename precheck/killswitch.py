@@ -4,12 +4,25 @@
 # KILL_SWITCH stops every component this service runs; KILL_SWITCH_<COMPONENT> stops one: MODEL_READER (salary slips),
 # ITR_READER, OCR_READER, BUREAU, JUDGEMENT_CHECKS, MASKING. Each works as an environment variable set to 1, or as a file of
 # that name in the repo folder - the file works without a restart. Read before every call.
+# Week 17 S2 (ADR-018): a third way, through the service (POST /governance/switches/{name}): stored in the applications
+# database with who, when and why. Environment and file stay the operator's switches; the service cannot undo them.
 import os, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+_service = None              # callable -> set of switch names turned on through the service; set by the API (ADR-018)
+
+def use(provider) -> None:
+    """Where switches turned on through the service are read from (the API passes its store's); None: nowhere."""
+    global _service
+    _service = provider
+
+def sources(name: str, folder: pathlib.Path = ROOT) -> list[str]:
+    """Which of the three ways hold this switch on: environment, file, service."""
+    return ([s for s, on in (("environment", os.environ.get(name) == "1"), ("file", (folder / name).exists())) if on]
+            + (["service"] if _service is not None and name in _service() else []))
 
 def _on(name: str, folder: pathlib.Path) -> bool:
-    return os.environ.get(name) == "1" or (folder / name).exists()
+    return bool(sources(name, folder))
 
 def global_off(folder: pathlib.Path = ROOT) -> bool:
     return _on("KILL_SWITCH", folder)

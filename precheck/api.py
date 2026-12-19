@@ -199,6 +199,7 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
                   dependencies=[Depends(gate)],
                   description="Demo Bank (fictional), synthetic files only. Never predicts the credit decision.")
     api.state.gate = gate
+    killswitch.use(store.switches_on)                    # switches turned on through the service count (ADR-018)
 
     @api.get("/health")
     def health():
@@ -448,14 +449,58 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         """Each reader across every application: fields proposed, kept or changed by the officer (MRM para 57)."""
         return {"readers": audit.reader_counts(store.list()), "note": audit.AUTOMATION_BIAS}
 
+    def _switch_names() -> dict[str, dict | None]:
+        """KILL_SWITCH (everything) and one per inventoried component that has a switch."""
+        return {"KILL_SWITCH": None} | {f"KILL_SWITCH_{c['switch'].upper()}": c
+                                        for c in governance.load()["components"] if c["switch"]}
+
     @api.get("/governance/switches")
     def switches():
-        """Every inventoried component with a kill switch, and whether it is off now (Week 16 S2, ADR-015)."""
-        inv = governance.load()
+        """Every inventoried component with a kill switch, whether it is off now, which of the three ways holds it on
+        (environment, file, service), and the last change made through the service: who, when, why (ADR-015, ADR-018)."""
+        last = store.switch_latest()
+        names = _switch_names()
         return {"all_off": killswitch.global_off(),
-                "components": [{"id": c["id"], "name": c["name"], "switch": f"KILL_SWITCH_{c['switch'].upper()}",
+                "all": {"switch": "KILL_SWITCH", "sources": killswitch.sources("KILL_SWITCH"),
+                        "last_change_in_service": last.get("KILL_SWITCH")},
+                "components": [{"id": c["id"], "name": c["name"], "switch": n,
                                 "own_switch_on": killswitch.own_off(c["switch"]), "off": killswitch.off(c["switch"]),
+                                "sources": killswitch.sources(n), "last_change_in_service": last.get(n),
                                 "fallback": c["fallback"]}
-                               for c in inv["components"] if c["switch"]]}
+                               for n, c in names.items() if c],
+                "rule": "anyone signed in can turn a switch on; only an admin can turn it back off; a switch set by "
+                        "environment or file is undone there, not here"}
+
+    class SwitchBody(BaseModel):
+        on: bool
+        reason: str = Field(min_length=5, max_length=200, description="Why; stored with the change. No PAN or Aadhaar.")
+
+    @api.post("/governance/switches/{name}")
+    def flip(name: str, body: SwitchBody, request: Request):
+        """Turn a kill switch on or off through the service (Week 17 S2, ADR-018). Takes effect on the next call that
+        reads it; no restart. Every change is kept with who, role, when and why."""
+        if name not in _switch_names():
+            raise HTTPException(404, f"no kill switch {name!r}; see GET /governance/switches")
+        reason = body.reason.strip()
+        if len(reason) < 5:
+            raise HTTPException(422, "give the reason in 5 to 200 characters")
+        if D._IDENTITY.search(reason):
+            raise HTTPException(422, "the reason looks like it holds a PAN or Aadhaar number")
+        role = getattr(request.state, "role", None)
+        if not body.on and gate.on and role != "admin":
+            raise HTTPException(403, "only an admin can turn a kill switch back off (anyone signed in can turn one on)")
+        try:
+            row = store.switch_set(name, body.on, auth.by(), role, reason)
+        except A.Refused as e:
+            outside = [s for s in killswitch.sources(name) if s != "service"]
+            raise HTTPException(409, str(e) + (f"; it is also on by {' and '.join(outside)}, which only the operator "
+                                               "can undo" if outside else "")) from None
+        LOG.warning("kill switch %s turned %s by %s (%s): %s", name, "on" if body.on else "off", row["by"], role, reason)
+        return {"change": row, "sources": killswitch.sources(name), "on_now": bool(killswitch.sources(name))}
+
+    @api.get("/governance/switches/log")
+    def switch_log(limit: int = Query(200, ge=1, le=1000)):
+        """Every change made through the service, newest first."""
+        return {"changes": store.switch_log(limit)}
 
     return api

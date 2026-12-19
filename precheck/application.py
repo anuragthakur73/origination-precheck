@@ -570,20 +570,61 @@ class Store:
     def __init__(self, path: str = ":memory:"):
         self._db = sqlite3.connect(path, check_same_thread=False)
         self._db.execute("PRAGMA secure_delete = ON")    # overwrite replaced text (cleared notes) instead of leaving it in
-        self._lock = threading.Lock()                     # free pages of the file (19 Dec 2026)
+        # One connection shared by every request thread; Python's sqlite3 connection is not safe for concurrent use, so
+        # every read and write takes this lock (found 19 Dec 2026: concurrent reads returned broken rows). Re-entrant:
+        # switch_set reads the state while holding it.
+        self._lock = threading.RLock()                    # (secure_delete above: free pages of the file, 19 Dec 2026)
         self._db.execute("CREATE TABLE IF NOT EXISTS applications (id TEXT PRIMARY KEY, version INTEGER NOT NULL, "
                          "state TEXT NOT NULL, updated_at TEXT NOT NULL, doc TEXT NOT NULL)")
+        self._db.execute("CREATE TABLE IF NOT EXISTS switch_events (n INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, "
+                         "name TEXT NOT NULL, turned_on INTEGER NOT NULL, by TEXT NOT NULL, role TEXT, reason TEXT NOT NULL)")
         self._db.commit()
 
+    # ---- kill switches turned on or off through the service (Week 17 S2, ADR-018): append-only; latest row per name wins
+    _SWITCH_COLS = ("n", "at", "name", "turned_on", "by", "role", "reason")
+
+    def _switch_rows(self, sql: str, args=()) -> list[dict]:
+        with self._lock:
+            rows = [dict(zip(self._SWITCH_COLS, r)) for r in self._db.execute(sql, args).fetchall()]
+        for r in rows:
+            r["turned_on"] = bool(r["turned_on"])
+        return rows
+
+    def switch_latest(self) -> dict[str, dict]:
+        rows = self._switch_rows("SELECT n, at, name, turned_on, by, role, reason FROM switch_events WHERE n IN "
+                                 "(SELECT MAX(n) FROM switch_events GROUP BY name)")
+        return {r["name"]: r for r in rows}
+
+    def switches_on(self) -> set[str]:
+        return {n for n, r in self.switch_latest().items() if r["turned_on"]}
+
+    def switch_log(self, limit: int = 200) -> list[dict]:
+        return self._switch_rows("SELECT n, at, name, turned_on, by, role, reason FROM switch_events ORDER BY n DESC "
+                                 "LIMIT ?", (limit,))
+
+    def switch_set(self, name: str, turned_on: bool, by: Actor, role: str | None, reason: str, at=None) -> dict:
+        """Record a flip. Refused if the switch is already in that state in the service (two people at once)."""
+        at = at or _now()
+        with self._lock:
+            if (name in self.switches_on()) == turned_on:
+                raise Refused(f"{name} is already {'on' if turned_on else 'off'} in the service")
+            self._db.execute("INSERT INTO switch_events (at, name, turned_on, by, role, reason) VALUES (?, ?, ?, ?, ?, ?)",
+                             (at.isoformat(), name, int(turned_on), by, role, reason))
+            self._db.commit()
+        return self.switch_latest()[name]
+
     def get(self, application_id: str) -> Application | None:
-        row = self._db.execute("SELECT doc FROM applications WHERE id = ?", (application_id,)).fetchone()
+        with self._lock:
+            row = self._db.execute("SELECT doc FROM applications WHERE id = ?", (application_id,)).fetchone()
         return Application.model_validate_json(row[0]) if row else None
 
     def list(self, state: str | None = None) -> list[Application]:
         q, args = "SELECT doc FROM applications", ()
         if state:
             q, args = q + " WHERE state = ?", (state,)
-        return [Application.model_validate_json(r[0]) for r in self._db.execute(q + " ORDER BY id", args)]
+        with self._lock:
+            rows = self._db.execute(q + " ORDER BY id", args).fetchall()
+        return [Application.model_validate_json(r[0]) for r in rows]
 
     def save(self, app: Application, expected_version: int) -> Application:
         new = app.model_copy(update={"version": expected_version + 1})
@@ -606,4 +647,5 @@ class Store:
         return new
 
     def close(self):
-        self._db.close()
+        with self._lock:
+            self._db.close()
