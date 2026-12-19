@@ -196,7 +196,7 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         if task:
             task.cancel()
 
-    api = FastAPI(title="loan-precheck applications", version="0.3 (Project 2, Week 17)", lifespan=lifespan,
+    api = FastAPI(title="origination-precheck applications", version="0.3 (Project 2, Week 17)", lifespan=lifespan,
                   dependencies=[Depends(gate)],
                   description="Demo Bank (fictional), synthetic files only. Never predicts the credit decision.")
     api.state.gate = gate

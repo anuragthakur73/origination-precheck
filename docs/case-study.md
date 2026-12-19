@@ -12,7 +12,7 @@ who must approve each deviation, and proposes up to three changes that would mak
 
 It was built over five weeks of about 10 hours each, over a fictional bank's home-loan, car-loan and
 loan-against-property (LAP) policies, by a banker with 14 years in retail lending working with Claude as engineer.
-Anyone can try it in the browser: **[live demo](https://anuragthakur73.github.io/loan-precheck/demo/)**.
+Anyone can try it in the browser: **[live demo](https://anuragthakur73.github.io/origination-precheck/demo/)**.
 
 | Result | Figure |
 |---|---|
@@ -161,7 +161,7 @@ and governance mapped to RBI's model-risk guidance (final since 3 Dec 2026) and 
 started earlier as a portfolio build, because the skills it needs are worth building whatever the officers say. A1 and
 A2 now decide only whether this becomes a pilot. If A1 fails, Project 2 rests on a premise officers did not back, and
 this page will say so. The pre-check as it stood before Project 2 is tagged
-[`v1b-1.0`](https://github.com/anuragthakur73/loan-precheck/tree/v1b-1.0).
+[`v1b-1.0`](https://github.com/anuragthakur73/origination-precheck/tree/v1b-1.0).
 
 ## 9. Limits
 

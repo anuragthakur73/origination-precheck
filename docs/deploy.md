@@ -36,7 +36,7 @@ fly logs -a bank-policy-qa --no-tail | Select-String "masking ready"     # the m
 the first masking call after a wake outlasted this service's 30 s wait). A deploy can take a few minutes to pass its
 health check while the model loads (grace period 180 s).
 
-## 2. This service (in the `loan-precheck` folder)
+## 2. This service (in this repo's folder: `loan-precheck` or `origination-precheck`, whichever your copy is called)
 ```powershell
 fly apps create origination-precheck
 fly volumes create precheck_data -r sin -s 1 -a origination-precheck -y

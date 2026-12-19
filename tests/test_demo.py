@@ -151,7 +151,7 @@ def test_page_loads_nothing_from_other_sites():
     for name in ("index.html", "app.js"):
         text = (ROOT / "web" / name).read_text(encoding="utf-8")
         urls = set(re.findall(r"https?://[^\s\"'<>)]+", text))
-        assert urls <= {"https://github.com/anuragthakur73/loan-precheck"}, (name, urls)
+        assert urls <= {"https://github.com/anuragthakur73/origination-precheck"}, (name, urls)
 
 # ------------------------------------------------------------------ S3 guardrails
 from precheck.report import view, to_markdown, to_html
@@ -283,7 +283,7 @@ def test_pages_gates_before_publishing():
 def test_readme_links_the_demo_and_records_the_rbi_risk():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     first = readme.split("## 1.")[0]
-    assert "(https://anuragthakur73.github.io/loan-precheck/demo/)" in first
+    assert "(https://anuragthakur73.github.io/origination-precheck/demo/)" in first
     limits = readme.split("## 6.")[1].split("## 7.")[0]
     assert "Links to RBI pages" in limits and "prior permission" in limits and "no permission has been sought" in limits
     assert "edited notes are not read" in limits

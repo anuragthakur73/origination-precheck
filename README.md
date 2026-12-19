@@ -1,19 +1,20 @@
-# loan-precheck
+# origination-precheck
 
-[![CI](https://github.com/anuragthakur73/loan-precheck/actions/workflows/ci.yml/badge.svg)](https://github.com/anuragthakur73/loan-precheck/actions/workflows/ci.yml)
+[![CI](https://github.com/anuragthakur73/origination-precheck/actions/workflows/ci.yml/badge.svg)](https://github.com/anuragthakur73/origination-precheck/actions/workflows/ci.yml)
 
 **A pre-submission check for retail loan files at an Indian bank branch.** Before the officer sends a home-loan,
 car-loan or loan-against-property (LAP) file to credit, it lists what is still pending, which policy checks fail or
 need deviation approval, and what change to the loan would fix it. Every result names the bank rule, its version, the
 date it came into force and the RBI paragraph behind it.
 
-It does **not** approve loans or predict the credit decision. Demo Bank is a fictional bank and every loan file is
+It does **not** approve loans or predict the credit decision, and it stops before sanction and
+disbursement. Demo Bank is a fictional bank and every loan file is
 synthetic; no real customer data is used anywhere.
 
-**[Try it in your browser](https://anuragthakur73.github.io/loan-precheck/demo/)** — pick an example file, change the
+**[Try it in your browser](https://anuragthakur73.github.io/origination-precheck/demo/)** — pick an example file, change the
 loan amount, income or score, and re-check it. It runs in the browser itself: no install, no key, nothing sent anywhere.
 
-**Example reports:** [all examples](docs/reports/index.md) ([as a web page](https://anuragthakur73.github.io/loan-precheck/)) ·
+**Example reports:** [all examples](docs/reports/index.md) ([as a web page](https://anuragthakur73.github.io/origination-precheck/)) ·
 [F36 options](docs/reports/F36.md) · [F39 LAP](docs/reports/F39.md) · [F17 officer's notes](docs/reports/F17.md)
 
 ![F36: Not Eligible on FOIR, the working behind each check, and three options re-checked through the same rules](docs/demo/loan-precheck-demo.gif)
@@ -257,5 +258,5 @@ after a change to `golden/build.py` ([list of golden files and how to review one
 | `banker/` | The banker set: files, expected results, live answers, results |
 | `eval/` | Golden eval (CI gate), banker scoring, recorded model answers |
 | `scripts/` | Rule snapshots and drift check, live golden run, report builder, demo builder |
-| `web/`, `tests/pyodide/` | [Browser demo](https://anuragthakur73.github.io/loan-precheck/demo/) (Pyodide, pinned in `web/pins.json`); its CI check: every golden run in the browser build = CPython |
+| `web/`, `tests/pyodide/` | [Browser demo](https://anuragthakur73.github.io/origination-precheck/demo/) (Pyodide, pinned in `web/pins.json`); its CI check: every golden run in the browser build = CPython |
 | `docs/` | [case study](docs/case-study.md), [ADRs](docs/adr/), [discovery notes](docs/discovery/branch-interviews-2026-11-28.md), example reports |

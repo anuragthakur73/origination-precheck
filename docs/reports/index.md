@@ -1,8 +1,8 @@
-# loan-precheck: example officer reports
+# origination-precheck: example officer reports
 
 What a branch officer sees before submitting a loan file: what is pending, every policy check with its rule version and RBI paragraph, the deviations and who approves them, and options re-checked through the same checks. Demo Bank is fictional and every file is synthetic. Each report is rebuilt from its golden file in CI, so it shows what the code prints today.
 
-**[Try it in your browser](https://anuragthakur73.github.io/loan-precheck/demo/)**: pick one of these files, change its figures and re-check it.
+**[Try it in your browser](https://anuragthakur73.github.io/origination-precheck/demo/)**: pick one of these files, change its figures and re-check it.
 
 | Report | Product | Status | The file |
 |---|---|---|---|
@@ -16,4 +16,4 @@ What a branch officer sees before submitting a loan file: what is pending, every
 | [F36](F36.md) · [HTML](F36.html) | Home loan | Not Eligible | FOIR 70.1% with two existing loans: three options, each re-checked |
 | [F39](F39.md) · [HTML](F39.html) | Loan against property | Not Eligible | Loan against property: LTV 72.7% against 65%; the option: a lower loan |
 
-Code, tests and results: [github.com/anuragthakur73/loan-precheck](https://github.com/anuragthakur73/loan-precheck)
+Code, tests and results: [github.com/anuragthakur73/origination-precheck](https://github.com/anuragthakur73/origination-precheck)
