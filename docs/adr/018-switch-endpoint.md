@@ -1,6 +1,6 @@
 # ADR-018: Kill switches through the service, with who, when and why (Project 2)
 
-Date: 19 Dec 2026 · Status: proposed (Week 17 S2) · Builds on ADR-015 (a switch per model), ADR-017 (hosting, a key per user)
+Date: 19 Dec 2026 · Status: accepted (Anurag, 20 Dec 2026; Week 17 S2) · Builds on ADR-015 (a switch per model), ADR-017 (hosting, a key per user)
 
 ## Context
 ADR-015 gave every model its own kill switch, set by environment variable or file. Hosted on Fly.io (ADR-017), that means
@@ -15,7 +15,7 @@ accountable.
    Names: `KILL_SWITCH` (everything) and `KILL_SWITCH_<COMPONENT>` for each inventoried component with a switch; anything
    else is 404. It takes effect on the next call that reads the switch: no restart.
 2. **Anyone signed in can turn a switch on; only an admin can turn it back off** (403 otherwise). Stopping a model must
-   never wait for a supervisor; restoring one should. (Claude's proposal, to be confirmed by Anurag.) With auth off (local
+   never wait for a supervisor; restoring one should. (Claude's proposal; confirmed by Anurag, 20 Dec 2026.) With auth off (local
    runs), both are allowed, by "officer".
 3. **A reason is required**: 5 to 200 characters, refused if it looks like a PAN or Aadhaar number.
 4. **Append-only log** (`switch_events` in the applications database, on the volume): who, role, when, why, on or off.
