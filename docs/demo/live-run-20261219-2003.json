@@ -1,0 +1,3755 @@
+{
+ "base": "https://origination-precheck.fly.dev",
+ "started": "2026-12-19T20:03:54.058567+00:00",
+ "steps": [
+  {
+   "n": 1,
+   "title": "who am I",
+   "method": "GET",
+   "path": "/me",
+   "sent": null,
+   "status": 200,
+   "ms": 1045,
+   "response": {
+    "user": "anurag",
+    "role": "admin",
+    "auth": "on"
+   }
+  },
+  {
+   "n": 2,
+   "title": "new application (home loan)",
+   "method": "POST",
+   "path": "/applications",
+   "sent": {
+    "product": "home_loan",
+    "as_on": "2027-01-15"
+   },
+   "status": 201,
+   "ms": 1244,
+   "response": {
+    "application_id": "A-69a086aa",
+    "created_at": "2026-12-19T20:03:56Z",
+    "product": "home_loan",
+    "state": "draft",
+    "loan_file": {
+     "file_id": "A-69a086aa",
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {},
+     "applicants": [
+      {
+       "role": "primary"
+      }
+     ]
+    },
+    "facts_source": {},
+    "documents": [],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "events": [
+     {
+      "at": "2026-12-19T20:03:56Z",
+      "kind": "created",
+      "by": "anurag",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     }
+    ],
+    "version": 1
+   }
+  },
+  {
+   "n": 3,
+   "title": "documents pending",
+   "method": "POST",
+   "path": "/applications/A-69a086aa/state",
+   "sent": {
+    "version": 1,
+    "to": "documents_pending"
+   },
+   "status": 200,
+   "ms": 1200,
+   "response": {
+    "application_id": "A-69a086aa",
+    "created_at": "2026-12-19T20:03:56Z",
+    "product": "home_loan",
+    "state": "documents_pending",
+    "loan_file": {
+     "file_id": "A-69a086aa",
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {},
+     "applicants": [
+      {
+       "role": "primary"
+      }
+     ]
+    },
+    "facts_source": {},
+    "documents": [],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "events": [
+     {
+      "at": "2026-12-19T20:03:56Z",
+      "kind": "created",
+      "by": "anurag",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:57Z",
+      "kind": "state_changed",
+      "by": "anurag",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     }
+    ],
+    "version": 2
+   }
+  },
+  {
+   "n": 4,
+   "title": "loan file entered, with the officer's notes",
+   "method": "PUT",
+   "path": "/applications/A-69a086aa/file",
+   "sent": {
+    "version": 2,
+    "loan_file": {
+     "file_id": "A-69a086aa",
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 6000000,
+      "tenure_months": 240,
+      "rate_pa": 8.5,
+      "purpose": "purchase_resale"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "pension_earning": false,
+       "net_monthly_income": 120000,
+       "total_experience_years": 8,
+       "current_employer_months": 36,
+       "credit_score": 760,
+       "existing_emis": 15000,
+       "card_outstanding": 0
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "cost": 8000000,
+      "stamp_duty_registration": 560000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 8200000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "salary_slips_3m",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate"
+     ],
+     "notes": "Applicant Rahul Sharma works at Infosys Pune; salary credited monthly; no other loans mentioned."
+    }
+   },
+   "status": 200,
+   "ms": 1276,
+   "response": {
+    "application_id": "A-69a086aa",
+    "created_at": "2026-12-19T20:03:56Z",
+    "product": "home_loan",
+    "state": "documents_pending",
+    "loan_file": {
+     "file_id": "A-69a086aa",
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 6000000,
+      "tenure_months": 240,
+      "rate_pa": 8.5,
+      "purpose": "purchase_resale"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "pension_earning": false,
+       "net_monthly_income": 120000,
+       "total_experience_years": 8,
+       "current_employer_months": 36,
+       "credit_score": 760,
+       "existing_emis": 15000,
+       "card_outstanding": 0
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "cost": 8000000,
+      "stamp_duty_registration": 560000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 8200000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "salary_slips_3m",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate"
+     ],
+     "notes": "Applicant Rahul Sharma works at Infosys Pune; salary credited monthly; no other loans mentioned."
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].pension_earning": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "notes": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.approved_plan_oc": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.building_age_years": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.cost": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.residual_life_years": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.stamp_duty_registration": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     }
+    },
+    "documents": [],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "events": [
+     {
+      "at": "2026-12-19T20:03:56Z",
+      "kind": "created",
+      "by": "anurag",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:57Z",
+      "kind": "state_changed",
+      "by": "anurag",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:58Z",
+      "kind": "file_updated",
+      "by": "anurag",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].current_employer_months",
+        "applicants[0].existing_emis",
+        "applicants[0].net_monthly_income",
+        "applicants[0].pension_earning",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "notes",
+        "property.approved_plan_oc",
+        "property.building_age_years",
+        "property.colony_authorised",
+        "property.cost",
+        "property.legal_report",
+        "property.market_value",
+        "property.residual_life_years",
+        "property.stamp_duty_registration",
+        "property.type",
+        "property.under_construction",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     }
+    ],
+    "version": 3
+   }
+  },
+  {
+   "n": 5,
+   "title": "ready for the pre-check",
+   "method": "POST",
+   "path": "/applications/A-69a086aa/state",
+   "sent": {
+    "version": 3,
+    "to": "ready_for_precheck"
+   },
+   "status": 200,
+   "ms": 883,
+   "response": {
+    "application_id": "A-69a086aa",
+    "created_at": "2026-12-19T20:03:56Z",
+    "product": "home_loan",
+    "state": "ready_for_precheck",
+    "loan_file": {
+     "file_id": "A-69a086aa",
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 6000000,
+      "tenure_months": 240,
+      "rate_pa": 8.5,
+      "purpose": "purchase_resale"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "pension_earning": false,
+       "net_monthly_income": 120000,
+       "total_experience_years": 8,
+       "current_employer_months": 36,
+       "credit_score": 760,
+       "existing_emis": 15000,
+       "card_outstanding": 0
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "cost": 8000000,
+      "stamp_duty_registration": 560000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 8200000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "salary_slips_3m",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate"
+     ],
+     "notes": "Applicant Rahul Sharma works at Infosys Pune; salary credited monthly; no other loans mentioned."
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].pension_earning": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "notes": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.approved_plan_oc": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.building_age_years": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.cost": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.residual_life_years": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.stamp_duty_registration": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     }
+    },
+    "documents": [],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "events": [
+     {
+      "at": "2026-12-19T20:03:56Z",
+      "kind": "created",
+      "by": "anurag",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:57Z",
+      "kind": "state_changed",
+      "by": "anurag",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:58Z",
+      "kind": "file_updated",
+      "by": "anurag",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].current_employer_months",
+        "applicants[0].existing_emis",
+        "applicants[0].net_monthly_income",
+        "applicants[0].pension_earning",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "notes",
+        "property.approved_plan_oc",
+        "property.building_age_years",
+        "property.colony_authorised",
+        "property.cost",
+        "property.legal_report",
+        "property.market_value",
+        "property.residual_life_years",
+        "property.stamp_duty_registration",
+        "property.type",
+        "property.under_construction",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:59Z",
+      "kind": "state_changed",
+      "by": "anurag",
+      "detail": {
+       "from": "documents_pending",
+       "to": "ready_for_precheck"
+      }
+     }
+    ],
+    "version": 4
+   }
+  },
+  {
+   "n": 6,
+   "title": "pre-check (rules, then judgement checks through 1A)",
+   "method": "POST",
+   "path": "/applications/A-69a086aa/precheck",
+   "sent": {
+    "version": 4
+   },
+   "status": 200,
+   "ms": 15857,
+   "response": {
+    "application": {
+     "application_id": "A-69a086aa",
+     "created_at": "2026-12-19T20:03:56Z",
+     "product": "home_loan",
+     "state": "checked",
+     "loan_file": {
+      "file_id": "A-69a086aa",
+      "product": "home_loan",
+      "as_on": "2027-01-15",
+      "loan": {
+       "amount": 6000000,
+       "tenure_months": 240,
+       "rate_pa": 8.5,
+       "purpose": "purchase_resale"
+      },
+      "applicants": [
+       {
+        "role": "primary",
+        "type": "salaried",
+        "constitution": "individual",
+        "age": 35,
+        "pension_earning": false,
+        "net_monthly_income": 120000,
+        "total_experience_years": 8,
+        "current_employer_months": 36,
+        "credit_score": 760,
+        "existing_emis": 15000,
+        "card_outstanding": 0
+       }
+      ],
+      "property": {
+       "type": "residential_flat",
+       "cost": 8000000,
+       "stamp_duty_registration": 560000,
+       "building_age_years": 8,
+       "residual_life_years": 50,
+       "market_value": 8200000,
+       "valuation_report": true,
+       "legal_report": true,
+       "approved_plan_oc": true,
+       "under_construction": false,
+       "colony_authorised": true
+      },
+      "documents": [
+       "application_photo",
+       "kyc",
+       "bank_statement_6m",
+       "existing_loan_statements",
+       "salary_slips_3m",
+       "form16_or_itr_2y",
+       "title_chain",
+       "sanctioned_plan",
+       "encumbrance_certificate",
+       "sale_agreement",
+       "payment_receipts",
+       "occupancy_certificate"
+      ],
+      "notes": "Applicant Rahul Sharma works at Infosys Pune; salary credited monthly; no other loans mentioned."
+     },
+     "facts_source": {
+      "applicants[0].age": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "applicants[0].card_outstanding": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "applicants[0].constitution": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "applicants[0].credit_score": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "applicants[0].current_employer_months": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "applicants[0].existing_emis": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "applicants[0].net_monthly_income": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "applicants[0].pension_earning": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "applicants[0].total_experience_years": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "applicants[0].type": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "documents": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "loan.amount": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "loan.purpose": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "loan.rate_pa": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "loan.tenure_months": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "notes": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "property.approved_plan_oc": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "property.building_age_years": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "property.colony_authorised": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "property.cost": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "property.legal_report": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "property.market_value": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "property.residual_life_years": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "property.stamp_duty_registration": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "property.type": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "property.under_construction": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      },
+      "property.valuation_report": {
+       "source": "typed",
+       "by": "anurag",
+       "at": "2026-12-19T20:03:58Z"
+      }
+     },
+     "documents": [],
+     "bureau": null,
+     "precheck": {
+      "at": "2026-12-19T20:04:15Z",
+      "status": "Eligible",
+      "policy_version": "1.1.0",
+      "report": {
+       "file_id": "A-69a086aa",
+       "product": "home_loan",
+       "as_on": "2027-01-15",
+       "policy_version": "1.1.0",
+       "status": "Eligible",
+       "pending": [],
+       "checks": {
+        "DB-HL-001": {
+         "rule_id": "DB-HL-001",
+         "status": "pass",
+         "observed": "purchase_resale",
+         "limit": null,
+         "excess": null,
+         "dev_key": null,
+         "note": "notes read by the model via 1A: nothing excluded (\"The officer's notes describe the applicant's employer, salary credit, and absence of other loans.\")",
+         "policy_version": "1.1.0",
+         "effective_from": "2027-01-01",
+         "rbi_ref": {
+          "direction": "CF",
+          "para": "90, 93, 95",
+          "note": "Plot finance needs declaration to build within bank-specified period; repairs and additions permitted"
+         },
+         "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-001",
+         "approver": null,
+         "fix": null,
+         "advice": null,
+         "working": ""
+        },
+        "DB-HL-002": {
+         "rule_id": "DB-HL-002",
+         "status": "pass",
+         "observed": null,
+         "limit": null,
+         "excess": null,
+         "dev_key": null,
+         "note": "notes read by the model via 1A: nothing excluded (\"The officer's notes show no property or use that Demo Bank rule DB-HL-002 excludes. The notes cover only the applicant's employer, salary credit, and existing loans, and say nothing about the property's location, its approvals, or any commercial intent.\")",
+         "policy_version": "1.1.0",
+         "effective_from": "2027-01-01",
+         "rbi_ref": {
+          "direction": "CF",
+          "para": "92"
+         },
+         "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-002",
+         "approver": null,
+         "fix": null,
+         "advice": null,
+         "working": ""
+        },
+        "DB-HL-003": {
+         "rule_id": "DB-HL-003",
+         "status": "pass",
+         "observed": "individual",
+         "limit": null,
+         "excess": null,
+         "dev_key": null,
+         "note": "",
+         "policy_version": "1.1.0",
+         "effective_from": "2027-01-01",
+         "rbi_ref": null,
+         "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-003",
+         "approver": null,
+         "fix": null,
+         "advice": null,
+         "working": ""
+        },
+        "DB-HL-004": {
+         "rule_id": "DB-HL-004",
+         "status": "pass",
+         "observed": 55.0,
+         "limit": 65,
+         "excess": null,
+         "dev_key": "age_years",
+         "note": "",
+         "policy_version": "1.1.0",
+         "effective_from": "2027-01-01",
+         "rbi_ref": null,
+         "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-004",
+         "approver": null,
+         "fix": null,
+         "advice": null,
+         "working": ""
+        },
+        "DB-HL-005": {
+         "rule_id": "DB-HL-005",
+         "status": "pass",
+         "observed": 120000,
+         "limit": 25000,
+         "excess": null,
+         "dev_key": null,
+         "note": "",
+         "policy_version": "1.1.0",
+         "effective_from": "2027-01-01",
+         "rbi_ref": null,
+         "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-005",
+         "approver": null,
+         "fix": null,
+         "advice": null,
+         "working": ""
+        },
+        "DB-HL-007": {
+         "rule_id": "DB-HL-007",
+         "status": "pass",
+         "observed": 760,
+         "limit": 700,
+         "excess": null,
+         "dev_key": null,
+         "note": "",
+         "policy_version": "1.1.0",
+         "effective_from": "2027-01-01",
+         "rbi_ref": null,
+         "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-007",
+         "approver": null,
+         "fix": null,
+         "advice": null,
+         "working": ""
+        },
+        "DB-HL-008": {
+         "rule_id": "DB-HL-008",
+         "status": "pass",
+         "observed": 6000000,
+         "limit": null,
+         "excess": null,
+         "dev_key": null,
+         "note": "",
+         "policy_version": "1.1.0",
+         "effective_from": "2027-01-01",
+         "rbi_ref": null,
+         "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-008",
+         "approver": null,
+         "fix": null,
+         "advice": null,
+         "working": ""
+        },
+        "DB-HL-010": {
+         "rule_id": "DB-HL-010",
+         "status": "pass",
+         "observed": 8000000,
+         "limit": null,
+         "excess": null,
+         "dev_key": null,
+         "note": "stamp duty excluded",
+         "policy_version": "1.1.0",
+         "effective_from": "2027-01-01",
+         "rbi_ref": {
+          "direction": "CF",
+          "para": "113"
+         },
+         "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-010",
+         "approver": null,
+         "fix": null,
+         "advice": null,
+         "working": ""
+        },
+        "DB-HL-009": {
+         "rule_id": "DB-HL-009",
+         "status": "pass",
+         "observed": 75.0,
+         "limit": 80.0,
+         "excess": null,
+         "dev_key": null,
+         "note": "on the lower of cost and valuer's value",
+         "policy_version": "1.1.0",
+         "effective_from": "2027-01-01",
+         "rbi_ref": {
+          "direction": "CF",
+          "para": "111"
+         },
+         "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-009",
+         "approver": null,
+         "fix": null,
+         "advice": null,
+         "working": "Rs 60,00,000 ÷ Rs 80,00,000 (lower of cost Rs 80,00,000 and valuer Rs 82,00,000); 80% of Rs 80,00,000 = Rs 64,00,000"
+        },
+        "DB-HL-011": {
+         "rule_id": "DB-HL-011",
+         "status": "pass",
+         "observed": 55.9,
+         "limit": 60.0,
+         "excess": null,
+         "dev_key": "foir_pp",
+         "note": "",
+         "policy_version": "1.1.0",
+         "effective_from": "2027-01-01",
+         "rbi_ref": null,
+         "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-011",
+         "approver": null,
+         "fix": null,
+         "advice": null,
+         "working": "(EMI Rs 52,069 + other EMIs Rs 15,000) ÷ income Rs 1,20,000 a month"
+        },
+        "DB-HL-012": {
+         "rule_id": "DB-HL-012",
+         "status": "pass",
+         "observed": 20.0,
+         "limit": 30,
+         "excess": null,
+         "dev_key": "tenure_years",
+         "note": "",
+         "policy_version": "1.1.0",
+         "effective_from": "2027-01-01",
+         "rbi_ref": null,
+         "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-012",
+         "approver": null,
+         "fix": null,
+         "advice": null,
+         "working": ""
+        },
+        "DB-HL-021": {
+         "rule_id": "DB-HL-021",
+         "status": "pass",
+         "observed": 50,
+         "limit": 25.0,
+         "excess": null,
+         "dev_key": "residual_life_years",
+         "note": "",
+         "policy_version": "1.1.0",
+         "effective_from": "2027-01-01",
+         "rbi_ref": null,
+         "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-021",
+         "approver": null,
+         "fix": null,
+         "advice": null,
+         "working": ""
+        },
+        "DB-HL-030": {
+         "rule_id": "DB-HL-030",
+         "status": "pass",
+         "observed": 0,
+         "limit": 2,
+         "excess": null,
+         "dev_key": null,
+         "note": "",
+         "policy_version": "1.1.0",
+         "effective_from": "2027-01-01",
+         "rbi_ref": null,
+         "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-030",
+         "approver": null,
+         "fix": null,
+         "advice": null,
+         "working": ""
+        }
+       },
+       "deviations": [],
+       "approver": null,
+       "fixes": [],
+       "notices": [],
+       "confirm": [],
+       "judgements": [
+        {
+         "rule_id": "DB-HL-001",
+         "question": "Home loan pre-submission check against Demo Bank rule DB-HL-001 (Eligible purposes). Facts from the loan file: purpose: purchase resale; property: residential flat; ready. DB-HL-001 is about what the loan pays for; how the property will be used is covered by another rule. Branch officer's notes: \"Applicant <PERSON> works at Infosys Pune; salary credited monthly; no other loans mentioned.\". Question: do the officer's notes show that the loan would pay for something that rule DB-HL-001 does not allow? Start your answer with Yes, No or Unclear and answer only about rule DB-HL-001. Answer No if the notes show nothing that the rule excludes; answer Unclear only if the notes mention something the rule might exclude but do not say enough to decide.",
+         "notes_cut": false,
+         "request_id": "7d374f35-d31c-4a67-b7f1-6789053e54c6",
+         "answer": "No. The loan file's purpose is a resale flat purchase, which DB-HL-001 covers ...",
+         "why": "The officer's notes describe the applicant's employer, salary credit, and absence of other loans.",
+         "cited": [
+          "DB-HL-001@1.1.0"
+         ],
+         "cost_usd": 0.001019,
+         "verdict": "pass",
+         "reason": "model, citing the rule: the notes show nothing excluded"
+        },
+        {
+         "rule_id": "DB-HL-002",
+         "question": "Home loan pre-submission check against Demo Bank rule DB-HL-002 (Ineligible properties and uses). Facts from the loan file: purpose: purchase resale; property: residential flat; ready. The sanctioned building plan is on file. Branch officer's notes: \"Applicant <PERSON> works at Infosys Pune; salary credited monthly; no other loans mentioned.\". Question: do the officer's notes show a property or a use that rule DB-HL-002 excludes? Start your answer with Yes, No or Unclear and answer only about rule DB-HL-002. Answer No if the notes show nothing that the rule excludes; answer Unclear only if the notes mention something the rule might exclude but do not say enough to decide.",
+         "notes_cut": false,
+         "request_id": "5c6218f8-ffb5-4edc-bbf8-56036e964951",
+         "answer": "No. The officer's notes show no property or use that Demo Bank rule DB-HL-002 excludes ...",
+         "why": "The officer's notes show no property or use that Demo Bank rule DB-HL-002 excludes. The notes cover only the applicant's employer, salary credit, and existing loans, and say nothing about the property's location, its approvals, or any commercial intent.",
+         "cited": [
+          "DB-HL-002@1.1.0",
+          "92"
+         ],
+         "cost_usd": 0.001074,
+         "verdict": "pass",
+         "reason": "model, citing the rule: the notes show nothing excluded"
+        }
+       ],
+       "options": []
+      }
+     },
+     "outcome": null,
+     "closed_at": null,
+     "paused_run": null,
+     "events": [
+      {
+       "at": "2026-12-19T20:03:56Z",
+       "kind": "created",
+       "by": "anurag",
+       "detail": {
+        "product": "home_loan",
+        "as_on": "2027-01-15"
+       }
+      },
+      {
+       "at": "2026-12-19T20:03:57Z",
+       "kind": "state_changed",
+       "by": "anurag",
+       "detail": {
+        "from": "draft",
+        "to": "documents_pending"
+       }
+      },
+      {
+       "at": "2026-12-19T20:03:58Z",
+       "kind": "file_updated",
+       "by": "anurag",
+       "detail": {
+        "changed": [
+         "applicants[0].age",
+         "applicants[0].card_outstanding",
+         "applicants[0].constitution",
+         "applicants[0].credit_score",
+         "applicants[0].current_employer_months",
+         "applicants[0].existing_emis",
+         "applicants[0].net_monthly_income",
+         "applicants[0].pension_earning",
+         "applicants[0].total_experience_years",
+         "applicants[0].type",
+         "documents",
+         "loan.amount",
+         "loan.purpose",
+         "loan.rate_pa",
+         "loan.tenure_months",
+         "notes",
+         "property.approved_plan_oc",
+         "property.building_age_years",
+         "property.colony_authorised",
+         "property.cost",
+         "property.legal_report",
+         "property.market_value",
+         "property.residual_life_years",
+         "property.stamp_duty_registration",
+         "property.type",
+         "property.under_construction",
+         "property.valuation_report"
+        ],
+        "removed": [],
+        "source": "typed"
+       }
+      },
+      {
+       "at": "2026-12-19T20:03:59Z",
+       "kind": "state_changed",
+       "by": "anurag",
+       "detail": {
+        "from": "documents_pending",
+        "to": "ready_for_precheck"
+       }
+      },
+      {
+       "at": "2026-12-19T20:04:15Z",
+       "kind": "precheck_recorded",
+       "by": "anurag",
+       "detail": {
+        "from": "ready_for_precheck",
+        "status": "Eligible",
+        "policy_version": "1.1.0",
+        "switched_off": []
+       }
+      }
+     ],
+     "version": 5
+    },
+    "report": {
+     "file_id": "A-69a086aa",
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "policy_version": "1.1.0",
+     "status": "Eligible",
+     "pending": [],
+     "checks": {
+      "DB-HL-001": {
+       "rule_id": "DB-HL-001",
+       "status": "pass",
+       "observed": "purchase_resale",
+       "limit": null,
+       "excess": null,
+       "dev_key": null,
+       "note": "notes read by the model via 1A: nothing excluded (\"The officer's notes describe the applicant's employer, salary credit, and absence of other loans.\")",
+       "policy_version": "1.1.0",
+       "effective_from": "2027-01-01",
+       "rbi_ref": {
+        "direction": "CF",
+        "para": "90, 93, 95",
+        "note": "Plot finance needs declaration to build within bank-specified period; repairs and additions permitted"
+       },
+       "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-001",
+       "approver": null,
+       "fix": null,
+       "advice": null,
+       "working": ""
+      },
+      "DB-HL-002": {
+       "rule_id": "DB-HL-002",
+       "status": "pass",
+       "observed": null,
+       "limit": null,
+       "excess": null,
+       "dev_key": null,
+       "note": "notes read by the model via 1A: nothing excluded (\"The officer's notes show no property or use that Demo Bank rule DB-HL-002 excludes. The notes cover only the applicant's employer, salary credit, and existing loans, and say nothing about the property's location, its approvals, or any commercial intent.\")",
+       "policy_version": "1.1.0",
+       "effective_from": "2027-01-01",
+       "rbi_ref": {
+        "direction": "CF",
+        "para": "92"
+       },
+       "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-002",
+       "approver": null,
+       "fix": null,
+       "advice": null,
+       "working": ""
+      },
+      "DB-HL-003": {
+       "rule_id": "DB-HL-003",
+       "status": "pass",
+       "observed": "individual",
+       "limit": null,
+       "excess": null,
+       "dev_key": null,
+       "note": "",
+       "policy_version": "1.1.0",
+       "effective_from": "2027-01-01",
+       "rbi_ref": null,
+       "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-003",
+       "approver": null,
+       "fix": null,
+       "advice": null,
+       "working": ""
+      },
+      "DB-HL-004": {
+       "rule_id": "DB-HL-004",
+       "status": "pass",
+       "observed": 55.0,
+       "limit": 65,
+       "excess": null,
+       "dev_key": "age_years",
+       "note": "",
+       "policy_version": "1.1.0",
+       "effective_from": "2027-01-01",
+       "rbi_ref": null,
+       "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-004",
+       "approver": null,
+       "fix": null,
+       "advice": null,
+       "working": ""
+      },
+      "DB-HL-005": {
+       "rule_id": "DB-HL-005",
+       "status": "pass",
+       "observed": 120000,
+       "limit": 25000,
+       "excess": null,
+       "dev_key": null,
+       "note": "",
+       "policy_version": "1.1.0",
+       "effective_from": "2027-01-01",
+       "rbi_ref": null,
+       "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-005",
+       "approver": null,
+       "fix": null,
+       "advice": null,
+       "working": ""
+      },
+      "DB-HL-007": {
+       "rule_id": "DB-HL-007",
+       "status": "pass",
+       "observed": 760,
+       "limit": 700,
+       "excess": null,
+       "dev_key": null,
+       "note": "",
+       "policy_version": "1.1.0",
+       "effective_from": "2027-01-01",
+       "rbi_ref": null,
+       "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-007",
+       "approver": null,
+       "fix": null,
+       "advice": null,
+       "working": ""
+      },
+      "DB-HL-008": {
+       "rule_id": "DB-HL-008",
+       "status": "pass",
+       "observed": 6000000,
+       "limit": null,
+       "excess": null,
+       "dev_key": null,
+       "note": "",
+       "policy_version": "1.1.0",
+       "effective_from": "2027-01-01",
+       "rbi_ref": null,
+       "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-008",
+       "approver": null,
+       "fix": null,
+       "advice": null,
+       "working": ""
+      },
+      "DB-HL-010": {
+       "rule_id": "DB-HL-010",
+       "status": "pass",
+       "observed": 8000000,
+       "limit": null,
+       "excess": null,
+       "dev_key": null,
+       "note": "stamp duty excluded",
+       "policy_version": "1.1.0",
+       "effective_from": "2027-01-01",
+       "rbi_ref": {
+        "direction": "CF",
+        "para": "113"
+       },
+       "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-010",
+       "approver": null,
+       "fix": null,
+       "advice": null,
+       "working": ""
+      },
+      "DB-HL-009": {
+       "rule_id": "DB-HL-009",
+       "status": "pass",
+       "observed": 75.0,
+       "limit": 80.0,
+       "excess": null,
+       "dev_key": null,
+       "note": "on the lower of cost and valuer's value",
+       "policy_version": "1.1.0",
+       "effective_from": "2027-01-01",
+       "rbi_ref": {
+        "direction": "CF",
+        "para": "111"
+       },
+       "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-009",
+       "approver": null,
+       "fix": null,
+       "advice": null,
+       "working": "Rs 60,00,000 ÷ Rs 80,00,000 (lower of cost Rs 80,00,000 and valuer Rs 82,00,000); 80% of Rs 80,00,000 = Rs 64,00,000"
+      },
+      "DB-HL-011": {
+       "rule_id": "DB-HL-011",
+       "status": "pass",
+       "observed": 55.9,
+       "limit": 60.0,
+       "excess": null,
+       "dev_key": "foir_pp",
+       "note": "",
+       "policy_version": "1.1.0",
+       "effective_from": "2027-01-01",
+       "rbi_ref": null,
+       "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-011",
+       "approver": null,
+       "fix": null,
+       "advice": null,
+       "working": "(EMI Rs 52,069 + other EMIs Rs 15,000) ÷ income Rs 1,20,000 a month"
+      },
+      "DB-HL-012": {
+       "rule_id": "DB-HL-012",
+       "status": "pass",
+       "observed": 20.0,
+       "limit": 30,
+       "excess": null,
+       "dev_key": "tenure_years",
+       "note": "",
+       "policy_version": "1.1.0",
+       "effective_from": "2027-01-01",
+       "rbi_ref": null,
+       "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-012",
+       "approver": null,
+       "fix": null,
+       "advice": null,
+       "working": ""
+      },
+      "DB-HL-021": {
+       "rule_id": "DB-HL-021",
+       "status": "pass",
+       "observed": 50,
+       "limit": 25.0,
+       "excess": null,
+       "dev_key": "residual_life_years",
+       "note": "",
+       "policy_version": "1.1.0",
+       "effective_from": "2027-01-01",
+       "rbi_ref": null,
+       "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-021",
+       "approver": null,
+       "fix": null,
+       "advice": null,
+       "working": ""
+      },
+      "DB-HL-030": {
+       "rule_id": "DB-HL-030",
+       "status": "pass",
+       "observed": 0,
+       "limit": 2,
+       "excess": null,
+       "dev_key": null,
+       "note": "",
+       "policy_version": "1.1.0",
+       "effective_from": "2027-01-01",
+       "rbi_ref": null,
+       "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-030",
+       "approver": null,
+       "fix": null,
+       "advice": null,
+       "working": ""
+      }
+     },
+     "deviations": [],
+     "approver": null,
+     "fixes": [],
+     "notices": [],
+     "confirm": [],
+     "judgements": [
+      {
+       "rule_id": "DB-HL-001",
+       "question": "Home loan pre-submission check against Demo Bank rule DB-HL-001 (Eligible purposes). Facts from the loan file: purpose: purchase resale; property: residential flat; ready. DB-HL-001 is about what the loan pays for; how the property will be used is covered by another rule. Branch officer's notes: \"Applicant <PERSON> works at Infosys Pune; salary credited monthly; no other loans mentioned.\". Question: do the officer's notes show that the loan would pay for something that rule DB-HL-001 does not allow? Start your answer with Yes, No or Unclear and answer only about rule DB-HL-001. Answer No if the notes show nothing that the rule excludes; answer Unclear only if the notes mention something the rule might exclude but do not say enough to decide.",
+       "notes_cut": false,
+       "request_id": "7d374f35-d31c-4a67-b7f1-6789053e54c6",
+       "answer": "No. The loan file's purpose is a resale flat purchase, which DB-HL-001 covers ...",
+       "why": "The officer's notes describe the applicant's employer, salary credit, and absence of other loans.",
+       "cited": [
+        "DB-HL-001@1.1.0"
+       ],
+       "cost_usd": 0.001019,
+       "verdict": "pass",
+       "reason": "model, citing the rule: the notes show nothing excluded"
+      },
+      {
+       "rule_id": "DB-HL-002",
+       "question": "Home loan pre-submission check against Demo Bank rule DB-HL-002 (Ineligible properties and uses). Facts from the loan file: purpose: purchase resale; property: residential flat; ready. The sanctioned building plan is on file. Branch officer's notes: \"Applicant <PERSON> works at Infosys Pune; salary credited monthly; no other loans mentioned.\". Question: do the officer's notes show a property or a use that rule DB-HL-002 excludes? Start your answer with Yes, No or Unclear and answer only about rule DB-HL-002. Answer No if the notes show nothing that the rule excludes; answer Unclear only if the notes mention something the rule might exclude but do not say enough to decide.",
+       "notes_cut": false,
+       "request_id": "5c6218f8-ffb5-4edc-bbf8-56036e964951",
+       "answer": "No. The officer's notes show no property or use that Demo Bank rule DB-HL-002 excludes ...",
+       "why": "The officer's notes show no property or use that Demo Bank rule DB-HL-002 excludes. The notes cover only the applicant's employer, salary credit, and existing loans, and say nothing about the property's location, its approvals, or any commercial intent.",
+       "cited": [
+        "DB-HL-002@1.1.0",
+        "92"
+       ],
+       "cost_usd": 0.001074,
+       "verdict": "pass",
+       "reason": "model, citing the rule: the notes show nothing excluded"
+      }
+     ],
+     "options": []
+    },
+    "questions": null,
+    "run": null,
+    "error": null
+   }
+  },
+  {
+   "n": 7,
+   "title": "second application, for the switch drill",
+   "method": "POST",
+   "path": "/applications",
+   "sent": {
+    "product": "home_loan",
+    "as_on": "2027-01-15"
+   },
+   "status": 201,
+   "ms": 780,
+   "response": {
+    "application_id": "A-361de8d0",
+    "created_at": "2026-12-19T20:04:16Z",
+    "product": "home_loan",
+    "state": "draft",
+    "loan_file": {
+     "file_id": "A-361de8d0",
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {},
+     "applicants": [
+      {
+       "role": "primary"
+      }
+     ]
+    },
+    "facts_source": {},
+    "documents": [],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "events": [
+     {
+      "at": "2026-12-19T20:04:16Z",
+      "kind": "created",
+      "by": "anurag",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     }
+    ],
+    "version": 1
+   }
+  },
+  {
+   "n": 8,
+   "title": "switch the bureau OFF (kill switch on)",
+   "method": "POST",
+   "path": "/governance/switches/KILL_SWITCH_BUREAU",
+   "sent": {
+    "on": true,
+    "reason": "demo drill: stop the bureau"
+   },
+   "status": 200,
+   "ms": 781,
+   "response": {
+    "change": {
+     "n": 3,
+     "at": "2026-12-19T20:04:16+00:00",
+     "name": "KILL_SWITCH_BUREAU",
+     "turned_on": true,
+     "by": "anurag",
+     "role": "admin",
+     "reason": "demo drill: stop the bureau"
+    },
+    "sources": [
+     "service"
+    ],
+    "on_now": true
+   }
+  },
+  {
+   "n": 9,
+   "title": "bureau pull while switched off: refused, recorded",
+   "method": "POST",
+   "path": "/applications/A-361de8d0/bureau/0",
+   "sent": {
+    "version": 1
+   },
+   "status": 503,
+   "ms": 760,
+   "response": {
+    "detail": "the bureau step is switched off; type the score and EMIs from the bureau report (recorded; reload: the application is now at version 2)"
+   }
+  },
+  {
+   "n": 10,
+   "title": "what the switches say now",
+   "method": "GET",
+   "path": "/governance/switches",
+   "sent": null,
+   "status": 200,
+   "ms": 752,
+   "response": {
+    "all_off": false,
+    "all": {
+     "switch": "KILL_SWITCH",
+     "sources": [],
+     "last_change_in_service": null
+    },
+    "components": [
+     {
+      "id": "model_reader",
+      "name": "Salary-slip model reader",
+      "switch": "KILL_SWITCH_MODEL_READER",
+      "own_switch_on": false,
+      "off": false,
+      "sources": [],
+      "last_change_in_service": null,
+      "fallback": "The slip is kept with the reason; the officer types the five fields"
+     },
+     {
+      "id": "itr_reader",
+      "name": "ITR model reader",
+      "switch": "KILL_SWITCH_ITR_READER",
+      "own_switch_on": false,
+      "off": false,
+      "sources": [],
+      "last_change_in_service": null,
+      "fallback": "The return is kept with the reason; the officer types the five fields"
+     },
+     {
+      "id": "ocr_reader",
+      "name": "Salary-slip OCR reader",
+      "switch": "KILL_SWITCH_OCR_READER",
+      "own_switch_on": false,
+      "off": false,
+      "sources": [],
+      "last_change_in_service": null,
+      "fallback": "The officer types the five fields"
+     },
+     {
+      "id": "judgement_checks",
+      "name": "Judgement checks through 1A /v1/answer",
+      "switch": "KILL_SWITCH_JUDGEMENT_CHECKS",
+      "own_switch_on": false,
+      "off": false,
+      "sources": [],
+      "last_change_in_service": null,
+      "fallback": "needs_judgement: the notes checks go to the officer (Query, officer to confirm); the switch is recorded on the pre-check event"
+     },
+     {
+      "id": "masking",
+      "name": "Masking of the officer's notes through 1A /v1/mask",
+      "switch": "KILL_SWITCH_MASKING",
+      "own_switch_on": false,
+      "off": false,
+      "sources": [],
+      "last_change_in_service": null,
+      "fallback": "Notes withheld: every check that reads the notes goes to the officer (a file with no notes would pass DB-HL-002, so the notes are replaced, not removed)"
+     },
+     {
+      "id": "bureau",
+      "name": "Mock credit bureau",
+      "switch": "KILL_SWITCH_BUREAU",
+      "own_switch_on": true,
+      "off": true,
+      "sources": [
+       "service"
+      ],
+      "last_change_in_service": {
+       "n": 3,
+       "at": "2026-12-19T20:04:16+00:00",
+       "name": "KILL_SWITCH_BUREAU",
+       "turned_on": true,
+       "by": "anurag",
+       "role": "admin",
+       "reason": "demo drill: stop the bureau"
+      },
+      "fallback": "The officer types the score and EMIs from the bureau report; the refused pull is recorded as an event"
+     }
+    ],
+    "rule": "anyone signed in can turn a switch on; only an admin can turn it back off; a switch set by environment or file is undone there, not here"
+   }
+  },
+  {
+   "n": 11,
+   "title": "bureau back ON (admin only)",
+   "method": "POST",
+   "path": "/governance/switches/KILL_SWITCH_BUREAU",
+   "sent": {
+    "on": false,
+    "reason": "demo drill done"
+   },
+   "status": 200,
+   "ms": 1222,
+   "response": {
+    "change": {
+     "n": 4,
+     "at": "2026-12-19T20:04:19+00:00",
+     "name": "KILL_SWITCH_BUREAU",
+     "turned_on": false,
+     "by": "anurag",
+     "role": "admin",
+     "reason": "demo drill done"
+    },
+    "sources": [],
+    "on_now": false
+   }
+  },
+  {
+   "n": 12,
+   "title": "reload the second application",
+   "method": "GET",
+   "path": "/applications/A-361de8d0",
+   "sent": null,
+   "status": 200,
+   "ms": 1225,
+   "response": {
+    "application_id": "A-361de8d0",
+    "created_at": "2026-12-19T20:04:16Z",
+    "product": "home_loan",
+    "state": "draft",
+    "loan_file": {
+     "file_id": "A-361de8d0",
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {},
+     "applicants": [
+      {
+       "role": "primary"
+      }
+     ]
+    },
+    "facts_source": {},
+    "documents": [],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "events": [
+     {
+      "at": "2026-12-19T20:04:16Z",
+      "kind": "created",
+      "by": "anurag",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2026-12-19T20:04:17Z",
+      "kind": "switched_off",
+      "by": "anurag",
+      "detail": {
+       "component": "bureau",
+       "action": "bureau pull for applicant 0"
+      }
+     }
+    ],
+    "version": 2
+   }
+  },
+  {
+   "n": 13,
+   "title": "bureau pull works again",
+   "method": "POST",
+   "path": "/applications/A-361de8d0/bureau/0",
+   "sent": {
+    "version": 2,
+    "case": "two_loans"
+   },
+   "status": 201,
+   "ms": 736,
+   "response": {
+    "application_id": "A-361de8d0",
+    "created_at": "2026-12-19T20:04:16Z",
+    "product": "home_loan",
+    "state": "draft",
+    "loan_file": {
+     "file_id": "A-361de8d0",
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {},
+     "applicants": [
+      {
+       "role": "primary"
+      }
+     ]
+    },
+    "facts_source": {},
+    "documents": [],
+    "bureau": {
+     "0": {
+      "report": {
+       "source": "mock",
+       "case": "two_loans",
+       "pulled_on": "2027-01-15",
+       "score": 760,
+       "accounts": [
+        {
+         "ref": "AC-CAR01",
+         "kind": "car",
+         "holder": "single",
+         "status": "open",
+         "emi": 12000,
+         "outstanding": 310000,
+         "days_past_due": 0
+        },
+        {
+         "ref": "AC-PER01",
+         "kind": "personal",
+         "holder": "single",
+         "status": "open",
+         "emi": 20000,
+         "outstanding": 420000,
+         "days_past_due": 0
+        },
+        {
+         "ref": "AC-TWO01",
+         "kind": "two_wheeler",
+         "holder": "single",
+         "status": "closed",
+         "emi": 2800,
+         "outstanding": 0,
+         "days_past_due": 0
+        }
+       ]
+      },
+      "pulled_at": "2026-12-19T20:04:21Z",
+      "decisions": [],
+      "also": [],
+      "confirmed_by": null,
+      "confirmed_at": null
+     }
+    },
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "events": [
+     {
+      "at": "2026-12-19T20:04:16Z",
+      "kind": "created",
+      "by": "anurag",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2026-12-19T20:04:17Z",
+      "kind": "switched_off",
+      "by": "anurag",
+      "detail": {
+       "component": "bureau",
+       "action": "bureau pull for applicant 0"
+      }
+     },
+     {
+      "at": "2026-12-19T20:04:21Z",
+      "kind": "bureau_pulled",
+      "by": "anurag",
+      "detail": {
+       "applicant": 0,
+       "source": "mock",
+       "case": "two_loans",
+       "pulled_on": "2027-01-15",
+       "replaces": false
+      }
+     }
+    ],
+    "version": 3
+   }
+  },
+  {
+   "n": 14,
+   "title": "audit view of the first application",
+   "method": "GET",
+   "path": "/applications/A-69a086aa/audit",
+   "sent": null,
+   "status": 200,
+   "ms": 805,
+   "response": {
+    "application_id": "A-69a086aa",
+    "product": "home_loan",
+    "state": "checked",
+    "outcome": null,
+    "closed_at": null,
+    "retention": {
+     "images_kept": 0,
+     "images_deleted": 0,
+     "images_due_for_deletion_on": null,
+     "notes_kept": true,
+     "notes_due_for_clearing_on": "2027-04-18",
+     "rule": "images deleted and notes cleared 30 days after the application is closed; untouched for 90 days counts as withdrawn"
+    },
+    "facts": [
+     {
+      "fact": "applicants[0].age",
+      "value": 35,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "applicants[0].card_outstanding",
+      "value": 0,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "applicants[0].constitution",
+      "value": "individual",
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "applicants[0].credit_score",
+      "value": 760,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "applicants[0].current_employer_months",
+      "value": 36,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "applicants[0].existing_emis",
+      "value": 15000,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "applicants[0].net_monthly_income",
+      "value": 120000,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "applicants[0].pension_earning",
+      "value": false,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "applicants[0].total_experience_years",
+      "value": 8,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "applicants[0].type",
+      "value": "salaried",
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "documents",
+      "value": [
+       "application_photo",
+       "kyc",
+       "bank_statement_6m",
+       "existing_loan_statements",
+       "salary_slips_3m",
+       "form16_or_itr_2y",
+       "title_chain",
+       "sanctioned_plan",
+       "encumbrance_certificate",
+       "sale_agreement",
+       "payment_receipts",
+       "occupancy_certificate"
+      ],
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "loan.amount",
+      "value": 6000000,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "loan.purpose",
+      "value": "purchase_resale",
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "loan.rate_pa",
+      "value": 8.5,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "loan.tenure_months",
+      "value": 240,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "notes",
+      "value": "Applicant Rahul Sharma works at Infosys Pune; salary credited monthly; no other loans mentioned.",
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "property.approved_plan_oc",
+      "value": true,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "property.building_age_years",
+      "value": 8,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "property.colony_authorised",
+      "value": true,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "property.cost",
+      "value": 8000000,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "property.legal_report",
+      "value": true,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "property.market_value",
+      "value": 8200000,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "property.residual_life_years",
+      "value": 50,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "property.stamp_duty_registration",
+      "value": 560000,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "property.type",
+      "value": "residential_flat",
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "property.under_construction",
+      "value": false,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     },
+     {
+      "fact": "property.valuation_report",
+      "value": true,
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58+00:00"
+     }
+    ],
+    "readers": {},
+    "readers_note": "A low changed rate can mean a good reader or an officer accepting without looking (RBI MRM guidance, para 57). Read it beside the reader's measured accuracy (slips/RESULTS.md, eval/itr.py): if the officer keeps values the reader is known to get wrong, the confirm step is not working.",
+    "precheck": {
+     "at": "2026-12-19T20:04:15+00:00",
+     "status": "Eligible",
+     "policy_version": "1.1.0",
+     "judgements": [
+      {
+       "rule_id": "DB-HL-001",
+       "verdict": "pass",
+       "reason": "model, citing the rule: the notes show nothing excluded",
+       "not_read": null,
+       "request_id": "7d374f35-d31c-4a67-b7f1-6789053e54c6",
+       "cited": [
+        "DB-HL-001@1.1.0"
+       ],
+       "cost_usd": 0.001019
+      },
+      {
+       "rule_id": "DB-HL-002",
+       "verdict": "pass",
+       "reason": "model, citing the rule: the notes show nothing excluded",
+       "not_read": null,
+       "request_id": "5c6218f8-ffb5-4edc-bbf8-56036e964951",
+       "cited": [
+        "DB-HL-002@1.1.0",
+        "92"
+       ],
+       "cost_usd": 0.001074
+      }
+     ]
+    },
+    "switched_off": [],
+    "events": [
+     {
+      "at": "2026-12-19T20:03:56Z",
+      "kind": "created",
+      "by": "anurag",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:57Z",
+      "kind": "state_changed",
+      "by": "anurag",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:58Z",
+      "kind": "file_updated",
+      "by": "anurag",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].current_employer_months",
+        "applicants[0].existing_emis",
+        "applicants[0].net_monthly_income",
+        "applicants[0].pension_earning",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "notes",
+        "property.approved_plan_oc",
+        "property.building_age_years",
+        "property.colony_authorised",
+        "property.cost",
+        "property.legal_report",
+        "property.market_value",
+        "property.residual_life_years",
+        "property.stamp_duty_registration",
+        "property.type",
+        "property.under_construction",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:59Z",
+      "kind": "state_changed",
+      "by": "anurag",
+      "detail": {
+       "from": "documents_pending",
+       "to": "ready_for_precheck"
+      }
+     },
+     {
+      "at": "2026-12-19T20:04:15Z",
+      "kind": "precheck_recorded",
+      "by": "anurag",
+      "detail": {
+       "from": "ready_for_precheck",
+       "status": "Eligible",
+       "policy_version": "1.1.0",
+       "switched_off": []
+      }
+     }
+    ]
+   }
+  },
+  {
+   "n": 15,
+   "title": "switch log",
+   "method": "GET",
+   "path": "/governance/switches/log?limit=5",
+   "sent": null,
+   "status": 200,
+   "ms": 768,
+   "response": {
+    "changes": [
+     {
+      "n": 4,
+      "at": "2026-12-19T20:04:19+00:00",
+      "name": "KILL_SWITCH_BUREAU",
+      "turned_on": false,
+      "by": "anurag",
+      "role": "admin",
+      "reason": "demo drill done"
+     },
+     {
+      "n": 3,
+      "at": "2026-12-19T20:04:16+00:00",
+      "name": "KILL_SWITCH_BUREAU",
+      "turned_on": true,
+      "by": "anurag",
+      "role": "admin",
+      "reason": "demo drill: stop the bureau"
+     },
+     {
+      "n": 2,
+      "at": "2026-12-19T18:39:17+00:00",
+      "name": "KILL_SWITCH_BUREAU",
+      "turned_on": false,
+      "by": "anurag",
+      "role": "admin",
+      "reason": "drill done"
+     },
+     {
+      "n": 1,
+      "at": "2026-12-19T18:39:15+00:00",
+      "name": "KILL_SWITCH_BUREAU",
+      "turned_on": true,
+      "by": "anurag",
+      "role": "admin",
+      "reason": "live drill after S2 deploy"
+     }
+    ]
+   }
+  },
+  {
+   "n": 16,
+   "title": "reload before closing",
+   "method": "GET",
+   "path": "/applications/A-69a086aa",
+   "sent": null,
+   "status": 200,
+   "ms": 1515,
+   "response": {
+    "application_id": "A-69a086aa",
+    "created_at": "2026-12-19T20:03:56Z",
+    "product": "home_loan",
+    "state": "checked",
+    "loan_file": {
+     "file_id": "A-69a086aa",
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 6000000,
+      "tenure_months": 240,
+      "rate_pa": 8.5,
+      "purpose": "purchase_resale"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "pension_earning": false,
+       "net_monthly_income": 120000,
+       "total_experience_years": 8,
+       "current_employer_months": 36,
+       "credit_score": 760,
+       "existing_emis": 15000,
+       "card_outstanding": 0
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "cost": 8000000,
+      "stamp_duty_registration": 560000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 8200000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "salary_slips_3m",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate"
+     ],
+     "notes": "Applicant Rahul Sharma works at Infosys Pune; salary credited monthly; no other loans mentioned."
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].pension_earning": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "notes": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.approved_plan_oc": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.building_age_years": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.cost": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.residual_life_years": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.stamp_duty_registration": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     }
+    },
+    "documents": [],
+    "bureau": null,
+    "precheck": {
+     "at": "2026-12-19T20:04:15Z",
+     "status": "Eligible",
+     "policy_version": "1.1.0",
+     "report": {
+      "file_id": "A-69a086aa",
+      "product": "home_loan",
+      "as_on": "2027-01-15",
+      "policy_version": "1.1.0",
+      "status": "Eligible",
+      "pending": [],
+      "checks": {
+       "DB-HL-001": {
+        "rule_id": "DB-HL-001",
+        "status": "pass",
+        "observed": "purchase_resale",
+        "limit": null,
+        "excess": null,
+        "dev_key": null,
+        "note": "notes read by the model via 1A: nothing excluded (\"The officer's notes describe the applicant's employer, salary credit, and absence of other loans.\")",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": {
+         "direction": "CF",
+         "para": "90, 93, 95",
+         "note": "Plot finance needs declaration to build within bank-specified period; repairs and additions permitted"
+        },
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-001",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-002": {
+        "rule_id": "DB-HL-002",
+        "status": "pass",
+        "observed": null,
+        "limit": null,
+        "excess": null,
+        "dev_key": null,
+        "note": "notes read by the model via 1A: nothing excluded (\"The officer's notes show no property or use that Demo Bank rule DB-HL-002 excludes. The notes cover only the applicant's employer, salary credit, and existing loans, and say nothing about the property's location, its approvals, or any commercial intent.\")",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": {
+         "direction": "CF",
+         "para": "92"
+        },
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-002",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-003": {
+        "rule_id": "DB-HL-003",
+        "status": "pass",
+        "observed": "individual",
+        "limit": null,
+        "excess": null,
+        "dev_key": null,
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-003",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-004": {
+        "rule_id": "DB-HL-004",
+        "status": "pass",
+        "observed": 55.0,
+        "limit": 65,
+        "excess": null,
+        "dev_key": "age_years",
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-004",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-005": {
+        "rule_id": "DB-HL-005",
+        "status": "pass",
+        "observed": 120000,
+        "limit": 25000,
+        "excess": null,
+        "dev_key": null,
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-005",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-007": {
+        "rule_id": "DB-HL-007",
+        "status": "pass",
+        "observed": 760,
+        "limit": 700,
+        "excess": null,
+        "dev_key": null,
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-007",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-008": {
+        "rule_id": "DB-HL-008",
+        "status": "pass",
+        "observed": 6000000,
+        "limit": null,
+        "excess": null,
+        "dev_key": null,
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-008",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-010": {
+        "rule_id": "DB-HL-010",
+        "status": "pass",
+        "observed": 8000000,
+        "limit": null,
+        "excess": null,
+        "dev_key": null,
+        "note": "stamp duty excluded",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": {
+         "direction": "CF",
+         "para": "113"
+        },
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-010",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-009": {
+        "rule_id": "DB-HL-009",
+        "status": "pass",
+        "observed": 75.0,
+        "limit": 80.0,
+        "excess": null,
+        "dev_key": null,
+        "note": "on the lower of cost and valuer's value",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": {
+         "direction": "CF",
+         "para": "111"
+        },
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-009",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": "Rs 60,00,000 ÷ Rs 80,00,000 (lower of cost Rs 80,00,000 and valuer Rs 82,00,000); 80% of Rs 80,00,000 = Rs 64,00,000"
+       },
+       "DB-HL-011": {
+        "rule_id": "DB-HL-011",
+        "status": "pass",
+        "observed": 55.9,
+        "limit": 60.0,
+        "excess": null,
+        "dev_key": "foir_pp",
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-011",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": "(EMI Rs 52,069 + other EMIs Rs 15,000) ÷ income Rs 1,20,000 a month"
+       },
+       "DB-HL-012": {
+        "rule_id": "DB-HL-012",
+        "status": "pass",
+        "observed": 20.0,
+        "limit": 30,
+        "excess": null,
+        "dev_key": "tenure_years",
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-012",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-021": {
+        "rule_id": "DB-HL-021",
+        "status": "pass",
+        "observed": 50,
+        "limit": 25.0,
+        "excess": null,
+        "dev_key": "residual_life_years",
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-021",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-030": {
+        "rule_id": "DB-HL-030",
+        "status": "pass",
+        "observed": 0,
+        "limit": 2,
+        "excess": null,
+        "dev_key": null,
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-030",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       }
+      },
+      "deviations": [],
+      "approver": null,
+      "fixes": [],
+      "notices": [],
+      "confirm": [],
+      "judgements": [
+       {
+        "rule_id": "DB-HL-001",
+        "question": "Home loan pre-submission check against Demo Bank rule DB-HL-001 (Eligible purposes). Facts from the loan file: purpose: purchase resale; property: residential flat; ready. DB-HL-001 is about what the loan pays for; how the property will be used is covered by another rule. Branch officer's notes: \"Applicant <PERSON> works at Infosys Pune; salary credited monthly; no other loans mentioned.\". Question: do the officer's notes show that the loan would pay for something that rule DB-HL-001 does not allow? Start your answer with Yes, No or Unclear and answer only about rule DB-HL-001. Answer No if the notes show nothing that the rule excludes; answer Unclear only if the notes mention something the rule might exclude but do not say enough to decide.",
+        "notes_cut": false,
+        "request_id": "7d374f35-d31c-4a67-b7f1-6789053e54c6",
+        "answer": "No. The loan file's purpose is a resale flat purchase, which DB-HL-001 covers ...",
+        "why": "The officer's notes describe the applicant's employer, salary credit, and absence of other loans.",
+        "cited": [
+         "DB-HL-001@1.1.0"
+        ],
+        "cost_usd": 0.001019,
+        "verdict": "pass",
+        "reason": "model, citing the rule: the notes show nothing excluded"
+       },
+       {
+        "rule_id": "DB-HL-002",
+        "question": "Home loan pre-submission check against Demo Bank rule DB-HL-002 (Ineligible properties and uses). Facts from the loan file: purpose: purchase resale; property: residential flat; ready. The sanctioned building plan is on file. Branch officer's notes: \"Applicant <PERSON> works at Infosys Pune; salary credited monthly; no other loans mentioned.\". Question: do the officer's notes show a property or a use that rule DB-HL-002 excludes? Start your answer with Yes, No or Unclear and answer only about rule DB-HL-002. Answer No if the notes show nothing that the rule excludes; answer Unclear only if the notes mention something the rule might exclude but do not say enough to decide.",
+        "notes_cut": false,
+        "request_id": "5c6218f8-ffb5-4edc-bbf8-56036e964951",
+        "answer": "No. The officer's notes show no property or use that Demo Bank rule DB-HL-002 excludes ...",
+        "why": "The officer's notes show no property or use that Demo Bank rule DB-HL-002 excludes. The notes cover only the applicant's employer, salary credit, and existing loans, and say nothing about the property's location, its approvals, or any commercial intent.",
+        "cited": [
+         "DB-HL-002@1.1.0",
+         "92"
+        ],
+        "cost_usd": 0.001074,
+        "verdict": "pass",
+        "reason": "model, citing the rule: the notes show nothing excluded"
+       }
+      ],
+      "options": []
+     }
+    },
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "events": [
+     {
+      "at": "2026-12-19T20:03:56Z",
+      "kind": "created",
+      "by": "anurag",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:57Z",
+      "kind": "state_changed",
+      "by": "anurag",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:58Z",
+      "kind": "file_updated",
+      "by": "anurag",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].current_employer_months",
+        "applicants[0].existing_emis",
+        "applicants[0].net_monthly_income",
+        "applicants[0].pension_earning",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "notes",
+        "property.approved_plan_oc",
+        "property.building_age_years",
+        "property.colony_authorised",
+        "property.cost",
+        "property.legal_report",
+        "property.market_value",
+        "property.residual_life_years",
+        "property.stamp_duty_registration",
+        "property.type",
+        "property.under_construction",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:59Z",
+      "kind": "state_changed",
+      "by": "anurag",
+      "detail": {
+       "from": "documents_pending",
+       "to": "ready_for_precheck"
+      }
+     },
+     {
+      "at": "2026-12-19T20:04:15Z",
+      "kind": "precheck_recorded",
+      "by": "anurag",
+      "detail": {
+       "from": "ready_for_precheck",
+       "status": "Eligible",
+       "policy_version": "1.1.0",
+       "switched_off": []
+      }
+     }
+    ],
+    "version": 5
+   }
+  },
+  {
+   "n": 17,
+   "title": "close as withdrawn",
+   "method": "POST",
+   "path": "/applications/A-69a086aa/close",
+   "sent": {
+    "version": 5,
+    "outcome": "withdrawn",
+    "reason": "demo recording, synthetic file"
+   },
+   "status": 200,
+   "ms": 882,
+   "response": {
+    "application_id": "A-69a086aa",
+    "created_at": "2026-12-19T20:03:56Z",
+    "product": "home_loan",
+    "state": "closed",
+    "loan_file": {
+     "file_id": "A-69a086aa",
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 6000000,
+      "tenure_months": 240,
+      "rate_pa": 8.5,
+      "purpose": "purchase_resale"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "pension_earning": false,
+       "net_monthly_income": 120000,
+       "total_experience_years": 8,
+       "current_employer_months": 36,
+       "credit_score": 760,
+       "existing_emis": 15000,
+       "card_outstanding": 0
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "cost": 8000000,
+      "stamp_duty_registration": 560000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 8200000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "salary_slips_3m",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate"
+     ],
+     "notes": "Applicant Rahul Sharma works at Infosys Pune; salary credited monthly; no other loans mentioned."
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].pension_earning": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "notes": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.approved_plan_oc": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.building_age_years": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.cost": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.residual_life_years": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.stamp_duty_registration": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "anurag",
+      "at": "2026-12-19T20:03:58Z"
+     }
+    },
+    "documents": [],
+    "bureau": null,
+    "precheck": {
+     "at": "2026-12-19T20:04:15Z",
+     "status": "Eligible",
+     "policy_version": "1.1.0",
+     "report": {
+      "file_id": "A-69a086aa",
+      "product": "home_loan",
+      "as_on": "2027-01-15",
+      "policy_version": "1.1.0",
+      "status": "Eligible",
+      "pending": [],
+      "checks": {
+       "DB-HL-001": {
+        "rule_id": "DB-HL-001",
+        "status": "pass",
+        "observed": "purchase_resale",
+        "limit": null,
+        "excess": null,
+        "dev_key": null,
+        "note": "notes read by the model via 1A: nothing excluded (\"The officer's notes describe the applicant's employer, salary credit, and absence of other loans.\")",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": {
+         "direction": "CF",
+         "para": "90, 93, 95",
+         "note": "Plot finance needs declaration to build within bank-specified period; repairs and additions permitted"
+        },
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-001",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-002": {
+        "rule_id": "DB-HL-002",
+        "status": "pass",
+        "observed": null,
+        "limit": null,
+        "excess": null,
+        "dev_key": null,
+        "note": "notes read by the model via 1A: nothing excluded (\"The officer's notes show no property or use that Demo Bank rule DB-HL-002 excludes. The notes cover only the applicant's employer, salary credit, and existing loans, and say nothing about the property's location, its approvals, or any commercial intent.\")",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": {
+         "direction": "CF",
+         "para": "92"
+        },
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-002",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-003": {
+        "rule_id": "DB-HL-003",
+        "status": "pass",
+        "observed": "individual",
+        "limit": null,
+        "excess": null,
+        "dev_key": null,
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-003",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-004": {
+        "rule_id": "DB-HL-004",
+        "status": "pass",
+        "observed": 55.0,
+        "limit": 65,
+        "excess": null,
+        "dev_key": "age_years",
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-004",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-005": {
+        "rule_id": "DB-HL-005",
+        "status": "pass",
+        "observed": 120000,
+        "limit": 25000,
+        "excess": null,
+        "dev_key": null,
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-005",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-007": {
+        "rule_id": "DB-HL-007",
+        "status": "pass",
+        "observed": 760,
+        "limit": 700,
+        "excess": null,
+        "dev_key": null,
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-007",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-008": {
+        "rule_id": "DB-HL-008",
+        "status": "pass",
+        "observed": 6000000,
+        "limit": null,
+        "excess": null,
+        "dev_key": null,
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-008",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-010": {
+        "rule_id": "DB-HL-010",
+        "status": "pass",
+        "observed": 8000000,
+        "limit": null,
+        "excess": null,
+        "dev_key": null,
+        "note": "stamp duty excluded",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": {
+         "direction": "CF",
+         "para": "113"
+        },
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-010",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-009": {
+        "rule_id": "DB-HL-009",
+        "status": "pass",
+        "observed": 75.0,
+        "limit": 80.0,
+        "excess": null,
+        "dev_key": null,
+        "note": "on the lower of cost and valuer's value",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": {
+         "direction": "CF",
+         "para": "111"
+        },
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-009",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": "Rs 60,00,000 ÷ Rs 80,00,000 (lower of cost Rs 80,00,000 and valuer Rs 82,00,000); 80% of Rs 80,00,000 = Rs 64,00,000"
+       },
+       "DB-HL-011": {
+        "rule_id": "DB-HL-011",
+        "status": "pass",
+        "observed": 55.9,
+        "limit": 60.0,
+        "excess": null,
+        "dev_key": "foir_pp",
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-011",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": "(EMI Rs 52,069 + other EMIs Rs 15,000) ÷ income Rs 1,20,000 a month"
+       },
+       "DB-HL-012": {
+        "rule_id": "DB-HL-012",
+        "status": "pass",
+        "observed": 20.0,
+        "limit": 30,
+        "excess": null,
+        "dev_key": "tenure_years",
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-012",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-021": {
+        "rule_id": "DB-HL-021",
+        "status": "pass",
+        "observed": 50,
+        "limit": 25.0,
+        "excess": null,
+        "dev_key": "residual_life_years",
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-021",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       },
+       "DB-HL-030": {
+        "rule_id": "DB-HL-030",
+        "status": "pass",
+        "observed": 0,
+        "limit": 2,
+        "excess": null,
+        "dev_key": null,
+        "note": "",
+        "policy_version": "1.1.0",
+        "effective_from": "2027-01-01",
+        "rbi_ref": null,
+        "link": "policy/demo_bank/home_loan_v1_1.yaml#DB-HL-030",
+        "approver": null,
+        "fix": null,
+        "advice": null,
+        "working": ""
+       }
+      },
+      "deviations": [],
+      "approver": null,
+      "fixes": [],
+      "notices": [],
+      "confirm": [],
+      "judgements": [
+       {
+        "rule_id": "DB-HL-001",
+        "question": "Home loan pre-submission check against Demo Bank rule DB-HL-001 (Eligible purposes). Facts from the loan file: purpose: purchase resale; property: residential flat; ready. DB-HL-001 is about what the loan pays for; how the property will be used is covered by another rule. Branch officer's notes: \"Applicant <PERSON> works at Infosys Pune; salary credited monthly; no other loans mentioned.\". Question: do the officer's notes show that the loan would pay for something that rule DB-HL-001 does not allow? Start your answer with Yes, No or Unclear and answer only about rule DB-HL-001. Answer No if the notes show nothing that the rule excludes; answer Unclear only if the notes mention something the rule might exclude but do not say enough to decide.",
+        "notes_cut": false,
+        "request_id": "7d374f35-d31c-4a67-b7f1-6789053e54c6",
+        "answer": "No. The loan file's purpose is a resale flat purchase, which DB-HL-001 covers ...",
+        "why": "The officer's notes describe the applicant's employer, salary credit, and absence of other loans.",
+        "cited": [
+         "DB-HL-001@1.1.0"
+        ],
+        "cost_usd": 0.001019,
+        "verdict": "pass",
+        "reason": "model, citing the rule: the notes show nothing excluded"
+       },
+       {
+        "rule_id": "DB-HL-002",
+        "question": "Home loan pre-submission check against Demo Bank rule DB-HL-002 (Ineligible properties and uses). Facts from the loan file: purpose: purchase resale; property: residential flat; ready. The sanctioned building plan is on file. Branch officer's notes: \"Applicant <PERSON> works at Infosys Pune; salary credited monthly; no other loans mentioned.\". Question: do the officer's notes show a property or a use that rule DB-HL-002 excludes? Start your answer with Yes, No or Unclear and answer only about rule DB-HL-002. Answer No if the notes show nothing that the rule excludes; answer Unclear only if the notes mention something the rule might exclude but do not say enough to decide.",
+        "notes_cut": false,
+        "request_id": "5c6218f8-ffb5-4edc-bbf8-56036e964951",
+        "answer": "No. The officer's notes show no property or use that Demo Bank rule DB-HL-002 excludes ...",
+        "why": "The officer's notes show no property or use that Demo Bank rule DB-HL-002 excludes. The notes cover only the applicant's employer, salary credit, and existing loans, and say nothing about the property's location, its approvals, or any commercial intent.",
+        "cited": [
+         "DB-HL-002@1.1.0",
+         "92"
+        ],
+        "cost_usd": 0.001074,
+        "verdict": "pass",
+        "reason": "model, citing the rule: the notes show nothing excluded"
+       }
+      ],
+      "options": []
+     }
+    },
+    "outcome": "withdrawn",
+    "closed_at": "2026-12-19T20:04:25Z",
+    "paused_run": null,
+    "events": [
+     {
+      "at": "2026-12-19T20:03:56Z",
+      "kind": "created",
+      "by": "anurag",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:57Z",
+      "kind": "state_changed",
+      "by": "anurag",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:58Z",
+      "kind": "file_updated",
+      "by": "anurag",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].current_employer_months",
+        "applicants[0].existing_emis",
+        "applicants[0].net_monthly_income",
+        "applicants[0].pension_earning",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "notes",
+        "property.approved_plan_oc",
+        "property.building_age_years",
+        "property.colony_authorised",
+        "property.cost",
+        "property.legal_report",
+        "property.market_value",
+        "property.residual_life_years",
+        "property.stamp_duty_registration",
+        "property.type",
+        "property.under_construction",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2026-12-19T20:03:59Z",
+      "kind": "state_changed",
+      "by": "anurag",
+      "detail": {
+       "from": "documents_pending",
+       "to": "ready_for_precheck"
+      }
+     },
+     {
+      "at": "2026-12-19T20:04:15Z",
+      "kind": "precheck_recorded",
+      "by": "anurag",
+      "detail": {
+       "from": "ready_for_precheck",
+       "status": "Eligible",
+       "policy_version": "1.1.0",
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2026-12-19T20:04:25Z",
+      "kind": "closed",
+      "by": "anurag",
+      "detail": {
+       "from": "checked",
+       "outcome": "withdrawn",
+       "reason": "demo recording, synthetic file"
+      }
+     }
+    ],
+    "version": 6
+   }
+  },
+  {
+   "n": 18,
+   "title": "reload before closing",
+   "method": "GET",
+   "path": "/applications/A-361de8d0",
+   "sent": null,
+   "status": 200,
+   "ms": 838,
+   "response": {
+    "application_id": "A-361de8d0",
+    "created_at": "2026-12-19T20:04:16Z",
+    "product": "home_loan",
+    "state": "draft",
+    "loan_file": {
+     "file_id": "A-361de8d0",
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {},
+     "applicants": [
+      {
+       "role": "primary"
+      }
+     ]
+    },
+    "facts_source": {},
+    "documents": [],
+    "bureau": {
+     "0": {
+      "report": {
+       "source": "mock",
+       "case": "two_loans",
+       "pulled_on": "2027-01-15",
+       "score": 760,
+       "accounts": [
+        {
+         "ref": "AC-CAR01",
+         "kind": "car",
+         "holder": "single",
+         "status": "open",
+         "emi": 12000,
+         "outstanding": 310000,
+         "days_past_due": 0
+        },
+        {
+         "ref": "AC-PER01",
+         "kind": "personal",
+         "holder": "single",
+         "status": "open",
+         "emi": 20000,
+         "outstanding": 420000,
+         "days_past_due": 0
+        },
+        {
+         "ref": "AC-TWO01",
+         "kind": "two_wheeler",
+         "holder": "single",
+         "status": "closed",
+         "emi": 2800,
+         "outstanding": 0,
+         "days_past_due": 0
+        }
+       ]
+      },
+      "pulled_at": "2026-12-19T20:04:21Z",
+      "decisions": [],
+      "also": [],
+      "confirmed_by": null,
+      "confirmed_at": null
+     }
+    },
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "events": [
+     {
+      "at": "2026-12-19T20:04:16Z",
+      "kind": "created",
+      "by": "anurag",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2026-12-19T20:04:17Z",
+      "kind": "switched_off",
+      "by": "anurag",
+      "detail": {
+       "component": "bureau",
+       "action": "bureau pull for applicant 0"
+      }
+     },
+     {
+      "at": "2026-12-19T20:04:21Z",
+      "kind": "bureau_pulled",
+      "by": "anurag",
+      "detail": {
+       "applicant": 0,
+       "source": "mock",
+       "case": "two_loans",
+       "pulled_on": "2027-01-15",
+       "replaces": false
+      }
+     }
+    ],
+    "version": 3
+   }
+  },
+  {
+   "n": 19,
+   "title": "close as withdrawn",
+   "method": "POST",
+   "path": "/applications/A-361de8d0/close",
+   "sent": {
+    "version": 3,
+    "outcome": "withdrawn",
+    "reason": "demo recording, synthetic file"
+   },
+   "status": 200,
+   "ms": 803,
+   "response": {
+    "application_id": "A-361de8d0",
+    "created_at": "2026-12-19T20:04:16Z",
+    "product": "home_loan",
+    "state": "closed",
+    "loan_file": {
+     "file_id": "A-361de8d0",
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {},
+     "applicants": [
+      {
+       "role": "primary"
+      }
+     ]
+    },
+    "facts_source": {},
+    "documents": [],
+    "bureau": {
+     "0": {
+      "report": {
+       "source": "mock",
+       "case": "two_loans",
+       "pulled_on": "2027-01-15",
+       "score": 760,
+       "accounts": [
+        {
+         "ref": "AC-CAR01",
+         "kind": "car",
+         "holder": "single",
+         "status": "open",
+         "emi": 12000,
+         "outstanding": 310000,
+         "days_past_due": 0
+        },
+        {
+         "ref": "AC-PER01",
+         "kind": "personal",
+         "holder": "single",
+         "status": "open",
+         "emi": 20000,
+         "outstanding": 420000,
+         "days_past_due": 0
+        },
+        {
+         "ref": "AC-TWO01",
+         "kind": "two_wheeler",
+         "holder": "single",
+         "status": "closed",
+         "emi": 2800,
+         "outstanding": 0,
+         "days_past_due": 0
+        }
+       ]
+      },
+      "pulled_at": "2026-12-19T20:04:21Z",
+      "decisions": [],
+      "also": [],
+      "confirmed_by": null,
+      "confirmed_at": null
+     }
+    },
+    "precheck": null,
+    "outcome": "withdrawn",
+    "closed_at": "2026-12-19T20:04:27Z",
+    "paused_run": null,
+    "events": [
+     {
+      "at": "2026-12-19T20:04:16Z",
+      "kind": "created",
+      "by": "anurag",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2026-12-19T20:04:17Z",
+      "kind": "switched_off",
+      "by": "anurag",
+      "detail": {
+       "component": "bureau",
+       "action": "bureau pull for applicant 0"
+      }
+     },
+     {
+      "at": "2026-12-19T20:04:21Z",
+      "kind": "bureau_pulled",
+      "by": "anurag",
+      "detail": {
+       "applicant": 0,
+       "source": "mock",
+       "case": "two_loans",
+       "pulled_on": "2027-01-15",
+       "replaces": false
+      }
+     },
+     {
+      "at": "2026-12-19T20:04:27Z",
+      "kind": "closed",
+      "by": "anurag",
+      "detail": {
+       "from": "draft",
+       "outcome": "withdrawn",
+       "reason": "demo recording, synthetic file"
+      }
+     }
+    ],
+    "version": 4
+   }
+  }
+ ]
+}

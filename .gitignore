@@ -7,3 +7,5 @@ logs/
 /build/
 /web/node_modules/
 KILL_SWITCH*
+# live walkthrough runs (scripts/live_walkthrough.py); the one the video is built from is in docs/demo/
+/demo/

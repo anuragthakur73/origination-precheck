@@ -22,7 +22,7 @@ loan amount, income or score, and re-check it. It runs in the browser itself: no
 **701 / 701** rule checks right on 54 hand-checked files · **0 of 59** files wrongly passed (a gate on every push) ·
 **0 of 9** verdicts called wrong by 3 branch officers ([re-test notes](docs/discovery/officer-retest-2026-12-09.md))
 
-**[Case study](docs/case-study.md)** (the problem, what changed it, results and what is still untested) · [90-second demo video](docs/demo/loan-precheck-demo.mp4) · [how it decides](#3-how-it-decides) · [how well it works](#4-how-well-it-works) · [run it](#5-run-it)
+**[Case study](docs/case-study.md)** (the problem, what changed it, results and what is still untested) · [90-second demo video](docs/demo/loan-precheck-demo.mp4) · [hosted service, 87 s](docs/demo/origination-precheck-demo.mp4) ([from this live run](docs/demo/live-run-20261219-2003.json)) · [how it decides](#3-how-it-decides) · [how well it works](#4-how-well-it-works) · [run it](#5-run-it)
 
 https://github.com/user-attachments/assets/870a312a-105b-460d-a617-9364de1fe629
 
