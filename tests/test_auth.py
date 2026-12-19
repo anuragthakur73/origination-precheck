@@ -188,7 +188,9 @@ def test_retention_runs_at_start_and_again_and_survives_a_failure(monkeypatch):
     monkeypatch.setattr(retention, "run", fake)
     async def go():
         t = asyncio.create_task(_retention_daily(None, None, every=0.01))
-        await asyncio.sleep(0.1)
+        end = asyncio.get_running_loop().time() + 10                      # a limit, not a wait: a busy machine is slow
+        while len(calls) < 3 and not t.done() and asyncio.get_running_loop().time() < end:
+            await asyncio.sleep(0.01)
         t.cancel()
     asyncio.run(go())
     assert len(calls) >= 3                                                # the first run failed; the loop went on
