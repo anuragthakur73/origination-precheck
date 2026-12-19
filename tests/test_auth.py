@@ -186,14 +186,16 @@ def test_retention_runs_at_start_and_again_and_survives_a_failure(monkeypatch):
             raise RuntimeError("disk full")
         return []
     monkeypatch.setattr(retention, "run", fake)
-    async def go():
-        t = asyncio.create_task(_retention_daily(None, None, every=0.01))
-        end = asyncio.get_running_loop().time() + 10                      # a limit, not a wait: a busy machine is slow
-        while len(calls) < 3 and not t.done() and asyncio.get_running_loop().time() < end:
-            await asyncio.sleep(0.01)
-        t.cancel()
-    asyncio.run(go())
-    assert len(calls) >= 3                                                # the first run failed; the loop went on
+    waits = []
+    class Done(Exception):
+        pass
+    async def fake_sleep(seconds):                                        # no clock: count the waits, stop after three
+        waits.append(seconds)
+        if len(waits) == 3:
+            raise Done
+    with pytest.raises(Done):
+        asyncio.run(_retention_daily(None, None, sleep=fake_sleep))
+    assert len(calls) == 3 and waits == [86400] * 3                       # first run failed; the loop went on, daily
 
 def test_retention_loop_starts_only_when_asked(store, monkeypatch):
     from precheck import retention
@@ -204,8 +206,12 @@ def test_retention_loop_starts_only_when_asked(store, monkeypatch):
         c.get("/health")
     assert calls == []
     monkeypatch.setenv("LOANPRECHECK_RETENTION_DAILY", "1")
+    import time
     with TestClient(create_app(store, users={})) as c:
         c.get("/health")
+        deadline = time.monotonic() + 5                                   # the job runs in the background: wait for it,
+        while not calls and time.monotonic() < deadline:                  # don't assume it beat the shutdown
+            time.sleep(0.01)
     assert calls == [1]
 
 def test_every_change_in_the_api_passes_the_user():

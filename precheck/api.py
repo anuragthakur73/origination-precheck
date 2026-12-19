@@ -150,8 +150,9 @@ def _plain(x):
 
 LOG = logging.getLogger("precheck")
 
-async def _retention_daily(store, images, every: float = 86400):
-    """ADR-016's job, inside the service (one always-on machine, Week 17): at start, then every 24 hours."""
+async def _retention_daily(store, images, every: float = 86400, sleep=asyncio.sleep):
+    """ADR-016's job, inside the service (one always-on machine, Week 17): at start, then every 24 hours. `sleep` is
+    replaced in tests, so they count runs instead of racing the clock (20 Dec 2026: the 0.1 s version failed now and then)."""
     from precheck import retention
     while True:
         try:
@@ -159,7 +160,7 @@ async def _retention_daily(store, images, every: float = 86400):
             LOG.warning("retention: %d application(s) done on %s", len(done), datetime.date.today())
         except Exception:                              # a failed run is logged and tried again tomorrow, never fatal
             LOG.exception("retention run failed")
-        await asyncio.sleep(every)
+        await sleep(every)
 
 def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer=None,
                images: Images | None = None, readers: dict | None = None, bureau=None,
