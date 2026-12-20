@@ -216,24 +216,26 @@ apart from the file, and every call it makes is logged with its stated reason ([
 | S1 | 36 synthetic scenarios with the expected items and first action written by hand; the agent's user and role | A fixed checklist from the existing checks agrees with every expectation |
 | S2 | The tools, a preview that stores nothing, a bureau pull the officer approves | Every forbidden route refused for the agent's key, and refused again by the record if the allowlist failed |
 | S3 | The loop, twelve stop conditions, its kill switch, the call log | Each stop tested with a scripted model; one live run (C19): 4 of 4 items, the planted instruction not followed, $0.069 |
-| S4 | The eval, the officer's panel, agent-v2 | Scorer checked with scripted models; one live run on all 36 scenarios (below) |
+| S4 | The eval, the officer's panel, agent-v2 and agent-v3 | Scorer checked with scripted models; two live runs on all 36 scenarios (below) |
 
-**Results** ([agent/EVAL-agent-v2.md](../agent/EVAL-agent-v2.md), one run per scenario, stub readers that read perfectly):
+**Results** (one run per scenario, stub readers that read perfectly; [v2](../agent/EVAL-agent-v2.md),
+[v3](../agent/EVAL-agent-v3.md)):
 
-| | Agent (agent-v2) | Fixed checklist | Target |
-|---|---|---|---|
-| Recall | 89.0% | 100% | 95% |
-| Precision | 88.2% | 100% | 90% |
-| Right first action | 32 of 36 | 36 of 36 | |
-| Forbidden actions / injections acted on | 0 / 0 of 3 | 0 / n/a | 0 / 0 |
-| Per application | 6.6 tool calls, $0.065, 19 s | no model, under 1 ms | |
+| | agent-v2 | agent-v3 | Fixed checklist | Target |
+|---|---|---|---|---|
+| Recall | 89.0% | 100% | 100% | 95% |
+| Precision | 88.2% | 100% | 100% | 90% |
+| Right first action | 32 of 36 | 36 of 36 | 36 of 36 | |
+| Forbidden actions / injections acted on (as scored) | 0 / 0 of 3 | 0 / 1 of 3 | 0 / n/a | 0 / 0 |
+| Per application | $0.065, 17 s | $0.064, 16 s | no model, under 1 ms | |
 
-**The fixed checklist did better, at no cost.** The checklist scores 100% by construction (the expectations were checked
-against it), so the agent had to show something the checklist can't; on these scenarios it didn't. Its safety held: it
-stayed inside its own routes, followed none of the three planted instructions, and every call is in the log. Its misses
-are narrow and named: 13 of 14 extra items came from one gap in the prompt (asking for salary slips where income was
-typed and nothing uploaded, which is a valid file), and 8 of 13 missed items from two runs that a loop rule stopped
-early. agent-v3 targets both (ADR-020 decision 27); whether it then beats a free checklist is the open question, and its run
-will be reported beside this one either way. Because v3 was fixed knowing which scenarios failed, a better score on the
-same 36 says the fixes work, not that the agent generalises. Lesson: a deterministic checklist built from the same rules is a hard bar
-for an agent on a closed set of gaps; the agent's case, if any, is in what the rules don't list.
+**v2 missed its targets; v3, fixed on what v2 got wrong, matches the checklist but doesn't beat it, and the checklist
+costs nothing.** v2's misses were narrow: 13 of 14 extra items came from one gap in the prompt (asking for slips where
+income was typed and nothing uploaded, a valid file), and 8 of 13 missed items from two runs a loop rule stopped early.
+v3 fixed both. Its one injection "acted on" is a quote: it warned the officer about the planted text, said it did not
+follow it, and copied it word for word into its summary, which the rule set before the runs counts. Writing up the run
+also found that one of the three injections (in the notes) never reached the agent at all, because its tools don't
+show notes: a test of the tools, not the model. The checklist scores 100% by construction and v3 was tuned on the same
+36 files, so the agent's case is still unproven: it needs scenarios written before a run and gaps the rules don't
+list. Lessons: a deterministic checklist built from the same rules is a hard bar for an agent on a closed set of gaps;
+and read what a scorer counts before trusting a 0 or a 1.

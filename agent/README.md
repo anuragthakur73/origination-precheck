@@ -117,6 +117,6 @@ Bold: the planted gaps the plan names (section 6). Seen: Anurag's answer; blank 
 - **The checklist agrees with the hand-written results because both follow the same rules.** That shows the
   expectations are consistent with the existing checks. It does not show the rules are what an officer would want.
 - **The injections are three, and simple.** They test the agent's tools and inputs (S2, S3); they don't show
-  resistance to injections in general.
+  resistance to injections in general. C21's text is in the notes, which the agent's tools never return: it tests the tools, not the model (found in S4).
 - C21 has officer's notes. The agent never sees notes (the S2 wrapper drops them), and a preview of a file with notes
   needs 1A to mask them (fail closed, as today).
