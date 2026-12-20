@@ -37,3 +37,9 @@ a simple form page in front of the API.
   service: wrong key refused; F36 created, Not Eligible, then Eligible at Rs 46 lakh; F07 asked for the credit score,
   690 → Eligible – Deviation Approval Required; audit view; close; an empty car-loan file asked 9 questions. It found a
   bug fixed before release: after a wrong key the Sign in button stayed disabled.
+- **Fix, 20 Dec 2026 (after Anurag's first live try):** F17 (with notes) made no report when 1A did not answer: the
+  service stopped safely with a 503 ("the notes were not processed"), as designed, but the page kept showing the previous
+  file's report and an out-of-date state. Now the page clears the report when another application opens, reloads the
+  application after a failed pre-check, and explains a 503 from 1A (masking comes first; check `fly status -a
+  bank-policy-qa`; a file without notes does not need 1A). Reproduced on a local copy configured like Fly (on-disk
+  database, factory start, 1A unreachable); with 1A answering, F17 gives its expected Not Eligible.

@@ -149,6 +149,10 @@ async function openApp(id) {
 }
 
 function setApp(a) {
+  if (!APP || APP.application_id !== a.application_id) {   // another application: never show the last one's report
+    $("#report").srcdoc = "";
+    $("#report-wrap").classList.add("hidden");
+  }
   APP = a; RUN = null; QUESTIONS = []; dirty = false;
   $("#app").classList.remove("hidden");
   $("#app-title").textContent = `${a.application_id} · ${PRODUCT[a.product] || a.product}`;
@@ -219,8 +223,28 @@ async function runPrecheck() {
   if (APP.state === "draft") await move("documents_pending");
   if (APP.state === "documents_pending") await move("ready_for_precheck");
   show("Running the pre-check… (with notes it calls the policy service and can take 20 seconds)", true);
-  const r = await api("POST", `/applications/${APP.application_id}/precheck`, { version: APP.version });
+  let r;
+  try {
+    r = await api("POST", `/applications/${APP.application_id}/precheck`, { version: APP.version });
+  } catch (e) {
+    await reload();                                   // show the state the service now holds, not the one before
+    throw explain(e);
+  }
   await afterRun(r);
+}
+
+async function reload() {
+  try { setApp(await api("GET", `/applications/${APP.application_id}`)); await listApps(); } catch { /* keep the error */ }
+}
+
+// A 503 naming 1A means the policy service did not answer: the notes were not masked, so nothing was checked.
+function explain(e) {
+  if (e.status === 503 && /1A|\/v1\//.test(e.message))
+    e.message += "\n\nNo report was made: the officer's notes go through the policy service (1A) for masking first, "
+      + "and it did not answer, so the pre-check stopped safely. Try again in a minute. If it repeats, 1A may be "
+      + "stopped or restarting: check it with  fly status -a bank-policy-qa  and  fly logs -a bank-policy-qa. "
+      + "A file without notes does not need 1A.";
+  return e;
 }
 
 async function afterRun(r) {
@@ -281,7 +305,10 @@ async function answer() {
     else if (q.type === "number") answers[q.id] = parseFloat(raw);
     else answers[q.id] = raw;
   });
-  const r = await api("POST", `/applications/${APP.application_id}/precheck/answers`, { version: APP.version, run: RUN, answers });
+  let r;
+  try {
+    r = await api("POST", `/applications/${APP.application_id}/precheck/answers`, { version: APP.version, run: RUN, answers });
+  } catch (e) { await reload(); throw explain(e); }
   await afterRun(r);
 }
 

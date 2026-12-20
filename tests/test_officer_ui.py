@@ -128,3 +128,19 @@ def test_the_script_knows_every_state_and_product():
     for p in ("home_loan", "vehicle_loan", "lap"):
         assert f"{p}:" in js or f'"{p}"' in js, p
     assert officer_ui.GID.match("F02b") and not officer_ui.GID.match("../F01")
+
+def test_page_never_shows_one_applications_report_on_another():
+    # found 20 Dec: after a failed pre-check on F17 the page still showed F01's report (ADR-019)
+    js = (UI / "officer.js").read_text(encoding="utf-8")
+    body = js[js.index("function setApp(a) {"):js.index("function drawFile(")]
+    assert 'APP.application_id !== a.application_id' in body and '$("#report").srcdoc = ""' in body
+    assert '$("#report-wrap").classList.add("hidden")' in body.split("APP = a;")[0]
+
+def test_a_failed_pre_check_reloads_the_application_and_explains_1a():
+    js = (UI / "officer.js").read_text(encoding="utf-8")
+    run = js[js.index("async function runPrecheck()"):js.index("async function reload()")]
+    assert "await reload();" in run and "throw explain(e);" in run
+    ans = js[js.index("async function answer()"):js.index("async function showReport()")]
+    assert "await reload();" in ans and "throw explain(e);" in ans
+    expl = js[js.index("function explain(e)"):js.index("async function afterRun(")]
+    assert "e.status === 503" in expl and "No report was made" in expl and "fly status -a bank-policy-qa" in expl
