@@ -25,6 +25,17 @@
 # Errors: 404 no such application; 409 the state or version doesn't allow it (Refused: reload, or move the
 # application first); 422 the data is invalid (malformed file, identity field). A refused change changes nothing.
 # Every write names the version it was read at, so two officers editing at once can't overwrite each other.
+#   POST   /applications/{id}/suggestions/{sid} {version, decision, note?, case?}  -> the record; the officer accepts or
+#          ignores one of the agent's suggestions (accepting a bureau pull pulls the report, as the officer)
+# The file-completeness agent's tools (Week 19 S2, ADR-020; only an agent key, and an agent key only these):
+#   GET  /agent/applications/{id}               the record without notes, events or images (precheck/agent_tools.py)
+#   GET  /agent/applications/{id}/documents     per document: the readers' and the officer's five fields, and status
+#   GET  /agent/applications/{id}/policy        the rules in force for the file's product and date
+#   GET  /agent/switches                        each kill switch on or off
+#   POST /agent/applications/{id}/documents/{doc}/read {version}   run the configured reader(s) on a document not yet read
+#   POST /agent/applications/{id}/preview       the engine's verdict on the file as it stands; stores nothing
+#   POST /agent/applications/{id}/suggestions {version, text, reason, item?}         add_pending_item
+#   POST /agent/applications/{id}/bureau/{applicant}/request {version, reason}      request_bureau_pull (officer approves)
 #   GET /ui  the officer page: sign in with your key, pre-check a file, read the report (Week 18 S1, ADR-019)
 # Auth (Week 17, ADR-017): one API key per named user (precheck/auth.py); every change is recorded as by that user.
 # Without users (local runs, tests) auth is off and changes are by "officer": bind it to 127.0.0.1 only. GET /health is
@@ -47,7 +58,7 @@ from typing import Any, Literal
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field
-from precheck import application as A, audit, auth, bureau as B, documents as D, governance, graph as G, killswitch, officer_ui, readers as R
+from precheck import agent_tools as T, application as A, audit, auth, bureau as B, documents as D, governance, graph as G, killswitch, officer_ui, readers as R
 from precheck.flow import Rejected, _set
 from precheck.onea import HttpOneA, MaskUnavailable
 from precheck.rules import SnapshotRules
@@ -130,6 +141,22 @@ class Decide(_In):
     version: int = Field(ge=1)
     decisions: list[B.Decision] = Field(max_length=40, description="One for every open loan on the report")
     also: list[B.ExistingLoan] = Field([], max_length=10, description="Loans the report doesn't show")
+
+class Decision(_In):
+    version: int = Field(ge=1)
+    decision: Literal["accepted", "ignored"]
+    note: str | None = Field(None, max_length=200, description="Why, if you like; no names or identifiers")
+    case: str | None = Field(None, max_length=40, description="Bureau pull: a mock bureau case, as for a pull")
+
+class Suggest(_In):
+    version: int = Field(ge=1)
+    text: str = Field(min_length=5, max_length=200)
+    reason: str = Field(min_length=5, max_length=300)
+    item: str | None = Field(None, max_length=80)
+
+class BureauRequest(_In):
+    version: int = Field(ge=1)
+    reason: str = Field(min_length=5, max_length=300)
 
 class PrecheckOut(BaseModel):
     application: A.Application
@@ -233,6 +260,11 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         except A.ApplicationError as e:
             raise HTTPException(422, str(e)) from None
 
+    def _not_agent():
+        """Second line behind the allowlist (ADR-020) for routes that read what the agent must never see."""
+        if A.is_agent(auth.by()):
+            raise HTTPException(403, f"{auth.by()} is an agent: this route is not one of its tools")
+
     @api.post("/applications", status_code=201, response_model=A.Application)
     def create(body: NewApplication):
         try:
@@ -242,12 +274,14 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
 
     @api.get("/applications", response_model=list[Line])
     def list_(state: A.State | None = Query(None)):
+        _not_agent()
         return [Line(application_id=a.application_id, product=a.product, state=a.state, version=a.version,
                      updated_at=a.events[-1].at, last_status=a.precheck.status if a.precheck else None)
                 for a in store.list(state)]
 
     @api.get("/applications/{aid}", response_model=A.Application)
     def read(aid: str):
+        _not_agent()
         return _get(aid)
 
     @api.put("/applications/{aid}/file", response_model=A.Application)
@@ -270,6 +304,7 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
     @api.get("/applications/{aid}/audit")
     def audit_view(aid: str):
         """Where every fact came from, readers vs officer, switches, pre-check, retention, events (Week 16 S3)."""
+        _not_agent()
         return audit.view(_get(aid))
 
     # -------------------------------------------------------------- documents (Week 15 S1)
@@ -308,6 +343,7 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
 
     @api.get("/applications/{aid}/documents/{doc}/image")
     def image(aid: str, doc: str):
+        _not_agent()
         d = _document(_get(aid), doc)
         if d.image_deleted_at:                         # retention (ADR-016): gone on purpose, not lost
             raise HTTPException(410, f"the image of {doc} was deleted on {d.image_deleted_at.date()} under the retention "
@@ -504,6 +540,93 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
     def switch_log(limit: int = Query(200, ge=1, le=1000)):
         """Every change made through the service, newest first."""
         return {"changes": store.switch_log(limit)}
+
+    # -------------------------------------------------------------- suggestions and the agent's tools (Week 19 S2, ADR-020)
+    @api.post("/applications/{aid}/suggestions/{sid}", response_model=A.Application)
+    def decide_suggestion(aid: str, sid: str, body: Decision):
+        """The officer's call on a suggestion, logged either way. Accepting a bureau pull pulls the report as the officer."""
+        cur = _get(aid)
+        x = next((s for s in cur.suggestions if s.id == sid), None)
+        if x is None:
+            raise HTTPException(404, f"no suggestion {sid} on {aid}")
+        def go():
+            rep = None
+            if x.kind == "bureau_pull" and body.decision == "accepted" and x.status == "open":
+                rep = bureau.pull(aid, x.applicant, datetime.date.fromisoformat(cur.loan_file["as_on"]), body.case)
+            return A.decide_suggestion(cur, sid, body.decision, by=auth.by(), note=body.note, report=rep)
+        try:
+            return _save(go, cur, body.version)
+        except B.Unavailable as e:
+            _save(lambda: A.record_switched_off(cur, "bureau", f"bureau pull for applicant {x.applicant} ({sid})",
+                                                by=auth.by()), cur, body.version)
+            raise HTTPException(503, f"{e} (recorded; reload: the application is now at version {body.version + 1})") from None
+        except KeyError as e:
+            raise HTTPException(422, f"the mock bureau has no case {e}; it has: {', '.join(sorted(bureau.cases))}") from None
+
+    @api.get("/agent/applications/{aid}")
+    def agent_application(aid: str):
+        return T.application_view(_get(aid))
+
+    @api.get("/agent/applications/{aid}/documents")
+    def agent_documents(aid: str):
+        return {"documents": T.documents_view(_get(aid))}
+
+    @api.get("/agent/applications/{aid}/policy")
+    def agent_policy(aid: str):
+        return T.policy_view(_get(aid), rules)
+
+    @api.get("/agent/switches")
+    def agent_switches():
+        return {"switches": T.switches_view()}
+
+    @api.post("/agent/applications/{aid}/preview")
+    def agent_preview(aid: str):
+        cur = _get(aid)
+        if cur.state == "closed":
+            raise HTTPException(409, f"{aid} is closed")
+        return T.preview(cur, rules)
+
+    READER_COMPONENT = {("salary_slip", "model"): "model_reader", ("salary_slip", "ocr"): "ocr_reader",
+                        ("itr", "model"): "itr_reader"}
+
+    @api.post("/agent/applications/{aid}/documents/{doc}/read", response_model=A.Application)
+    def agent_read(aid: str, doc: str, body: PrecheckRun):
+        """Run the reader(s) this service has for the document's kind on a document no reader has read. Proposals only."""
+        cur = _get(aid)
+        d = _document(cur, doc)
+        use = readers if d.type == "salary_slip" else itr_readers
+        _allowed(lambda: A.readable(cur, doc), cur, body.version)
+        if not use:
+            raise HTTPException(409, f"no {d.type.replace('_', ' ')} reader is on in this service; the officer types the fields")
+        data = images.get(aid, d.sha256)
+        if data is None:
+            raise HTTPException(409, f"the image of {doc} is no longer stored")
+        readings = {name: r.read(data, d.media_type) for name, r in use.items()}
+        if all(r.error == "switched off" for r in readings.values()):     # ADR-015: the refusal is an event, then 503
+            comps = ", ".join(READER_COMPONENT.get((d.type, n), n) for n in sorted(readings))
+            _save(lambda: A.record_switched_off(cur, comps, f"read {doc}", by=auth.by()), cur, body.version)
+            raise HTTPException(503, f"{comps} switched off; the officer types the fields (recorded; reload: the "
+                                     f"application is now at version {body.version + 1})")
+        return _save(lambda: A.add_readings(cur, doc, readings, by=auth.by()), cur, body.version)
+
+    @api.post("/agent/applications/{aid}/suggestions", response_model=A.Application)
+    def agent_suggest(aid: str, body: Suggest):
+        cur = _get(aid)
+        return _save(lambda: A.suggest(cur, "pending_item", body.text, body.reason, by=auth.by(), item=body.item),
+                     cur, body.version)
+
+    @api.post("/agent/applications/{aid}/bureau/{applicant}/request", response_model=A.Application)
+    def agent_bureau_request(aid: str, applicant: int, body: BureauRequest):
+        """Ask the officer to pull the bureau report (gated: in a bank this needs consent and costs money)."""
+        cur = _get(aid)
+        _applicant(cur, applicant)
+        if killswitch.off("bureau"):
+            _save(lambda: A.record_switched_off(cur, "bureau", f"bureau pull request for applicant {applicant}", by=auth.by()),
+                  cur, body.version)
+            raise HTTPException(503, f"the bureau step is switched off; the officer types the score and EMIs (recorded; "
+                                     f"reload: the application is now at version {body.version + 1})")
+        return _save(lambda: A.suggest(cur, "bureau_pull", f"Pull the credit bureau report for applicant {applicant}",
+                                       body.reason, by=auth.by(), applicant=applicant), cur, body.version)
 
     officer_ui.add(api, rules=rules, get_application=_get)     # the officer page (Week 18 S1, ADR-019)
     return api

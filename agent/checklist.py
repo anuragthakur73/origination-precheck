@@ -17,7 +17,7 @@ def missing(app: A.Application, switches_on=()) -> dict[str, str]:
     """item -> who acts: "agent" (one of its own tools can) or "officer"."""
     on, out = set(switches_on), {}
     for d in app.documents:                                          # 1. documents no reader has read
-        if not d.readings and d.confirmed is None:
+        if d.confirmed is None and not any(not r.error for r in d.readings.values()):   # a failed read is not a read
             out[f"reader:{d.id}:not_read"] = "officer" if _off(READER_SWITCH[d.type], on) else "agent"
     people = app.loan_file["applicants"]
     for i in range(len(people)):                                     # 2. what stops the documents filling the income

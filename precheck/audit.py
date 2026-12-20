@@ -103,6 +103,12 @@ def view(app: A.Application) -> dict:
             "at": pc.at.isoformat(), "status": pc.status, "policy_version": pc.policy_version,
             "judgements": [{k: j.get(k) for k in ("rule_id", "verdict", "reason", "not_read", "request_id", "cited", "cost_usd")}
                            for j in pc.report.get("judgements", [])]},
+        # the agent's suggestions and the officer's call on each (Week 19 S2, ADR-020; automation bias, MRM para 56)
+        "suggestions": {"items": [{"id": x.id, "kind": x.kind, "item": x.item, "applicant": x.applicant, "by": x.by,
+                                   "at": x.at.isoformat(), "status": x.status, "decided_by": x.decided_by} for x in app.suggestions],
+                        "accepted": sum(x.status == "accepted" for x in app.suggestions),
+                        "ignored": sum(x.status == "ignored" for x in app.suggestions),
+                        "open": sum(x.status == "open" for x in app.suggestions)},
         "switched_off": [{"at": e.at.isoformat(), "kind": e.kind, "detail": e.detail} for e in app.events
                          if e.kind == "switched_off" or e.detail.get("switched_off")],
         "events": [e.model_dump(mode="json") for e in app.events],

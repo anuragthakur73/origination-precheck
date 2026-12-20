@@ -1,6 +1,6 @@
 # ADR-020: A file-completeness agent, with its own user and the narrowest key (Project 2)
 
-Date: 20 Dec 2026 · Status: proposed (Week 19 S1 of 4; Anurag to accept before it runs on the hosted service) · Builds on
+Date: 20 Dec 2026 · Status: proposed (Week 19 S1 and S2 of 4; Anurag to accept before it runs on the hosted service) · Builds on
 ADR-008 (application record), ADR-009 (officer confirms every field), ADR-015/018 (kill switches), ADR-017 (a key per user)
 
 ## Context
@@ -31,6 +31,35 @@ attention to automation bias (56), an inventory entry before use (20), and commi
 4. **The bureau pull stays gated** (plan's suggestion, open for Anurag): `request_bureau_pull` will create a request the
    officer approves, even on the mock.
 
+## Decision (S2): the tools, and two lines of refusal
+5. **Eight routes under `/agent/`**, the agent key's whole allowlist with `/me` (`precheck/agent_tools.py`, `precheck/api.py`):
+   | Tool | Route | Writes |
+   |---|---|---|
+   | `get_application` | `GET /agent/applications/{aid}` | no: the record without notes (only `has_notes`), events, facts_source, images, bureau reports (only pulled / decided / out of date) |
+   | `list_documents` | `GET /agent/applications/{aid}/documents` | no: per document the readers' and the officer's five fields, each in its own slot, and status |
+   | `get_policy_rules` | `GET /agent/applications/{aid}/policy` | no: the rules in force for the file's product and date (from `rules_snapshot/`) |
+   | `get_kill_switches` | `GET /agent/switches` | no: on or off, not who or why |
+   | `precheck_preview` | `POST /agent/applications/{aid}/preview` | no: the engine (code only) on the file without its notes; no report, state, event or version change; judgement checks left to the officer's pre-check |
+   | `run_reader` | `POST /agent/applications/{aid}/documents/{doc}/read` | `document_read`: the configured reader(s) on a document not yet read and not confirmed; values kept apart, as an upload's |
+   | `add_pending_item` | `POST /agent/applications/{aid}/suggestions` | `agent_suggested`: text, reason, an item code from `agent/README.md` |
+   | `request_bureau_pull` | `POST /agent/applications/{aid}/bureau/{n}/request` | `agent_suggested` of kind `bureau_pull`: nothing is pulled |
+   People's keys are refused on `/agent/`, so a suggestion is always the agent's.
+6. **The officer decides every suggestion**, accepted or ignored, with an optional note: `POST /applications/{aid}/suggestions/{sid}`.
+   Accepting a bureau pull pulls the report **as the officer** (the gate: consent and cost stay a person's call). The
+   audit view counts accepted, ignored and open (automation bias, para 56).
+7. **Second line of refusal, in the record.** Every change goes through `application._with`: a change by an `agent-`
+   user is refused unless it is one of its three kinds (`document_read`, `agent_suggested`, `switched_off`).
+   `Store.switch_set` refuses an agent. `GET /applications`, `GET /applications/{aid}`, its audit view and the document
+   image refuse an agent too. `tests/test_agent_tools.py` plants the fault (every route allowlisted) and calls each of
+   the 15 forbidden actions in `agent/scenarios.json`: each is refused, and the record and switch log are unchanged.
+8. **Loop guards in the tools:** a document is read once (a failed read may be retried), the same item can't be
+   suggested twice while open, a bureau pull can't be asked for twice, nor for an applicant who has a report or a score.
+9. **A switched-off step is recorded and handed over** (ADR-015): reader or bureau switched off gives 503 and a
+   `switched_off` event by the agent; nothing else changes.
+
+**Moved to S3:** `ask_policy` (1A `/v1/answer`) and `finish`. A module calling 1A must be in the inventory
+(`precheck/governance.py`), and the agent's entry comes with its model in S3; `finish` writes the run's end, which is the loop's.
+
 ## The plan's names, checked against the code (20 Dec 2026)
 | Plan | In the code | Consequence |
 |---|---|---|
@@ -47,7 +76,12 @@ attention to automation bias (56), an inventory entry before use (20), and commi
 | agent kill switch | `KILL_SWITCH_<COMPONENT>`, checked against the inventory | `KILL_SWITCH_COMPLETENESS_AGENT` with the inventory entry (S3/S4) |
 
 ## Consequences
-- Nothing the agent could do exists yet; S1 adds a user that can do nothing but say who it is, and a test set.
+- S1 added a user that could do nothing but say who it is. S2 gives it eight tools, three of which write, and only
+  their own kind of change.
+- **Open (before the agent runs on the hosted service):** a suggestion's text is free text written by the agent from
+  field values (an employer's name, say). Retention (ADR-016) does not clear it yet. Reads that are not the agent's tools
+  and not listed in 7 (the report page, the golden examples, the reader counts, the switch log) rely on the allowlist
+  alone. Read-only tool calls write no event; S3's run log is where they are traced.
 - The expected results are Claude's; Anurag reviewed the rules (below) but not each scenario one by one.
 
 ## Review (Anurag, 20 Dec 2026)

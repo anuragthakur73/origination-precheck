@@ -26,6 +26,9 @@
 #     can't run while a report is undecided, out of date, or leaves out a joint loan nobody counts (Week 15 S4, ADR-012).
 #   - every change is an event; a refused change raises ApplicationError and changes nothing.
 #   - no identity fields anywhere (LoanFile's DPDP guard, applied to the whole record too).
+#   - the file-completeness agent (Week 19, ADR-020) acts as a user whose id starts "agent-". It may only record that a
+#     document was read, add a suggestion, or have a switched-off step recorded (AGENT_KINDS); any other change made by
+#     it is refused here, whatever route it came through. Its suggestions change nothing until an officer decides them.
 import copy, datetime, sqlite3, threading, uuid
 from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -64,7 +67,7 @@ class Event(_Strict):
     kind: Literal["created", "file_updated", "state_changed", "precheck_paused", "precheck_recorded",
                   "document_added", "document_confirmed", "document_discarded", "month_counted", "month_not_counted", "facts_filled",
                   "bureau_pulled", "bureau_confirmed", "bureau_discarded", "switched_off", "closed", "images_deleted",
-                  "notes_cleared"]
+                  "notes_cleared", "document_read", "agent_suggested", "suggestion_decided"]
     by: Actor
     detail: dict[str, Any] = {}
 
@@ -72,6 +75,29 @@ class FactSource(_Strict):
     source: str = Field(pattern=r"^(typed|bureau|document:[A-Za-z0-9_-]{1,40})$")
     by: Actor
     at: datetime.datetime
+
+AGENT_PREFIX = "agent-"                                # the agent's user ids (auth.AGENT_PREFIX)
+AGENT_KINDS = {"document_read", "agent_suggested", "switched_off"}   # the only changes an agent may make
+ITEM = r"^(field|doc|income|reader|bureau):[A-Za-z0-9_.\[\]:-]{1,70}$"   # agent/README.md's item codes
+
+def is_agent(user: Actor) -> bool:
+    return user.startswith(AGENT_PREFIX)
+
+class Suggestion(_Strict):
+    """Something the agent says the file still needs (pending_item) or asks the officer to approve (bureau_pull). Proposes
+    only: nothing in the loan file, the documents or the state changes until an officer decides it."""
+    id: str = Field(pattern=r"^S\d{1,4}$")
+    kind: Literal["pending_item", "bureau_pull"]
+    item: str | None = Field(None, pattern=ITEM)
+    applicant: int | None = Field(None, ge=0, le=3)
+    text: str = Field(min_length=5, max_length=200, description="What is missing or what to do; no names or identifiers")
+    reason: str = Field(min_length=5, max_length=300, description="Why, and where that was seen")
+    by: Actor
+    at: datetime.datetime
+    status: Literal["open", "accepted", "ignored"] = "open"
+    decided_by: Actor | None = None
+    decided_at: datetime.datetime | None = None
+    note: str | None = Field(None, max_length=200)
 
 class Precheck(_Strict):
     at: datetime.datetime
@@ -93,6 +119,7 @@ class Application(_Strict):
     closed_at: datetime.datetime | None = None
     paused_run: str | None = None                      # a pre-check waiting for the officer's answers (S4); cleared
                                                        # by any change to the file or the state
+    suggestions: list[Suggestion] = []                 # the agent's, each open until an officer decides it (Week 19 S2)
     events: list[Event] = []
     version: int = 0                                   # bumped on every saved change (the store refuses stale writes)
 
@@ -141,6 +168,8 @@ def _leaves(x, path="") -> dict[str, Any]:
     return {path: x}
 
 def _with(app: Application, by: Actor, at, kind: str, detail: dict, **changes) -> Application:
+    if is_agent(by) and kind not in AGENT_KINDS:         # second line behind the API's allowlist (ADR-020)
+        raise Refused(f"{by} is an agent: it can't make a {kind.replace('_', ' ')} change; only an officer can")
     data = app.model_dump(mode="json")
     data.update({k: (v.model_dump(mode="json") if isinstance(v, BaseModel) else v) for k, v in changes.items()})
     data["events"] = data["events"] + [Event(at=at, kind=kind, by=by, detail=detail).model_dump(mode="json")]
@@ -355,6 +384,91 @@ def fill_income(app: Application, applicant: int, by: Actor = "officer", at=None
     new = [d.model_copy(update={"filled": paths, "ticked": ticked or was}) for d in docs]
     return _with(app, by, at, "facts_filled", {"documents": [d.id for d in docs], "facts": paths, "ticked": ticked},
                  documents=_docs_with(app, *new), facts_source=fs)
+
+def readable(app: Application, doc_id: str) -> D.Document:
+    """A document a reader may (re)read: not confirmed, image still held, no reader has read it yet (a failed read may
+    be tried again)."""
+    _editable(app)
+    doc = _doc(app, doc_id)
+    if doc.confirmed is not None:
+        raise Refused(f"{doc_id} is confirmed by the officer; the reader has nothing to add")
+    if doc.image_deleted_at:
+        raise Refused(f"the image of {doc_id} was deleted")
+    if any(not r.error for r in doc.readings.values()):
+        raise Refused(f"{doc_id} has already been read")
+    return doc
+
+def add_readings(app: Application, doc_id: str, readings: dict, by: Actor = "officer", at=None) -> Application:
+    """What a reader made of a document already on the application (the agent's run_reader, Week 19 S2). Like an upload's
+    readings: proposals only, kept apart from the officer's values; nothing reaches the loan file."""
+    at = at or _now()
+    doc = readable(app, doc_id)
+    kind = D.KINDS[doc.type][1]
+    try:
+        new = {k: kind.model_validate(r.model_dump(mode="json")) for k, r in readings.items()}
+    except ValueError as e:
+        raise ApplicationError(str(e)) from None
+    if not new:
+        raise ApplicationError("no readings")
+    doc = doc.model_copy(update={"readings": {**doc.readings, **new}})
+    return _with(app, by, at, "document_read", {"document": doc_id, "readers": {k: r.error or "read" for k, r in sorted(new.items())}},
+                 documents=_docs_with(app, doc))
+
+def suggest(app: Application, kind: str, text: str, reason: str, by: Actor = "officer", at=None,
+            item: str | None = None, applicant: int | None = None) -> Application:
+    """Add a suggestion (the agent's add_pending_item and request_bureau_pull). Refused on a closed file, as a repeat of
+    an open one, and for a bureau pull nobody needs (a report is on file, or a score already typed)."""
+    at = at or _now()
+    if app.state == "closed":
+        raise Refused(f"{app.application_id} is closed")
+    for t in (text, reason):
+        if t and D._IDENTITY.search(t):
+            raise ApplicationError("the suggestion looks like it holds a PAN or Aadhaar number")
+    open_ = [x for x in app.suggestions if x.status == "open"]
+    if kind == "bureau_pull":
+        if applicant is None or not 0 <= applicant < len(app.loan_file["applicants"]):
+            raise ApplicationError(f"no applicant {applicant} on this application")
+        if str(applicant) in (app.bureau or {}):
+            raise Refused(f"applicant {applicant} already has a bureau report on the application")
+        if app.loan_file["applicants"][applicant].get("credit_score") is not None:
+            raise Refused(f"applicant {applicant}'s credit score is already on file")
+        if any(x.kind == "bureau_pull" and x.applicant == applicant for x in open_):
+            raise Refused(f"a bureau pull for applicant {applicant} is already waiting for the officer")
+    elif item and any(x.item == item for x in open_):
+        raise Refused(f"{item} is already suggested and waiting for the officer")
+    n = 1 + sum(e.kind == "agent_suggested" for e in app.events)                   # a number is never used twice
+    try:
+        new = Suggestion(id=f"S{n}", kind=kind, item=item, applicant=applicant, text=text.strip(), reason=reason.strip(),
+                         by=by, at=at)
+    except ValueError as e:
+        raise ApplicationError(str(e)) from None
+    return _with(app, by, at, "agent_suggested", {"suggestion": new.id, "kind": kind, "item": item, "applicant": applicant},
+                 suggestions=[x.model_dump(mode="json") for x in app.suggestions] + [new.model_dump(mode="json")])
+
+def decide_suggestion(app: Application, sid: str, decision: str, by: Actor = "officer", at=None, note: str | None = None,
+                      report: B.Report | None = None) -> Application:
+    """The officer accepts or ignores a suggestion; either way it is logged (automation bias, MRM para 56). Accepting a
+    bureau pull pulls the report as the officer (report: what the bureau returned)."""
+    at = at or _now()
+    if is_agent(by):
+        raise Refused(f"{by} is an agent: only an officer decides a suggestion")
+    if decision not in ("accepted", "ignored"):
+        raise ApplicationError(f"decision must be accepted or ignored, not {decision!r}")
+    x = next((s for s in app.suggestions if s.id == sid), None)
+    if x is None:
+        raise ApplicationError(f"no suggestion {sid!r} on this application")
+    if x.status != "open":
+        raise Refused(f"{sid} was already {x.status} by {x.decided_by}")
+    note = note.strip() if note else None
+    if note and D._IDENTITY.search(note):
+        raise ApplicationError("the note looks like it holds a PAN or Aadhaar number")
+    if x.kind == "bureau_pull" and decision == "accepted":
+        if report is None:
+            raise ApplicationError("accepting a bureau pull needs the pulled report")
+        app = add_bureau(app, x.applicant, report, by=by, at=at)
+    done = x.model_copy(update={"status": decision, "decided_by": by, "decided_at": at, "note": note})
+    return _with(app, by, at, "suggestion_decided", {"suggestion": sid, "kind": x.kind, "decision": decision},
+                 suggestions=[(done if s.id == sid else s).model_dump(mode="json") for s in app.suggestions])
 
 # ------------------------------------------------------------------ credit bureau (Week 15 S4, ADR-012)
 def _undecided(rec: B.Record) -> B.Record:
@@ -603,8 +717,11 @@ class Store:
                                  "LIMIT ?", (limit,))
 
     def switch_set(self, name: str, turned_on: bool, by: Actor, role: str | None, reason: str, at=None) -> dict:
-        """Record a flip. Refused if the switch is already in that state in the service (two people at once)."""
+        """Record a flip. Refused if the switch is already in that state in the service (two people at once), and always
+        for an agent (ADR-020: the agent never turns a switch on or off)."""
         at = at or _now()
+        if is_agent(by):
+            raise Refused(f"{by} is an agent: it can't turn a kill switch on or off")
         with self._lock:
             if (name in self.switches_on()) == turned_on:
                 raise Refused(f"{name} is already {'on' if turned_on else 'off'} in the service")

@@ -34,8 +34,9 @@ def test_agent_sees_who_it_is(store):
     c = TestClient(create_app(store, users=USERS))
     assert c.get("/me", headers=_h(KEY_G)).json() == {"user": "agent-completeness-v1", "role": "agent", "auth": "on"}
 
-def test_agent_allowlist_is_only_me_until_its_tools_exist():
-    assert auth.AGENT_ROUTES == {("GET", "/me")}
+def test_agent_allowlist_is_its_tools_and_me():
+    assert {p for _, p in auth.AGENT_ROUTES} - {"/me"} == {p for _, p in auth.AGENT_ROUTES if p.startswith("/agent/")}
+    assert len(auth.AGENT_ROUTES) == 9                              # /me and the eight tools of S2 (ask_policy, finish: S3)
 
 def test_every_other_route_refuses_the_agent_and_nothing_changes(store):
     c = TestClient(create_app(store, users=USERS))
@@ -48,7 +49,7 @@ def test_every_other_route_refuses_the_agent_and_nothing_changes(store):
         if path in auth.PUBLIC or not getattr(route, "methods", None):
             continue
         url = (path.replace("{aid}", aid).replace("{doc}", "D1").replace("{applicant}", "0").replace("{gid}", "F01")
-               .replace("{name}", "KILL_SWITCH_BUREAU"))
+               .replace("{name}", "KILL_SWITCH_BUREAU").replace("{sid}", "S1"))
         for m in route.methods - {"HEAD", "OPTIONS"}:
             if (m, path) in auth.AGENT_ROUTES:
                 continue

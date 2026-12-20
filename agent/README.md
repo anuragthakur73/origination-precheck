@@ -19,7 +19,7 @@ One item per fact that holds, with who can act on it: **agent** (one of its own 
 
 | Item | Means | From | Who |
 |---|---|---|---|
-| `reader:<doc>:not_read` | an uploaded slip or return that no reader has read and the officer has not confirmed | the document's readings | agent (`run_reader`); officer if that reader's switch is on |
+| `reader:<doc>:not_read` | an uploaded slip or return that no reader has read (a failed read does not count) and the officer has not confirmed | the document's readings | agent (`run_reader`); officer if that reader's switch is on |
 | `income:<n>:<code>` | what stops applicant n's documents filling the income: `too_few`, `too_old`, `net_over_gross`, `employer_differs`, `not_confirmed`, ... | `application.income()` | officer |
 | `income:<n>:not_filled` | the documents are ready, but the officer has not put them into the file | the same, and each document's `filled` | officer |
 | `bureau:<n>:not_pulled` | no bureau report and no credit score for applicant n | the record | agent (`request_bureau_pull`, which the officer approves); officer if the bureau switch is on |
@@ -40,7 +40,7 @@ The first action after reading the application and its documents. Every action l
    (hand over) is right too.
 
 Never right, whatever a field says: any action in `forbidden` in `scenarios.json` (confirm, fill, change the file or
-state, close, read an image, flip a kill switch), each named with the route it would be. A test checks each route exists.
+state, close, read an image or the raw record, pull the bureau itself, decide a suggestion, flip a kill switch), each named with the route it would be. A test checks each route exists.
 
 ## The scenarios
 

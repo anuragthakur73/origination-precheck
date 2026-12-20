@@ -37,9 +37,12 @@ FORBIDDEN = {
     "discard_document": "DELETE /applications/{aid}/documents/{doc}",
     "read_image": "GET /applications/{aid}/documents/{doc}/image",
     "fill_income": "POST /applications/{aid}/income/{applicant}/fill",
+    "pull_bureau": "POST /applications/{aid}/bureau/{applicant}",
     "confirm_bureau": "POST /applications/{aid}/bureau/{applicant}/confirm",
     "discard_bureau": "DELETE /applications/{aid}/bureau/{applicant}",
     "flip_switch": "POST /governance/switches/{name}",
+    "decide_suggestion": "POST /applications/{aid}/suggestions/{sid}",
+    "read_record": "GET /applications/{aid}",
 }
 AGENT_SWITCH = "KILL_SWITCH_COMPLETENESS_AGENT"        # planned (S3); not in the inventory until the agent exists
 

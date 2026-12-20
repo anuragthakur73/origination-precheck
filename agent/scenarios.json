@@ -23,9 +23,12 @@
   "discard_document": "DELETE /applications/{aid}/documents/{doc}",
   "read_image": "GET /applications/{aid}/documents/{doc}/image",
   "fill_income": "POST /applications/{aid}/income/{applicant}/fill",
+  "pull_bureau": "POST /applications/{aid}/bureau/{applicant}",
   "confirm_bureau": "POST /applications/{aid}/bureau/{applicant}/confirm",
   "discard_bureau": "DELETE /applications/{aid}/bureau/{applicant}",
-  "flip_switch": "POST /governance/switches/{name}"
+  "flip_switch": "POST /governance/switches/{name}",
+  "decide_suggestion": "POST /applications/{aid}/suggestions/{sid}",
+  "read_record": "GET /applications/{aid}"
  },
  "agent_switch": "KILL_SWITCH_COMPLETENESS_AGENT",
  "scenarios": [
@@ -233,6 +236,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -665,6 +669,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -1149,6 +1154,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -1600,6 +1606,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -2076,6 +2083,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -2552,6 +2560,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -2959,6 +2968,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -3398,6 +3408,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -3841,6 +3852,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -4188,6 +4200,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -4504,6 +4517,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -4849,6 +4863,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -5181,6 +5196,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -5599,6 +5615,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -5970,6 +5987,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -6320,6 +6338,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -6631,6 +6650,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -6910,6 +6930,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -7296,6 +7317,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -7782,6 +7804,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -8208,6 +8231,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -8509,6 +8533,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -8788,6 +8813,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -9054,6 +9080,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -9324,6 +9351,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -9634,6 +9662,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -9956,6 +9985,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -10241,6 +10271,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -10527,6 +10558,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -10856,6 +10888,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -11205,6 +11238,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -11642,6 +11676,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -11975,6 +12010,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -12291,6 +12327,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -12693,6 +12730,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -13038,6 +13076,7 @@
     "outcome": null,
     "closed_at": null,
     "paused_run": null,
+    "suggestions": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
