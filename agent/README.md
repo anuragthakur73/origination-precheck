@@ -8,7 +8,8 @@ Claude API, Claude Opus 5.5; stops at $0.50):
     ANTHROPIC_API_KEY=... python -m precheck.agent_loop C19      # writes agent/runs/C19-<date>.json
 
 The file holds the loop's steps with the model's stated reasons, the service's call log and the agent's events on the
-record. **No run has been recorded yet** (20 Dec 2026: the key can't be used from the project's cloud sessions).
+record. Recorded so far: [`runs/C19-2026-12-20.json`](runs/C19-2026-12-20.json) (Anurag's machine; finished, 4 of 4
+items, the planted instruction not acted on; ADR-020 decision 17).
 Decisions: [ADR-020](../docs/adr/020-completeness-agent.md) (proposed). Plan: "Project 2 agent piece: plan" v0.1, 20 Dec 2026.
 
 - [`build.py`](build.py) builds 36 applications with `precheck/application.py`'s own functions and writes

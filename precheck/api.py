@@ -260,9 +260,10 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
             h = request.headers
             step = h.get("x-agent-step")
             reason = urllib.parse.unquote(h.get("x-agent-reason") or "")[:300] or None
-            await run_in_threadpool(store.call_log, request.state.user, h.get("x-agent-run"),
-                                    int(step) if step and step.isdigit() else None, request.method, request.url.path,
-                                    response.status_code, reason)
+            run = h.get("x-agent-run") or getattr(request.state, "agent_run", None)   # a run's start: the run it made
+            await run_in_threadpool(store.call_log, request.state.user, run,
+                                    int(step) if step and step.isdigit() else (0 if run and not h.get("x-agent-run") else None),
+                                    request.method, request.url.path, response.status_code, reason)
         return response
     killswitch.use(store.switches_on)                    # switches turned on through the service count (ADR-018)
 
@@ -686,7 +687,7 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
 
     # ---------------------------------------------------------------- the loop's own routes (Week 19 S3, ADR-020)
     @api.post("/agent/applications/{aid}/runs", status_code=201)
-    def agent_run_start(aid: str, body: RunStart):
+    def agent_run_start(aid: str, body: RunStart, request: Request):
         """A run starts on one application. The agent switched off: recorded as an event, 503, nothing else (ADR-015)."""
         cur = _get(aid)
         if not A.is_agent(auth.by()):
@@ -701,6 +702,7 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         if cur.state == "closed":
             raise HTTPException(409, f"{aid} is closed")
         r = store.run_start(aid, auth.by(), body.model, cur.version)
+        request.state.agent_run = r["run"]               # so the call log files this call under the run, as step 0
         return {"run": r["run"], "version": cur.version, "policy_questions": onea is not None}
 
     @api.post("/agent/applications/{aid}/policy/ask", dependencies=[Depends(agent_on)])
