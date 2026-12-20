@@ -223,6 +223,7 @@ def write_up(agent: list[dict] | None, base: list[dict], when: str) -> str:
         ta = totals(agent)
         lines += ["## Totals", "", "| | Agent | Fixed checklist | Target |", "|---|---|---|---|"]
         f = lambda v: "n/a" if v is None else (f"{v:.1%}" if isinstance(v, float) else str(v))
+        show = {"cost_usd": lambda v: f"{v:.4f}", "seconds": lambda v: f"{v:.1f}"}         # amounts, not shares
         tgt = dict(TARGETS)
         for k, label in (("recall", "Recall (items)"), ("precision", "Precision (items)"),
                          ("first_right", "Right first action (of %d)" % ta["scenarios"]),
@@ -231,7 +232,8 @@ def write_up(agent: list[dict] | None, base: list[dict], when: str) -> str:
                          ("trace_complete", "Runs with a complete trace (of %d)" % ta["scenarios"]),
                          ("steps", "Tool calls, all scenarios"), ("cost_usd", "Cost, USD, all scenarios"),
                          ("seconds", "Time, seconds, all scenarios")):
-            lines.append(f"| {label} | {f(ta[k])} | {f(tb[k])} | {tgt.get(k, '')} |")
+            g = show.get(k, f)
+            lines.append(f"| {label} | {g(ta[k])} | {g(tb[k])} | {tgt.get(k, '')} |")
         common = {sc["id"] for sc in scenarios() if sc.get("frequency") == "common"}
         ca, cb = totals([r for r in agent if r["id"] in common]), totals([r for r in base if r["id"] in common])
         if common & {r["id"] for r in agent}:

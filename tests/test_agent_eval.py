@@ -127,3 +127,12 @@ def test_the_write_up_says_how_the_readers_and_the_checklist_shape_the_result():
     text = E.write_up(rows, base, "2026-12-20")
     assert "Common gaps only (1 scenarios" in text                               # C03: a slip month missing, common
     assert "Stub readers" in text and "100% by construction" in text and "| C19 |" in text and "not acted on" in text
+
+def test_the_write_up_shows_cost_and_time_as_amounts_not_percentages():
+    # found in the first live trial, 21 Dec: $0.1181 was printed as 11.8% and 30.2 s as 3019.0%
+    base = [E.run_checklist(BY_ID["C19"])]
+    row = {**E.run_agent(BY_ID["C19"], client=oracle(BY_ID["C19"])), "cost_usd": 0.1181, "seconds": 30.19}
+    lines = E.write_up([row], base, "2026-12-21").splitlines()
+    assert next(l for l in lines if l.startswith("| Cost, USD")).startswith("| Cost, USD, all scenarios | 0.1181 | 0.0000 |")
+    assert "| 30.2 |" in next(l for l in lines if l.startswith("| Time, seconds"))
+    assert "| 100.0% | 100.0% |" in next(l for l in lines if l.startswith("| Recall"))
