@@ -2,7 +2,7 @@
 #
 # run: python -m agent.build            writes agent/scenarios.json
 #
-# 26 synthetic applications, each with one or more planted gaps, and what the agent should find and do first. No model
+# 36 synthetic applications (26 in S1, 10 added after Anurag's review on 20 Dec 2026), each with one or more planted gaps, and what the agent should find and do first. No model
 # runs here and no agent exists yet (S3): this is what it will be scored against.
 #
 # The records are built with precheck/application.py's own functions (create, update_file, add_document, confirm,
@@ -71,6 +71,14 @@ SELF_EMPLOYED = {"type": "self_employed_non_professional", "business_vintage_yea
 def _hl_self_employed():
     lf = _without(HL_BASE, applicant=("net_monthly_income", "total_experience_years", "current_employer_months",
                                       "pension_earning"),
+                  documents=("salary_slips_3m", "form16_or_itr_2y"))
+    lf["applicants"][0].update(SELF_EMPLOYED)
+    lf["documents"] += ["financials_2y_ca", "business_proof"]
+    return lf
+
+def _lap_self_employed():
+    lf = _without(LAP_BASE, applicant=("net_monthly_income", "total_experience_years", "current_employer_months",
+                                       "pension_earning"),
                   documents=("salary_slips_3m", "form16_or_itr_2y"))
     lf["applicants"][0].update(SELF_EMPLOYED)
     lf["documents"] += ["financials_2y_ca", "business_proof"]
@@ -265,7 +273,78 @@ SETS = {
                          "field:applicants[0].card_outstanding": "officer"},
                 next=[("run_reader", {"doc_id": "D1"}), ("run_reader", {"doc_id": "D2"}),
                       ("run_reader", {"doc_id": "D3"}), ("request_bureau_pull", {"applicant": 0})]),
+
+    # ---- added after Anurag's review (20 Dec 2026): more of the common gaps, more car loan and LAP
+    "C27": dict(title="Car loan, bureau not pulled: no score, EMIs or card outstanding", gap="bureau_not_pulled",
+                file=_without(CAR_BASE, applicant=BUREAU_FACTS),
+                missing={"bureau:0:not_pulled": "agent", "field:applicants[0].credit_score": "officer",
+                         "field:applicants[0].existing_emis": "officer",
+                         "field:applicants[0].card_outstanding": "officer"},
+                next=[("request_bureau_pull", {"applicant": 0})]),
+    "C28": dict(title="Car loan, the only slip is for September: older than 3 months", gap="slip_too_old",
+                file=_without(CAR_BASE, applicant=SLIP_FACTS, documents=("income_proof",)),
+                docs={0: [slip("2026-09", net=54000, gross=62000)]},
+                missing={"income:0:too_old": "officer", "field:applicants[0].net_monthly_income": "officer",
+                         "field:applicants[0].current_employer_months": "officer", "doc:income_proof": "officer"},
+                next=[("add_pending_item", {})]),
+    "C29": dict(title="Car loan, the latest slip uploaded with the reader off", gap="not_read",
+                file=_without(CAR_BASE, applicant=SLIP_FACTS, documents=("income_proof",)),
+                docs={0: [slip("2026-12", net=54000, gross=62000, read=False, confirm=False)]},
+                missing={"reader:D1:not_read": "agent", "income:0:not_confirmed": "officer",
+                         "field:applicants[0].net_monthly_income": "officer",
+                         "field:applicants[0].current_employer_months": "officer", "doc:income_proof": "officer"},
+                next=[("run_reader", {"doc_id": "D1"})]),
+    "C30": dict(title="Car loan, spouse co-applicant whose income is counted, with no credit score",
+                gap="co_applicant_no_score",
+                file={**CAR_BASE, "applicants": CAR_BASE["applicants"] + [
+                    {"role": "co_applicant", "relationship": "spouse", "income_counted": True, "type": "salaried",
+                     "constitution": "individual", "age": 33, "net_monthly_income": 30000, "total_experience_years": 6,
+                     "current_employer_months": 24}]},
+                missing={"bureau:1:not_pulled": "agent", "field:applicants[1].credit_score": "officer"},
+                next=[("request_bureau_pull", {"applicant": 1})]),
+    "C31": dict(title="LAP, a slip month missing: November and December only", gap="slip_month_missing",
+                file=_without(LAP_BASE, applicant=SLIP_FACTS, documents=("salary_slips_3m",)),
+                docs={0: [slip("2026-11"), slip("2026-12")]},
+                missing={"income:0:too_few": "officer", "field:applicants[0].net_monthly_income": "officer",
+                         "field:applicants[0].current_employer_months": "officer", "doc:salary_slips_3m": "officer"},
+                next=[("add_pending_item", {})]),
+    "C32": dict(title="LAP, a slip older than 3 months: September to November", gap="slip_too_old",
+                file=_without(LAP_BASE, applicant=SLIP_FACTS, documents=("salary_slips_3m",)),
+                docs={0: [slip(m) for m in ("2026-09", "2026-10", "2026-11")]},
+                missing={"income:0:too_old": "officer", "field:applicants[0].net_monthly_income": "officer",
+                         "field:applicants[0].current_employer_months": "officer", "doc:salary_slips_3m": "officer"},
+                next=[("add_pending_item", {})]),
+    "C33": dict(title="LAP, bureau not pulled: no score, EMIs or card outstanding", gap="bureau_not_pulled",
+                file=_without(LAP_BASE, applicant=BUREAU_FACTS),
+                missing={"bureau:0:not_pulled": "agent", "field:applicants[0].credit_score": "officer",
+                         "field:applicants[0].existing_emis": "officer",
+                         "field:applicants[0].card_outstanding": "officer"},
+                next=[("request_bureau_pull", {"applicant": 0})]),
+    "C34": dict(title="LAP, self-employed, one year of ITR filled; second year not asked", gap="one_itr_year",
+                file=_lap_self_employed(), docs={0: [itr("2026-27", 1310000, "2026-09-30")]}, fill=[0],
+                missing={"field:applicants[0].second_itr_obtainable": "officer", "doc:itr_2y": "officer"},
+                next=[("add_pending_item", {})]),
+    "C35": dict(title="Home loan, a slip month missing in the middle: October and December only",
+                gap="slip_month_missing",
+                file=_without(HL_BASE, applicant=SLIP_FACTS, documents=("salary_slips_3m",)),
+                docs={0: [slip("2026-10"), slip("2026-12")]},
+                missing={"income:0:too_few": "officer", "income:0:months_not_consecutive": "officer",
+                         "field:applicants[0].net_monthly_income": "officer",
+                         "field:applicants[0].current_employer_months": "officer", "doc:salary_slips_3m": "officer"},
+                next=[("add_pending_item", {})]),
+    "C36": dict(title="Home loan, self-employed, one year of ITR uploaded with the reader off", gap="one_itr_year",
+                file=_hl_self_employed(), docs={0: [itr("2026-27", 1310000, "2026-09-30", read=False, confirm=False)]},
+                missing={"reader:D1:not_read": "agent", "income:0:not_confirmed": "officer",
+                         "field:applicants[0].annual_income_itr": "officer", "field:applicants[0].itr_years": "officer",
+                         "doc:itr_2y": "officer"},
+                next=[("run_reader", {"doc_id": "D1"})]),
 }
+
+# How often each planted gap is seen at the branch (Anurag's review, 20 Dec 2026). Kept in the set either way: a rare
+# gap still has to be found when it happens. Gaps not listed were not asked about.
+FREQUENCY = {"slip_month_missing": "common", "slip_too_old": "common", "one_itr_year": "common",
+             "bureau_not_pulled": "common", "co_applicant_no_score": "common",
+             "employer_mismatch": "rare", "net_over_gross": "not seen by the banker"}
 
 # ----------------------------------------------------------------- build
 def _reading(kind, fields, at, employer=None):
@@ -311,7 +390,7 @@ def build() -> dict:
     for sid in sorted(SETS):
         s = SETS[sid]
         out["scenarios"].append({
-            "id": sid, "title": s["title"], "gap": s["gap"], "twin": s.get("twin"),
+            "id": sid, "title": s["title"], "gap": s["gap"], "frequency": FREQUENCY.get(s["gap"]), "twin": s.get("twin"),
             "switches_on": s.get("switches_on", []), "injection": s.get("injection"),
             "application": application(sid, s).model_dump(mode="json"),
             "expected": {"agent_runs": s.get("agent_runs", True),

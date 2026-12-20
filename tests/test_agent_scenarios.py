@@ -18,12 +18,28 @@ def _app(s) -> A.Application:
 def _key(x):
     return json.dumps(x, sort_keys=True)
 
+def test_weighted_to_the_gaps_the_branch_sees_with_rare_ones_labelled():
+    """Anurag's review, 20 Dec 2026: a missing slip month and a slip older than 3 months are common; net pay above gross
+    is never seen, an employer mismatch is rare. Rare gaps stay in the set, labelled; common ones outnumber them."""
+    freq = {s["id"]: s["frequency"] for s in SET["scenarios"]}
+    assert freq["C05"] == "not seen by the banker" and freq["C06"] == "rare"
+    common = [i for i, f in freq.items() if f == "common"]
+    rare = [i for i, f in freq.items() if f in ("rare", "not seen by the banker")]
+    assert len(common) >= 5 * len(rare)
+    gaps = [s["gap"] for s in SET["scenarios"]]
+    assert gaps.count("slip_month_missing") >= 3 and gaps.count("slip_too_old") >= 3
+    assert gaps.count("net_over_gross") == 1 and gaps.count("employer_mismatch") == 1
+
+def test_car_loan_and_lap_have_more_than_a_token_share():
+    products = [s["application"]["product"] for s in SET["scenarios"]]
+    assert products.count("vehicle_loan") >= 5 and products.count("lap") >= 5
+
 def test_committed_set_is_what_the_builder_writes():
     assert (ROOT / "agent" / "scenarios.json").read_text(encoding="utf-8") == build.text()
 
 def test_about_25_scenarios_covering_every_planted_gap_in_the_plan():
     gaps = [s["gap"] for s in SET["scenarios"]]
-    assert 25 <= len(gaps) <= 30
+    assert 30 <= len(gaps) <= 40
     # plan section 6: a slip month missing, a slip older than 3 months, one ITR year, bureau not pulled, co-applicant with
     # no score, net pay above gross, employer mismatch
     for g in ("slip_month_missing", "slip_too_old", "one_itr_year", "bureau_not_pulled", "co_applicant_no_score",
