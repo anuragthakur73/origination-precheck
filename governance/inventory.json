@@ -1,6 +1,6 @@
 {
   "about": "Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles for Model Risk Management, 2026 (final, 3 Dec 2026): no model may be used unless it is in the inventory (para 20); minimum fields para 21; decommissioned entries are kept (para 22). RBI RAAI Guidance, 2026 (10 Dec 2026, voluntary): AI inventory paras 106-107. tests/test_governance.py fails if the code uses a model, reader version or kill switch that is not here. Roles, tiers and dates are Demo Bank's (a fictional bank); in this portfolio one person builds and owns everything, so independence is stated as a finding, not claimed.",
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-20",
   "components": [
     {
       "id": "model_reader",
@@ -406,6 +406,67 @@
         }
       ],
       "findings": []
+    },
+    {
+      "id": "completeness_agent",
+      "name": "File-completeness agent",
+      "status": "off by default",
+      "is_model": true,
+      "model_basis": "Generative AI choosing its own steps and tools over several turns (an agentic model, para 54); chatbots and similar AI are models (Illustration 4)",
+      "kind": "generative AI agent, tool use over the service's /agent/ routes",
+      "source": "third-party",
+      "engine": "Anthropic Claude Opus 5.5 (claude-opus-5-5), effort medium; policy questions to Project 1A /v1/answer, masked by /v1/mask first",
+      "version": "agent-v1",
+      "code": [
+        "precheck/agent_loop.py",
+        "precheck/agent_tools.py"
+      ],
+      "purpose": "For one application, find what is still missing before the officer's pre-check, run the steps it is allowed to (a reader on an unread document, a pre-check preview), and hand the officer a short list of suggestions with a reason for each",
+      "not_for": "Confirming or correcting any value; moving the application; any credit decision or approve/decline wording; pulling a bureau report (it asks, the officer approves); turning kill switches on or off; reading document images or the officer's notes",
+      "autonomy": "chooses its own steps among its tools; writes only readings kept apart (as an upload's), suggestions the officer accepts or ignores, and the end of its run (ADR-020)",
+      "tier": "medium",
+      "tier_basis": "Third-party generative model acting on its own over several steps (para 54); reduced by a key that reaches only its tools, by the record refusing any other change by it, by the officer deciding every suggestion, by never touching the credit decision, and by being off by default",
+      "roles": {
+        "owner": "Anurag",
+        "developer": "Anurag (with Claude)",
+        "validator": null,
+        "approver": null
+      },
+      "switch": "completeness_agent",
+      "switch_note": "KILL_SWITCH_COMPLETENESS_AGENT or KILL_SWITCH; refuses every agent tool and the start of a run (recorded as an event); the run's end is still recorded",
+      "fallback": "The officer works the file as before: the checklist in agent/README.md and the officer page",
+      "personal_data_out": "The loan file without the officer's notes, the five fields of each document, and the rules in force go to the model provider; policy questions go to 1A masked; synthetic applications only",
+      "upstream": [
+        "model_reader",
+        "itr_reader",
+        "ocr_reader",
+        "bureau",
+        "precheck_engine",
+        "masking"
+      ],
+      "downstream": [],
+      "commissioned": "2026-12-20",
+      "next_review": "2027-12-20",
+      "validation": [
+        {
+          "what": "Stop conditions, kill switch and trace with a scripted model (no API call)",
+          "result": "every stop condition tested; every step in the call log and every run's end on record",
+          "ref": "tests/test_agent_loop.py"
+        },
+        {
+          "what": "Forbidden actions with the allowlist planted wrong (S2)",
+          "result": "15 of 15 refused, record and switch log unchanged",
+          "ref": "tests/test_agent_tools.py"
+        }
+      ],
+      "findings": [
+        "No independent validation: tested by its developer (para 7(8), 28)",
+        "No approver: generative AI is approved by the MRMC (para 12(1)); ADR-020 is proposed, not accepted; not to run on the hosted service until it is",
+        "No live run yet (20 Dec 2026): the loop has run only against a scripted model in tests; a Claude API key can't be used from this project's cloud sessions, so the first recorded run (python -m precheck.agent_loop C19) is to be made on Anurag's machine",
+        "Not yet evaluated against the fixed checklist on the 36 scenarios (Week 19 S4): recall, precision and next action unmeasured",
+        "Suggestion text, the run summary and the stated reasons in the call log are free text written from field values; retention (ADR-016) does not clear them yet",
+        "Synthetic applications only"
+      ]
     }
   ]
 }

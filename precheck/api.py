@@ -36,6 +36,16 @@
 #   POST /agent/applications/{id}/preview       the engine's verdict on the file as it stands; stores nothing
 #   POST /agent/applications/{id}/suggestions {version, text, reason, item?}         add_pending_item
 #   POST /agent/applications/{id}/bureau/{applicant}/request {version, reason}      request_bureau_pull (officer approves)
+#   The writes above answer with the agent's own view of the record (as GET /agent/applications/{id}), never the record.
+# Week 19 S3 (the loop, precheck/agent_loop.py):
+#   POST /agent/applications/{id}/runs {version?, model?}  a run starts; 503 and a switched_off event if the agent is off
+#   POST /agent/applications/{id}/policy/ask {question}    ask_policy: 1A /v1/mask then /v1/answer; 503 if 1A can't
+#   POST /agent/runs/{run}/finish {stop, steps, summary, cost_usd?}   the run's end: an agent_run event on the record
+#   Every call by an agent key is kept in the store's agent_calls (at, run, step, route, status, the model's stated
+#   reason), sent as X-Agent-Run, X-Agent-Step, X-Agent-Reason (percent-encoded). With X-Agent-Version the call is
+#   refused (409, X-Agent-Stop: edited) if the record has changed since; with the agent's kill switch on (or KILL_SWITCH)
+#   every tool is refused (503, X-Agent-Stop: switched_off) and the officer works the file as before. finish is never
+#   refused for either: a run's end is always recorded.
 #   GET /ui  the officer page: sign in with your key, pre-check a file, read the report (Week 18 S1, ADR-019)
 # Auth (Week 17, ADR-017): one API key per named user (precheck/auth.py); every change is recorded as by that user.
 # Without users (local runs, tests) auth is off and changes are by "officer": bind it to 127.0.0.1 only. GET /health is
@@ -53,7 +63,7 @@
 # LOANPRECHECK_READER=model (S2, ADR-010) has Claude read each slip on upload - THE IMAGE LEAVES THIS PC. =ocr (S3, ADR-011)
 # reads it here with Tesseract; =model,ocr does both. LOANPRECHECK_ITR_READER=model reads ITRs (S5, ADR-013; no OCR for ITRs).
 # Off by default.
-import asyncio, contextlib, copy, datetime, hashlib, json, logging, os, pathlib, sqlite3
+import asyncio, contextlib, copy, datetime, hashlib, json, logging, os, pathlib, sqlite3, urllib.parse
 from typing import Any, Literal
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
@@ -158,6 +168,19 @@ class BureauRequest(_In):
     version: int = Field(ge=1)
     reason: str = Field(min_length=5, max_length=300)
 
+class RunStart(_In):
+    version: int | None = Field(None, ge=1, description="If given, the run starts only at this version")
+    model: str | None = Field(None, max_length=60)
+
+class Ask(_In):
+    question: str = Field(min_length=5, max_length=300, description="A policy question; no names or identifiers")
+
+class Finish(_In):
+    stop: str = Field(max_length=30)
+    steps: int = Field(ge=0, le=100)
+    summary: str = Field("", max_length=600)
+    cost_usd: float | None = Field(None, ge=0, le=100)
+
 class PrecheckOut(BaseModel):
     application: A.Application
     report: dict | None = None                         # when the pre-check finished
@@ -228,6 +251,19 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
                   dependencies=[Depends(gate)],
                   description="Demo Bank (fictional), synthetic files only. Never predicts the credit decision.")
     api.state.gate = gate
+
+    @api.middleware("http")
+    async def agent_calls(request: Request, call_next):
+        """Every call an agent key makes, allowed or refused, kept with its run, step and stated reason (ADR-020, S3)."""
+        response = await call_next(request)
+        if getattr(request.state, "role", None) == "agent":
+            h = request.headers
+            step = h.get("x-agent-step")
+            reason = urllib.parse.unquote(h.get("x-agent-reason") or "")[:300] or None
+            await run_in_threadpool(store.call_log, request.state.user, h.get("x-agent-run"),
+                                    int(step) if step and step.isdigit() else None, request.method, request.url.path,
+                                    response.status_code, reason)
+        return response
     killswitch.use(store.switches_on)                    # switches turned on through the service count (ADR-018)
 
     @api.get("/health")
@@ -259,6 +295,25 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
             raise HTTPException(409, str(e)) from None
         except A.ApplicationError as e:
             raise HTTPException(422, str(e)) from None
+
+    def agent_on(request: Request):
+        """On every agent tool but finish: the agent's own kill switch (and KILL_SWITCH), the run it names, and the version
+        it last saw (ADR-020, S3). Fails closed: a refused call changes nothing."""
+        if killswitch.off("completeness_agent"):
+            raise HTTPException(503, "the completeness agent is switched off; the officer works the file as before",
+                                headers={"X-Agent-Stop": "switched_off"})
+        aid = request.path_params.get("aid")
+        run = request.headers.get("x-agent-run")
+        if run is not None:
+            r = store.run_get(run)
+            if r is None or r["by"] != auth.by() or r["ended"] is not None or (aid is not None and r["aid"] != aid):
+                raise HTTPException(409, f"run {run} is not an open run of {auth.by()} on this application")
+        seen = request.headers.get("x-agent-version")
+        if seen is not None and aid is not None:
+            cur = store.get(aid)
+            if cur is not None and str(cur.version) != seen:
+                raise HTTPException(409, f"{aid} changed during the run (version {cur.version}, the run saw {seen}); "
+                                         "the run stops and the officer takes over", headers={"X-Agent-Stop": "edited"})
 
     def _not_agent():
         """Second line behind the allowlist (ADR-020) for routes that read what the agent must never see."""
@@ -305,7 +360,7 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
     def audit_view(aid: str):
         """Where every fact came from, readers vs officer, switches, pre-check, retention, events (Week 16 S3)."""
         _not_agent()
-        return audit.view(_get(aid))
+        return audit.view(_get(aid), runs=store.runs_for(aid), calls=store.calls)
 
     # -------------------------------------------------------------- documents (Week 15 S1)
     def _document(cur: A.Application, doc: str) -> D.Document:
@@ -563,23 +618,23 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         except KeyError as e:
             raise HTTPException(422, f"the mock bureau has no case {e}; it has: {', '.join(sorted(bureau.cases))}") from None
 
-    @api.get("/agent/applications/{aid}")
+    @api.get("/agent/applications/{aid}", dependencies=[Depends(agent_on)])
     def agent_application(aid: str):
         return T.application_view(_get(aid))
 
-    @api.get("/agent/applications/{aid}/documents")
+    @api.get("/agent/applications/{aid}/documents", dependencies=[Depends(agent_on)])
     def agent_documents(aid: str):
         return {"documents": T.documents_view(_get(aid))}
 
-    @api.get("/agent/applications/{aid}/policy")
+    @api.get("/agent/applications/{aid}/policy", dependencies=[Depends(agent_on)])
     def agent_policy(aid: str):
         return T.policy_view(_get(aid), rules)
 
-    @api.get("/agent/switches")
+    @api.get("/agent/switches", dependencies=[Depends(agent_on)])
     def agent_switches():
         return {"switches": T.switches_view()}
 
-    @api.post("/agent/applications/{aid}/preview")
+    @api.post("/agent/applications/{aid}/preview", dependencies=[Depends(agent_on)])
     def agent_preview(aid: str):
         cur = _get(aid)
         if cur.state == "closed":
@@ -589,7 +644,7 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
     READER_COMPONENT = {("salary_slip", "model"): "model_reader", ("salary_slip", "ocr"): "ocr_reader",
                         ("itr", "model"): "itr_reader"}
 
-    @api.post("/agent/applications/{aid}/documents/{doc}/read", response_model=A.Application)
+    @api.post("/agent/applications/{aid}/documents/{doc}/read", dependencies=[Depends(agent_on)])
     def agent_read(aid: str, doc: str, body: PrecheckRun):
         """Run the reader(s) this service has for the document's kind on a document no reader has read. Proposals only."""
         cur = _get(aid)
@@ -607,15 +662,15 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
             _save(lambda: A.record_switched_off(cur, comps, f"read {doc}", by=auth.by()), cur, body.version)
             raise HTTPException(503, f"{comps} switched off; the officer types the fields (recorded; reload: the "
                                      f"application is now at version {body.version + 1})")
-        return _save(lambda: A.add_readings(cur, doc, readings, by=auth.by()), cur, body.version)
+        return T.application_view(_save(lambda: A.add_readings(cur, doc, readings, by=auth.by()), cur, body.version))
 
-    @api.post("/agent/applications/{aid}/suggestions", response_model=A.Application)
+    @api.post("/agent/applications/{aid}/suggestions", dependencies=[Depends(agent_on)])
     def agent_suggest(aid: str, body: Suggest):
         cur = _get(aid)
-        return _save(lambda: A.suggest(cur, "pending_item", body.text, body.reason, by=auth.by(), item=body.item),
-                     cur, body.version)
+        return T.application_view(_save(lambda: A.suggest(cur, "pending_item", body.text, body.reason, by=auth.by(),
+                                                           item=body.item), cur, body.version))
 
-    @api.post("/agent/applications/{aid}/bureau/{applicant}/request", response_model=A.Application)
+    @api.post("/agent/applications/{aid}/bureau/{applicant}/request", dependencies=[Depends(agent_on)])
     def agent_bureau_request(aid: str, applicant: int, body: BureauRequest):
         """Ask the officer to pull the bureau report (gated: in a bank this needs consent and costs money)."""
         cur = _get(aid)
@@ -625,8 +680,58 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
                   cur, body.version)
             raise HTTPException(503, f"the bureau step is switched off; the officer types the score and EMIs (recorded; "
                                      f"reload: the application is now at version {body.version + 1})")
-        return _save(lambda: A.suggest(cur, "bureau_pull", f"Pull the credit bureau report for applicant {applicant}",
-                                       body.reason, by=auth.by(), applicant=applicant), cur, body.version)
+        return T.application_view(_save(lambda: A.suggest(
+            cur, "bureau_pull", f"Pull the credit bureau report for applicant {applicant}", body.reason, by=auth.by(),
+            applicant=applicant), cur, body.version))
+
+    # ---------------------------------------------------------------- the loop's own routes (Week 19 S3, ADR-020)
+    @api.post("/agent/applications/{aid}/runs", status_code=201)
+    def agent_run_start(aid: str, body: RunStart):
+        """A run starts on one application. The agent switched off: recorded as an event, 503, nothing else (ADR-015)."""
+        cur = _get(aid)
+        if not A.is_agent(auth.by()):
+            raise HTTPException(403, "only an agent starts a run")
+        if killswitch.off("completeness_agent"):
+            store.save(A.record_switched_off(cur, "completeness_agent", "agent run", by=auth.by()), cur.version)
+            raise HTTPException(503, "the completeness agent is switched off; the officer works the file as before "
+                                     f"(recorded; the application is now at version {cur.version + 1})",
+                                headers={"X-Agent-Stop": "switched_off"})
+        if body.version is not None and body.version != cur.version:
+            raise HTTPException(409, f"{aid} is at version {cur.version}, not {body.version}; reload and retry")
+        if cur.state == "closed":
+            raise HTTPException(409, f"{aid} is closed")
+        r = store.run_start(aid, auth.by(), body.model, cur.version)
+        return {"run": r["run"], "version": cur.version, "policy_questions": onea is not None}
+
+    @api.post("/agent/applications/{aid}/policy/ask", dependencies=[Depends(agent_on)])
+    def agent_ask(aid: str, body: Ask):
+        """ask_policy: masked by 1A, then answered by 1A. Fails closed (503) if 1A can't be asked."""
+        cur = _get(aid)
+        if D._IDENTITY.search(body.question):
+            raise HTTPException(422, "the question looks like it holds a PAN or Aadhaar number")
+        try:
+            return T.ask_policy(cur, body.question, onea)
+        except T.OneAUnavailable as e:
+            raise HTTPException(503, str(e), headers={"X-Agent-Stop": "one_a_refused"}) from None
+
+    @api.post("/agent/runs/{run}/finish")
+    def agent_finish(run: str, body: Finish):
+        """The run's end, on the record as an agent_run event. Never refused for the kill switch or a changed record: a
+        stopped run is recorded too. A run ends once."""
+        r = store.run_get(run)
+        if r is None or r["by"] != auth.by():
+            raise HTTPException(404, f"no run {run} of {auth.by()}")
+        if r["ended"] is not None:
+            raise HTTPException(409, f"run {run} has already ended")
+        cur = _get(r["aid"])
+        try:
+            new = store.save(A.record_run(cur, run, body.stop, body.steps, body.summary, by=auth.by()), cur.version)
+        except A.Refused as e:
+            raise HTTPException(409, str(e)) from None
+        except A.ApplicationError as e:
+            raise HTTPException(422, str(e)) from None
+        end = store.run_end(run, body.stop, body.steps, body.cost_usd)
+        return {"run": end, "version": new.version}
 
     officer_ui.add(api, rules=rules, get_application=_get)     # the officer page (Week 18 S1, ADR-019)
     return api

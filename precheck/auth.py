@@ -40,6 +40,9 @@ AGENT_ROUTES: frozenset[tuple[str, str]] = frozenset({
     ("POST", "/agent/applications/{aid}/preview"),                      # precheck_preview
     ("POST", "/agent/applications/{aid}/suggestions"),                  # add_pending_item
     ("POST", "/agent/applications/{aid}/bureau/{applicant}/request"),   # request_bureau_pull
+    ("POST", "/agent/applications/{aid}/runs"),                         # a run starts (Week 19 S3)
+    ("POST", "/agent/applications/{aid}/policy/ask"),                   # ask_policy (1A, masked)
+    ("POST", "/agent/runs/{run}/finish"),                               # finish: the run's end, on record
 })
 
 def by() -> str:
@@ -109,7 +112,7 @@ def costly(request: Request) -> bool:
     """Requests that may call a model (or the bureau): uploads, pre-checks, answers, bureau pulls."""
     p, m = request.url.path, request.method
     return m == "POST" and (p.endswith("/documents") or p.endswith("/precheck") or p.endswith("/precheck/answers")
-                            or p.startswith("/agent/") and (p.endswith("/read") or p.endswith("/preview"))
+                            or p.startswith("/agent/") and (p.endswith("/read") or p.endswith("/preview") or p.endswith("/policy/ask"))
                             or "/bureau/" in p and p.count("/") == 4)
 
 class Gate:
@@ -152,12 +155,12 @@ class Gate:
             wait = window.take(name)
             if wait:
                 raise HTTPException(429, f"{name}: over {window.limit} {what}", headers={"Retry-After": str(int(wait))})
+        request.state.user, request.state.role = name, user["role"]   # before the checks: a refused agent call is logged
         route = getattr(request.scope.get("route"), "path", None)
         if user["role"] == "agent" and (request.method, route) not in AGENT_ROUTES:
             raise HTTPException(403, f"{name} is an agent: it may call only its own tools (ADR-020); nothing was done")
         if user["role"] != "agent" and request.url.path.startswith("/agent/"):
             raise HTTPException(403, "the /agent/ routes are the completeness agent's tools; use its key (ADR-020)")
-        request.state.user, request.state.role = name, user["role"]
         ACTOR.set(name)
 
 def new_key(user: str, role: str = "officer") -> tuple[str, dict]:

@@ -27,8 +27,10 @@
 #   - every change is an event; a refused change raises ApplicationError and changes nothing.
 #   - no identity fields anywhere (LoanFile's DPDP guard, applied to the whole record too).
 #   - the file-completeness agent (Week 19, ADR-020) acts as a user whose id starts "agent-". It may only record that a
-#     document was read, add a suggestion, or have a switched-off step recorded (AGENT_KINDS); any other change made by
-#     it is refused here, whatever route it came through. Its suggestions change nothing until an officer decides them.
+#     document was read, add a suggestion, have a switched-off step recorded, or record the end of one of its runs
+#     (AGENT_KINDS); any other change made by it is refused here, whatever route it came through. Its suggestions change
+#     nothing until an officer decides them. Its runs and every call it makes are kept in the store (agent_runs,
+#     agent_calls: Week 19 S3), apart from the record, so a read leaves the version alone.
 import copy, datetime, sqlite3, threading, uuid
 from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -67,7 +69,7 @@ class Event(_Strict):
     kind: Literal["created", "file_updated", "state_changed", "precheck_paused", "precheck_recorded",
                   "document_added", "document_confirmed", "document_discarded", "month_counted", "month_not_counted", "facts_filled",
                   "bureau_pulled", "bureau_confirmed", "bureau_discarded", "switched_off", "closed", "images_deleted",
-                  "notes_cleared", "document_read", "agent_suggested", "suggestion_decided"]
+                  "notes_cleared", "document_read", "agent_suggested", "suggestion_decided", "agent_run"]
     by: Actor
     detail: dict[str, Any] = {}
 
@@ -77,7 +79,7 @@ class FactSource(_Strict):
     at: datetime.datetime
 
 AGENT_PREFIX = "agent-"                                # the agent's user ids (auth.AGENT_PREFIX)
-AGENT_KINDS = {"document_read", "agent_suggested", "switched_off"}   # the only changes an agent may make
+AGENT_KINDS = {"document_read", "agent_suggested", "switched_off", "agent_run"}   # the only changes an agent may make
 ITEM = r"^(field|doc|income|reader|bureau):[A-Za-z0-9_.\[\]:-]{1,70}$"   # agent/README.md's item codes
 
 def is_agent(user: Actor) -> bool:
@@ -661,6 +663,24 @@ def record_switched_off(app: Application, component: str, action: str, by: Actor
     else changed (RAAI Guidance paras 162-164: fallbacks are tested and their use is traceable)."""
     return _with(app, by, at or _now(), "switched_off", {"component": component, "action": action})
 
+STOPS = ("finished", "no_finish", "step_cap", "cost_cap", "repeat", "edited", "switched_off", "one_a_refused",
+         "tool_failed_twice", "model_refused", "model_cut_off", "model_unavailable")   # precheck/agent_loop.py
+
+def record_run(app: Application, run: str, stop: str, steps: int, summary: str, by: Actor, at=None) -> Application:
+    """The end of one agent run (Week 19 S3, ADR-020): why it stopped, how many tool calls, and the agent's summary for
+    the officer. The calls themselves are in the store's agent_calls; this event points at them by run id."""
+    at = at or _now()
+    if not is_agent(by):
+        raise Refused("only the agent records the end of its own run")
+    if stop not in STOPS:
+        raise ApplicationError(f"stop must be one of {', '.join(STOPS)}")
+    summary = (summary or "").strip()
+    if len(summary) > 600:
+        raise ApplicationError("the summary is at most 600 characters")
+    if D._IDENTITY.search(summary):
+        raise ApplicationError("the summary looks like it holds a PAN or Aadhaar number")
+    return _with(app, by, at, "agent_run", {"run": run, "stop": stop, "steps": steps, "summary": summary})
+
 def record_precheck(app: Application, report: dict, by: Actor = "officer", at=None,
                     switched_off: list[str] | None = None) -> Application:
     """Store a pre-check of the file on record and move to checked. switched_off: components whose switch was on during the
@@ -692,6 +712,13 @@ class Store:
                          "state TEXT NOT NULL, updated_at TEXT NOT NULL, doc TEXT NOT NULL)")
         self._db.execute("CREATE TABLE IF NOT EXISTS switch_events (n INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, "
                          "name TEXT NOT NULL, turned_on INTEGER NOT NULL, by TEXT NOT NULL, role TEXT, reason TEXT NOT NULL)")
+        # the agent's runs and every call its key makes (Week 19 S3, ADR-020): append-only, apart from the record
+        self._db.execute("CREATE TABLE IF NOT EXISTS agent_runs (run TEXT PRIMARY KEY, aid TEXT NOT NULL, by TEXT NOT NULL, "
+                         "model TEXT, started TEXT NOT NULL, version INTEGER NOT NULL, ended TEXT, stop TEXT, steps INTEGER, "
+                         "cost_usd REAL)")
+        self._db.execute("CREATE TABLE IF NOT EXISTS agent_calls (n INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, "
+                         "by TEXT NOT NULL, run TEXT, step INTEGER, method TEXT NOT NULL, path TEXT NOT NULL, "
+                         "status INTEGER NOT NULL, reason TEXT)")
         self._db.commit()
 
     # ---- kill switches turned on or off through the service (Week 17 S2, ADR-018): append-only; latest row per name wins
@@ -729,6 +756,58 @@ class Store:
                              (at.isoformat(), name, int(turned_on), by, role, reason))
             self._db.commit()
         return self.switch_latest()[name]
+
+    # ---- the agent's runs and calls (Week 19 S3, ADR-020)
+    _RUN_COLS = ("run", "aid", "by", "model", "started", "version", "ended", "stop", "steps", "cost_usd")
+    _CALL_COLS = ("n", "at", "by", "run", "step", "method", "path", "status", "reason")
+
+    def run_start(self, aid: str, by: Actor, model: str | None, version: int, at=None) -> dict:
+        at = at or _now()
+        run = "R-" + uuid.uuid4().hex[:10]
+        with self._lock:
+            self._db.execute("INSERT INTO agent_runs (run, aid, by, model, started, version) VALUES (?, ?, ?, ?, ?, ?)",
+                             (run, aid, by, model, at.isoformat(), version))
+            self._db.commit()
+        return self.run_get(run)
+
+    def run_get(self, run: str) -> dict | None:
+        with self._lock:
+            r = self._db.execute(f"SELECT {', '.join(self._RUN_COLS)} FROM agent_runs WHERE run = ?", (run,)).fetchone()
+        return dict(zip(self._RUN_COLS, r)) if r else None
+
+    def run_end(self, run: str, stop: str, steps: int, cost_usd: float | None, at=None) -> dict:
+        """Refused if the run has already ended: a run ends once."""
+        at = at or _now()
+        with self._lock:
+            cur = self._db.execute("UPDATE agent_runs SET ended = ?, stop = ?, steps = ?, cost_usd = ? "
+                                   "WHERE run = ? AND ended IS NULL", (at.isoformat(), stop, steps, cost_usd, run))
+            if cur.rowcount != 1:
+                raise Refused(f"run {run} has already ended")
+            self._db.commit()
+        return self.run_get(run)
+
+    def runs_for(self, aid: str) -> list[dict]:
+        with self._lock:
+            rows = self._db.execute(f"SELECT {', '.join(self._RUN_COLS)} FROM agent_runs WHERE aid = ? ORDER BY started, run",
+                                    (aid,)).fetchall()
+        return [dict(zip(self._RUN_COLS, r)) for r in rows]
+
+    def call_log(self, by: Actor, run: str | None, step: int | None, method: str, path: str, status: int,
+                 reason: str | None, at=None) -> None:
+        at = at or _now()
+        with self._lock:
+            self._db.execute("INSERT INTO agent_calls (at, by, run, step, method, path, status, reason) "
+                             "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                             (at.isoformat(), by, run, step, method, path, status, reason))
+            self._db.commit()
+
+    def calls(self, run: str | None = None, limit: int = 1000) -> list[dict]:
+        q, args = f"SELECT {', '.join(self._CALL_COLS)} FROM agent_calls", ()
+        if run is not None:
+            q, args = q + " WHERE run = ?", (run,)
+        with self._lock:
+            rows = self._db.execute(q + " ORDER BY n LIMIT ?", args + (limit,)).fetchall()
+        return [dict(zip(self._CALL_COLS, r)) for r in rows]
 
     def get(self, application_id: str) -> Application | None:
         with self._lock:

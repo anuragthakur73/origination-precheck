@@ -60,7 +60,7 @@ def _run(gid: str, onea, as_on=None) -> dict:
 def test_every_model_in_the_inventory_has_its_own_switch():
     comps = governance.load()["components"]
     assert all(c["switch"] for c in comps if c["is_model"])
-    assert len(SWITCHED) == len(set(SWITCHED)) == 6        # no two components share a switch
+    assert len(SWITCHED) == len(set(SWITCHED)) == 7        # no two share a switch (7th: the agent, Week 19 S3)
 
 # ---------------------------------------------------------------- readers: one switch stops one reader
 @pytest.mark.parametrize("switch", list(READERS))

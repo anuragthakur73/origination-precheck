@@ -157,7 +157,8 @@ def test_add_pending_item_proposes_and_changes_nothing_else(svc):
     before = svc.store.get(aid("C03"))
     r = _suggest(svc, "C03", item="income:0:too_few")
     assert r.status_code == 200, r.text
-    after = A.Application.model_validate(r.json())
+    assert "events" not in r.json() and "notes" not in r.json()["loan_file"]     # S3: a write answers with the agent's view
+    after = svc.store.get(aid("C03"))
     assert after.suggestions[0].status == "open" and after.suggestions[0].by == "agent-completeness-v1"
     assert (after.loan_file, after.state, after.documents, after.bureau) == (before.loan_file, before.state,
                                                                              before.documents, before.bureau)

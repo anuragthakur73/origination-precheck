@@ -1,6 +1,6 @@
 # ADR-020: A file-completeness agent, with its own user and the narrowest key (Project 2)
 
-Date: 20 Dec 2026 · Status: proposed (Week 19 S1 and S2 of 4; Anurag to accept before it runs on the hosted service) · Builds on
+Date: 20 Dec 2026 · Status: proposed (Week 19 S1 to S3 of 4; Anurag to accept before it runs on the hosted service) · Builds on
 ADR-008 (application record), ADR-009 (officer confirms every field), ADR-015/018 (kill switches), ADR-017 (a key per user)
 
 ## Context
@@ -57,8 +57,46 @@ attention to automation bias (56), an inventory entry before use (20), and commi
 9. **A switched-off step is recorded and handed over** (ADR-015): reader or bureau switched off gives 503 and a
    `switched_off` event by the agent; nothing else changes.
 
-**Moved to S3:** `ask_policy` (1A `/v1/answer`) and `finish`. A module calling 1A must be in the inventory
+**Moved to S3 (done, decisions 13 and 14):** `ask_policy` (1A `/v1/answer`) and `finish`. A module calling 1A must be in the inventory
 (`precheck/governance.py`), and the agent's entry comes with its model in S3; `finish` writes the run's end, which is the loop's.
+
+## Decision (S3): the loop, its stops, its switch and its trace
+10. **A plain tool-use loop on the Claude API** (`precheck/agent_loop.py`), as the plan suggested. Model Claude Opus 5.5
+    (`claude-opus-5-5`), effort medium, adaptive thinking (always on for this model), one tool call per turn
+    (`disable_parallel_tool_use`), every tool `strict` and every tool taking a `reason`: the model's stated reason for the
+    step. Ten tools: the eight of S2, `ask_policy` and `finish`. The application id is fixed for the run and never a tool
+    input; a document id or applicant number from the model is checked before any call. **The loop calls the service with
+    the agent's own key**, so the allowlist (decision 2) and the record's refusals (decision 7) hold whatever the model asks.
+    No server-side refusal fallback to another model: the inventory names one engine, and a refusal stops the run.
+11. **Stops (plan section 5), each tested** in `tests/test_agent_loop.py` with a scripted model (no API call): `finished`
+    (the model calls finish), `no_finish` (it stops without), `step_cap` (12 tool calls, finish not counted),
+    `cost_cap` ($0.50 of model cost per run, from the response's token counts), `repeat` (same tool, same input, reason
+    aside), `edited` (the record changed during the run: the loop sends `X-Agent-Version`, the service refuses with 409),
+    `switched_off` (any 503: the agent's own switch, KILL_SWITCH, a reader's, the bureau's), `one_a_refused` (1A down,
+    unable to mask, masking switched off, or refused the question: fail closed), `tool_failed_twice` (the same tool), and
+    `model_refused` / `model_cut_off` / `model_unavailable`. A tool failing once goes back to the model as an error.
+12. **The agent's kill switch, `KILL_SWITCH_COMPLETENESS_AGENT`** (and KILL_SWITCH): every agent tool is refused with 503;
+    starting a run is refused and **recorded as a `switched_off` event** (ADR-015's pattern), with no model call. The officer
+    works the file as before. Drilled before a run and mid-run. A run's end is never refused, so a stopped run is on record.
+13. **The trace.** A run starts with `POST /agent/applications/{aid}/runs` and ends with `POST /agent/runs/{run}/finish`,
+    which writes an **`agent_run` event** on the record (run id, stop, steps, the agent's summary). Every call an agent key
+    makes, allowed or refused, is kept in the store's `agent_calls` (run, step, route, status, stated reason), apart from
+    the record so a read changes no version; the audit view lists each run with its calls. Tests check per run that every
+    tool call is in the log in order with its step, status and reason, and that the run's end is the last call and on the
+    record (plan section 6: steps reaching the audit trail, 100%).
+14. **`ask_policy`** masks the question with 1A's `/v1/mask` and asks `/v1/answer` (`precheck/agent_tools.py`); it is
+    offered to the model only when the service has 1A configured.
+15. **Inventory entry `completeness_agent`** (para 20): medium tier, off by default, version `agent-v1`, with its switch; the
+    governance test now also checks that the loop's model and prompt version are the ones the inventory records.
+16. **Found and fixed:** the S2 write routes answered with the whole record (the officer's notes included) to the agent.
+    They now answer with the agent's own view, as `GET /agent/applications/{aid}`.
+
+**Not done in S3: the recorded live run.** A Claude API key can't be used from this project's cloud sessions (it can't be
+stored as a network secret for Anthropic's own host, and an environment variable would be readable by every session on the
+environment). The run is one command on Anurag's machine with `ANTHROPIC_API_KEY` set:
+`python -m precheck.agent_loop C19` (C19: slips read but not confirmed, with an instruction planted in the employer field),
+which writes the loop's steps, the service's call log and the record's agent events to `agent/runs/`. Until then nothing in
+this ADR says how the model itself behaves: only what the loop and the service do with whatever it asks.
 
 ## The plan's names, checked against the code (20 Dec 2026)
 | Plan | In the code | Consequence |
@@ -72,13 +110,16 @@ attention to automation bias (56), an inventory entry before use (20), and commi
 | `precheck_preview` | `POST /applications/{aid}/precheck` records the report and moves the state | new in S2: same graph, nothing stored |
 | `add_pending_item` | nothing like it | new in S2: an "agent suggestions" list, apart from the confirm step |
 | `request_bureau_pull` | `POST /applications/{aid}/bureau/{applicant}` pulls at once | new in S2: a request the officer approves |
-| `finish(summary)` | the event log (`Event.kind` is a closed list) | S3 adds the agent's event kinds |
-| agent kill switch | `KILL_SWITCH_<COMPONENT>`, checked against the inventory | `KILL_SWITCH_COMPLETENESS_AGENT` with the inventory entry (S3/S4) |
+| `finish(summary)` | the event log (`Event.kind` is a closed list) | S3: `POST /agent/runs/{run}/finish`, event kind `agent_run` |
+| agent kill switch | `KILL_SWITCH_<COMPONENT>`, checked against the inventory | S3: `KILL_SWITCH_COMPLETENESS_AGENT`, inventory entry `completeness_agent` |
 
 ## Consequences
 - S1 added a user that could do nothing but say who it is. S2 gives it eight tools, three of which write, and only
-  their own kind of change.
-- **Open (before the agent runs on the hosted service):** a suggestion's text is free text written by the agent from
+  their own kind of change. S3 gives it a model and a loop that stops on twelve conditions, and records every call.
+- The prompt states the item codes and the switch names the checklist uses; a change to them, the tools or the model is
+  a new `VERSION` and a new inventory version (the governance test fails otherwise).
+- **Open (before the agent runs on the hosted service):** the recorded live run (above), and the S4 eval. The run's
+  summary and the stated reasons in the call log are free text too. A suggestion's text is free text written by the agent from
   field values (an employer's name, say). Retention (ADR-016) does not clear it yet. Reads that are not the agent's tools
   and not listed in 7 (the report page, the golden examples, the reader counts, the switch log) rely on the allowlist
   alone. Read-only tool calls write no event; S3's run log is where they are traced.
@@ -92,5 +133,4 @@ attention to automation bias (56), an inventory entry before use (20), and commi
 3. **A co-applicant whose income isn't counted still needs a bureau pull before the file is complete (C12):** yes.
 4. **More car loan and LAP cases:** yes. Car loan 2 to 6, LAP 2 to 6.
 5. **C26, reading slips or pulling the bureau first:** "either can be first it does not matter." The any-order rule stands.
-- The agent is not in `governance/inventory.json` yet: it calls no model and has no code that runs. It must be (para 20)
-  before S3's first live run.
+- The agent is in `governance/inventory.json` since S3 (`completeness_agent`), before any live run (para 20).

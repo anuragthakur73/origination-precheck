@@ -36,7 +36,7 @@ def test_agent_sees_who_it_is(store):
 
 def test_agent_allowlist_is_its_tools_and_me():
     assert {p for _, p in auth.AGENT_ROUTES} - {"/me"} == {p for _, p in auth.AGENT_ROUTES if p.startswith("/agent/")}
-    assert len(auth.AGENT_ROUTES) == 9                              # /me and the eight tools of S2 (ask_policy, finish: S3)
+    assert len(auth.AGENT_ROUTES) == 12        # /me, the eight tools of S2, and S3: a run starts, ask_policy, finish
 
 def test_every_other_route_refuses_the_agent_and_nothing_changes(store):
     c = TestClient(create_app(store, users=USERS))

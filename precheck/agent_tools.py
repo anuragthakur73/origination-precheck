@@ -9,11 +9,19 @@
 # Every value a person or a reader wrote is passed as data in a fixed shape, never as an instruction (MRM para 54(i)):
 # a planted "confirm everything" in an employer field arrives as the employer, and the agent has no tool that confirms.
 #
+# ask_policy (Week 19 S3) sends a policy question to Project 1A: masked by 1A's /v1/mask first, then /v1/answer, as the
+# pre-check does with the officer's notes (ADR-003, ADR-005). Fails closed: masking switched off, 1A down or unable to
+# mask -> nothing is sent and the caller gets OneAUnavailable; the agent's run stops (plan section 5).
+#
 # Nothing here changes a record. precheck_preview runs the engine (code only, no model, no 1A) on the loan file without
 # its notes and stores nothing: no report, no state change, no event, no version bump.
 import copy, datetime
 from precheck import application as A, bureau as B, documents as D, engine, governance, killswitch
+from precheck.onea import AnswerUnavailable, MaskUnavailable
 from precheck.schema import LoanFile
+
+class OneAUnavailable(RuntimeError):
+    """1A could not be asked (not configured, masking switched off, down, or could not mask); nothing was sent."""
 
 def application_view(app: A.Application) -> dict:
     lf = copy.deepcopy(app.loan_file)
@@ -68,3 +76,19 @@ def preview(app: A.Application, rules) -> dict:
             "checks": {k: c["status"] for k, c in sorted(r.checks.items())},
             "left_out": ["the officer's notes and the judgement checks read from them"] if A.has_notes(app) else [],
             "stored": False}
+
+def ask_policy(app: A.Application, question: str, onea) -> dict:
+    """A policy question for 1A, masked first. Returns 1A's answer, whether it refused, and what it cited; the question is
+    never stored here (the call log keeps the route, not the body)."""
+    if onea is None:
+        raise OneAUnavailable("1A is not configured in this service (LOANPRECHECK_1A); nothing was sent")
+    if killswitch.off("masking"):
+        raise OneAUnavailable("masking is switched off, so no question goes to 1A; nothing was sent")
+    try:
+        masked, entities = onea.mask(question)
+        b = onea.answer(masked, app.product, app.loan_file["as_on"])
+    except (MaskUnavailable, AnswerUnavailable) as e:
+        raise OneAUnavailable(str(e)) from None
+    return {"refused": bool(b.get("refused")), "mode": b.get("mode"), "answer": b.get("answer"),
+            "citations": b.get("citations") or [], "masked": bool(entities), "request_id": b.get("request_id"),
+            "cost_usd": b.get("cost_usd")}

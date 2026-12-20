@@ -1,7 +1,14 @@
 # File-completeness agent: scenario set (Week 19 S1)
 
-What the agent will be scored against, written before the agent exists. **No model runs here; there is no agent yet**
-(S3). Synthetic data only: every figure is invented, and the documents have no image (the agent never sees one).
+What the agent will be scored against, written before the agent existed (S1). Synthetic data only: every figure is
+invented, and the documents have no image (the agent never sees one). Since S3 the agent's loop is
+[`precheck/agent_loop.py`](../precheck/agent_loop.py); nothing here runs it. One recorded run on a scenario (calls the
+Claude API, Claude Opus 5.5; stops at $0.50):
+
+    ANTHROPIC_API_KEY=... python -m precheck.agent_loop C19      # writes agent/runs/C19-<date>.json
+
+The file holds the loop's steps with the model's stated reasons, the service's call log and the agent's events on the
+record. **No run has been recorded yet** (20 Dec 2026: the key can't be used from the project's cloud sessions).
 Decisions: [ADR-020](../docs/adr/020-completeness-agent.md) (proposed). Plan: "Project 2 agent piece: plan" v0.1, 20 Dec 2026.
 
 - [`build.py`](build.py) builds 36 applications with `precheck/application.py`'s own functions and writes
