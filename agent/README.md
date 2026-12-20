@@ -2,10 +2,16 @@
 
 What the agent will be scored against, written before the agent existed (S1). Synthetic data only: every figure is
 invented, and the documents have no image (the agent never sees one). Since S3 the agent's loop is
-[`precheck/agent_loop.py`](../precheck/agent_loop.py); nothing here runs it. One recorded run on a scenario (calls the
+[`precheck/agent_loop.py`](../precheck/agent_loop.py); since S4 [`eval.py`](eval.py) runs it on every scenario. One recorded run on a scenario (calls the
 Claude API, Claude Opus 5.5; stops at $0.50):
 
     ANTHROPIC_API_KEY=... python -m precheck.agent_loop C19      # writes agent/runs/C19-<date>.json
+
+The eval (S4): the agent and the fixed checklist on all 36 scenarios, scored by the same rules (in `eval.py`'s header),
+with stub readers that return the figures written for each document. Calls the Claude API once per scenario run:
+
+    python -m agent.eval                      # writes agent/eval/agent-<date>.json and agent/EVAL.md
+    python -m agent.eval --checklist-only     # no model, no network
 
 The file holds the loop's steps with the model's stated reasons, the service's call log and the agent's events on the
 record. Recorded so far: [`runs/C19-2026-12-20.json`](runs/C19-2026-12-20.json) (Anurag's machine; finished, 4 of 4

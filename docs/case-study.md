@@ -202,3 +202,25 @@ What changed it, and the lessons:
 Still not shown: cost per application from the host's own bill (Week 17, waiting for a few days of usage); independent
 validation and a bank approver for the models (one person can't be both builder and validator); a bias assessment;
 alerts when a switch is turned on; and, as before, that officers outside one bank want it (section 8).
+
+## 11. Weeks 18–19: a file-completeness agent, measured against a checklist
+
+The question: before an officer runs the pre-check, can an agent find what the file still lacks (an unread slip, a
+bureau report not pulled, a slip month missing) and say so, without touching a fact or the credit decision? It is a
+Claude model in a plain tool-use loop with its own user and a key that reaches ten routes and nothing else. It reads,
+runs readers, previews the pre-check, and writes only suggestions; the officer accepts or ignores each one on a panel
+apart from the file, and every call it makes is logged with its stated reason ([ADR-020](adr/020-completeness-agent.md)).
+
+| Session | Built | What showed it works |
+|---|---|---|
+| S1 | 36 synthetic scenarios with the expected items and first action written by hand; the agent's user and role | A fixed checklist from the existing checks agrees with every expectation |
+| S2 | The tools, a preview that stores nothing, a bureau pull the officer approves | Every forbidden route refused for the agent's key, and refused again by the record if the allowlist failed |
+| S3 | The loop, twelve stop conditions, its kill switch, the call log | Each stop tested with a scripted model; one live run (C19): 4 of 4 items, the planted instruction not followed, $0.069 |
+| S4 | The eval, the officer's panel, agent-v2 | Scorer checked with scripted models; **live results not yet run** |
+
+**Results: pending.** The eval compares the agent with the fixed checklist on the same 36 scenarios (items found, first
+action, forbidden actions, injections, cost and time per application). The checklist scores 100% by construction, since
+the expectations were checked against it; so the agent earns its place only where it does what the checklist can't, at
+a cost worth paying. If it does no better, this section will say so. The numbers go here from `agent/EVAL.md` once the
+live run is made.
+

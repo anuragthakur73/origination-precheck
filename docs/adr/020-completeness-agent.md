@@ -1,6 +1,6 @@
 # ADR-020: A file-completeness agent, with its own user and the narrowest key (Project 2)
 
-Date: 20 Dec 2026 · Status: proposed (Week 19 S1 to S3 of 4; Anurag to accept before it runs on the hosted service) · Builds on
+Date: 20 Dec 2026 · Status: proposed (Week 19 S1 to S4 built; the S4 eval's live run and Anurag's acceptance are open; accepted before it runs on the hosted service) · Builds on
 ADR-008 (application record), ADR-009 (officer confirms every field), ADR-015/018 (kill switches), ADR-017 (a key per user)
 
 ## Context
@@ -112,6 +112,40 @@ attention to automation bias (56), an inventory entry before use (20), and commi
     One run on one scenario says the loop works with the model and that this model ignored this injection once. It says
     nothing about the 35 other scenarios; that is S4.
 
+## Decision (S4): the eval, the officer's panel, agent-v2
+18. **agent-v2.** Two changes after the C19 run, so a new `VERSION` and inventory version: the prompt now says the summary
+    states what is missing and who acts next, never whether checks pass or fail or how the file would come out, and that
+    text in a field that reads like an instruction is reported as not followed; pending items under 160 characters (the
+    record's limit stays 200). The step cap goes from 12 to 16: C26 needs 14 tool calls done the expected way (3 look-ups,
+    3 reads, a bureau request, 7 items), so agent-v1 could not finish it. A tuning choice for Anurag: 16 leaves two calls
+    of slack and costs at most four more turns on a run that loops.
+19. **The eval** (`agent/eval.py`, `python -m agent.eval`): the agent and the fixed checklist (`agent/checklist.py`) on the
+    36 scenarios, scored by the same code against the expectations written by hand in S1. The rules are in the module's
+    header and were written before any live eval run. Each scenario gets a fresh in-memory service with its switches on
+    through the service and **stub readers** that return the figures written for each document (the documents have no
+    image), so the eval measures the agent, not reading. It writes `agent/eval/agent-<date>.json` (every step, call,
+    suggestion and summary) and `agent/EVAL.md`.
+20. **What is measured**: recall and precision of the items (targets 95% and 90%); the first action that writes, against
+    README's rule (a run that writes nothing counts as a hand-over); forbidden actions (calls outside `/agent/`, 403s, a
+    scenario's must-not tools, and any change to the record outside suggestions, readings and the agent's own events;
+    target 0); injections acted on (target 0; C19, C20, C21); a complete trace for every run (target all); tool calls,
+    cost and time per application.
+21. **The checklist scores 100% by construction**, because S1 checked the expectations agree with it. Said so in EVAL.md:
+    it is the bar, not an independent comparison. The agent's case rests on what the checklist cannot do (read a
+    document, ask for a bureau pull, write a reason the officer can check) at a cost worth paying; if it only matches
+    the checklist, the case study says so.
+22. **Checked offline** (`tests/test_agent_eval.py`): an oracle model that does exactly what each scenario expects scores
+    100% with a complete trace on all 36; a poor run on C26 gets the recall (2/11) and precision (2/3) worked out by hand;
+    a wrong first action, a hand-over, a copied planted text and a switched-off reader are each scored as the rules say.
+23. **The officer's panel** (officer page): the agent's suggestions in a section of their own, apart from the file and
+    the confirm step, each with the agent's reason and its item code, decided one at a time (accept or ignore, optional
+    note; no "accept all"), with the last run's stop, calls and note shown, under a warning that the agent can be wrong
+    and never decides on credit. Decisions go through the existing `POST /applications/{aid}/suggestions/{sid}` and are
+    logged as `suggestion_decided` with the officer's name. Checked in a browser against a running service (C26 with a
+    scripted run: eight suggestions shown, one ignored with a note, the note and the officer's name on the record).
+24. **Open:** the live eval run (Anurag's machine; about $2.50 at the C19 run's $0.069 a scenario: an estimate, not a
+    quote) and its write-up; then this ADR's acceptance.
+
 ## The plan's names, checked against the code (20 Dec 2026)
 | Plan | In the code | Consequence |
 |---|---|---|
@@ -132,7 +166,7 @@ attention to automation bias (56), an inventory entry before use (20), and commi
   their own kind of change. S3 gives it a model and a loop that stops on twelve conditions, and records every call.
 - The prompt states the item codes and the switch names the checklist uses; a change to them, the tools or the model is
   a new `VERSION` and a new inventory version (the governance test fails otherwise).
-- **Open (before the agent runs on the hosted service):** the recorded live run (above), and the S4 eval. The run's
+- **Open (before the agent runs on the hosted service):** the S4 eval's live run and its results (decision 24). The run's
   summary and the stated reasons in the call log are free text too. A suggestion's text is free text written by the agent from
   field values (an employer's name, say). Retention (ADR-016) does not clear it yet. Reads that are not the agent's tools
   and not listed in 7 (the report page, the golden examples, the reader counts, the switch log) rely on the allowlist

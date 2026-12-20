@@ -102,7 +102,7 @@ def test_the_model_is_given_ten_tools_each_strict_and_each_asking_why():
         assert t["strict"] and t["input_schema"]["additionalProperties"] is False
         assert "reason" in t["input_schema"]["required"]
         assert "application" not in t["input_schema"]["properties"]           # the run's application is fixed
-    assert L.MODEL == "claude-opus-5-5" and L.MAX_STEPS == 12 and L.COST_CAP_USD == 0.50
+    assert L.MODEL == "claude-opus-5-5" and L.MAX_STEPS == 16 and L.COST_CAP_USD == 0.50
 
 def test_a_run_to_finish_on_c10_and_its_trace(make):
     svc, store = make()
@@ -150,12 +150,12 @@ def test_stop_no_finish_when_the_model_just_stops(make):
     assert r.stop == "no_finish" and len(r.steps) == 1
     _trace_complete(store, r)
 
-def test_stop_step_cap_at_twelve_tool_calls(make, monkeypatch):
+def test_stop_step_cap_at_sixteen_tool_calls(make, monkeypatch):
     monkeypatch.setenv("LOANPRECHECK_COSTLY_PER_MIN", "50")      # 1A calls count as costly: 10 a minute by default
     svc, store = make(onea := FakeOneA())
-    qs = [("ask_policy", {"question": f"Question number {i} on slips?"}) for i in range(13)]
+    qs = [("ask_policy", {"question": f"Question number {i} on slips?"}) for i in range(17)]
     r = L.run(aid("C03"), svc, client=Script(qs))
-    assert r.stop == "step_cap" and len(r.steps) == 12 and len(onea.asked) == 12      # the 13th never ran
+    assert r.stop == "step_cap" and len(r.steps) == 16 and len(onea.asked) == 16      # the 17th never ran
     _trace_complete(store, r)
 
 def test_stop_cost_cap(make):

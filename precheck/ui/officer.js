@@ -169,6 +169,7 @@ function setApp(a) {
   $("#audit-wrap").classList.add("hidden");
   fillExamples($("#load-example"), a.product, false);
   drawFile(a.loan_file);
+  drawAgent(a);
   $("#app").scrollIntoView({ block: "start" });
 }
 
@@ -333,6 +334,63 @@ async function closeApp() {
   setApp(APP);
   await listApps();
   show(`Closed as ${outcome}.`, true);
+}
+
+// ------------------------------------------------------------------ the agent's suggestions (Week 19 S4, ADR-020)
+// Kept apart from the file and the confirm step (automation bias): each with the agent's reason, decided one at a time.
+function drawAgent(a) {
+  const mine = (a.suggestions || []);
+  const runs = (a.events || []).filter((e) => e.kind === "agent_run");
+  $("#agent").classList.toggle("hidden", !mine.length && !runs.length);
+  const last = runs[runs.length - 1];
+  $("#agent-run").textContent = last
+    ? `Last run ${String(last.at).slice(0, 16).replace("T", " ")}: stopped (${last.detail.stop}) after ${last.detail.steps} tool calls.` +
+      (last.detail.summary ? ` The agent's note: ${last.detail.summary}` : "")
+    : "";
+  const body = $("#agent-list");
+  body.replaceChildren();
+  for (const x of mine) {
+    const tr = document.createElement("tr");
+    const what = document.createElement("td");
+    what.textContent = x.text;
+    const code = document.createElement("div");
+    code.className = "tag";
+    code.textContent = x.kind === "bureau_pull" ? `bureau pull, applicant ${x.applicant}` : (x.item || "");
+    what.append(code);
+    const why = document.createElement("td");
+    why.textContent = x.reason;
+    const st = document.createElement("td");
+    st.textContent = x.status === "open" ? "open"
+      : `${x.status} by ${x.decided_by}` + (x.note ? `: ${x.note}` : "");
+    const act = document.createElement("td");
+    if (x.status === "open" && a.state !== "closed") {
+      const note = document.createElement("input");
+      note.maxLength = 200; note.size = 18; note.placeholder = "note (optional)";
+      note.setAttribute("aria-label", `Note on ${x.id}`);
+      const yes = document.createElement("button");
+      yes.textContent = x.kind === "bureau_pull" ? "Accept: pull the report" : "Accept";
+      const no = document.createElement("button");
+      no.className = "quiet"; no.textContent = "Ignore";
+      for (const [b, decision] of [[yes, "accepted"], [no, "ignored"]]) {
+        b.dataset.sid = x.id; b.dataset.decision = decision;
+        b.addEventListener("click", async () => {
+          b.disabled = true;
+          try { await decide(x.id, decision, note.value); } catch (e) { show(e.message); } finally { b.disabled = false; }
+        });
+      }
+      act.append(note, yes, no);
+    }
+    tr.append(what, why, st, act);
+    body.append(tr);
+  }
+}
+
+async function decide(sid, decision, note) {
+  const body = { version: APP.version, decision };
+  if (note && note.trim()) body.note = note.trim();
+  setApp(await api("POST", `/applications/${APP.application_id}/suggestions/${encodeURIComponent(sid)}`, body));
+  await listApps();
+  show(`${sid} ${decision}. Logged with your name.`, true);
 }
 
 // ------------------------------------------------------------------ wiring
