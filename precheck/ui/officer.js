@@ -149,7 +149,8 @@ async function openApp(id) {
 }
 
 function setApp(a) {
-  if (!APP || APP.application_id !== a.application_id) {   // another application: never show the last one's report
+  // another application, or this one sent back (its pre-check is cleared): never leave an old report on screen
+  if (!APP || APP.application_id !== a.application_id || !a.precheck) {
     $("#report").srcdoc = "";
     $("#report-wrap").classList.add("hidden");
   }

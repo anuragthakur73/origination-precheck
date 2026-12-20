@@ -43,3 +43,5 @@ a simple form page in front of the API.
   application after a failed pre-check, and explains a 503 from 1A (masking comes first; check `fly status -a
   bank-policy-qa`; a file without notes does not need 1A). Reproduced on a local copy configured like Fly (on-disk
   database, factory start, 1A unreachable); with 1A answering, F17 gives its expected Not Eligible.
+  The report is also cleared when the same application no longer has a pre-check (sent back to edit), so a failed
+  second pre-check cannot leave the first report on screen.

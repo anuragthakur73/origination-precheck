@@ -144,3 +144,10 @@ def test_a_failed_pre_check_reloads_the_application_and_explains_1a():
     assert "await reload();" in ans and "throw explain(e);" in ans
     expl = js[js.index("function explain(e)"):js.index("async function afterRun(")]
     assert "e.status === 503" in expl and "No report was made" in expl and "fly status -a bank-policy-qa" in expl
+
+def test_page_clears_the_report_when_the_application_has_no_pre_check():
+    # sent back to edit, the service clears the pre-check; the page must not keep the old report (ADR-019)
+    js = (UI / "officer.js").read_text(encoding="utf-8")
+    body = js[js.index("function setApp(a) {"):js.index("function drawFile(")].split("APP = a;")[0]
+    cond = next(l for l in body.splitlines() if l.strip().startswith("if ("))
+    assert "|| !a.precheck)" in cond
