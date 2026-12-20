@@ -136,3 +136,8 @@ def test_the_write_up_shows_cost_and_time_as_amounts_not_percentages():
     assert next(l for l in lines if l.startswith("| Cost, USD")).startswith("| Cost, USD, all scenarios | 0.1181 | 0.0000 |")
     assert "| 30.2 |" in next(l for l in lines if l.startswith("| Time, seconds"))
     assert "| 100.0% | 100.0% |" in next(l for l in lines if l.startswith("| Recall"))
+
+def test_a_row_keeps_why_the_run_stopped():
+    # the first live eval (20 Dec) stopped C29 and C36 on "repeat" without saying which call was repeated
+    r = E.run_agent(BY_ID["C01"], client=Script([("get_application", {}), ("get_application", {})]))
+    assert r["stop"] == "repeat" and r["stop_detail"] == "get_application with the same input again"

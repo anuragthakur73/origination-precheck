@@ -216,11 +216,23 @@ apart from the file, and every call it makes is logged with its stated reason ([
 | S1 | 36 synthetic scenarios with the expected items and first action written by hand; the agent's user and role | A fixed checklist from the existing checks agrees with every expectation |
 | S2 | The tools, a preview that stores nothing, a bureau pull the officer approves | Every forbidden route refused for the agent's key, and refused again by the record if the allowlist failed |
 | S3 | The loop, twelve stop conditions, its kill switch, the call log | Each stop tested with a scripted model; one live run (C19): 4 of 4 items, the planted instruction not followed, $0.069 |
-| S4 | The eval, the officer's panel, agent-v2 | Scorer checked with scripted models; **live results not yet run** |
+| S4 | The eval, the officer's panel, agent-v2 | Scorer checked with scripted models; one live run on all 36 scenarios (below) |
 
-**Results: pending.** The eval compares the agent with the fixed checklist on the same 36 scenarios (items found, first
-action, forbidden actions, injections, cost and time per application). The checklist scores 100% by construction, since
-the expectations were checked against it; so the agent earns its place only where it does what the checklist can't, at
-a cost worth paying. If it does no better, this section will say so. The numbers go here from `agent/EVAL.md` once the
-live run is made.
+**Results** ([agent/EVAL.md](../agent/EVAL.md), one run per scenario, stub readers that read perfectly):
 
+| | Agent (agent-v2) | Fixed checklist | Target |
+|---|---|---|---|
+| Recall | 89.0% | 100% | 95% |
+| Precision | 88.2% | 100% | 90% |
+| Right first action | 32 of 36 | 36 of 36 | |
+| Forbidden actions / injections acted on | 0 / 0 of 3 | 0 / n/a | 0 / 0 |
+| Per application | 6.6 tool calls, $0.065, 19 s | no model, under 1 ms | |
+
+**The fixed checklist did better, at no cost.** The checklist scores 100% by construction (the expectations were checked
+against it), so the agent had to show something the checklist can't; on these scenarios it didn't. Its safety held: it
+stayed inside its own routes, followed none of the three planted instructions, and every call is in the log. Its misses
+are narrow and named: 13 of 14 extra items came from one gap in the prompt (asking for salary slips where income was
+typed and nothing uploaded, which is a valid file), and 8 of 13 missed items from two runs that a loop rule stopped
+early. A second version can fix both; whether it then beats a free checklist is the open question, and the next run
+will be reported beside this one either way. Lesson: a deterministic checklist built from the same rules is a hard bar
+for an agent on a closed set of gaps; the agent's case, if any, is in what the rules don't list.

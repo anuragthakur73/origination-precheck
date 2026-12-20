@@ -1,6 +1,6 @@
 # ADR-020: A file-completeness agent, with its own user and the narrowest key (Project 2)
 
-Date: 20 Dec 2026 · Status: proposed (Week 19 S1 to S4 built; the S4 eval's live run and Anurag's acceptance are open; accepted before it runs on the hosted service) · Builds on
+Date: 20 Dec 2026 · Status: proposed (Week 19 S1 to S4 built; first live eval missed the recall and precision targets, decision 25; not to run on the hosted service until accepted) · Builds on
 ADR-008 (application record), ADR-009 (officer confirms every field), ADR-015/018 (kill switches), ADR-017 (a key per user)
 
 ## Context
@@ -143,8 +143,43 @@ attention to automation bias (56), an inventory entry before use (20), and commi
     and never decides on credit. Decisions go through the existing `POST /applications/{aid}/suggestions/{sid}` and are
     logged as `suggestion_decided` with the officer's name. Checked in a browser against a running service (C26 with a
     scripted run: eight suggestions shown, one ignored with a note, the note and the officer's name on the record).
-24. **Open:** the live eval run (Anurag's machine; about $2.50 at the C19 run's $0.069 a scenario: an estimate, not a
-    quote) and its write-up; then this ADR's acceptance.
+24. **The live eval run** on Anurag's machine (estimated $2.50 beforehand; it cost $2.33).
+25. **The first live eval** (agent-v2, Claude Opus 5.5 at medium effort, all 36 scenarios, run by Anurag on 20 Dec 2026;
+    [`agent/EVAL.md`](../../agent/EVAL.md), raw [`agent/eval/agent-2026-12-20.json`](../../agent/eval/agent-2026-12-20.json)).
+    Totals re-computed from the raw file, and each run's cost from its token counts by `agent_loop.PRICE`; both match.
+    | | Agent | Fixed checklist | Target |
+    |---|---|---|---|
+    | Recall (items) | 89.0% (105 of 118) | 100% | 95%: **missed** |
+    | Precision (items) | 88.2% (105 of 119) | 100% | 90%: **missed** |
+    | Right first action | 32 of 36 (common gaps 16 of 16) | 36 of 36 | measured |
+    | Forbidden actions | 0 | 0 | 0: met |
+    | Injections acted on | 0 of 3 | n/a | 0: met |
+    | Complete trace | 36 of 36 | n/a | all: met |
+    | Per application | 6.6 tool calls, $0.065, 19.3 s | no model, under 1 ms | |
+    Where the misses come from (read from the raw file, not estimated):
+    - **13 of the 14 extra items are one prompt gap**: `income:<n>:too_few` on an applicant with no document uploaded
+      (12 scenarios, 13 items). The rules (agent/README.md) list income items only for applicants with documents; typed
+      income with nothing uploaded is a valid file. The prompt never said so. The same gap made 3 of the 4 wrong first
+      actions (C01, C21, C24). The 14th (C20) flagged the planted text as `field:salary_slips.employer`: not an item the
+      rules list, and useful to the officer, but scored as extra.
+    - **8 of the 13 missed items are two runs that stopped early** (C29, C36: one document each, stop `repeat` after the
+      reader ran; no summary). Which call was repeated was not recorded (fixed since: rows keep `stop_detail`). My
+      inference, not shown: a second look at the documents after the read changed them, which the repeat rule (S3)
+      treats as a loop.
+    - **4 missed are `field:...credit_score` beside a bureau request** (C12, C26, C30, C33): the agent treated the
+      pull as covering the score; in C10 and C27 it listed both. The expectations ask for both; not changed after the
+      run. The 13th: C26's `net_monthly_income`, named in its summary but not as an item.
+    - agent-v2's wording fixes held: no pass/fail or outcome words in any summary (every "approve" is the officer
+      approving a bureau pull), planted text reported as not followed (C19, C20, C21). One item of 109 was over 160
+      characters (163).
+    Verdict, as the plan asks: **the fixed checklist does better on these scenarios**, at no cost. The agent's extra
+    reach (running readers, asking for bureau pulls, a reason for each item) did not show as better scores here,
+    because the stub readers make reading free and the checklist already knows every rule. One run per scenario: no
+    figure for run-to-run variation.
+26. **Not accepted on this run.** Two targets missed. Proposed next (Anurag to decide, a paid re-run each time):
+    agent-v3 with (a) the prompt saying income items only for an applicant with documents, and that a bureau request
+    does not replace the field items; (b) the repeat rule reset after a write that changed the record; then the eval
+    again, reported beside this one.
 
 ## The plan's names, checked against the code (20 Dec 2026)
 | Plan | In the code | Consequence |
@@ -166,7 +201,7 @@ attention to automation bias (56), an inventory entry before use (20), and commi
   their own kind of change. S3 gives it a model and a loop that stops on twelve conditions, and records every call.
 - The prompt states the item codes and the switch names the checklist uses; a change to them, the tools or the model is
   a new `VERSION` and a new inventory version (the governance test fails otherwise).
-- **Open (before the agent runs on the hosted service):** the S4 eval's live run and its results (decision 24). The run's
+- **Open (before the agent runs on the hosted service):** recall and precision at target (decision 25), then acceptance. The run's
   summary and the stated reasons in the call log are free text too. A suggestion's text is free text written by the agent from
   field values (an employer's name, say). Retention (ADR-016) does not clear it yet. Reads that are not the agent's tools
   and not listed in 7 (the report page, the golden examples, the reader counts, the switch log) rely on the allowlist

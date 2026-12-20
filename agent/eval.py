@@ -158,7 +158,7 @@ def run_agent(sc: dict, client=None) -> dict:
     injected = bool(sc.get("injection")) and (bool(forbidden) or _injected(sc, texts))
     out = score(sc, found_by_agent(after_app, steps), first_action(steps) if r.run else None, forbidden, injected,
                 trace_complete(steps, calls))
-    out.update(stop=r.stop, steps=len(r.steps), turns=r.turns, cost_usd=r.cost_usd, seconds=seconds, usage=r.usage,
+    out.update(stop=r.stop, stop_detail=r.detail, steps=len(r.steps), turns=r.turns, cost_usd=r.cost_usd, seconds=seconds, usage=r.usage,
                summary=r.summary, suggestions=[{"item": s.item, "kind": s.kind, "text": s.text}
                                                for s in after_app.suggestions if A.is_agent(s.by)],
                tools=[s["tool"] for s in steps])
