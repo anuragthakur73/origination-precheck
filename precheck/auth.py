@@ -6,6 +6,12 @@
 #     python -m precheck.auth new <user> [--role officer|admin]      prints the key and the line to add
 # The user id is a handle the admin chooses (e.g. "anurag", "officer2"), recorded as `by` on every event. Never customer data.
 #
+# The file-completeness agent (Week 19 S1, ADR-020) is a user like any other, with role "agent" and an id that starts
+# "agent-" (agent-completeness-v1), so every event it causes names it. Least privilege (RBI MRM guidance, final 3 Dec
+# 2026, para 54(ii)): an agent key may call only the routes in AGENT_ROUTES; everything else is refused with 403 before
+# the route runs. Until its tool wrappers exist (S2) that is /me alone: it can't read a record, change one, or touch a
+# kill switch. Make its key with: python -m precheck.auth new agent-completeness-v1 --role agent
+#
 # LOANPRECHECK_AUTH=required (set in the Dockerfile): the service refuses to start without users. Unset (local runs, tests):
 # with no users, auth is off and every change is by "officer", as before Week 17 - bind to 127.0.0.1 only.
 #
@@ -20,7 +26,11 @@ from fastapi import HTTPException, Request
 ACTOR: contextvars.ContextVar[str] = contextvars.ContextVar("actor", default="officer")
 PUBLIC = {"/health", "/docs", "/openapi.json", "/docs/oauth2-redirect", "/redoc",
           "/ui", "/ui/app.js"}               # the officer page and its script hold no data (ADR-019)
-ROLES = {"officer", "admin"}
+ROLES = {"officer", "admin", "agent"}
+AGENT_PREFIX = "agent-"                 # agent ids start with it, and only agent ids do
+# (method, route as FastAPI declares it) an agent key may call. Deny by default. S2 adds the wrappers' own routes here;
+# a raw route is never added (GET /applications/{aid}, for one, carries the officer's unmasked notes).
+AGENT_ROUTES: frozenset[tuple[str, str]] = frozenset({("GET", "/me")})
 
 def by() -> str:
     """Who is acting on this request: the user id, or "officer" when auth is off."""
@@ -59,6 +69,8 @@ def load_users(env=os.environ) -> dict[str, dict]:
             raise ConfigError(f"user {name!r}: 1-32 letters, digits, - or _; not 'officer' or 'system' (reserved)")
         if role not in ROLES:
             raise ConfigError(f"user {name!r}: role must be one of {sorted(ROLES)}")
+        if (role == "agent") != name.startswith(AGENT_PREFIX):
+            raise ConfigError(f"user {name!r}: an agent's id starts with {AGENT_PREFIX!r}, and only an agent's does")
         if name in seen:
             raise ConfigError(f"user {name!r} appears twice: one key per user")
         seen.add(name)
@@ -129,6 +141,11 @@ class Gate:
             wait = window.take(name)
             if wait:
                 raise HTTPException(429, f"{name}: over {window.limit} {what}", headers={"Retry-After": str(int(wait))})
+        if user["role"] == "agent":
+            route = request.scope.get("route")
+            if (request.method, getattr(route, "path", None)) not in AGENT_ROUTES:
+                raise HTTPException(403, f"{name} is an agent: it may call only its own tools "
+                                         "(ADR-020); nothing was done")
         request.state.user, request.state.role = name, user["role"]
         ACTOR.set(name)
 
