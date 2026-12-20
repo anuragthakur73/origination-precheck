@@ -239,3 +239,6 @@ show notes: a test of the tools, not the model. The checklist scores 100% by con
 36 files, so the agent's case is still unproven: it needs scenarios written before a run and gaps the rules don't
 list. Lessons: a deterministic checklist built from the same rules is a hard bar for an agent on a closed set of gaps;
 and read what a scorer counts before trusting a 0 or a 1.
+
+Next (ADR-020 decision 29): 12 held-out scenarios written before any run on them, C21's planted text moved to a field
+the agent sees, and agent-v4 (it names a suspicious field without quoting it). Its eval reports the held-out set apart.

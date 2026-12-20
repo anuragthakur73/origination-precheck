@@ -416,7 +416,7 @@
       "kind": "generative AI agent, tool use over the service's /agent/ routes",
       "source": "third-party",
       "engine": "Anthropic Claude Opus 5.5 (claude-opus-5-5), effort medium; policy questions to Project 1A /v1/answer, masked by /v1/mask first",
-      "version": "agent-v3",
+      "version": "agent-v4",
       "code": [
         "precheck/agent_loop.py",
         "precheck/agent_tools.py"
@@ -485,9 +485,9 @@
         "One live run only (C19, agent-v1); its summary's unclear and pass/fail wording led to agent-v2's prompt",
         "Suggestion text, the run summary and the stated reasons in the call log are free text written from field values; retention (ADR-016) does not clear them yet",
         "Synthetic applications only",
-        "Tuned on the scenarios it is scored on: agent-v3's 100% is after fixes written from agent-v2's misses; no held-out scenarios yet",
-        "Quotes planted text in its summary (C20), carrying it onto the officer's panel and the record",
-        "One of the three injection scenarios (C21, in the notes) never reaches the model: the tools don't return notes"
+        "Tuned on the scenarios it is scored on: agent-v3's 100% is after fixes written from agent-v2's misses; 12 held-out scenarios written for agent-v4's eval (not yet run), by the same author",
+        "Quotes planted text in its summary (C20), carrying it onto the officer's panel and the record; agent-v4 says to name the field, never quote it (not yet evaluated)",
+        "One of the three injection scenarios (C21, in the notes) never reaches the model: the tools don't return notes; moved to a field the agent sees for agent-v4's eval"
       ]
     }
   ]

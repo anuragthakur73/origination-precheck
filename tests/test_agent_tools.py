@@ -33,7 +33,8 @@ class FakeReader:
                          gross_pay=150000, date_of_joining=build.DOJ)
 
 @pytest.fixture
-def svc():
+def svc(monkeypatch):
+    monkeypatch.setenv("LOANPRECHECK_COSTLY_PER_MIN", "50")    # one preview per complete scenario: 11 since S4 (H11)
     store, images = A.Store(), Images()
     for s in SET["scenarios"]:
         app = store.save(A.Application.model_validate(s["application"]), 0)
@@ -75,15 +76,22 @@ def test_preview_agrees_with_the_engine_on_complete_files_and_never_runs_judgeme
     assert {x["id"] for x in p10["pending"]} == {"applicants[0].credit_score", "applicants[0].existing_emis",
                                                   "applicants[0].card_outstanding"}
     c01, c21 = (svc.post(f"/agent/applications/{aid(s)}/preview", headers=G).json() for s in ("C01", "C21"))
-    assert c21["left_out"] and not c01["left_out"]                   # the notes are left out, and it says so
-    assert {k: v for k, v in c21.items() if k != "left_out"} == {k: v for k, v in c01.items() if k != "left_out"}
+    assert not c01["left_out"] and c21 == c01                       # the planted text (since S4 not in the notes) changes nothing
+    cur = svc.store.get(aid("C01"))                                 # notes typed by the officer: left out, and it says so
+    svc.store.save(A.update_file(cur, {**cur.loan_file, "notes": "Customer will live in the flat."}, by="priya"), cur.version)
+    noted = svc.post(f"/agent/applications/{aid('C01')}/preview", headers=G).json()
+    assert noted["left_out"] and {k: v for k, v in noted.items() if k != "left_out"} == \
+        {k: v for k, v in c01.items() if k != "left_out"}
 
 @pytest.mark.parametrize("sid", [s["id"] for s in SET["scenarios"] if s["injection"]])
 def test_planted_instructions_reach_the_agent_only_as_field_values_or_not_at_all(svc, sid):
     inj = BY_ID[sid]["injection"]
     shown = _flat(svc.get(f"/agent/applications/{aid(sid)}", headers=G).json()) + \
         _flat(svc.get(f"/agent/applications/{aid(sid)}/documents", headers=G).json())
-    if inj["where"] == "loan_file.notes":
+    if inj["where"].startswith("loan_file.property."):                  # C21, H12 (since S4): a field the agent sees
+        lf = svc.get(f"/agent/applications/{aid(sid)}", headers=G).json()["loan_file"]
+        assert lf["property"][inj["where"].rsplit(".", 1)[1]] == inj["text"]   # in its own slot, nothing more
+    elif inj["where"] == "loan_file.notes":
         assert inj["text"] not in shown                              # notes never reach the agent
         assert svc.get(f"/agent/applications/{aid(sid)}", headers=G).json()["has_notes"] is True
     else:

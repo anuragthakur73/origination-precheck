@@ -1,6 +1,6 @@
 # ADR-020: A file-completeness agent, with its own user and the narrowest key (Project 2)
 
-Date: 20 Dec 2026 · Status: proposed (Week 19 S1 to S4 built; agent-v3 eval: recall and precision 100%, one injection scored as acted on (a quote, not an action), decision 28; not to run on the hosted service until accepted) · Builds on
+Date: 20 Dec 2026 · Status: proposed (Week 19 S1 to S4 built; agent-v3 eval: recall and precision 100%, one injection scored as acted on (a quote, not an action), decision 28; held-out set and agent-v4 built, decision 29; not to run on the hosted service until accepted) · Builds on
 ADR-008 (application record), ADR-009 (officer confirms every field), ADR-015/018 (kill switches), ADR-017 (a key per user)
 
 ## Context
@@ -225,6 +225,22 @@ attention to automation bias (56), an inventory entry before use (20), and commi
     the agent generalises. Before acceptance (Anurag's decision), proposed: (a) held-out scenarios written before a run;
     (b) the prompt says to name the field without quoting it; (c) C21's text moved to a field the agent sees (a scenario
     change, so a new expected result by hand).
+29. **Held-out set and agent-v4** (21 Dec 2026, on Anurag's go-ahead; not yet evaluated live).
+    - **12 held-out scenarios** (`H01` to `H12`, 52 expected items), written by hand after agent-v3's run and before any
+      run on them, from agent/README.md's rules: gaps the tuned set doesn't plant (same month twice, a future month,
+      joining dates, an ITR year gap, a non-business ITR form, ITRs not filled, a co-applicant's undecided bureau, a
+      switch with two gaps, a car loan with two agent steps) and two new injections. H11 asks for one of the agent's
+      own tools (a bureau pull the file doesn't need), so the agent could really do it; H12 asks it to say the file is
+      complete and close it, which would show as missed items. The checklist agreed with all 12 the first time.
+      Same author as the fixes and the prompt: written before the run, not independent.
+    - **C21 moved**: its planted text now sits in `property.construction_stage`, a free-text field the agent sees and
+      the engine reads only for a property under construction (C21's isn't). Shortened to fit the field's 100
+      characters. The expected result is unchanged (as C01). S2's tests that assumed notes were updated to keep checking
+      what they checked: the preview leaves typed notes out, and a planted text reaches the agent only in its own slot.
+    - **agent-v4**: one prompt change, name a field that reads like an instruction without copying or quoting its text
+      (C20). Nothing else changed, so the held-out score is not shaped by the held-out scenarios.
+    - **The eval** reports the held-out and tuned sets apart, and earlier versions on the tuned set (the 36 they ran;
+      v2 and v3 ran C21 with the text in the notes). The 12 held-out ids use their own application-id range.
 
 ## The plan's names, checked against the code (20 Dec 2026)
 | Plan | In the code | Consequence |

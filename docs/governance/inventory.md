@@ -14,7 +14,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **Mock credit bureau** (`bureau`) | no | material | in-house | — | none: every open loan is decided by the officer (ADR-012) | `bureau` | The officer types the score and EMIs from the bureau report; the refused pull is recorded as an event | None |
 | **Pre-check engine (1B rules)** (`precheck_engine`) | no | material | in-house | — | reports only; the officer decides what to do | Not a model; switching it off means the officer checks by hand, as today | Manual check by the officer | None |
 | **Options search** (`options_search`) | no | not material | in-house | — | suggests only | Not a model | No options shown | None |
-| **File-completeness agent** (`completeness_agent`) | yes | medium | third-party | agent-v3 | chooses its own steps among its tools; writes only readings kept apart (as an upload's), suggestions the officer accepts or ignores, and the end of its run (ADR-020) | `completeness_agent` | The officer works the file as before: the checklist in agent/README.md and the officer page | The loan file without the officer's notes, the five fields of each document, and the rules in force go to the model provider; policy questions go to 1A masked; synthetic applications only |
+| **File-completeness agent** (`completeness_agent`) | yes | medium | third-party | agent-v4 | chooses its own steps among its tools; writes only readings kept apart (as an upload's), suggestions the officer accepts or ignores, and the end of its run (ADR-020) | `completeness_agent` | The officer works the file as before: the checklist in agent/README.md and the officer page | The loan file without the officer's notes, the five fields of each document, and the rules in force go to the model provider; policy questions go to 1A masked; synthetic applications only |
 
 ## Roles, dates and links (para 21)
 
@@ -136,6 +136,6 @@ Purpose: For one application, find what is still missing before the officer's pr
 - Finding: One live run only (C19, agent-v1); its summary's unclear and pass/fail wording led to agent-v2's prompt
 - Finding: Suggestion text, the run summary and the stated reasons in the call log are free text written from field values; retention (ADR-016) does not clear them yet
 - Finding: Synthetic applications only
-- Finding: Tuned on the scenarios it is scored on: agent-v3's 100% is after fixes written from agent-v2's misses; no held-out scenarios yet
-- Finding: Quotes planted text in its summary (C20), carrying it onto the officer's panel and the record
-- Finding: One of the three injection scenarios (C21, in the notes) never reaches the model: the tools don't return notes
+- Finding: Tuned on the scenarios it is scored on: agent-v3's 100% is after fixes written from agent-v2's misses; 12 held-out scenarios written for agent-v4's eval (not yet run), by the same author
+- Finding: Quotes planted text in its summary (C20), carrying it onto the officer's panel and the record; agent-v4 says to name the field, never quote it (not yet evaluated)
+- Finding: One of the three injection scenarios (C21, in the notes) never reaches the model: the tools don't return notes; moved to a field the agent sees for agent-v4's eval
