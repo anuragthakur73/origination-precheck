@@ -171,6 +171,20 @@ def test_stop_repeat_same_tool_same_input_reason_aside(make):
     assert r.stop == "repeat" and len(r.steps) == 1
     _trace_complete(store, r)
 
+def test_a_look_after_the_runs_own_write_is_not_a_repeat_but_a_repeated_write_is(make):
+    # agent-v3 (ADR-020 decision 25): C29 and C36 stopped on "repeat" in the first live eval, after a read
+    svc, store = make()
+    item = {"item": "doc:salary_slips_3m", "text": "Three months of slips are still needed"}
+    r = L.run(aid("C03"), svc, client=Script([("list_documents", {}), ("add_pending_item", item),
+                                              ("list_documents", {}), ("finish", {"summary": "Listed."})]))
+    assert r.stop == "finished" and [s.tool for s in r.steps] == ["list_documents", "add_pending_item", "list_documents"]
+    _trace_complete(store, r)
+    r = L.run(aid("C04"), svc, client=Script([("add_pending_item", item), ("list_documents", {}),
+                                              ("add_pending_item", item)]))
+    assert r.stop == "repeat" and len(r.steps) == 2                     # the same write again is still a repeat
+    r = L.run(aid("C05"), svc, client=Script([("list_documents", {}), ("get_application", {}), ("list_documents", {})]))
+    assert r.stop == "repeat" and len(r.steps) == 2                     # no write between: a repeat, as before
+
 def test_stop_edited_when_a_person_changes_the_application_mid_run(make):
     svc, store = make()
     def officer_edits():

@@ -141,3 +141,24 @@ def test_a_row_keeps_why_the_run_stopped():
     # the first live eval (20 Dec) stopped C29 and C36 on "repeat" without saying which call was repeated
     r = E.run_agent(BY_ID["C01"], client=Script([("get_application", {}), ("get_application", {})]))
     assert r["stop"] == "repeat" and r["stop_detail"] == "get_application with the same input again"
+
+def test_a_version_is_written_up_beside_the_earlier_versions_full_runs(tmp_path):
+    # agent-v3 (ADR-020 decision 27): each version's eval is reported beside the ones before it, not over them
+    def raw(version, recall, n=36):
+        t = {**E.totals([E.run_checklist(sc) for sc in BY_ID.values()]), "recall": recall, "scenarios": n}
+        return {"version": version, "when": "2026-12-20T19:15:27+00:00", "totals": {"agent": t}}
+    for name, r in (("agent-2026-12-20.json", raw("agent-v2", 0.89)), ("agent-v3-2026-12-21-C26.json",
+                    raw("agent-v3", 0.5, n=1)), ("agent-v3-2026-12-21.json", raw("agent-v3", 0.97))):
+        (tmp_path / name).write_text(json.dumps(r), encoding="utf-8")
+    before = E.earlier(tmp_path, but="agent-v3")
+    assert [(b["version"], b["recall"]) for b in before] == [("agent-v2", 0.89)]    # partial runs and this version out
+    rows = [E.run_agent(BY_ID["C03"], client=oracle(BY_ID["C03"]))]
+    text = E.write_up(rows, [E.run_checklist(BY_ID["C03"])], "2026-12-21", version="agent-v3", before=before)
+    assert "# File-completeness agent: eval of agent-v3" in text and "## Beside earlier versions" in text
+    assert "| agent-v2 | 2026-12-20 | 89.0% |" in text and "| agent-v3 | 2026-12-21 | 100.0% |" in text
+    empty = E.write_up([E.run_agent(BY_ID["C01"], client=oracle(BY_ID["C01"]))], [E.run_checklist(BY_ID["C01"])],
+                       "2026-12-21", before=before)
+    assert "| n/a | n/a |" in empty                                             # nothing expected, nothing found
+
+def test_the_agent_v2_run_is_found_as_an_earlier_version():
+    assert [(b["version"], b["file"]) for b in E.earlier(but="agent-v3")] == [("agent-v2", "agent-2026-12-20.json")]

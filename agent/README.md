@@ -10,7 +10,7 @@ Claude API, Claude Opus 5.5; stops at $0.50):
 The eval (S4): the agent and the fixed checklist on all 36 scenarios, scored by the same rules (in `eval.py`'s header),
 with stub readers that return the figures written for each document. Calls the Claude API once per scenario run:
 
-    python -m agent.eval                      # writes agent/eval/agent-<date>.json and agent/EVAL.md
+    python -m agent.eval                      # writes agent/eval/<version>-<date>.json and agent/EVAL-<version>.md
     python -m agent.eval --checklist-only     # no model, no network
 
 The file holds the loop's steps with the model's stated reasons, the service's call log and the agent's events on the
