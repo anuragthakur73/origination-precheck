@@ -385,6 +385,25 @@ attention to automation bias (56), an inventory entry before use (20), and commi
     - Limits, said now: the same author wrote the gaps and the prompt line (the prompt names no example from the set);
       8 gaps is small, so 6 of 8 is a coarse line; one run each.
 
+## Decision (after acceptance): running it on a service (21 Dec 2026)
+36. **A person runs it on one application in a running service** (Anurag, 21 Dec 2026: "take the next steps for real
+    use"). Until now it ran only on scenarios, inside the eval's own process.
+    - **How:** `python -m precheck.agent_loop --url <service> --application <id>`, from the person's machine.
+      `HTTP` in `agent_loop.py` sends the same requests the in-process runs did, with the agent's own key, so the
+      allowlist, the record's refusals, the kill switch, the call log and the incident rules hold unchanged. Nothing is
+      written on the person's machine: the record, the call log and the audit view keep the run, and retention clears
+      the agent's text as before.
+    - **The key:** from `LOANPRECHECK_AGENT_KEY`, never an argument, because it would stay in the shell history and the
+      process list. HTTPS only, except to the same machine; refused before any request is sent.
+    - **Not added:** no button on the officer page and no scheduled runs. The agent still runs only when a person starts
+      it. The hosted service holds synthetic files only; real customer files would first need the model provider's
+      terms and the personal-data gaps in `docs/governance.md` closed.
+    - **Checked:** `tests/test_agent_live.py` (the loop over HTTP into the real app, refusals, a switched-off agent, a
+      service that can't be reached, the key never an argument). Also run once over a real local socket with a scripted
+      model: the run finished, its item reached the record, and its six calls were logged.
+    - **Limit:** if the service can't be reached mid-run, the run has no recorded end. The command reports the error,
+      but the service sees a run that never finished.
+
 ## The plan's names, checked against the code (20 Dec 2026)
 | Plan | In the code | Consequence |
 |---|---|---|

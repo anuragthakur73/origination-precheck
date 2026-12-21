@@ -7,6 +7,11 @@ Claude API, Claude Opus 5.5; stops at $0.50):
 
     ANTHROPIC_API_KEY=... python -m precheck.agent_loop C19      # writes agent/runs/C19-<date>.json
 
+On an application in a running service (21 Dec 2026; ADR-020 decision 36; setup in `docs/deploy.md`), with the
+agent's own key in `LOANPRECHECK_AGENT_KEY` (never on the command line):
+
+    python -m precheck.agent_loop --url https://origination-precheck.fly.dev --application A-1234abcd
+
 The eval (S4): the agent and the fixed checklist on all 36 scenarios, scored by the same rules (in `eval.py`'s header),
 with stub readers that return the figures written for each document. Calls the Claude API once per scenario run:
 

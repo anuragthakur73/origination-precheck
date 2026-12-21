@@ -26,7 +26,11 @@
 # on the stable prefix (tools, system). Synthetic applications only. Off by default: nothing runs it but a person.
 #
 #   python -m precheck.agent_loop C19          one scenario from agent/scenarios.json, in-process, trace to agent/runs/
-import dataclasses, datetime, json, pathlib, re, time, urllib.parse
+#   LOANPRECHECK_AGENT_KEY=... python -m precheck.agent_loop --url https://<service> --application A-1234abcd
+#                                              one run on an application in a running service, over HTTP, with the
+#                                              agent's own key (21 Dec 2026). Nothing is written here: the record, the
+#                                              call log and the audit view on the service keep the run.
+import dataclasses, datetime, json, os, pathlib, re, time, urllib.error, urllib.parse, urllib.request
 
 MODEL = "claude-opus-5-5"
 VERSION = "agent-v5"                    # the prompt and tools below; a change is a new inventory version
@@ -150,6 +154,41 @@ class InProcess:
         except ValueError:
             data = {"detail": r.text[:300]}
         return r.status_code, data, dict(r.headers)
+
+class HTTP:
+    """A running service, called over HTTP with the agent's key (21 Dec 2026). HTTPS only, except on this machine: the
+    key travels in a header. `opener` is urllib's by default (a fake in tests)."""
+    LOCAL = ("127.0.0.1", "localhost", "::1")
+
+    def __init__(self, url: str, key: str, timeout: float = 60, opener=None):
+        u = urllib.parse.urlsplit(url.rstrip("/"))
+        if u.scheme not in ("http", "https") or not u.hostname:
+            raise ServiceError(f"not a service address: {url!r}")
+        if u.scheme == "http" and u.hostname not in self.LOCAL:
+            raise ServiceError("http:// only for this machine (the key would travel in clear); use https://")
+        if not key:
+            raise ServiceError("no agent key (LOANPRECHECK_AGENT_KEY)")
+        self.base, self.key, self.timeout = f"{u.scheme}://{u.netloc}{u.path}", key, timeout
+        self.open = opener or urllib.request.urlopen
+
+    def call(self, method: str, path: str, body: dict | None, headers: dict) -> tuple[int, dict, dict]:
+        data = None if body is None else json.dumps(body).encode()
+        req = urllib.request.Request(self.base + path, data=data, method=method,
+                                     headers={"X-API-Key": self.key, "Accept": "application/json",
+                                              **({"Content-Type": "application/json"} if data is not None else {}),
+                                              **headers})
+        try:
+            with self.open(req, timeout=self.timeout) as r:
+                status, raw, h = r.status, r.read(), dict(r.headers)
+        except urllib.error.HTTPError as e:              # 4xx and 5xx are answers the loop handles (403, 409, 503)
+            status, raw, h = e.code, e.read(), dict(e.headers or {})
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            raise ServiceError(f"the service could not be reached: {e}") from None
+        try:
+            parsed = json.loads(raw or b"{}")
+        except ValueError:
+            parsed = {"detail": raw[:300].decode(errors="replace")}
+        return status, parsed, {k.lower(): v for k, v in h.items()}
 
 @dataclasses.dataclass
 class Step:
@@ -376,12 +415,40 @@ def record(sid: str, client=None, folder=None) -> tuple[dict, pathlib.Path]:
     store.close()
     return rec, out
 
-if __name__ == "__main__":
+def live(url: str, aid: str, key: str | None = None, client=None, opener=None) -> Run:
+    """One run on an application in a running service. The key comes from LOANPRECHECK_AGENT_KEY, never the command line
+    (it would sit in the shell's history and the process list)."""
+    key = key if key is not None else os.environ.get("LOANPRECHECK_AGENT_KEY", "")
+    return run(aid, HTTP(url, key, opener=opener), client=client)
+
+def main(argv=None) -> int:
     import argparse, sys
-    ap = argparse.ArgumentParser(description="One recorded agent run on a synthetic scenario (calls the Claude API).")
-    ap.add_argument("scenario")
-    a = ap.parse_args()
-    rec, out = record(a.scenario)
-    r = rec["run"]
-    print(f"{rec['scenario']}: stop {r['stop']} after {len(r['steps'])} tool calls, {r['turns']} turns, "
-          f"${r['cost_usd']:.4f}; wrote {out}", file=sys.stdout)
+    ap = argparse.ArgumentParser(description="One agent run (calls the Claude API): on a synthetic scenario, in this "
+                                             "process; or with --url and --application, on a running service.")
+    ap.add_argument("scenario", nargs="?", help="an id from agent/scenarios.json, e.g. C19")
+    ap.add_argument("--url", help="the service, e.g. https://loan-precheck.fly.dev (http only for this machine)")
+    ap.add_argument("--application", help="the application id, e.g. A-1234abcd")
+    a = ap.parse_args(argv)
+    if bool(a.url) != bool(a.application) or bool(a.url) == bool(a.scenario):
+        ap.error("give a scenario, or --url and --application")
+    if a.scenario:
+        rec, out = record(a.scenario)
+        r = rec["run"]
+        print(f"{rec['scenario']}: stop {r['stop']} after {len(r['steps'])} tool calls, {r['turns']} turns, "
+              f"${r['cost_usd']:.4f}; wrote {out}", file=sys.stdout)
+        return 0
+    try:
+        r = live(a.url, a.application)
+    except ServiceError as e:
+        print(f"no run: {e}", file=sys.stderr)
+        return 2
+    if r.run is None:
+        print(f"no run: {r.stop} ({r.detail})", file=sys.stderr)
+        return 1
+    print(f"{a.application}: run {r.run}, stop {r.stop} after {len(r.steps)} tool calls, ${r.cost_usd:.4f}. "
+          "The officer page shows its suggestions; the audit view keeps every call.", file=sys.stdout)
+    return 0
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main())
