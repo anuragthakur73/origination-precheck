@@ -309,8 +309,10 @@ attention to automation bias (56), an inventory entry before use (20), and commi
     - **The bar, proposed before the run** (`BAR`): at least 6 of 8 found; at most 1 false alarm across all 60
       scenarios; listed recall at least 98% and precision at least 95% on the 48 (v4 had 100% on both). Clearing it
       means "adds something on this set"; missing it means the agent stays a costlier copy of the checklist.
-    - **Not yet run.** Anurag to review the 12 (are these disagreements an officer would want flagged, and are the
-      controls really fine?) and the bar, then run `python -m agent.eval` on his machine: 60 scenarios, about $4.
+    - **Reviewed by Anurag, 21 Dec 2026, before any run:** all eight gaps should be flagged (U04 and U08 too, though
+      the pre-check may also show them; U03's identical slips for spouses happen "almost never"); the four controls
+      need no flag; the bar is kept. No expected result changed, and he added no gap of his own. **Not yet run**:
+      `python -m agent.eval` on his machine, 60 scenarios, about $4.
     - Limits, said now: the same author wrote the gaps and the prompt line (the prompt names no example from the set);
       8 gaps is small, so 6 of 8 is a coarse line; one run each.
 

@@ -146,7 +146,7 @@ as missed items. Both must give exactly their twin's result.
    a co-applicant's bureau loans not decided rare; a future-dated slip, a joining date after a slip never. Returns
    confirmed but not filled: common (asked again, 21 Dec).
 
-## Beyond the rules (agent-v5, ADR-020 decision 32): not yet run
+## Beyond the rules (agent-v5, ADR-020 decision 32): reviewed, not yet run
 
 Does the agent find anything the checklist can't? agent-v4 could not have: its prompt lists exactly the checklist's item
 codes. agent-v5 adds one, `other:<where>`, for two facts that can't both be right. Twelve scenarios (`U..`), each
@@ -172,6 +172,13 @@ The fixed checklist finds none (tested), and its first action on all 12 is a pre
 2. Are U09 to U12 really fine, with no flag wanted?
 3. The bar: at least 6 of 8 found, at most 1 false alarm in all 60 scenarios, listed recall 98% and precision 95% or
    more on the other 48. Keep, or change before the run?
+
+**Anurag's review (21 Dec 2026, before any run):**
+1. All eight gaps are ones an officer wants flagged. U04 and U08 keep the flag, even though a low valuation or price
+   may also show in the pre-check. U03: spouses with identical slips happen "almost never", so the flag stands.
+2. The four controls are fine: no flag wanted.
+3. The bar is kept as written.
+No gap of his own added (question 4 left open), so the set is still Claude's alone. No expected result changed.
 
 Then: `python -m agent.eval` (all 60, about $4) writes `EVAL-agent-v5.md` with a "Beyond the rules" section and the
 verdict against the bar.
