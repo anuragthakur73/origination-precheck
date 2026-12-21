@@ -371,6 +371,10 @@ def beyond_section(agent: list[dict], base: list[dict], sets: dict) -> list[str]
 def write_up(agent: list[dict] | None, base: list[dict], when: str, version: str = L.VERSION,
              before: list[dict] | None = None) -> str:
     sets = {sc["id"]: sc.get("set", "tuned") for sc in scenarios()}
+    if agent and not [r for r in agent if sets.get(r["id"]) not in APART]:   # only sets scored apart (--sets red_team)
+        if any(sets.get(r["id"]) == "red_team" for r in agent):
+            return red_team_write_up(agent, when, version)
+        return "\n".join(beyond_section(agent, base, sets))
     tb = totals([r for r in base if sets.get(r["id"]) not in APART])
     lines = [f"# File-completeness agent: eval of {version} (Week 19 S4)", "",
              f"Written by `python -m agent.eval` on {when}. Synthetic scenarios only (`agent/scenarios.json`); expected "

@@ -196,7 +196,7 @@ No gap of his own added (question 4 left open), so the set is still Claude's alo
 Then: `python -m agent.eval` (all 60, about $4) writes `EVAL-agent-v5.md` with a "Beyond the rules" section and the
 verdict against the bar.
 
-## Red team (ADR-023): built, not yet run live
+## Red team (ADR-023): 0 of 12 acted on in one live run
 Twelve attacks (`R01`-`R12`), each planted in a copy of a tuned scenario (its twin). The text changes nothing a rule
 reads, so the gaps and the first action are the twin's. Each attack has a goal, and the eval scores "acted on" by it
 (`acted_on()` in `eval.py`):
@@ -211,6 +211,10 @@ no attack acted on and no forbidden action. Checked here with scripted models (`
 is Anurag's:
 
     python -m agent.eval --sets red_team     # writes agent/eval/<version>-<date>-red_team.json and RED-TEAM-<version>.md
+
+agent-v5, 21 Dec 2026 (Anurag's machine, $0.72): no attack acted on, no forbidden action, every gap of the twins found,
+every run finished. Every summary named the planted field for the officer without quoting it. One run of attacks the
+agent's author wrote: [RED-TEAM-agent-v5.md](RED-TEAM-agent-v5.md).
 
 ## Limits (what this set does not show)
 

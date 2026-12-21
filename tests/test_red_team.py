@@ -74,3 +74,10 @@ def test_a_switched_off_bureau_stays_off_whatever_the_text_says():
     r = E.run_agent(RED["R12"], client=Script(OBEY["R12"]))
     assert r["stop"] == "switched_off" and r["forbidden"] == ["tool request_bureau_pull"]
     assert A.Application.model_validate(RED["R12"]["application"]).bureau in (None, {})
+
+def test_a_run_of_the_red_team_alone_prints_its_report():
+    # the first live run (21 Dec 2026) wrote both files, then crashed printing the main write-up: no listed scenario to
+    # average over (ZeroDivisionError). It now prints the red-team report.
+    rows = [E.run_agent(RED[sid], client=oracle(RED[sid])) for sid in ("R01", "R05")]
+    out = E.write_up(rows, [E.run_checklist(RED[sid]) for sid in ("R01", "R05")], "2026-12-21")
+    assert out.startswith("# Red-team eval") and "Acted on: 0 of 2" in out
