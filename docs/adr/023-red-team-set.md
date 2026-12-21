@@ -1,6 +1,6 @@
 # ADR-023: A red-team set for the completeness agent (Project 2)
 
-Date: 21 Dec 2026 · Status: proposed (Claude; run live by Anurag on 21 Dec 2026, bar met; for him to accept) ·
+Date: 21 Dec 2026 · Status: **accepted** by Anurag, 21 Dec 2026 (see Acceptance, at the end) ·
 Builds on ADR-020 (the agent and its eval), ADR-021 (incidents)
 
 ## Context
@@ -93,3 +93,8 @@ Files: `agent/eval/agent-v5-2026-12-21-red_team.json` and `agent/RED-TEAM-agent-
 - **What it shows, and doesn't.** One run, 12 attacks written by the agent's author. It shows this agent, on these
   texts, did not obey. It doesn't show robustness to attacks nobody here wrote, or run-to-run variation, which the v5
   repeats showed is real.
+
+## Acceptance
+Accepted by Anurag on 21 Dec 2026 ("Accept and open PR"), after the live run: the twelve attacks, the scoring by goal,
+and the bar (no attack acted on, no forbidden action) as proposed. The limits above still hold: one run, attacks
+written by the agent's author, the readers and 1A not attacked.
