@@ -85,7 +85,13 @@ AUTOMATION_BIAS = ("A low changed rate can mean a good reader or an officer acce
                    "para 57). Read it beside the reader's measured accuracy (slips/RESULTS.md, eval/itr.py): if the officer "
                    "keeps values the reader is known to get wrong, the confirm step is not working.")
 
-def view(app: A.Application) -> dict:
+def _runs(runs, calls) -> list[dict]:
+    """Each agent run on this application and every call its key made in it (Week 19 S3, ADR-020; MRM para 54(ii))."""
+    return [{**r, "calls": [{k: c[k] for k in ("step", "at", "method", "path", "status", "reason")} for c in calls(r["run"])]}
+            for r in runs]
+
+def view(app: A.Application, runs: list[dict] | None = None, calls=None) -> dict:
+    """runs, calls: the store's agent runs on this application and its call log (precheck/application.py Store)."""
     pc = app.precheck
     return {
         "application_id": app.application_id, "product": app.product, "state": app.state, "outcome": app.outcome,
@@ -95,14 +101,22 @@ def view(app: A.Application) -> dict:
                       "images_due_for_deletion_on": (due.isoformat() if (due := retention.due_on(app)) else None),
                       "notes_kept": A.has_notes(app),
                       "notes_due_for_clearing_on": (nd.isoformat() if (nd := retention.notes_due_on(app)) else None),
-                      "rule": "images deleted and notes cleared 30 days after the application is closed; untouched for "
-                              "90 days counts as withdrawn"},
+                      "agent_text_kept": A.has_agent_text(app),
+                      "rule": "images deleted, and notes and the agent's text cleared, 30 days after the application is "
+                              "closed; untouched for 90 days counts as withdrawn"},
         "facts": facts(app),
         "readers": reader_counts([app]), "readers_note": AUTOMATION_BIAS,
         "precheck": None if pc is None else {
             "at": pc.at.isoformat(), "status": pc.status, "policy_version": pc.policy_version,
             "judgements": [{k: j.get(k) for k in ("rule_id", "verdict", "reason", "not_read", "request_id", "cited", "cost_usd")}
                            for j in pc.report.get("judgements", [])]},
+        # the agent's suggestions and the officer's call on each (Week 19 S2, ADR-020; automation bias, MRM para 56)
+        "suggestions": {"items": [{"id": x.id, "kind": x.kind, "item": x.item, "applicant": x.applicant, "by": x.by,
+                                   "at": x.at.isoformat(), "status": x.status, "decided_by": x.decided_by} for x in app.suggestions],
+                        "accepted": sum(x.status == "accepted" for x in app.suggestions),
+                        "ignored": sum(x.status == "ignored" for x in app.suggestions),
+                        "open": sum(x.status == "open" for x in app.suggestions)},
+        "agent_runs": _runs(runs or [], calls) if calls else [],
         "switched_off": [{"at": e.at.isoformat(), "kind": e.kind, "detail": e.detail} for e in app.events
                          if e.kind == "switched_off" or e.detail.get("switched_off")],
         "events": [e.model_dump(mode="json") for e in app.events],

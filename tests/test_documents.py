@@ -229,7 +229,7 @@ def test_a_document_number_is_never_used_twice():
 # ------------------------------------------------------------------ what stops a fill
 @pytest.mark.parametrize("slips,codes", [
     ([slip(pay_month="2026-11"), slip()], ["too_few"]),
-    ([slip(pay_month="2026-11"), slip(pay_month="2026-11", net_pay=61001), slip()], ["same_month_twice"]),
+    ([slip(pay_month="2026-11"), slip(pay_month="2026-11", net_pay=61001), slip()], ["too_few", "same_month_twice"]),  # Anurag, 21 Dec
     ([slip(pay_month="2026-12"), slip(pay_month="2027-01"), slip(pay_month="2027-02")], ["future_month"]),
     ([slip(pay_month="2026-10"), slip(pay_month="2026-11"), slip(net_pay=68001)], ["net_over_gross"]),
     ([slip(pay_month=m, date_of_joining="2026-11-02") for m in ("2026-10", "2026-11", "2026-12")], ["joined_after_slip"]),

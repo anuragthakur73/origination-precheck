@@ -6,6 +6,12 @@
 #     python -m precheck.auth new <user> [--role officer|admin]      prints the key and the line to add
 # The user id is a handle the admin chooses (e.g. "anurag", "officer2"), recorded as `by` on every event. Never customer data.
 #
+# The file-completeness agent (Week 19 S1, ADR-020) is a user like any other, with role "agent" and an id that starts
+# "agent-" (agent-completeness-v1), so every event it causes names it. Least privilege (RBI MRM guidance, final 3 Dec
+# 2026, para 54(ii)): an agent key may call only the routes in AGENT_ROUTES, its tools (S2); everything else is refused
+# with 403 before the route runs, and the /agent/ routes refuse every other role. Make its key with:
+#     python -m precheck.auth new agent-completeness-v1 --role agent
+#
 # LOANPRECHECK_AUTH=required (set in the Dockerfile): the service refuses to start without users. Unset (local runs, tests):
 # with no users, auth is off and every change is by "officer", as before Week 17 - bind to 127.0.0.1 only.
 #
@@ -20,7 +26,24 @@ from fastapi import HTTPException, Request
 ACTOR: contextvars.ContextVar[str] = contextvars.ContextVar("actor", default="officer")
 PUBLIC = {"/health", "/docs", "/openapi.json", "/docs/oauth2-redirect", "/redoc",
           "/ui", "/ui/app.js"}               # the officer page and its script hold no data (ADR-019)
-ROLES = {"officer", "admin"}
+ROLES = {"officer", "admin", "agent"}
+AGENT_PREFIX = "agent-"                 # agent ids start with it, and only agent ids do
+# (method, route as FastAPI declares it) an agent key may call: its tools (Week 19 S2). Deny by default. A raw route is
+# never added (GET /applications/{aid}, for one, carries the officer's unmasked notes).
+AGENT_ROUTES: frozenset[tuple[str, str]] = frozenset({
+    ("GET", "/me"),
+    ("GET", "/agent/applications/{aid}"),                               # get_application
+    ("GET", "/agent/applications/{aid}/documents"),                     # list_documents
+    ("GET", "/agent/applications/{aid}/policy"),                        # get_policy_rules
+    ("GET", "/agent/switches"),                                         # get_kill_switches
+    ("POST", "/agent/applications/{aid}/documents/{doc}/read"),         # run_reader
+    ("POST", "/agent/applications/{aid}/preview"),                      # precheck_preview
+    ("POST", "/agent/applications/{aid}/suggestions"),                  # add_pending_item
+    ("POST", "/agent/applications/{aid}/bureau/{applicant}/request"),   # request_bureau_pull
+    ("POST", "/agent/applications/{aid}/runs"),                         # a run starts (Week 19 S3)
+    ("POST", "/agent/applications/{aid}/policy/ask"),                   # ask_policy (1A, masked)
+    ("POST", "/agent/runs/{run}/finish"),                               # finish: the run's end, on record
+})
 
 def by() -> str:
     """Who is acting on this request: the user id, or "officer" when auth is off."""
@@ -59,6 +82,8 @@ def load_users(env=os.environ) -> dict[str, dict]:
             raise ConfigError(f"user {name!r}: 1-32 letters, digits, - or _; not 'officer' or 'system' (reserved)")
         if role not in ROLES:
             raise ConfigError(f"user {name!r}: role must be one of {sorted(ROLES)}")
+        if (role == "agent") != name.startswith(AGENT_PREFIX):
+            raise ConfigError(f"user {name!r}: an agent's id starts with {AGENT_PREFIX!r}, and only an agent's does")
         if name in seen:
             raise ConfigError(f"user {name!r} appears twice: one key per user")
         seen.add(name)
@@ -87,6 +112,7 @@ def costly(request: Request) -> bool:
     """Requests that may call a model (or the bureau): uploads, pre-checks, answers, bureau pulls."""
     p, m = request.url.path, request.method
     return m == "POST" and (p.endswith("/documents") or p.endswith("/precheck") or p.endswith("/precheck/answers")
+                            or p.startswith("/agent/") and (p.endswith("/read") or p.endswith("/preview") or p.endswith("/policy/ask"))
                             or "/bureau/" in p and p.count("/") == 4)
 
 class Gate:
@@ -129,7 +155,12 @@ class Gate:
             wait = window.take(name)
             if wait:
                 raise HTTPException(429, f"{name}: over {window.limit} {what}", headers={"Retry-After": str(int(wait))})
-        request.state.user, request.state.role = name, user["role"]
+        request.state.user, request.state.role = name, user["role"]   # before the checks: a refused agent call is logged
+        route = getattr(request.scope.get("route"), "path", None)
+        if user["role"] == "agent" and (request.method, route) not in AGENT_ROUTES:
+            raise HTTPException(403, f"{name} is an agent: it may call only its own tools (ADR-020); nothing was done")
+        if user["role"] != "agent" and request.url.path.startswith("/agent/"):
+            raise HTTPException(403, "the /agent/ routes are the completeness agent's tools; use its key (ADR-020)")
         ACTOR.set(name)
 
 def new_key(user: str, role: str = "officer") -> tuple[str, dict]:

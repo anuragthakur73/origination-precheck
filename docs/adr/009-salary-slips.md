@@ -16,7 +16,8 @@ confirm step comes before the readers: it must hold whatever a reader says. It a
    employer (joining date to the file's date). Source on record: `document:D1-D2-D3`.
 4. **How many slips:** the last 3 months for home loan and LAP (DB-HL-024, DB-LAP-021), the latest one for a car loan
    (DB-VL-017). "Salary slips, 3 months" is ticked only when every salaried earner's slips are in. A car loan's
-   "income proof" also needs Form 16 or ITR, so it is never ticked here.
+   "income proof" also needs Form 16 or ITR, so it is never ticked here. Counted in months, not slips: two slips for
+   one month are one month (Anurag, 21 Dec 2026, on agent scenario H01; until then the code counted slips).
 5. **Problems stop the fill:** too few or unconfirmed slips, the same month twice, a gap, a month after the file's date or
    more than 3 months before it, net above gross, different employers or joining dates. The officer can still type the
    fact; it is then recorded as typed. **Notices stop nothing:** a month left out or counted (9), a month more

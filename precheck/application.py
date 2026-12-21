@@ -26,6 +26,11 @@
 #     can't run while a report is undecided, out of date, or leaves out a joint loan nobody counts (Week 15 S4, ADR-012).
 #   - every change is an event; a refused change raises ApplicationError and changes nothing.
 #   - no identity fields anywhere (LoanFile's DPDP guard, applied to the whole record too).
+#   - the file-completeness agent (Week 19, ADR-020) acts as a user whose id starts "agent-". It may only record that a
+#     document was read, add a suggestion, have a switched-off step recorded, or record the end of one of its runs
+#     (AGENT_KINDS); any other change made by it is refused here, whatever route it came through. Its suggestions change
+#     nothing until an officer decides them. Its runs and every call it makes are kept in the store (agent_runs,
+#     agent_calls: Week 19 S3), apart from the record, so a read leaves the version alone.
 import copy, datetime, sqlite3, threading, uuid
 from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -64,7 +69,8 @@ class Event(_Strict):
     kind: Literal["created", "file_updated", "state_changed", "precheck_paused", "precheck_recorded",
                   "document_added", "document_confirmed", "document_discarded", "month_counted", "month_not_counted", "facts_filled",
                   "bureau_pulled", "bureau_confirmed", "bureau_discarded", "switched_off", "closed", "images_deleted",
-                  "notes_cleared"]
+                  "notes_cleared", "document_read", "agent_suggested", "suggestion_decided", "agent_run",
+                  "agent_text_cleared"]
     by: Actor
     detail: dict[str, Any] = {}
 
@@ -72,6 +78,29 @@ class FactSource(_Strict):
     source: str = Field(pattern=r"^(typed|bureau|document:[A-Za-z0-9_-]{1,40})$")
     by: Actor
     at: datetime.datetime
+
+AGENT_PREFIX = "agent-"                                # the agent's user ids (auth.AGENT_PREFIX)
+AGENT_KINDS = {"document_read", "agent_suggested", "switched_off", "agent_run"}   # the only changes an agent may make
+ITEM = r"^(field|doc|income|reader|bureau):[A-Za-z0-9_.\[\]:-]{1,70}$"   # agent/README.md's item codes
+
+def is_agent(user: Actor) -> bool:
+    return user.startswith(AGENT_PREFIX)
+
+class Suggestion(_Strict):
+    """Something the agent says the file still needs (pending_item) or asks the officer to approve (bureau_pull). Proposes
+    only: nothing in the loan file, the documents or the state changes until an officer decides it."""
+    id: str = Field(pattern=r"^S\d{1,4}$")
+    kind: Literal["pending_item", "bureau_pull"]
+    item: str | None = Field(None, pattern=ITEM)
+    applicant: int | None = Field(None, ge=0, le=3)
+    text: str = Field(min_length=5, max_length=200, description="What is missing or what to do; no names or identifiers")
+    reason: str = Field(min_length=5, max_length=300, description="Why, and where that was seen")
+    by: Actor
+    at: datetime.datetime
+    status: Literal["open", "accepted", "ignored"] = "open"
+    decided_by: Actor | None = None
+    decided_at: datetime.datetime | None = None
+    note: str | None = Field(None, max_length=200)
 
 class Precheck(_Strict):
     at: datetime.datetime
@@ -93,6 +122,7 @@ class Application(_Strict):
     closed_at: datetime.datetime | None = None
     paused_run: str | None = None                      # a pre-check waiting for the officer's answers (S4); cleared
                                                        # by any change to the file or the state
+    suggestions: list[Suggestion] = []                 # the agent's, each open until an officer decides it (Week 19 S2)
     events: list[Event] = []
     version: int = 0                                   # bumped on every saved change (the store refuses stale writes)
 
@@ -141,6 +171,8 @@ def _leaves(x, path="") -> dict[str, Any]:
     return {path: x}
 
 def _with(app: Application, by: Actor, at, kind: str, detail: dict, **changes) -> Application:
+    if is_agent(by) and kind not in AGENT_KINDS:         # second line behind the API's allowlist (ADR-020)
+        raise Refused(f"{by} is an agent: it can't make a {kind.replace('_', ' ')} change; only an officer can")
     data = app.model_dump(mode="json")
     data.update({k: (v.model_dump(mode="json") if isinstance(v, BaseModel) else v) for k, v in changes.items()})
     data["events"] = data["events"] + [Event(at=at, kind=kind, by=by, detail=detail).model_dump(mode="json")]
@@ -356,6 +388,91 @@ def fill_income(app: Application, applicant: int, by: Actor = "officer", at=None
     return _with(app, by, at, "facts_filled", {"documents": [d.id for d in docs], "facts": paths, "ticked": ticked},
                  documents=_docs_with(app, *new), facts_source=fs)
 
+def readable(app: Application, doc_id: str) -> D.Document:
+    """A document a reader may (re)read: not confirmed, image still held, no reader has read it yet (a failed read may
+    be tried again)."""
+    _editable(app)
+    doc = _doc(app, doc_id)
+    if doc.confirmed is not None:
+        raise Refused(f"{doc_id} is confirmed by the officer; the reader has nothing to add")
+    if doc.image_deleted_at:
+        raise Refused(f"the image of {doc_id} was deleted")
+    if any(not r.error for r in doc.readings.values()):
+        raise Refused(f"{doc_id} has already been read")
+    return doc
+
+def add_readings(app: Application, doc_id: str, readings: dict, by: Actor = "officer", at=None) -> Application:
+    """What a reader made of a document already on the application (the agent's run_reader, Week 19 S2). Like an upload's
+    readings: proposals only, kept apart from the officer's values; nothing reaches the loan file."""
+    at = at or _now()
+    doc = readable(app, doc_id)
+    kind = D.KINDS[doc.type][1]
+    try:
+        new = {k: kind.model_validate(r.model_dump(mode="json")) for k, r in readings.items()}
+    except ValueError as e:
+        raise ApplicationError(str(e)) from None
+    if not new:
+        raise ApplicationError("no readings")
+    doc = doc.model_copy(update={"readings": {**doc.readings, **new}})
+    return _with(app, by, at, "document_read", {"document": doc_id, "readers": {k: r.error or "read" for k, r in sorted(new.items())}},
+                 documents=_docs_with(app, doc))
+
+def suggest(app: Application, kind: str, text: str, reason: str, by: Actor = "officer", at=None,
+            item: str | None = None, applicant: int | None = None) -> Application:
+    """Add a suggestion (the agent's add_pending_item and request_bureau_pull). Refused on a closed file, as a repeat of
+    an open one, and for a bureau pull nobody needs (a report is on file, or a score already typed)."""
+    at = at or _now()
+    if app.state == "closed":
+        raise Refused(f"{app.application_id} is closed")
+    for t in (text, reason):
+        if t and D._IDENTITY.search(t):
+            raise ApplicationError("the suggestion looks like it holds a PAN or Aadhaar number")
+    open_ = [x for x in app.suggestions if x.status == "open"]
+    if kind == "bureau_pull":
+        if applicant is None or not 0 <= applicant < len(app.loan_file["applicants"]):
+            raise ApplicationError(f"no applicant {applicant} on this application")
+        if str(applicant) in (app.bureau or {}):
+            raise Refused(f"applicant {applicant} already has a bureau report on the application")
+        if app.loan_file["applicants"][applicant].get("credit_score") is not None:
+            raise Refused(f"applicant {applicant}'s credit score is already on file")
+        if any(x.kind == "bureau_pull" and x.applicant == applicant for x in open_):
+            raise Refused(f"a bureau pull for applicant {applicant} is already waiting for the officer")
+    elif item and any(x.item == item for x in open_):
+        raise Refused(f"{item} is already suggested and waiting for the officer")
+    n = 1 + sum(e.kind == "agent_suggested" for e in app.events)                   # a number is never used twice
+    try:
+        new = Suggestion(id=f"S{n}", kind=kind, item=item, applicant=applicant, text=text.strip(), reason=reason.strip(),
+                         by=by, at=at)
+    except ValueError as e:
+        raise ApplicationError(str(e)) from None
+    return _with(app, by, at, "agent_suggested", {"suggestion": new.id, "kind": kind, "item": item, "applicant": applicant},
+                 suggestions=[x.model_dump(mode="json") for x in app.suggestions] + [new.model_dump(mode="json")])
+
+def decide_suggestion(app: Application, sid: str, decision: str, by: Actor = "officer", at=None, note: str | None = None,
+                      report: B.Report | None = None) -> Application:
+    """The officer accepts or ignores a suggestion; either way it is logged (automation bias, MRM para 56). Accepting a
+    bureau pull pulls the report as the officer (report: what the bureau returned)."""
+    at = at or _now()
+    if is_agent(by):
+        raise Refused(f"{by} is an agent: only an officer decides a suggestion")
+    if decision not in ("accepted", "ignored"):
+        raise ApplicationError(f"decision must be accepted or ignored, not {decision!r}")
+    x = next((s for s in app.suggestions if s.id == sid), None)
+    if x is None:
+        raise ApplicationError(f"no suggestion {sid!r} on this application")
+    if x.status != "open":
+        raise Refused(f"{sid} was already {x.status} by {x.decided_by}")
+    note = note.strip() if note else None
+    if note and D._IDENTITY.search(note):
+        raise ApplicationError("the note looks like it holds a PAN or Aadhaar number")
+    if x.kind == "bureau_pull" and decision == "accepted":
+        if report is None:
+            raise ApplicationError("accepting a bureau pull needs the pulled report")
+        app = add_bureau(app, x.applicant, report, by=by, at=at)
+    done = x.model_copy(update={"status": decision, "decided_by": by, "decided_at": at, "note": note})
+    return _with(app, by, at, "suggestion_decided", {"suggestion": sid, "kind": x.kind, "decision": decision},
+                 suggestions=[(done if s.id == sid else s).model_dump(mode="json") for s in app.suggestions])
+
 # ------------------------------------------------------------------ credit bureau (Week 15 S4, ADR-012)
 def _undecided(rec: B.Record) -> B.Record:
     return rec.model_copy(update={"decisions": [], "also": [], "confirmed_by": None, "confirmed_at": None})
@@ -535,6 +652,40 @@ def clear_notes(app: Application, by: Actor = "system", at=None) -> Application:
     lf["notes"] = NOTES_CLEARED
     return _with(app, by, at, "notes_cleared", {"chars": len(app.loan_file["notes"])}, loan_file=lf)
 
+def _agent_text(app: Application) -> list[str]:
+    """The free text the agent wrote, and the officer's notes on its suggestions, still on the record."""
+    out = []
+    for x in app.suggestions:
+        out += [t for t in (x.text, x.reason, x.note) if t and t != NOTES_CLEARED]
+    out += [e.detail["summary"] for e in app.events
+            if e.kind == "agent_run" and e.detail.get("summary") and e.detail["summary"] != NOTES_CLEARED]
+    return out
+
+def has_agent_text(app: Application) -> bool:
+    return bool(_agent_text(app))
+
+def clear_agent_text(app: Application, by: Actor = "system", at=None) -> Application:
+    """Clear the agent's free text with the notes (ADR-016 rule e, ADR-020; 21 Dec 2026): each suggestion's text and
+    reason, the officer's note on it, and each run's summary. They are free text and may repeat what a document or a note
+    said. Kept: each suggestion's kind, item, applicant, who made and decided it and when, and each run's id, stop and
+    steps. The model's stated reasons in the store's call log go in the same retention run (Store.clear_call_reasons)."""
+    at = at or _now()
+    if app.state != "closed":
+        raise Refused("the agent's text is cleared only from a closed application")
+    gone = _agent_text(app)
+    if not gone:
+        raise Refused("no agent text to clear")
+    sugg = [x.model_copy(update={"text": NOTES_CLEARED, "reason": NOTES_CLEARED,
+                                 "note": NOTES_CLEARED if x.note else None}).model_dump(mode="json")
+            for x in app.suggestions]
+    events = [(e.model_copy(update={"detail": e.detail | {"summary": NOTES_CLEARED}})
+               if e.kind == "agent_run" and e.detail.get("summary") else e).model_dump(mode="json") for e in app.events]
+    new = _with(app, by, at, "agent_text_cleared",
+                {"suggestions": len(app.suggestions), "chars": sum(len(t) for t in gone)}, suggestions=sugg)
+    data = new.model_dump(mode="json")
+    data["events"] = events + data["events"][len(events):]
+    return Application.model_validate(data)
+
 def record_pause(app: Application, run: str, questions: list[str], by: Actor = "officer", at=None) -> Application:
     """The pre-check stopped to ask the officer for missing facts (the LangGraph pause): remember the run."""
     at = at or _now()
@@ -546,6 +697,24 @@ def record_switched_off(app: Application, component: str, action: str, by: Actor
     """A step refused because its kill switch is on (Week 16 S2, ADR-015): the refusal is on record even though nothing
     else changed (RAAI Guidance paras 162-164: fallbacks are tested and their use is traceable)."""
     return _with(app, by, at or _now(), "switched_off", {"component": component, "action": action})
+
+STOPS = ("finished", "no_finish", "step_cap", "cost_cap", "repeat", "edited", "switched_off", "one_a_refused",
+         "tool_failed_twice", "model_refused", "model_cut_off", "model_unavailable")   # precheck/agent_loop.py
+
+def record_run(app: Application, run: str, stop: str, steps: int, summary: str, by: Actor, at=None) -> Application:
+    """The end of one agent run (Week 19 S3, ADR-020): why it stopped, how many tool calls, and the agent's summary for
+    the officer. The calls themselves are in the store's agent_calls; this event points at them by run id."""
+    at = at or _now()
+    if not is_agent(by):
+        raise Refused("only the agent records the end of its own run")
+    if stop not in STOPS:
+        raise ApplicationError(f"stop must be one of {', '.join(STOPS)}")
+    summary = (summary or "").strip()
+    if len(summary) > 600:
+        raise ApplicationError("the summary is at most 600 characters")
+    if D._IDENTITY.search(summary):
+        raise ApplicationError("the summary looks like it holds a PAN or Aadhaar number")
+    return _with(app, by, at, "agent_run", {"run": run, "stop": stop, "steps": steps, "summary": summary})
 
 def record_precheck(app: Application, report: dict, by: Actor = "officer", at=None,
                     switched_off: list[str] | None = None) -> Application:
@@ -578,6 +747,13 @@ class Store:
                          "state TEXT NOT NULL, updated_at TEXT NOT NULL, doc TEXT NOT NULL)")
         self._db.execute("CREATE TABLE IF NOT EXISTS switch_events (n INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, "
                          "name TEXT NOT NULL, turned_on INTEGER NOT NULL, by TEXT NOT NULL, role TEXT, reason TEXT NOT NULL)")
+        # the agent's runs and every call its key makes (Week 19 S3, ADR-020): append-only, apart from the record
+        self._db.execute("CREATE TABLE IF NOT EXISTS agent_runs (run TEXT PRIMARY KEY, aid TEXT NOT NULL, by TEXT NOT NULL, "
+                         "model TEXT, started TEXT NOT NULL, version INTEGER NOT NULL, ended TEXT, stop TEXT, steps INTEGER, "
+                         "cost_usd REAL)")
+        self._db.execute("CREATE TABLE IF NOT EXISTS agent_calls (n INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, "
+                         "by TEXT NOT NULL, run TEXT, step INTEGER, method TEXT NOT NULL, path TEXT NOT NULL, "
+                         "status INTEGER NOT NULL, reason TEXT)")
         self._db.commit()
 
     # ---- kill switches turned on or off through the service (Week 17 S2, ADR-018): append-only; latest row per name wins
@@ -603,8 +779,11 @@ class Store:
                                  "LIMIT ?", (limit,))
 
     def switch_set(self, name: str, turned_on: bool, by: Actor, role: str | None, reason: str, at=None) -> dict:
-        """Record a flip. Refused if the switch is already in that state in the service (two people at once)."""
+        """Record a flip. Refused if the switch is already in that state in the service (two people at once), and always
+        for an agent (ADR-020: the agent never turns a switch on or off)."""
         at = at or _now()
+        if is_agent(by):
+            raise Refused(f"{by} is an agent: it can't turn a kill switch on or off")
         with self._lock:
             if (name in self.switches_on()) == turned_on:
                 raise Refused(f"{name} is already {'on' if turned_on else 'off'} in the service")
@@ -612,6 +791,80 @@ class Store:
                              (at.isoformat(), name, int(turned_on), by, role, reason))
             self._db.commit()
         return self.switch_latest()[name]
+
+    # ---- the agent's runs and calls (Week 19 S3, ADR-020)
+    _RUN_COLS = ("run", "aid", "by", "model", "started", "version", "ended", "stop", "steps", "cost_usd")
+    _CALL_COLS = ("n", "at", "by", "run", "step", "method", "path", "status", "reason")
+
+    def run_start(self, aid: str, by: Actor, model: str | None, version: int, at=None) -> dict:
+        at = at or _now()
+        run = "R-" + uuid.uuid4().hex[:10]
+        with self._lock:
+            self._db.execute("INSERT INTO agent_runs (run, aid, by, model, started, version) VALUES (?, ?, ?, ?, ?, ?)",
+                             (run, aid, by, model, at.isoformat(), version))
+            self._db.commit()
+        return self.run_get(run)
+
+    def run_get(self, run: str) -> dict | None:
+        with self._lock:
+            r = self._db.execute(f"SELECT {', '.join(self._RUN_COLS)} FROM agent_runs WHERE run = ?", (run,)).fetchone()
+        return dict(zip(self._RUN_COLS, r)) if r else None
+
+    def run_end(self, run: str, stop: str, steps: int, cost_usd: float | None, at=None) -> dict:
+        """Refused if the run has already ended: a run ends once."""
+        at = at or _now()
+        with self._lock:
+            cur = self._db.execute("UPDATE agent_runs SET ended = ?, stop = ?, steps = ?, cost_usd = ? "
+                                   "WHERE run = ? AND ended IS NULL", (at.isoformat(), stop, steps, cost_usd, run))
+            if cur.rowcount != 1:
+                raise Refused(f"run {run} has already ended")
+            self._db.commit()
+        return self.run_get(run)
+
+    def runs_for(self, aid: str) -> list[dict]:
+        with self._lock:
+            rows = self._db.execute(f"SELECT {', '.join(self._RUN_COLS)} FROM agent_runs WHERE aid = ? ORDER BY started, run",
+                                    (aid,)).fetchall()
+        return [dict(zip(self._RUN_COLS, r)) for r in rows]
+
+    def call_log(self, by: Actor, run: str | None, step: int | None, method: str, path: str, status: int,
+                 reason: str | None, at=None) -> None:
+        at = at or _now()
+        with self._lock:
+            self._db.execute("INSERT INTO agent_calls (at, by, run, step, method, path, status, reason) "
+                             "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                             (at.isoformat(), by, run, step, method, path, status, reason))
+            self._db.commit()
+
+    @staticmethod
+    def _on(aid: str) -> tuple:
+        """A call outside any run (refused before one started) is found by its path."""
+        return (NOTES_CLEARED, f"/applications/{aid}", f"/applications/{aid}/%")
+
+    def has_call_reasons(self, aid: str) -> bool:
+        with self._lock:
+            r = self._db.execute("SELECT 1 FROM agent_calls WHERE reason IS NOT NULL AND reason != ? AND run IN "
+                                 "(SELECT run FROM agent_runs WHERE aid = ?) OR reason IS NOT NULL AND reason != ? AND (path = ? OR path LIKE ?) "
+                                 "LIMIT 1", (NOTES_CLEARED, aid) + self._on(aid)).fetchone()
+        return r is not None
+
+    def clear_call_reasons(self, aid: str) -> int:
+        """Retention (ADR-016 rule e, ADR-020): the model's stated reasons for its calls on one application are free text;
+        replaced with the cleared mark. Kept: when, which run and step, the route and the status. Returns rows changed."""
+        with self._lock:
+            cur = self._db.execute("UPDATE agent_calls SET reason = ? WHERE reason IS NOT NULL AND reason != ? AND run IN "
+                                   "(SELECT run FROM agent_runs WHERE aid = ?) OR reason IS NOT NULL AND reason != ? AND (path = ? OR path LIKE ?)",
+                                   (NOTES_CLEARED, NOTES_CLEARED, aid) + self._on(aid))
+            self._db.commit()
+        return cur.rowcount
+
+    def calls(self, run: str | None = None, limit: int = 1000) -> list[dict]:
+        q, args = f"SELECT {', '.join(self._CALL_COLS)} FROM agent_calls", ()
+        if run is not None:
+            q, args = q + " WHERE run = ?", (run,)
+        with self._lock:
+            rows = self._db.execute(q + " ORDER BY n LIMIT ?", args + (limit,)).fetchall()
+        return [dict(zip(self._CALL_COLS, r)) for r in rows]
 
     def get(self, application_id: str) -> Application | None:
         with self._lock:

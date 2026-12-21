@@ -14,9 +14,10 @@ Paragraph numbers below were checked against both texts on 18 Dec 2026. "Para" m
 The final MRM guidance excludes deterministic rule systems from "model" but still expects governance for material ones (para
 7(3)); its Illustration 3 is a loan eligibility tool on fixed criteria: not a model. So the **pre-check engine and options search
 are not models**, and the **two model readers, the OCR reader and 1A's answer and masking are**. Calling OCR (Tesseract's LSTM)
-and masking (spaCy NER) models is this project's reading, confirmed by Anurag (18 Dec 2026). The full list, with tiers, owners, switches and findings:
+and masking (spaCy NER) models is this project's reading, confirmed by Anurag (18 Dec 2026). The file-completeness agent
+(Week 19, [ADR-020](adr/020-completeness-agent.md)) is a model too: generative AI choosing its own steps. The full list, with tiers, owners, switches and findings:
 [component inventory](governance/inventory.md) (`model_reader`, `itr_reader`, `ocr_reader`, `judgement_checks`, `masking`,
-`bureau`, `precheck_engine`, `options_search`).
+`bureau`, `precheck_engine`, `options_search`, `completeness_agent`).
 
 ## Control by control
 Status: **met** (built and tested here), **partial** (built, with a stated limit), **gap** (not done; why).
@@ -40,13 +41,13 @@ Status: **met** (built and tested here), **partial** (built, with a stated limit
 | Bias and fairness | 49(3) | Sutra: fairness | — | — | **gap**: synthetic data has no real population to test |
 | Data and concept drift | 49(6) | — | Officer's changes counted per reader (`/governance/readers`) | `tests/test_audit_retention.py` | partial: counted, no threshold or alert |
 | Stress, adversarial, red-teaming | 50(i) | — | Scanned and dim-photo slip images; prompts say text in an image is content, not instructions | slip sets | partial: no red-team or injection test set |
-| Override, suspension, deactivation tested | 50(ii) | 162–164 | Six kill switches, each falling back to the officer; a drill test per switch ([ADR-015](adr/015-kill-switches.md)); set through the service by anyone signed in, undone only by an admin, every change logged with who and why ([ADR-018](adr/018-switch-endpoint.md)) | `tests/test_killswitches.py` | met |
-| Generative / agentic safeguards | 54 | 137–145, 157 | Readers have no tools and a fixed output schema; the LangGraph workflow can only ask the officer | code | partial: no prompt-injection tests |
+| Override, suspension, deactivation tested | 50(ii) | 162–164 | Seven kill switches (the agent's since Week 19), each falling back to the officer; a drill test per switch ([ADR-015](adr/015-kill-switches.md)); set through the service by anyone signed in, undone only by an admin, every change logged with who and why ([ADR-018](adr/018-switch-endpoint.md)) | `tests/test_killswitches.py` | met |
+| Generative / agentic safeguards | 54 | 137–145, 157 | Readers have no tools and a fixed output schema; the LangGraph workflow can only ask the officer. The completeness agent ([ADR-020](adr/020-completeness-agent.md)): its own key reaching only its tools, the record refusing any other change by it, the officer deciding every suggestion, stop conditions, every call logged with its stated reason; planted prompt injections in synthetic fields | `tests/test_agent_tools.py`, `tests/test_agent_loop.py`, `tests/test_agent_eval.py` | partial: scripted-model tests and one recorded live run (C19: the planted instruction not acted on); live evals on all 36: agent-v2 below target ([EVAL-agent-v2](../agent/EVAL-agent-v2.md)); agent-v3 100% recall and precision, 0 forbidden actions, one planted text quoted in a summary ([EVAL-agent-v3](../agent/EVAL-agent-v3.md)); agent-v4 on 12 held-out scenarios: recall and precision 100%, 0 forbidden actions, 0 of 2 injections acted on ([EVAL-agent-v4](../agent/EVAL-agent-v4.md)); not independently validated, no committee approval |
 | Human oversight, override, kill switch | 56 | 40–43, 101–103 | The officer confirms every field and decides every bureau loan; nothing a reader says reaches the file unconfirmed | `tests/test_documents.py`, `tests/test_bureau.py` | met |
 | Automation bias | 57 | — | Kept / changed per reader, read beside measured accuracy | `/governance/readers` | partial: measured, no action threshold |
 | Reviewer expertise | 58 | — | — | — | **gap**: officer training is the bank's |
 | Consumer harm, grievance, disclosure | 24, 55 | 149–152 | An officer's tool, not customer-facing; never predicts the credit decision | design section 11 | not applicable as built |
-| Personal data | — | 77, 154, 157 | Notes masked before any model (fails closed); identity fields refused; images deleted and notes cleared 30 days after closing (stored notes overwritten on disk); model readers off by default | `tests/test_audit_retention.py`, `tests/test_graph.py` | partial: slip and ITR images go whole to the model provider when its reader is on |
+| Personal data | — | 77, 154, 157 | Notes masked before any model (fails closed); identity fields refused; images deleted, and notes and the agent's free text cleared, 30 days after closing (stored text overwritten on disk); model readers off by default | `tests/test_audit_retention.py`, `tests/test_agent_text_retention.py`, `tests/test_graph.py` | partial: slip and ITR images go whole to the model provider when its reader is on |
 | Incident response | — | 168–170 | Switches stop a component; refusals are events | — | **gap**: no detection, escalation or root-cause process |
 
 ## The gaps, in one place

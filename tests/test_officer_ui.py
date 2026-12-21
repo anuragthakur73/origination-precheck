@@ -151,3 +151,18 @@ def test_page_clears_the_report_when_the_application_has_no_pre_check():
     body = js[js.index("function setApp(a) {"):js.index("function drawFile(")].split("APP = a;")[0]
     cond = next(l for l in body.splitlines() if l.strip().startswith("if ("))
     assert "|| !a.precheck)" in cond
+
+def test_the_agents_suggestions_are_apart_from_the_file_with_their_reasons_and_a_warning():
+    # Week 19 S4 (ADR-020; plan: automation bias): a panel of its own, not inside the file the officer edits and confirms;
+    # each suggestion with the agent's reason; the officer accepts or ignores one at a time, and that is logged.
+    page = (UI / "officer.html").read_text(encoding="utf-8")
+    panel = re.search(r'<div id="agent" class="hidden">(.*?)\n      </div>', page, re.S).group(1)
+    edit = re.search(r'<div id="edit">(.*?)\n      </div>', page, re.S).group(1)
+    assert 'id="agent"' not in edit and "<th>Why the agent says so</th>" in panel
+    for words in ("can be wrong", "check each one", "logged", "never decides on credit"):
+        assert words in " ".join(panel.split()), words
+    js = (UI / "officer.js").read_text(encoding="utf-8")
+    assert "why.textContent = x.reason" in js and "what.textContent = x.text" in js
+    assert re.search(r'api\("POST", `/applications/\$\{APP.application_id\}/suggestions/', js)
+    assert '[[yes, "accepted"], [no, "ignored"]]' in js and "drawAgent(a);" in js
+    assert "accept all" not in js.lower()                                        # one at a time, never in bulk

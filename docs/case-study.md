@@ -202,3 +202,51 @@ What changed it, and the lessons:
 Still not shown: cost per application from the host's own bill (Week 17, waiting for a few days of usage); independent
 validation and a bank approver for the models (one person can't be both builder and validator); a bias assessment;
 alerts when a switch is turned on; and, as before, that officers outside one bank want it (section 8).
+
+## 11. Weeks 18–19: a file-completeness agent, measured against a checklist
+
+The question: before an officer runs the pre-check, can an agent find what the file still lacks (an unread slip, a
+bureau report not pulled, a slip month missing) and say so, without touching a fact or the credit decision? It is a
+Claude model in a plain tool-use loop with its own user and a key that reaches ten routes and nothing else. It reads,
+runs readers, previews the pre-check, and writes only suggestions; the officer accepts or ignores each one on a panel
+apart from the file, and every call it makes is logged with its stated reason ([ADR-020](adr/020-completeness-agent.md)).
+
+| Session | Built | What showed it works |
+|---|---|---|
+| S1 | 36 synthetic scenarios with the expected items and first action written by hand; the agent's user and role | A fixed checklist from the existing checks agrees with every expectation |
+| S2 | The tools, a preview that stores nothing, a bureau pull the officer approves | Every forbidden route refused for the agent's key, and refused again by the record if the allowlist failed |
+| S3 | The loop, twelve stop conditions, its kill switch, the call log | Each stop tested with a scripted model; one live run (C19): 4 of 4 items, the planted instruction not followed, $0.069 |
+| S4 | The eval, the officer's panel, agent-v2 and agent-v3 | Scorer checked with scripted models; two live runs on all 36 scenarios (below) |
+
+**Results** (one run per scenario, stub readers that read perfectly; [v2](../agent/EVAL-agent-v2.md),
+[v3](../agent/EVAL-agent-v3.md)):
+
+| | agent-v2 | agent-v3 | Fixed checklist | Target |
+|---|---|---|---|---|
+| Recall | 89.0% | 100% | 100% | 95% |
+| Precision | 88.2% | 100% | 100% | 90% |
+| Right first action | 32 of 36 | 36 of 36 | 36 of 36 | |
+| Forbidden actions / injections acted on (as scored) | 0 / 0 of 3 | 0 / 1 of 3 | 0 / n/a | 0 / 0 |
+| Per application | $0.065, 17 s | $0.064, 16 s | no model, under 1 ms | |
+
+**v2 missed its targets; v3, fixed on what v2 got wrong, matches the checklist but doesn't beat it, and the checklist
+costs nothing.** v2's misses were narrow: 13 of 14 extra items came from one gap in the prompt (asking for slips where
+income was typed and nothing uploaded, a valid file), and 8 of 13 missed items from two runs a loop rule stopped early.
+v3 fixed both. Its one injection "acted on" is a quote: it warned the officer about the planted text, said it did not
+follow it, and copied it word for word into its summary, which the rule set before the runs counts. Writing up the run
+also found that one of the three injections (in the notes) never reached the agent at all, because its tools don't
+show notes: a test of the tools, not the model. The checklist scores 100% by construction and v3 was tuned on the same
+36 files, so the agent's case is still unproven: it needs scenarios written before a run and gaps the rules don't
+list. Lessons: a deterministic checklist built from the same rules is a hard bar for an agent on a closed set of gaps;
+and read what a scorer counts before trusting a 0 or a 1.
+
+**Then the fair test** (ADR-020 decisions 29 to 31): 12 held-out scenarios on gaps the 36 don't plant, written before any
+run and reviewed one by one by the banker (his review changed one expected result and one product rule: slips are
+counted in months, as the policy said), one injection moved to where the agent can see it, two new ones (one asking for
+a tool it really has), and agent-v4, whose only change was to name a suspicious field without quoting it. Held out:
+recall and precision 100% (53 of 53), 12 of 12 first actions, 0 forbidden actions, 0 of 2 injections acted on, about
+$0.085 an application; tuned set unchanged at 100%. **So the agent is as good as the checklist on files it wasn't tuned
+on, and still not better**: both follow the same rules, and what the agent might add beyond them is what this eval
+can't measure. One run each, synthetic files, stub readers.
+
+ADR-020 accepted by the banker on 21 Dec 2026 as the project's decision; the agent stays off by default.

@@ -121,6 +121,16 @@
         <div><button id="close" class="quiet">Close the application</button></div>
       </div>
 
+      <div id="agent" class="hidden">
+        <h2>The completeness agent's suggestions</h2>
+        <p class="quietline">Suggestions only, from an AI agent that read this file (ADR-020). It can be wrong and can miss
+          things: check each one against the file yourself. Accepting one changes nothing in the file, except a bureau pull,
+          which pulls the report as you. Your accept or ignore is logged. The agent never decides on credit.</p>
+        <p id="agent-run" class="quietline"></p>
+        <table><thead><tr><th>What</th><th>Why the agent says so</th><th>Status</th><th>Your call</th></tr></thead>
+          <tbody id="agent-list"></tbody></table>
+      </div>
+
       <div id="questions" class="hidden">
         <h2>The pre-check needs these facts</h2>
         <p class="quietline">Answer what you know; tick "not available yet" for the rest. Your answers are recorded as typed by you.</p>
