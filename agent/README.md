@@ -139,8 +139,9 @@ as missed items. Both must give exactly their twin's result.
    counted slips, not months (an early test of Claude's said so); it now counts months, as ADR-009 decision 4 says.
 2. H02, a slip dated after the file: "does not turn up". Kept, labelled "not seen", as C05.
 3. H05: ask for the missing AY 2025-26. Unchanged.
-4. H06: "for a self employed accept ITR-1". **Open**: it reverses his 18 Dec decision in ADR-013 (a return on any form
-   but ITR-3 or ITR-4 stops the income fill) for every self-employed file, so it is asked before the rule or H06 changes.
+4. H06: first "for a self employed accept ITR-1"; asked whether that should reverse his 18 Dec decision in ADR-013 (a
+   return on any form but ITR-3 or ITR-4 stops the income fill) for every self-employed file: "Keep ITR-3 or ITR-4".
+   H06 and the rule unchanged.
 5. How often: same month twice, an ITR year gap, ITR-1 for a self-employed applicant common; joining dates that differ,
    a co-applicant's bureau loans not decided rare; a future-dated slip, a joining date after a slip never. Returns
    confirmed but not filled: not answered.
