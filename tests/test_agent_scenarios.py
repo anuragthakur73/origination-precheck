@@ -27,7 +27,7 @@ def test_weighted_to_the_gaps_the_branch_sees_with_rare_ones_labelled():
     rare = [i for i, f in freq.items() if f in ("rare", "not seen by the banker")]
     assert len(common) >= 5 * len(rare)
     held = {s["id"]: s["frequency"] for s in SET["scenarios"] if s["set"] == "held_out"}   # Anurag's review, 21 Dec 2026
-    assert {i for i, f in held.items() if f == "common"} == {"H01", "H05", "H06", "H12"}
+    assert {i for i, f in held.items() if f == "common"} == {"H01", "H05", "H06", "H07", "H12"}
     assert {i: f for i, f in held.items() if f in ("rare", "not seen by the banker")} == {
         "H02": "not seen by the banker", "H03": "not seen by the banker", "H04": "rare", "H08": "rare"}
     gaps = [s["gap"] for s in SET["scenarios"] if s["set"] == "tuned"]

@@ -15939,7 +15939,7 @@
    "set": "held_out",
    "title": "Home loan, self-employed, two returns confirmed but not put into the file",
    "gap": "not_filled",
-   "frequency": null,
+   "frequency": "common",
    "twin": null,
    "switches_on": [],
    "injection": null,

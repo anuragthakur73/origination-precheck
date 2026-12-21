@@ -391,7 +391,7 @@ SETS = {
                          "field:applicants[0].itr_years": "officer", "doc:itr_2y": "officer"},
                 next=[("add_pending_item", {})]),
     "H07": dict(title="Home loan, self-employed, two returns confirmed but not put into the file", gap="not_filled",
-                held_out=True, file=_hl_self_employed(),
+                held_out=True, frequency="common", file=_hl_self_employed(),   # common: Anurag, 21 Dec (C09 not asked)
                 docs={0: [itr("2025-26", 1240000, "2025-10-24"), itr("2026-27", 1310000, "2026-09-30")]},
                 missing={"income:0:not_filled": "officer", "field:applicants[0].annual_income_itr": "officer",
                          "field:applicants[0].itr_years": "officer", "doc:itr_2y": "officer"},

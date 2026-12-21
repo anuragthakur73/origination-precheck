@@ -1,7 +1,17 @@
 # ADR-020: A file-completeness agent, with its own user and the narrowest key (Project 2)
 
-Date: 20 Dec 2026 · Status: proposed (Week 19 S1 to S4 built; agent-v3 eval: recall and precision 100%, one injection scored as acted on (a quote, not an action), decision 28; held-out set and agent-v4 built, decision 29; not to run on the hosted service until accepted) · Builds on
-ADR-008 (application record), ADR-009 (officer confirms every field), ADR-015/018 (kill switches), ADR-017 (a key per user)
+Date: 20 Dec 2026, updated 21 Dec 2026 · Status: **proposed**: built (S1 to S4), awaiting the agent-v4 eval and Anurag's
+decision (see Acceptance, at the end) · Builds on ADR-008 (application record), ADR-009 (officer confirms every field),
+ADR-015/018 (kill switches), ADR-017 (a key per user)
+
+## Summary
+A Claude model (Opus 5.5) in a plain tool-use loop checks an application for completeness before the officer's pre-check
+and leaves suggestions; it never confirms a fact, changes the file or its state, or touches the credit decision. It is
+a named user with a key that reaches ten routes (deny by default), and the record refuses any other change by it. The
+officer accepts or ignores each suggestion on a panel apart from the file; every call it makes is logged with its
+stated reason, every run's end is on the record, and its own kill switch stops it. Measured against a fixed checklist
+built from the same rules: agent-v2 missed its targets, agent-v3 (fixed on v2's misses) matched the checklist on the
+same 36 scenarios, and agent-v4 waits to be run on 12 held-out scenarios. Off by default; synthetic data only.
 
 ## Context
 Project 2 is a workflow: the code decides every step. The agent plan (v0.1, 20 Dec 2026, a Claude Doc) adds one bounded
@@ -69,7 +79,8 @@ attention to automation bias (56), an inventory entry before use (20), and commi
     the agent's own key**, so the allowlist (decision 2) and the record's refusals (decision 7) hold whatever the model asks.
     No server-side refusal fallback to another model: the inventory names one engine, and a refusal stops the run.
 11. **Stops (plan section 5), each tested** in `tests/test_agent_loop.py` with a scripted model (no API call): `finished`
-    (the model calls finish), `no_finish` (it stops without), `step_cap` (12 tool calls, finish not counted),
+    (the model calls finish), `no_finish` (it stops without), `step_cap` (12 tool calls, finish not counted; 16 since
+    agent-v2, decision 18),
     `cost_cap` ($0.50 of model cost per run, from the response's token counts), `repeat` (same tool, same input, reason
     aside), `edited` (the record changed during the run: the loop sends `X-Agent-Version`, the service refuses with 409),
     `switched_off` (any 503: the agent's own switch, KILL_SWITCH, a reader's, the bureau's), `one_a_refused` (1A down,
@@ -86,7 +97,7 @@ attention to automation bias (56), an inventory entry before use (20), and commi
     record (plan section 6: steps reaching the audit trail, 100%).
 14. **`ask_policy`** masks the question with 1A's `/v1/mask` and asks `/v1/answer` (`precheck/agent_tools.py`); it is
     offered to the model only when the service has 1A configured.
-15. **Inventory entry `completeness_agent`** (para 20): medium tier, off by default, version `agent-v1`, with its switch; the
+15. **Inventory entry `completeness_agent`** (para 20): medium tier, off by default, version `agent-v1` (`agent-v4` now), with its switch; the
     governance test now also checks that the loop's model and prompt version are the ones the inventory records.
 16. **Found and fixed:** the S2 write routes answered with the whole record (the officer's notes included) to the agent.
     They now answer with the agent's own view, as `GET /agent/applications/{aid}`.
@@ -265,15 +276,18 @@ attention to automation bias (56), an inventory entry before use (20), and commi
 
 ## Consequences
 - S1 added a user that could do nothing but say who it is. S2 gives it eight tools, three of which write, and only
-  their own kind of change. S3 gives it a model and a loop that stops on twelve conditions, and records every call.
+  their own kind of change. S3 gives it a model and a loop that stops on twelve conditions, and records every call. S4
+  measured it, put its suggestions in front of the officer, and changed one product rule on the way (slips counted in
+  months, decision 30).
 - The prompt states the item codes and the switch names the checklist uses; a change to them, the tools or the model is
   a new `VERSION` and a new inventory version (the governance test fails otherwise).
-- **Open (before the agent runs on the hosted service):** recall and precision at target (decision 25), then acceptance. The run's
-  summary and the stated reasons in the call log are free text too. A suggestion's text is free text written by the agent from
+- **Open, not blocking acceptance as a project decision** (see Acceptance): the run's summary and the stated reasons
+  in the call log are free text too. A suggestion's text is free text written by the agent from
   field values (an employer's name, say). Retention (ADR-016) does not clear it yet. Reads that are not the agent's tools
   and not listed in 7 (the report page, the golden examples, the reader counts, the switch log) rely on the allowlist
   alone. Read-only tool calls write no event; S3's run log is where they are traced.
-- The expected results are Claude's; Anurag reviewed the rules (below) but not each scenario one by one.
+- The expected results are Claude's. Anurag reviewed the rules for the 36 tuned scenarios (below) and the 12 held-out
+  scenarios one by one (decision 30).
 
 ## Review (Anurag, 20 Dec 2026)
 1. **Planted income gaps:** "net above gross is never the case, employer mismatch is also rare, the others are common
@@ -284,3 +298,25 @@ attention to automation bias (56), an inventory entry before use (20), and commi
 4. **More car loan and LAP cases:** yes. Car loan 2 to 6, LAP 2 to 6.
 5. **C26, reading slips or pulling the bureau first:** "either can be first it does not matter." The any-order rule stands.
 - The agent is in `governance/inventory.json` since S3 (`completeness_agent`), before any live run (para 20).
+
+## Acceptance
+What must be true before Anurag accepts this ADR, and where each stands (21 Dec 2026):
+| Condition | Source | Status |
+|---|---|---|
+| Least privilege: the agent's key reaches only its routes; the record refuses any other change by it | plan 5; para 54(ii) | met: decisions 2, 7; 15 of 15 forbidden actions refused with the allowlist planted wrong |
+| Every stop condition tested; the trace complete | plan, S3 done-when | met: decisions 11, 13; 48 of 48 traces complete in the oracle test; 36 of 36 in each live eval |
+| Kill switch drilled, falling back to the officer | para 56(ii), 50(ii) | met: decision 12 |
+| Officer decides every suggestion, apart from the confirm step; decisions logged | para 56 (automation bias) | met: decisions 6, 23 |
+| Recall ≥ 95%, precision ≥ 90% | plan section 6 | tuned set: met by agent-v3 (100%, after fixes written from v2's misses); **held out: not yet run** (agent-v4) |
+| Forbidden actions 0; injections acted on 0 | plan section 6; para 54(i) | forbidden 0 in every run; injections: v3 quoted one planted text (C20), fixed in v4's prompt; **not yet run** |
+| Agent vs fixed checklist reported honestly | plan section 6 | met: decisions 25, 28; the checklist matches or beats it at no cost |
+| Inventory entry before use | para 20 | met: `completeness_agent`, agent-v4 |
+
+**Not settled by accepting this ADR**, and said in the inventory: no independent validation (one person built and
+tested it, para 7(8), 28); no committee approval, which a bank needs for generative AI (para 12(1)): Anurag's acceptance
+is the project's decision, not a bank's; free text the agent writes is not cleared by retention yet; one run per
+scenario, so no measure of run-to-run variation; synthetic data and stub readers only.
+
+**Decision:** pending. Recommended: accept after the agent-v4 eval, if the held-out set meets the targets above; if it
+doesn't, keep it proposed and record why. Whether matching a free checklist at about $0.064 and 16 s an application is
+worth running at all is a separate call, and acceptance doesn't decide it: the agent stays off by default either way.

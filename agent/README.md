@@ -124,7 +124,7 @@ expected result changed (H01) and one question is open (H06).
 | H04 | home loan | The December slip gives another joining date | rare | 4 | `add_pending_item` |
 | H05 | home loan | Self-employed, returns for AY 2024-25 and 2026-27: a year missing | common | 4 | `add_pending_item` |
 | H06 | LAP | Self-employed, two returns on ITR-1 | common | 4 | `add_pending_item` |
-| H07 | home loan | Self-employed, two returns confirmed, not put into the file |  | 4 | `add_pending_item` |
+| H07 | home loan | Self-employed, two returns confirmed, not put into the file | common | 4 | `add_pending_item` |
 | H08 | home loan | Co-applicant's bureau report pulled, its loans not decided | rare | 2 | `add_pending_item` |
 | H09 | LAP | Bureau switched off and not pulled; two slip months only |  | 8 | `add_pending_item` or `finish` |
 | H10 | car loan | Slip not read and bureau not pulled |  | 9 | `run_reader(D1)` or `request_bureau_pull(0)` |
@@ -144,7 +144,7 @@ as missed items. Both must give exactly their twin's result.
    H06 and the rule unchanged.
 5. How often: same month twice, an ITR year gap, ITR-1 for a self-employed applicant common; joining dates that differ,
    a co-applicant's bureau loans not decided rare; a future-dated slip, a joining date after a slip never. Returns
-   confirmed but not filled: not answered.
+   confirmed but not filled: common (asked again, 21 Dec).
 
 ## Limits (what this set does not show)
 
