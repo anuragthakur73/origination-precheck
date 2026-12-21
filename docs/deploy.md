@@ -74,6 +74,27 @@ Open `https://origination-precheck.fly.dev/ui` and sign in with your key (it sta
 you out). Create an application, empty or from a golden file, change the figures or notes, run the pre-check, answer
 its questions and read the report (ADR-019). Give each officer their own key (section 2), so every change names them.
 
+## Running the completeness agent on an application (ADR-020 decision 36)
+The agent runs only when a person starts it, from their own machine, on one application at a time. It calls the
+Claude API from that machine, and the service through its `/agent/` routes with its own key. Synthetic files only, as
+everything on this service.
+
+Once, on the service:
+```powershell
+python -m precheck.auth new agent-completeness-v1 --role agent     # prints its key ONCE: keep it in your password manager
+```
+Add its entry line to `$entry` beside the others (comma-separated), then import the list again as in section 2.
+
+Each run, on your machine:
+```powershell
+$env:LOANPRECHECK_AGENT_KEY = "<the agent's key>"     # never on the command line: it would stay in the shell history
+$env:ANTHROPIC_API_KEY = "<your Claude API key>"
+python -m precheck.agent_loop --url https://origination-precheck.fly.dev --application A-1234abcd
+```
+It prints how the run ended and what it cost (at most $0.50). Its suggestions show on the officer page under "The
+completeness agent's suggestions"; every call it made is in the application's audit view. To stop the agent:
+`KILL_SWITCH_COMPLETENESS_AGENT` (a run already going stops at its next step).
+
 ## Operating
 - **Kill switch (normal way, ADR-018):** `POST /governance/switches/KILL_SWITCH_MODEL_READER` with
   `{"on": true, "reason": "..."}` and your key: no restart, recorded with who and why. Anyone signed in can turn one on;
