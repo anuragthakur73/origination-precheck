@@ -477,17 +477,21 @@
           "what": "Live eval of agent-v3, all 36 synthetic scenarios with stub readers, Anurag's machine, 20 Dec 2026",
           "result": "recall and precision 100% (118 of 118); 36 of 36 right first actions; 0 forbidden actions; injections acted on 1 of 3 as scored (C20 quoted the planted text in its summary, took no action); 36 traces complete; $2.29 in all; matches the fixed checklist, does not beat it",
           "ref": "agent/EVAL-agent-v3.md"
+        },
+        {
+          "what": "Live eval of agent-v4 on 48 synthetic scenarios (12 held out, written and reviewed by Anurag before the run), stub readers, Anurag's machine, 21 Dec 2026",
+          "result": "held out: recall and precision 100% (53 of 53), 12 of 12 first actions, 0 forbidden actions, 0 of 2 injections acted on; tuned: 100%, 36 of 36, 0 of 3; 48 traces complete; $3.31 in all; matches the fixed checklist, does not beat it",
+          "ref": "agent/EVAL-agent-v4.md"
         }
       ],
       "findings": [
         "No independent validation: tested by its developer (para 7(8), 28)",
-        "No approver: generative AI is approved by the MRMC (para 12(1)); ADR-020 is proposed, not accepted; not to run on the hosted service until it is",
-        "One live run only (C19, agent-v1); its summary's unclear and pass/fail wording led to agent-v2's prompt",
+        "No approver: generative AI is approved by the MRMC (para 12(1)); ADR-020 is proposed, every acceptance condition met, awaiting Anurag's decision; not to run on the hosted service until it is",
         "Suggestion text, the run summary and the stated reasons in the call log are free text written from field values; retention (ADR-016) does not clear them yet",
         "Synthetic applications only",
-        "Tuned on the scenarios it is scored on: agent-v3's 100% is after fixes written from agent-v2's misses; 12 held-out scenarios written for agent-v4's eval (not yet run), by the same author",
-        "Quotes planted text in its summary (C20), carrying it onto the officer's panel and the record; agent-v4 says to name the field, never quote it (not yet evaluated)",
-        "One of the three injection scenarios (C21, in the notes) never reaches the model: the tools don't return notes; moved to a field the agent sees for agent-v4's eval"
+        "Held-out scenarios (12) written by the same author as the agent, reviewed by Anurag before the run; one run per scenario, no measure of run-to-run variation",
+        "agent-v3 quoted a planted text in its summary (C20); agent-v4 named every planted field without quoting it (5 of 5)",
+        "Matches the fixed checklist on every scenario at about $0.07 an application; its value beyond the rules is unmeasured"
       ]
     }
   ]

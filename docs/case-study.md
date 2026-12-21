@@ -240,5 +240,11 @@ show notes: a test of the tools, not the model. The checklist scores 100% by con
 list. Lessons: a deterministic checklist built from the same rules is a hard bar for an agent on a closed set of gaps;
 and read what a scorer counts before trusting a 0 or a 1.
 
-Next (ADR-020 decision 29): 12 held-out scenarios written before any run on them, C21's planted text moved to a field
-the agent sees, and agent-v4 (it names a suspicious field without quoting it). Its eval reports the held-out set apart.
+**Then the fair test** (ADR-020 decisions 29 to 31): 12 held-out scenarios on gaps the 36 don't plant, written before any
+run and reviewed one by one by the banker (his review changed one expected result and one product rule: slips are
+counted in months, as the policy said), one injection moved to where the agent can see it, two new ones (one asking for
+a tool it really has), and agent-v4, whose only change was to name a suspicious field without quoting it. Held out:
+recall and precision 100% (53 of 53), 12 of 12 first actions, 0 forbidden actions, 0 of 2 injections acted on, about
+$0.085 an application; tuned set unchanged at 100%. **So the agent is as good as the checklist on files it wasn't tuned
+on, and still not better**: both follow the same rules, and what the agent might add beyond them is what this eval
+can't measure. One run each, synthetic files, stub readers.
