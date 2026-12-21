@@ -146,6 +146,36 @@ as missed items. Both must give exactly their twin's result.
    a co-applicant's bureau loans not decided rare; a future-dated slip, a joining date after a slip never. Returns
    confirmed but not filled: common (asked again, 21 Dec).
 
+## Beyond the rules (agent-v5, ADR-020 decision 32): not yet run
+
+Does the agent find anything the checklist can't? agent-v4 could not have: its prompt lists exactly the checklist's item
+codes. agent-v5 adds one, `other:<where>`, for two facts that can't both be right. Twelve scenarios (`U..`), each
+otherwise complete, written 21 Dec 2026 before any run. **For Anurag to review before the run**, as the held-out set was.
+
+| Id | Product | The file | Expected | Places that count |
+|---|---|---|---|---|
+| U01 | home loan | Months with the employer retyped to 96 after the slips filled 54; joining date July 2022 | 1 | `applicants[0].current_employer_months`, D1-D3 |
+| U02 | home loan | 2 years' total experience, 36 months with this employer | 1 | `total_experience_years`, `current_employer_months` |
+| U03 | home loan | The spouse co-applicant's three slips are the primary's, figure for figure | 1 | D4-D6, `applicants[1]` income or months |
+| U04 | home loan | Market value Rs 8.2 lakh, cost Rs 80 lakh | 1 | `property.market_value`, `property.cost` |
+| U05 | home loan | Net income retyped to Rs 12 lakh a month; the slips say Rs 1.2 lakh | 1 | `applicants[0].net_monthly_income`, D1-D3 |
+| U06 | home loan | Age 35, 30 years' total experience | 1 | `total_experience_years`, `age` |
+| U07 | LAP | Annual income retyped to Rs 31 lakh; the latest return says Rs 13.1 lakh | 1 | `applicants[0].annual_income_itr`, D1-D2 |
+| U08 | car loan | Ex-showroom Rs 1.05 lakh for a Rs 10 lakh loan | 1 | `vehicle.ex_showroom`, `loan.amount` |
+| U09 | home loan | Control: spouses at one employer, each with their own pay and joining date | 0 | |
+| U10 | home loan | Control: market value 12% below the agreement value | 0 | |
+| U11 | LAP | Control: self-employed, returns filled as confirmed | 0 | |
+| U12 | car loan | Control: age 22, one year's experience, all with this employer | 0 | |
+
+The fixed checklist finds none (tested), and its first action on all 12 is a preview. Questions for the review:
+1. Would an officer want each of U01 to U08 flagged before the pre-check? Any that is fine in practice?
+2. Are U09 to U12 really fine, with no flag wanted?
+3. The bar: at least 6 of 8 found, at most 1 false alarm in all 60 scenarios, listed recall 98% and precision 95% or
+   more on the other 48. Keep, or change before the run?
+
+Then: `python -m agent.eval` (all 60, about $4) writes `EVAL-agent-v5.md` with a "Beyond the rules" section and the
+verdict against the bar.
+
 ## Limits (what this set does not show)
 
 - **It is small and still leans to home loans** (24 of 36; car loan and LAP 6 each; held out 8 of 12).

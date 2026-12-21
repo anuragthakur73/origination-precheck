@@ -416,7 +416,7 @@
       "kind": "generative AI agent, tool use over the service's /agent/ routes",
       "source": "third-party",
       "engine": "Anthropic Claude Opus 5.5 (claude-opus-5-5), effort medium; policy questions to Project 1A /v1/answer, masked by /v1/mask first",
-      "version": "agent-v4",
+      "version": "agent-v5",
       "code": [
         "precheck/agent_loop.py",
         "precheck/agent_tools.py"
@@ -491,7 +491,7 @@
         "Synthetic applications only",
         "Held-out scenarios (12) written by the same author as the agent, reviewed by Anurag before the run; one run per scenario, no measure of run-to-run variation",
         "agent-v3 quoted a planted text in its summary (C20); agent-v4 named every planted field without quoting it (5 of 5)",
-        "Matches the fixed checklist on every scenario at about $0.07 an application; its value beyond the rules is unmeasured"
+        "Matches the fixed checklist on every scenario at about $0.07 an application; its value beyond the rules is being measured: agent-v5 and 12 beyond-the-rules scenarios (ADR-020 decision 32), not yet run"
       ]
     }
   ]

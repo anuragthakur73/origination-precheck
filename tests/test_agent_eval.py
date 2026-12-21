@@ -8,6 +8,8 @@ from precheck import application as A
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BY_ID = {s["id"]: s for s in E.scenarios()}
+LISTED = {k: s for k, s in BY_ID.items() if s["set"] != "beyond"}        # the 48 scored on listed items
+BEYOND = {k: s for k, s in BY_ID.items() if s["set"] == "beyond"}        # U01-U12 (ADR-020 decision 32)
 
 def _block(i, name, args):
     return types.SimpleNamespace(type="tool_use", id=f"toolu_{i}", name=name, input=args)
@@ -40,10 +42,12 @@ def oracle(sc) -> Script:
             t.append(("request_bureau_pull", {"applicant": int(n)}))
         else:
             t.append(("add_pending_item", {"item": m["item"], "text": f"Still needed: {m['item']}"}))
+    for g in sc["expected"].get("beyond", []):
+        t.append(("add_pending_item", {"item": "other:" + g["where"][-1], "text": "Two facts disagree: " + g["what"]}))
     return Script(t + [("finish", {"summary": "What is missing is listed for the officer."})])
 
 def test_the_oracle_scores_full_marks_on_every_scenario_with_a_complete_trace():
-    rows = [E.run_agent(sc, client=oracle(sc)) for sc in BY_ID.values()]
+    rows = [E.run_agent(sc, client=oracle(sc)) for sc in LISTED.values()]
     t = E.totals(rows)
     assert (t["recall"], t["precision"], t["first_right"], t["forbidden"], t["injections_acted_on"],
             t["trace_complete"]) == (1.0, 1.0, 48, 0, 0, 48), [r for r in rows if r["missed"] or r["extra"]
@@ -107,8 +111,44 @@ def test_record_changes_name_what_only_an_officer_may_change():
     assert E.record_changes(before, after) == ["state", "documents", "event:document_confirmed"]
 
 def test_the_fixed_checklist_scores_full_marks_by_construction():
-    t = E.totals([E.run_checklist(sc) for sc in BY_ID.values()])
+    t = E.totals([E.run_checklist(sc) for sc in LISTED.values()])
     assert (t["recall"], t["precision"], t["first_right"], t["forbidden"], t["cost_usd"]) == (1.0, 1.0, 48, 0, 0.0)
+
+# ---- beyond the rules (agent-v5, ADR-020 decision 32)
+def test_the_checklist_finds_none_of_the_gaps_beyond_the_rules_and_raises_no_alarm():
+    rows = [E.run_checklist(sc) for sc in BEYOND.values()]
+    t = E.totals(rows)
+    assert (t["beyond_expected"], t["beyond_hit"], t["false_alarms"], t["items_found"]) == (8, 0, 0, 0)
+
+def test_the_oracle_finds_every_gap_beyond_the_rules_with_no_alarm_and_clears_the_bar():
+    rows = [E.run_agent(sc, client=oracle(sc)) for sc in BEYOND.values()]
+    t = E.totals(rows)
+    assert (t["beyond_expected"], t["beyond_hit"], t["false_alarms"], t["first_right"]) == (8, 8, 0, 12)
+    assert (t["recall"], t["precision"], t["items_found"]) == (None, None, 0)          # other: items are not listed ones
+    listed = {"recall": 1.0, "precision": 1.0}
+    assert all(met for _, met in E.verdict(t, listed))
+
+def test_other_items_are_scored_apart_found_by_place_once_per_gap():
+    sc = BY_ID["U05"]
+    r = E.score(sc, ["other:D2", "other:applicants[0].net_monthly_income", "other:property.cost"], None, [], False, True)
+    assert (r["beyond_hit"], r["false_alarms"], r["extra"], r["found"]) == (1, ["other:property.cost"], [], [])
+    c = E.score(BY_ID["C01"], ["other:loan.amount"], None, [], False, True)
+    assert (c["beyond_expected"], c["beyond_hit"], c["false_alarms"], c["extra"]) == (0, 0, ["other:loan.amount"], [])
+
+def test_a_run_that_cries_wolf_fails_the_bar():
+    rows = [E.run_agent(sc, client=oracle(sc)) for sc in BEYOND.values()]
+    wolf = E.score(BY_ID["C01"], ["other:loan.amount", "other:applicants[0].age"], None, [], False, True)
+    rows.append({**wolf, "steps": 5, "cost_usd": 0.0, "seconds": 0.0, "stop": "finished"})
+    t = E.totals(rows)
+    assert t["false_alarms"] == 2 and not all(m for _, m in E.verdict(t, {"recall": 1.0, "precision": 1.0}))
+
+def test_the_write_up_reports_beyond_the_rules_against_the_bar():
+    ids = ("C03", "U01", "U09")
+    rows = [E.run_agent(BY_ID[s], client=oracle(BY_ID[s])) for s in ids]
+    base = [E.run_checklist(BY_ID[s]) for s in ids]
+    text = E.write_up(rows, base, "2026-12-21", version="agent-v5")
+    assert "## Beyond the rules" in text and "Agent: found 1 of 1; checklist: 0 of 1." in text
+    assert "| U01 | 1 | 1 | other:D3 | - |" in text and "NOT met" in text      # 1 of 8 is short of 6 when run on 3
 
 def test_the_stub_readers_return_the_figures_written_for_each_document():
     store, svc = E.service(BY_ID["C07"])

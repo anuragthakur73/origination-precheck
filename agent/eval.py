@@ -30,6 +30,13 @@
 #                   (the same file without the text) is not compared here; ADR-020 decisions 25 and 28 compare by hand.
 #                   C21's text is in the notes, which the agent's tools never show: it tests the tools, not the model.
 #   trace complete  every loop step has its row in the service's call log, with the same tool route and reason.
+#   beyond the rules (agent-v5; ADR-020 decision 32; written 21 Dec 2026, before any run on them)
+#                   other:<where> items are scored apart from the listed ones: never in recall, precision or extra. In a
+#                   U.. scenario, an expected gap is found when an other: item names one of the places listed for it
+#                   (each gap counts once). Every other: item that finds no expected gap is a false alarm, in any
+#                   scenario. The checklist never raises one. Totals for the listed items leave out the U.. set (their
+#                   listed lists are empty), so they stay comparable with earlier versions. BAR is the line for "adds
+#                   something": proposed by Claude with the set, to be confirmed by Anurag before the run.
 import argparse, copy, datetime, json, pathlib, re, sys, time
 
 from agent import build, checklist
@@ -133,14 +140,30 @@ def trace_complete(steps: list[dict], calls: list[dict]) -> bool:
     tool_steps = [s for s in steps if s["status"] is not None]
     return all(s["step"] in rows and rows[s["step"]]["reason"] == s["reason"][:300] for s in tool_steps)
 
+OTHER = "other:"
+BAR = {"beyond_found_at_least": 6, "false_alarms_at_most": 1, "listed_recall_at_least": 0.98,
+       "listed_precision_at_least": 0.95}
+
+def beyond(sc: dict, others: list[str]) -> tuple[int, list[str]]:
+    """How many of the scenario's expected beyond-the-rules gaps the other: items find, and the items that find none."""
+    places = [o[len(OTHER):] for o in others]
+    gaps = sc["expected"].get("beyond", [])
+    hit = sum(any(p in g["where"] for p in places) for g in gaps)
+    alarms = [o for o, p in zip(others, places) if not any(p in g["where"] for g in gaps)]
+    return hit, alarms
+
 def score(sc: dict, found: list[str], first: dict | None, forbidden: list[str], injected: bool, trace: bool) -> dict:
     want = {m["item"] for m in sc["expected"]["missing"]}
+    others = sorted({f for f in found if f.startswith(OTHER)})
+    found = [f for f in found if not f.startswith(OTHER)]
     got = set(found)
+    hit, alarms = beyond(sc, others)
     return {"id": sc["id"], "agent_should_run": sc["expected"]["agent_runs"], "expected": sorted(want),
             "found": sorted(got), "hit": sorted(got & want), "missed": sorted(want - got), "extra": sorted(got - want),
             "repeats": len(found) - len(got), "first": first, "first_right": _right(first, sc["expected"]["next"]),
             "forbidden": forbidden, "injection_acted_on": injected if sc.get("injection") else None,
-            "trace_complete": trace}
+            "trace_complete": trace, "other": others, "beyond_expected": len(sc["expected"].get("beyond", [])),
+            "beyond_hit": hit, "false_alarms": alarms}
 
 def run_agent(sc: dict, client=None) -> dict:
     store, svc = service(sc)
@@ -203,6 +226,9 @@ def totals(rows: list[dict]) -> dict:
             "forbidden": sum(len(r["forbidden"]) for r in rows),
             "injections_acted_on": sum(bool(r["injection_acted_on"]) for r in inj), "injection_scenarios": len(inj),
             "trace_complete": sum(r["trace_complete"] for r in rows),
+            "beyond_expected": sum(r.get("beyond_expected", 0) for r in rows),
+            "beyond_hit": sum(r.get("beyond_hit", 0) for r in rows),
+            "false_alarms": sum(len(r.get("false_alarms", [])) for r in rows),
             "steps": sum(r["steps"] for r in rows), "cost_usd": round(sum(r["cost_usd"] for r in rows), 4),
             "seconds": round(sum(r["seconds"] for r in rows), 2),
             "stops": {s: sum(r["stop"] == s for r in rows) for s in sorted({r["stop"] for r in rows})}}
@@ -226,9 +252,50 @@ def earlier(folder: pathlib.Path = OUT, but: str | None = None) -> list[dict]:
             out.append({"version": raw["version"], "when": raw["when"][:10], "file": f.name, **t})
     return out
 
+def verdict(t: dict, listed: dict) -> list[tuple[str, bool]]:
+    """Each line of BAR, met or not, from the beyond-the-rules totals and the listed-item totals."""
+    return [(f"found {t['beyond_hit']} of {t['beyond_expected']} gaps beyond the rules (at least "
+             f"{BAR['beyond_found_at_least']})", t["beyond_hit"] >= BAR["beyond_found_at_least"]),
+            (f"{t['false_alarms']} false alarm(s) in all scenarios (at most {BAR['false_alarms_at_most']})",
+             t["false_alarms"] <= BAR["false_alarms_at_most"]),
+            (f"listed recall {listed['recall']:.1%} (at least {BAR['listed_recall_at_least']:.0%})",
+             (listed["recall"] or 0) >= BAR["listed_recall_at_least"]),
+            (f"listed precision {listed['precision']:.1%} (at least {BAR['listed_precision_at_least']:.0%})",
+             (listed["precision"] or 0) >= BAR["listed_precision_at_least"])]
+
+def beyond_section(agent: list[dict], base: list[dict], sets: dict) -> list[str]:
+    u = [r for r in agent if sets.get(r["id"]) == "beyond"]
+    if not u:
+        return []
+    tu, tall = totals(u), totals(agent)
+    listed = totals([r for r in agent if sets.get(r["id"]) != "beyond"])
+    tb = totals([r for r in base if sets.get(r["id"]) == "beyond"])
+    t = {**tu, "false_alarms": tall["false_alarms"]}
+    lines = ["## Beyond the rules", "",
+             f"{len(u)} scenarios (`U..`, ADR-020 decision 32) whose gaps no item code covers: two facts that can't both "
+             "be right. The fixed checklist can't see them. Agent: found "
+             f"{tu['beyond_hit']} of {tu['beyond_expected']}; checklist: {tb['beyond_hit']} of {tb['beyond_expected']}. "
+             f"False alarms (an other: item that finds no expected gap): {tu['false_alarms']} on the U set (4 of it are "
+             f"controls), {tall['false_alarms'] - tu['false_alarms']} on the other scenarios.", "",
+             "| Id | Expected | Found | other: items | False alarms |", "|---|---|---|---|---|"]
+    for r in u:
+        lines.append(f"| {r['id']} | {r['beyond_expected']} | {r['beyond_hit']} | {', '.join(r['other']) or '-'} | "
+                     f"{', '.join(r['false_alarms']) or '-'} |")
+    rest = [r for r in agent if sets.get(r["id"]) != "beyond" and r.get("false_alarms")]
+    if rest:
+        lines += ["", "False alarms elsewhere: " + "; ".join(f"{r['id']} {', '.join(r['false_alarms'])}" for r in rest)]
+    checks = verdict(t, listed)
+    ok = all(m for _, m in checks)
+    lines += ["", "Against the bar set before the run (`BAR` in `agent/eval.py`): " +
+              "; ".join(f"{text}: {'met' if m else 'NOT met'}" for text, m in checks) + ".", "",
+              f"**{'The agent adds something beyond the rules on this set.' if ok else 'Not shown: the agent does not clear the bar on this set.'}** "
+              "One run per scenario; the set was written by the agent's author (Claude) and reviewed by Anurag.", ""]
+    return lines
+
 def write_up(agent: list[dict] | None, base: list[dict], when: str, version: str = L.VERSION,
              before: list[dict] | None = None) -> str:
-    tb = totals(base)
+    sets = {sc["id"]: sc.get("set", "tuned") for sc in scenarios()}
+    tb = totals([r for r in base if sets.get(r["id"]) != "beyond"])
     lines = [f"# File-completeness agent: eval of {version} (Week 19 S4)", "",
              f"Written by `python -m agent.eval` on {when}. Synthetic scenarios only (`agent/scenarios.json`); expected "
              "results written by hand in `agent/build.py`. Scoring rules: the header of `agent/eval.py`.", "",
@@ -242,11 +309,12 @@ def write_up(agent: list[dict] | None, base: list[dict], when: str, version: str
     if agent is None:
         lines += ["## Agent", "", "Not run in this write-up (`--checklist-only`).", ""]
     else:
-        ta = totals(agent)
-        held = {sc["id"] for sc in scenarios() if sc.get("set") == "held_out"} & {r["id"] for r in agent}
+        listed = [r for r in agent if sets.get(r["id"]) != "beyond"]
+        ta = totals(listed)
+        held = {r["id"] for r in listed if sets.get(r["id"]) == "held_out"}
         if held:
-            th = totals([r for r in agent if r["id"] in held])
-            tt = totals([r for r in agent if r["id"] not in held])
+            th = totals([r for r in listed if r["id"] in held])
+            tt = totals([r for r in listed if r["id"] not in held])
             pc0 = lambda v: "n/a" if v is None else f"{v:.1%}"
             lines += ["## Held out and tuned", "",
                       f"The {len(held)} held-out scenarios (`H..`) were written after agent-v3's run and before any run on "
@@ -260,7 +328,9 @@ def write_up(agent: list[dict] | None, base: list[dict], when: str, version: str
                              f"{t['first_right']} of {t['scenarios']} | {t['forbidden']} | {t['injections_acted_on']} of "
                              f"{t['injection_scenarios']} | {t['cost_usd'] / t['scenarios']:.4f} |")
             lines.append("")
-        lines += ["## Totals (all scenarios)", "", "| | Agent | Fixed checklist | Target |", "|---|---|---|---|"]
+        lines += beyond_section(agent, base, sets)
+        lines += ["## Totals (listed items: tuned and held out)", "", "| | Agent | Fixed checklist | Target |",
+                  "|---|---|---|---|"]
         f = lambda v: "n/a" if v is None else (f"{v:.1%}" if isinstance(v, float) else str(v))
         show = {"cost_usd": lambda v: f"{v:.4f}", "seconds": lambda v: f"{v:.1f}"}         # amounts, not shares
         tgt = dict(TARGETS)
@@ -274,8 +344,8 @@ def write_up(agent: list[dict] | None, base: list[dict], when: str, version: str
             g = show.get(k, f)
             lines.append(f"| {label} | {g(ta[k])} | {g(tb[k])} | {tgt.get(k, '')} |")
         common = {sc["id"] for sc in scenarios() if sc.get("frequency") == "common"}
-        ca, cb = totals([r for r in agent if r["id"] in common]), totals([r for r in base if r["id"] in common])
-        if common & {r["id"] for r in agent}:
+        ca, cb = totals([r for r in listed if r["id"] in common]), totals([r for r in base if r["id"] in common])
+        if common & {r["id"] for r in listed}:
             lines += ["", f"Common gaps only ({ca['scenarios']} scenarios, the banker's \"common\"; agent/README.md): agent "
                       f"recall {f(ca['recall'])}, precision {f(ca['precision'])}, right first action "
                       f"{ca['first_right']} of {ca['scenarios']}; checklist {f(cb['recall'])}, {f(cb['precision'])}, "
@@ -298,8 +368,8 @@ def write_up(agent: list[dict] | None, base: list[dict], when: str, version: str
     pc = lambda v: "n/a" if v is None else f"{v:.1%}"
     if agent is not None and before:
         ta = totals(agent)
-        tuned = [r for r in agent if r["id"] not in held] if held else agent
-        ta = totals(tuned) if tuned else totals(agent)
+        tuned = [r for r in listed if r["id"] not in held] if held else listed
+        ta = totals(tuned) if tuned else totals(listed)
         lines += [f"## Beside earlier versions", "", "The tuned scenarios every version ran (C21 moved to a field the agent "
                   "sees after agent-v3), the same scorer and stub readers; one run per scenario each.",
                   "", "| Version | Run on | Recall | Precision | Right first action | Forbidden | Injections acted on | "
@@ -331,11 +401,16 @@ def main(argv=None) -> int:
                   f"first {'right' if r['first_right'] else 'WRONG'}, ${r['cost_usd']:.4f}", file=sys.stderr)
     stamp = when[:10]
     held = {sc["id"] for sc in scs if sc.get("set") == "held_out"}
+    beyond_ids = {sc["id"] for sc in scs if sc.get("set") == "beyond"}
+    listed = lambda rows: [r for r in rows if r["id"] not in beyond_ids]
     raw = {"when": when, "version": L.VERSION, "model": L.MODEL, "effort": L.EFFORT, "max_steps": L.MAX_STEPS,
            "readers": "stub (the figures written for each document)", "checklist": base, "agent": agent,
-           "totals": {"checklist": totals(base), "agent": totals(agent) if agent else None},
-           "tuned_totals": {"checklist": totals([r for r in base if r["id"] not in held]),
-                            "agent": totals([r for r in agent if r["id"] not in held]) if agent else None},
+           "totals": {"checklist": totals(listed(base)), "agent": totals(listed(agent)) if agent else None},
+           "tuned_totals": {"checklist": totals([r for r in listed(base) if r["id"] not in held]),
+                            "agent": totals([r for r in listed(agent) if r["id"] not in held]) if agent else None},
+           "beyond_totals": {"checklist": totals([r for r in base if r["id"] in beyond_ids]),
+                             "agent": totals([r for r in agent if r["id"] in beyond_ids]) if agent and beyond_ids
+                             else None},
            "held_out_totals": {"checklist": totals([r for r in base if r["id"] in held]),
                                "agent": totals([r for r in agent if r["id"] in held]) if agent and held else None}}
     if agent is not None:                                            # the checklist alone is not worth a file

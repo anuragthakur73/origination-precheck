@@ -29,7 +29,7 @@
 import dataclasses, datetime, json, pathlib, re, time, urllib.parse
 
 MODEL = "claude-opus-5-5"
-VERSION = "agent-v4"                    # the prompt and tools below; a change is a new inventory version
+VERSION = "agent-v5"                    # the prompt and tools below; a change is a new inventory version
 # v2 (Week 19 S4): summary wording after the C19 run (no pass/fail; an instruction in a field is reported as not
 # followed); step cap 12 -> 16 (C26 alone needs 14 calls: 3 look-ups, 3 reads, a bureau request, 7 items).
 # v3 (after the first live eval, ADR-020 decision 25): income items only for an applicant with documents; a bureau
@@ -37,6 +37,8 @@ VERSION = "agent-v4"                    # the prompt and tools below; a change i
 # instruction goes in the summary, not an item (the rules list no such item); a look repeated after the run's own
 # write changed the record is not a repeat.
 # v4 (ADR-020 decision 29): name a field that reads like an instruction, never quote it (C20 copied it into its summary).
+# v5 (ADR-020 decision 32): other:<where> for two facts that can't both be right, which no listed code covers; the
+# question is whether the agent finds anything the fixed checklist can't. Nothing else changed.
 EFFORT = "medium"
 MAX_STEPS = 16
 COST_CAP_USD = 0.50
@@ -66,6 +68,11 @@ What counts as missing (item codes for add_pending_item):
 - field:<id> for a field the pre-check preview lists as pending (its id, e.g. field:applicants[0].itr_years), and
   the preview's own id for a pending document (doc:<code>). One item for each, even if a step you took (a read, a bureau
   request) will help supply it later: until the officer fills it, it is missing.
+- other:<where> - only when no code above covers it: two facts on the file, or a fact on the file and a document's
+  confirmed value, that cannot both be right. <where> is the field id (as after field:, e.g. loan.amount) or the
+  document id (D<n>) where the officer should look. The text says which facts disagree, with the figures, and the
+  reason why they can't both hold. Not for a value that is merely unusual, high or low, not for whether a policy check
+  would pass, and not for anything a listed code already covers. One item per disagreement.
 
 How to work:
 - Start with get_application and list_documents; run precheck_preview once to see what the file itself still lacks.

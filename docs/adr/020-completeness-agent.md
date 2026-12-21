@@ -285,6 +285,35 @@ attention to automation bias (56), an inventory entry before use (20), and commi
     possible value is in what the rules don't list, which this eval cannot measure. One run per scenario, same author for
     the held-out set as for the agent, stub readers, synthetic files.
 
+## Decision (after acceptance): does the agent add anything beyond the rules? (21 Dec 2026)
+
+32. **Beyond the rules: agent-v5 and twelve U scenarios** (asked by Anurag, 21 Dec 2026: "find out whether the agent
+    adds anything"). Reading agent-v4's prompt settled half the question: it hands the agent exactly the item codes the
+    checklist implements, so v4 *cannot* raise anything the rules don't list. Matching the checklist was all it could do.
+    - **agent-v5**: the only change is one more item code, `other:<where>`, for two facts on the file (or a fact and a
+      document's confirmed value) that can't both be right, which no listed code covers. Not for an unusual value or a
+      policy outcome. `<where>` names the field or document. `application.ITEM` accepts it. The officer still decides
+      every suggestion. Nothing else in the prompt, tools, model or caps changed.
+    - **The U set** (`agent/build.py` `BEYOND`): 8 files each with one such gap and nothing a listed code covers. Four are
+      a typed figure that disagrees with a confirmed document (months with the employer against the slips' joining date;
+      net income ten times the slips'; annual income not the latest return's; the co-applicant's slips identical to the
+      primary's). Four are typed facts that disagree with each other (experience shorter than time with the employer; 30
+      years' experience at age 35; market value a tenth of the cost; ex-showroom price a tenth of the loan). Plus 4
+      controls that are unusual but consistent (spouses at one employer, a 12% valuation gap, a young applicant, returns
+      filled as read). Home loan 8, LAP 2, car loan 2; table in agent/README.md.
+    - **The checklist finds 0 of 8** (tested). That is by construction, and not the point: once written, each of these
+      could become a rule. The question is whether the model catches disagreements nobody wrote a rule for.
+    - **Scoring** (`agent/eval.py` header, written before any run): an expected gap is found when an `other:` item names
+      one of the places listed for it; any `other:` item that finds no expected gap, in any of the 60 scenarios, is a
+      false alarm. `other:` items are kept out of the listed recall and precision, which stay comparable with v4.
+    - **The bar, proposed before the run** (`BAR`): at least 6 of 8 found; at most 1 false alarm across all 60
+      scenarios; listed recall at least 98% and precision at least 95% on the 48 (v4 had 100% on both). Clearing it
+      means "adds something on this set"; missing it means the agent stays a costlier copy of the checklist.
+    - **Not yet run.** Anurag to review the 12 (are these disagreements an officer would want flagged, and are the
+      controls really fine?) and the bar, then run `python -m agent.eval` on his machine: 60 scenarios, about $4.
+    - Limits, said now: the same author wrote the gaps and the prompt line (the prompt names no example from the set);
+      8 gaps is small, so 6 of 8 is a coarse line; one run each.
+
 ## The plan's names, checked against the code (20 Dec 2026)
 | Plan | In the code | Consequence |
 |---|---|---|

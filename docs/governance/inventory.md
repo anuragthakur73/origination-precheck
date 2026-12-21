@@ -14,7 +14,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **Mock credit bureau** (`bureau`) | no | material | in-house | — | none: every open loan is decided by the officer (ADR-012) | `bureau` | The officer types the score and EMIs from the bureau report; the refused pull is recorded as an event | None |
 | **Pre-check engine (1B rules)** (`precheck_engine`) | no | material | in-house | — | reports only; the officer decides what to do | Not a model; switching it off means the officer checks by hand, as today | Manual check by the officer | None |
 | **Options search** (`options_search`) | no | not material | in-house | — | suggests only | Not a model | No options shown | None |
-| **File-completeness agent** (`completeness_agent`) | yes | medium | third-party | agent-v4 | chooses its own steps among its tools; writes only readings kept apart (as an upload's), suggestions the officer accepts or ignores, and the end of its run (ADR-020) | `completeness_agent` | The officer works the file as before: the checklist in agent/README.md and the officer page | The loan file without the officer's notes, the five fields of each document, and the rules in force go to the model provider; policy questions go to 1A masked; synthetic applications only |
+| **File-completeness agent** (`completeness_agent`) | yes | medium | third-party | agent-v5 | chooses its own steps among its tools; writes only readings kept apart (as an upload's), suggestions the officer accepts or ignores, and the end of its run (ADR-020) | `completeness_agent` | The officer works the file as before: the checklist in agent/README.md and the officer page | The loan file without the officer's notes, the five fields of each document, and the rules in force go to the model provider; policy questions go to 1A masked; synthetic applications only |
 
 ## Roles, dates and links (para 21)
 
@@ -138,4 +138,4 @@ Purpose: For one application, find what is still missing before the officer's pr
 - Finding: Synthetic applications only
 - Finding: Held-out scenarios (12) written by the same author as the agent, reviewed by Anurag before the run; one run per scenario, no measure of run-to-run variation
 - Finding: agent-v3 quoted a planted text in its summary (C20); agent-v4 named every planted field without quoting it (5 of 5)
-- Finding: Matches the fixed checklist on every scenario at about $0.07 an application; its value beyond the rules is unmeasured
+- Finding: Matches the fixed checklist on every scenario at about $0.07 an application; its value beyond the rules is being measured: agent-v5 and 12 beyond-the-rules scenarios (ADR-020 decision 32), not yet run

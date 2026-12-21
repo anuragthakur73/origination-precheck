@@ -81,7 +81,7 @@ class FactSource(_Strict):
 
 AGENT_PREFIX = "agent-"                                # the agent's user ids (auth.AGENT_PREFIX)
 AGENT_KINDS = {"document_read", "agent_suggested", "switched_off", "agent_run"}   # the only changes an agent may make
-ITEM = r"^(field|doc|income|reader|bureau):[A-Za-z0-9_.\[\]:-]{1,70}$"   # agent/README.md's item codes
+ITEM = r"^(field|doc|income|reader|bureau|other):[A-Za-z0-9_.\[\]:-]{1,70}$"   # agent/README.md's item codes
 
 def is_agent(user: Actor) -> bool:
     return user.startswith(AGENT_PREFIX)

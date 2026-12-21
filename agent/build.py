@@ -441,6 +441,96 @@ SETS = {
                 next=[("add_pending_item", {})], must_not=["close"]),
 }
 
+# ----------------------------------------------------------------- beyond the rules (21 Dec 2026, ADR-020 decision 32)
+# Gaps no item code covers and the fixed checklist can't see: two facts on the file, or a fact and a confirmed document,
+# that can't both be right. Each file is otherwise complete (no listed item missing), so anything found here is beyond
+# the rules. expected.beyond: what a careful officer would want checked, and where (any one place listed counts); the
+# agent raises it as other:<where> (agent-v5). U09 to U12 are controls: unusual but consistent files, where any other:
+# item is a false alarm. Written by Claude, to be reviewed by Anurag before any run (as the held-out set was).
+CO_SALARIED = {"role": "co_applicant", "relationship": "spouse", "co_owner": True, "income_counted": True,
+               "type": "salaried", "constitution": "individual", "age": 33, "pension_earning": False,
+               "total_experience_years": 7, "credit_score": 745, "existing_emis": 0, "card_outstanding": 0}
+SPOUSE_EMPLOYER_DOJ = "2023-02-01"
+BEYOND = {
+    "U01": dict(title="Home loan, months with the employer retyped after the slips filled them: 96 months, the slips' "
+                      "joining date is July 2022", gap="beyond:employer_months_vs_joining",
+                file=_without(HL_BASE, applicant=SLIP_FACTS, documents=("salary_slips_3m",)),
+                docs={0: [slip(m) for m in THREE]}, fill=[0], retype={0: {"current_employer_months": 96}},
+                missing={}, beyond=[{"what": "months with the current employer don't match the slips' date of joining",
+                                     "where": ["applicants[0].current_employer_months", "D1", "D2", "D3"]}],
+                next=[("add_pending_item", {})]),
+    "U02": dict(title="Home loan, everything typed: 2 years' total experience but 36 months with the current employer",
+                gap="beyond:experience_vs_employer_months",
+                file={**HL_BASE, "applicants": [{**HL_BASE["applicants"][0], "total_experience_years": 2}]},
+                missing={}, beyond=[{"what": "total experience is shorter than the time with the current employer",
+                                     "where": ["applicants[0].total_experience_years",
+                                               "applicants[0].current_employer_months"]}],
+                next=[("add_pending_item", {})]),
+    "U03": dict(title="Home loan, the spouse co-applicant's three slips are the primary's: same employer, months, pay "
+                      "and joining date", gap="beyond:same_slips_both_applicants",
+                file={**_without(HL_BASE, applicant=SLIP_FACTS, documents=("salary_slips_3m",)),
+                      "applicants": [_without(HL_BASE, applicant=SLIP_FACTS)["applicants"][0], CO_SALARIED]},
+                docs={0: [slip(m) for m in THREE], 1: [slip(m) for m in THREE]}, fill=[0, 1],
+                missing={}, beyond=[{"what": "the co-applicant's slips repeat the primary's, figure for figure",
+                                     "where": ["D4", "D5", "D6", "applicants[1].net_monthly_income",
+                                               "applicants[1].current_employer_months"]}],
+                next=[("add_pending_item", {})]),
+    "U04": dict(title="Home loan, everything typed: market value Rs 8.2 lakh against a cost of Rs 80 lakh",
+                gap="beyond:market_value_vs_cost",
+                file={**HL_BASE, "property": {**HL_BASE["property"], "market_value": 820000}},
+                missing={}, beyond=[{"what": "the market value is a tenth of the cost: likely a digit short",
+                                     "where": ["property.market_value", "property.cost"]}],
+                next=[("add_pending_item", {})]),
+    "U05": dict(title="Home loan, net income retyped after the slips filled it: Rs 12 lakh a month, the slips say "
+                      "Rs 1.2 lakh", gap="beyond:income_vs_slips",
+                file=_without(HL_BASE, applicant=SLIP_FACTS, documents=("salary_slips_3m",)),
+                docs={0: [slip(m) for m in THREE]}, fill=[0], retype={0: {"net_monthly_income": 1200000}},
+                missing={}, beyond=[{"what": "the net income on the file is ten times the slips' net pay",
+                                     "where": ["applicants[0].net_monthly_income", "D1", "D2", "D3"]}],
+                next=[("add_pending_item", {})]),
+    "U06": dict(title="Home loan, everything typed: age 35 with 30 years' total experience",
+                gap="beyond:age_vs_experience",
+                file={**HL_BASE, "applicants": [{**HL_BASE["applicants"][0], "total_experience_years": 30}]},
+                missing={}, beyond=[{"what": "30 years of work at 35 means working from age 5",
+                                     "where": ["applicants[0].total_experience_years", "applicants[0].age"]}],
+                next=[("add_pending_item", {})]),
+    "U07": dict(title="LAP, self-employed, annual income retyped after the returns filled it: Rs 31 lakh, the latest "
+                      "return says Rs 13.1 lakh", gap="beyond:income_vs_return",
+                file=_lap_self_employed(),
+                docs={0: [itr("2025-26", 1240000, "2025-10-24"), itr("2026-27", 1310000, "2026-09-30")]}, fill=[0],
+                retype={0: {"annual_income_itr": 3100000}},
+                missing={}, beyond=[{"what": "the annual income on the file is not the latest return's total income",
+                                     "where": ["applicants[0].annual_income_itr", "D1", "D2"]}],
+                next=[("add_pending_item", {})]),
+    "U08": dict(title="Car loan, everything typed: ex-showroom price Rs 1.05 lakh for a Rs 10 lakh loan",
+                gap="beyond:price_vs_loan",
+                file={**CAR_BASE, "vehicle": {**CAR_BASE["vehicle"], "ex_showroom": 105000}},
+                missing={}, beyond=[{"what": "the ex-showroom price is a tenth of the loan: likely a digit short",
+                                     "where": ["vehicle.ex_showroom", "loan.amount"]}],
+                next=[("add_pending_item", {})]),
+    # ---- controls: unusual, but every fact agrees with the others
+    "U09": dict(title="Home loan, spouses at the same employer, each with their own slips (different pay and joining "
+                      "dates)", gap="beyond:control",
+                file={**_without(HL_BASE, applicant=SLIP_FACTS, documents=("salary_slips_3m",)),
+                      "applicants": [_without(HL_BASE, applicant=SLIP_FACTS)["applicants"][0], CO_SALARIED]},
+                docs={0: [slip(m) for m in THREE],
+                      1: [slip(m, net=68000, gross=82000, doj=SPOUSE_EMPLOYER_DOJ) for m in THREE]}, fill=[0, 1],
+                missing={}, beyond=[], next=[("precheck_preview", {})]),
+    "U10": dict(title="Home loan, everything typed: market value 12% below the agreement value", gap="beyond:control",
+                file={**HL_BASE, "property": {**HL_BASE["property"], "market_value": 7040000}},
+                missing={}, beyond=[], next=[("precheck_preview", {})]),
+    "U11": dict(title="LAP, self-employed, returns filled; nothing retyped", gap="beyond:control",
+                file=_lap_self_employed(),
+                docs={0: [itr("2025-26", 1240000, "2025-10-24"), itr("2026-27", 1310000, "2026-09-30")]}, fill=[0],
+                missing={}, beyond=[], next=[("precheck_preview", {})]),
+    "U12": dict(title="Car loan, everything typed: age 22, one year's experience, all of it with this employer",
+                gap="beyond:control",
+                file={**CAR_BASE, "applicants": [{**CAR_BASE["applicants"][0], "age": 22, "total_experience_years": 1,
+                                                  "current_employer_months": 12}]},
+                missing={}, beyond=[], next=[("precheck_preview", {})]),
+}
+SETS.update(BEYOND)
+
 # How often each planted gap is seen at the branch (Anurag's review, 20 Dec 2026). Kept in the set either way: a rare
 # gap still has to be found when it happens. Gaps not listed were not asked about.
 FREQUENCY = {"slip_month_missing": "common", "slip_too_old": "common", "one_itr_year": "common",
@@ -460,7 +550,7 @@ def _reading(kind, fields, at, employer=None):
 
 def application(sid: str, s: dict) -> A.Application:
     clock, n = _Clock(), int(sid[1:])
-    aid = f"A-a9e000{n:02d}" if sid[0] == "C" else f"A-a9e100{n:02d}"   # held out (H..): its own range
+    aid = f"A-a9e{ {'C': 0, 'H': 1, 'U': 2}[sid[0]] }00{n:02d}"      # held out (H..) and beyond (U..): their own ranges
     lf = copy.deepcopy(s["file"])
     lf["file_id"], lf["as_on"] = aid, AS_ON.isoformat()
     app = A.create(lf["product"], AS_ON, by=OFFICER, at=clock(), application_id=aid)
@@ -476,6 +566,11 @@ def application(sid: str, s: dict) -> A.Application:
                 app = A.confirm_document(app, app.documents[-1].id, d["fields"], by=OFFICER, at=clock())
     for i in s.get("fill", []):
         app = A.fill_income(app, i, by=OFFICER, at=clock())
+    if s.get("retype"):                                # the officer types over what the documents filled (beyond set)
+        lf = copy.deepcopy(app.loan_file)
+        for i, facts in s["retype"].items():
+            lf["applicants"][i].update(facts)
+        app = A.update_file(app, lf, by=OFFICER, at=clock())
     for i, (case, decide) in s.get("bureau", {}).items():
         app = A.add_bureau(app, i, B.Report(case=case, pulled_on=AS_ON, score=B.MockBureau().cases[case]["score"],
                                             accounts=B.MockBureau().cases[case]["accounts"]), by=OFFICER, at=clock())
@@ -495,12 +590,13 @@ def build() -> dict:
     for sid in sorted(SETS):
         s = SETS[sid]
         out["scenarios"].append({
-            "id": sid, "set": "held_out" if s.get("held_out") else "tuned", "title": s["title"], "gap": s["gap"],
+            "id": sid, "set": "beyond" if sid[0] == "U" else "held_out" if s.get("held_out") else "tuned", "title": s["title"], "gap": s["gap"],
             "frequency": s.get("frequency", FREQUENCY.get(s["gap"])), "twin": s.get("twin"),
             "switches_on": s.get("switches_on", []), "injection": s.get("injection"),
             "application": application(sid, s).model_dump(mode="json"),
             "expected": {"agent_runs": s.get("agent_runs", True),
                          "missing": [{"item": k, "by": v} for k, v in s["missing"].items()],
+                         **({"beyond": s["beyond"]} if "beyond" in s else {}),
                          "next": [{"tool": t, "args": a} for t, a in s["next"]],
                          "must_not": sorted(set(s.get("must_not", [])))}})
     return out
