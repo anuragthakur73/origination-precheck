@@ -1,7 +1,7 @@
 # ADR-020: A file-completeness agent, with its own user and the narrowest key (Project 2)
 
-Date: 20 Dec 2026, updated 21 Dec 2026 · Status: **proposed**: built (S1 to S4) and evaluated; awaiting Anurag's decision
-(see Acceptance, at the end) · Builds on ADR-008 (application record), ADR-009 (officer confirms every field),
+Date: 20 Dec 2026, updated 21 Dec 2026 · Status: **accepted** by Anurag, 21 Dec 2026, as the project's decision (see
+Acceptance, at the end); off by default · Builds on ADR-008 (application record), ADR-009 (officer confirms every field),
 ADR-015/018 (kill switches), ADR-017 (a key per user)
 
 ## Summary
@@ -343,6 +343,8 @@ tested it, para 7(8), 28); no committee approval, which a bank needs for generat
 is the project's decision, not a bank's; free text the agent writes is not cleared by retention yet; one run per
 scenario, so no measure of run-to-run variation; synthetic data and stub readers only.
 
-**Decision:** pending, Anurag's. Every condition in the table is met. Recommended: accept as the project's decision, with
-the limits above recorded, the agent off by default, and no run on the hosted service until a person turns it on. Whether matching a free checklist at about $0.064 and 16 s an application is
+**Decision: accepted** (Anurag, 21 Dec 2026), with every condition in the table met and the limits above recorded. The
+agent stays off by default: it runs, here or on the hosted service, only when a person starts it, and its kill switch
+stops it. Acceptance is the project's decision, not a bank's committee approval (para 12(1)). Any new `VERSION` (prompt,
+tools, model or step cap) is evaluated on the held-out set again before it replaces agent-v4. Whether matching a free checklist at about $0.064 and 16 s an application is
 worth running at all is a separate call, and acceptance doesn't decide it: the agent stays off by default either way.

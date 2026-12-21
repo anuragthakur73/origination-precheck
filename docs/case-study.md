@@ -248,3 +248,5 @@ recall and precision 100% (53 of 53), 12 of 12 first actions, 0 forbidden action
 $0.085 an application; tuned set unchanged at 100%. **So the agent is as good as the checklist on files it wasn't tuned
 on, and still not better**: both follow the same rules, and what the agent might add beyond them is what this eval
 can't measure. One run each, synthetic files, stub readers.
+
+ADR-020 accepted by the banker on 21 Dec 2026 as the project's decision; the agent stays off by default.

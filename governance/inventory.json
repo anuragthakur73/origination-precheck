@@ -486,7 +486,7 @@
       ],
       "findings": [
         "No independent validation: tested by its developer (para 7(8), 28)",
-        "No approver: generative AI is approved by the MRMC (para 12(1)); ADR-020 is proposed, every acceptance condition met, awaiting Anurag's decision; not to run on the hosted service until it is",
+        "No committee approver: generative AI is approved by the MRMC (para 12(1)); ADR-020 accepted by Anurag on 21 Dec 2026 as the project's decision, not a bank's",
         "Suggestion text, the run summary and the stated reasons in the call log are free text written from field values; retention (ADR-016) does not clear them yet",
         "Synthetic applications only",
         "Held-out scenarios (12) written by the same author as the agent, reviewed by Anurag before the run; one run per scenario, no measure of run-to-run variation",

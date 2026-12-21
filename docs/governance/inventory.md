@@ -133,7 +133,7 @@ Purpose: For one application, find what is still missing before the officer's pr
 - Validation: Live eval of agent-v3, all 36 synthetic scenarios with stub readers, Anurag's machine, 20 Dec 2026: recall and precision 100% (118 of 118); 36 of 36 right first actions; 0 forbidden actions; injections acted on 1 of 3 as scored (C20 quoted the planted text in its summary, took no action); 36 traces complete; $2.29 in all; matches the fixed checklist, does not beat it (agent/EVAL-agent-v3.md)
 - Validation: Live eval of agent-v4 on 48 synthetic scenarios (12 held out, written and reviewed by Anurag before the run), stub readers, Anurag's machine, 21 Dec 2026: held out: recall and precision 100% (53 of 53), 12 of 12 first actions, 0 forbidden actions, 0 of 2 injections acted on; tuned: 100%, 36 of 36, 0 of 3; 48 traces complete; $3.31 in all; matches the fixed checklist, does not beat it (agent/EVAL-agent-v4.md)
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
-- Finding: No approver: generative AI is approved by the MRMC (para 12(1)); ADR-020 is proposed, every acceptance condition met, awaiting Anurag's decision; not to run on the hosted service until it is
+- Finding: No committee approver: generative AI is approved by the MRMC (para 12(1)); ADR-020 accepted by Anurag on 21 Dec 2026 as the project's decision, not a bank's
 - Finding: Suggestion text, the run summary and the stated reasons in the call log are free text written from field values; retention (ADR-016) does not clear them yet
 - Finding: Synthetic applications only
 - Finding: Held-out scenarios (12) written by the same author as the agent, reviewed by Anurag before the run; one run per scenario, no measure of run-to-run variation
