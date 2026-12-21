@@ -307,9 +307,10 @@ attention to automation bias (56), an inventory entry before use (20), and commi
   months, decision 30).
 - The prompt states the item codes and the switch names the checklist uses; a change to them, the tools or the model is
   a new `VERSION` and a new inventory version (the governance test fails otherwise).
-- **Open, not blocking acceptance as a project decision** (see Acceptance): the run's summary and the stated reasons
-  in the call log are free text too. A suggestion's text is free text written by the agent from
-  field values (an employer's name, say). Retention (ADR-016) does not clear it yet. Reads that are not the agent's tools
+- **Retention** (closed 21 Dec 2026, after acceptance): a suggestion's text and reason, the officer's note on it, the
+  run's summary and the stated reasons in the call log are free text written from field values (an employer's name,
+  say). They are cleared with the notes, 30 days after the application is closed (ADR-016, addendum of 21 Dec; rule f).
+- **Open, not blocking acceptance as a project decision** (see Acceptance): reads that are not the agent's tools
   and not listed in 7 (the report page, the golden examples, the reader counts, the switch log) rely on the allowlist
   alone. Read-only tool calls write no event; S3's run log is where they are traced.
 - The expected results are Claude's. Anurag reviewed the rules for the 36 tuned scenarios (below) and the 12 held-out
@@ -340,8 +341,9 @@ What must be true before Anurag accepts this ADR, and where each stands (21 Dec 
 
 **Not settled by accepting this ADR**, and said in the inventory: no independent validation (one person built and
 tested it, para 7(8), 28); no committee approval, which a bank needs for generative AI (para 12(1)): Anurag's acceptance
-is the project's decision, not a bank's; free text the agent writes is not cleared by retention yet; one run per
-scenario, so no measure of run-to-run variation; synthetic data and stub readers only.
+is the project's decision, not a bank's; one run per
+scenario, so no measure of run-to-run variation; synthetic data and stub readers only. (Free text the agent writes was
+listed here when the ADR was accepted; retention clears it since 21 Dec 2026, ADR-016.)
 
 **Decision: accepted** (Anurag, 21 Dec 2026), with every condition in the table met and the limits above recorded. The
 agent stays off by default: it runs, here or on the hosted service, only when a person starts it, and its kill switch

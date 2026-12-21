@@ -53,3 +53,16 @@ overwritten in the database file, not left in a free page (tested: the bytes are
 `notes_kept` and `notes_due_for_clearing_on`.
 Limits: before the 30 days the notes are stored as typed; masking can miss a name, so the masked copy may still hold one;
 image files are removed but the disk's blocks are not overwritten.
+
+## Addendum, 21 Dec 2026: the agent's free text cleared with the notes (Anurag)
+ADR-020's completeness agent writes free text: each suggestion's text and reason, its run summary, and the model's stated
+reason for each call in the store's `agent_calls` log; the officer may add a note when deciding a suggestion. Written from
+field values, any of it may repeat an employer's name or what a note said. **Decision (Anurag, 21 Dec): clear it on the
+same day as the notes** (rule f in `precheck/retention.py`, step `clear_agent_text`). Each of these becomes "(cleared by
+the retention rule)", and an `agent_text_cleared` event records the number of suggestions and the length cleared, never
+the text. The call log's reasons are cleared for the application's runs, and for calls outside a run by their path. Kept:
+what was suggested (kind, item, applicant), who made and decided it and when, each run's id, stop and steps, and each
+call's time, route and status. `secure_delete` applies as for the notes (tested: the bytes are gone from the database
+file). The audit view gives `agent_text_kept`.
+Limits: an `agent_run` event's summary is rewritten in place, the one change to a past event the record allows, and only
+by this step; before the 30 days the text is stored as written.

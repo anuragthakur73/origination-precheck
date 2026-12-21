@@ -89,4 +89,4 @@ def test_audit_view_says_when():
     c = TestClient(create_app(store_with(a), users={}))
     r = c.get(f"/applications/{a.application_id}/audit").json()["retention"]
     assert r["notes_kept"] is True and r["notes_due_for_clearing_on"] == str((T0 + DAY).date() + 30 * DAY)
-    assert "notes cleared" in r["rule"]
+    assert "notes and the agent's text cleared" in r["rule"] and r["agent_text_kept"] is False

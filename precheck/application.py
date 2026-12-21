@@ -69,7 +69,8 @@ class Event(_Strict):
     kind: Literal["created", "file_updated", "state_changed", "precheck_paused", "precheck_recorded",
                   "document_added", "document_confirmed", "document_discarded", "month_counted", "month_not_counted", "facts_filled",
                   "bureau_pulled", "bureau_confirmed", "bureau_discarded", "switched_off", "closed", "images_deleted",
-                  "notes_cleared", "document_read", "agent_suggested", "suggestion_decided", "agent_run"]
+                  "notes_cleared", "document_read", "agent_suggested", "suggestion_decided", "agent_run",
+                  "agent_text_cleared"]
     by: Actor
     detail: dict[str, Any] = {}
 
@@ -651,6 +652,40 @@ def clear_notes(app: Application, by: Actor = "system", at=None) -> Application:
     lf["notes"] = NOTES_CLEARED
     return _with(app, by, at, "notes_cleared", {"chars": len(app.loan_file["notes"])}, loan_file=lf)
 
+def _agent_text(app: Application) -> list[str]:
+    """The free text the agent wrote, and the officer's notes on its suggestions, still on the record."""
+    out = []
+    for x in app.suggestions:
+        out += [t for t in (x.text, x.reason, x.note) if t and t != NOTES_CLEARED]
+    out += [e.detail["summary"] for e in app.events
+            if e.kind == "agent_run" and e.detail.get("summary") and e.detail["summary"] != NOTES_CLEARED]
+    return out
+
+def has_agent_text(app: Application) -> bool:
+    return bool(_agent_text(app))
+
+def clear_agent_text(app: Application, by: Actor = "system", at=None) -> Application:
+    """Clear the agent's free text with the notes (ADR-016 rule e, ADR-020; 21 Dec 2026): each suggestion's text and
+    reason, the officer's note on it, and each run's summary. They are free text and may repeat what a document or a note
+    said. Kept: each suggestion's kind, item, applicant, who made and decided it and when, and each run's id, stop and
+    steps. The model's stated reasons in the store's call log go in the same retention run (Store.clear_call_reasons)."""
+    at = at or _now()
+    if app.state != "closed":
+        raise Refused("the agent's text is cleared only from a closed application")
+    gone = _agent_text(app)
+    if not gone:
+        raise Refused("no agent text to clear")
+    sugg = [x.model_copy(update={"text": NOTES_CLEARED, "reason": NOTES_CLEARED,
+                                 "note": NOTES_CLEARED if x.note else None}).model_dump(mode="json")
+            for x in app.suggestions]
+    events = [(e.model_copy(update={"detail": e.detail | {"summary": NOTES_CLEARED}})
+               if e.kind == "agent_run" and e.detail.get("summary") else e).model_dump(mode="json") for e in app.events]
+    new = _with(app, by, at, "agent_text_cleared",
+                {"suggestions": len(app.suggestions), "chars": sum(len(t) for t in gone)}, suggestions=sugg)
+    data = new.model_dump(mode="json")
+    data["events"] = events + data["events"][len(events):]
+    return Application.model_validate(data)
+
 def record_pause(app: Application, run: str, questions: list[str], by: Actor = "officer", at=None) -> Application:
     """The pre-check stopped to ask the officer for missing facts (the LangGraph pause): remember the run."""
     at = at or _now()
@@ -800,6 +835,28 @@ class Store:
                              "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                              (at.isoformat(), by, run, step, method, path, status, reason))
             self._db.commit()
+
+    @staticmethod
+    def _on(aid: str) -> tuple:
+        """A call outside any run (refused before one started) is found by its path."""
+        return (NOTES_CLEARED, f"/applications/{aid}", f"/applications/{aid}/%")
+
+    def has_call_reasons(self, aid: str) -> bool:
+        with self._lock:
+            r = self._db.execute("SELECT 1 FROM agent_calls WHERE reason IS NOT NULL AND reason != ? AND run IN "
+                                 "(SELECT run FROM agent_runs WHERE aid = ?) OR reason IS NOT NULL AND reason != ? AND (path = ? OR path LIKE ?) "
+                                 "LIMIT 1", (NOTES_CLEARED, aid) + self._on(aid)).fetchone()
+        return r is not None
+
+    def clear_call_reasons(self, aid: str) -> int:
+        """Retention (ADR-016 rule e, ADR-020): the model's stated reasons for its calls on one application are free text;
+        replaced with the cleared mark. Kept: when, which run and step, the route and the status. Returns rows changed."""
+        with self._lock:
+            cur = self._db.execute("UPDATE agent_calls SET reason = ? WHERE reason IS NOT NULL AND reason != ? AND run IN "
+                                   "(SELECT run FROM agent_runs WHERE aid = ?) OR reason IS NOT NULL AND reason != ? AND (path = ? OR path LIKE ?)",
+                                   (NOTES_CLEARED, NOTES_CLEARED, aid) + self._on(aid))
+            self._db.commit()
+        return cur.rowcount
 
     def calls(self, run: str | None = None, limit: int = 1000) -> list[dict]:
         q, args = f"SELECT {', '.join(self._CALL_COLS)} FROM agent_calls", ()

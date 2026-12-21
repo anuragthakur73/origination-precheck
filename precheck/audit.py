@@ -101,8 +101,9 @@ def view(app: A.Application, runs: list[dict] | None = None, calls=None) -> dict
                       "images_due_for_deletion_on": (due.isoformat() if (due := retention.due_on(app)) else None),
                       "notes_kept": A.has_notes(app),
                       "notes_due_for_clearing_on": (nd.isoformat() if (nd := retention.notes_due_on(app)) else None),
-                      "rule": "images deleted and notes cleared 30 days after the application is closed; untouched for "
-                              "90 days counts as withdrawn"},
+                      "agent_text_kept": A.has_agent_text(app),
+                      "rule": "images deleted, and notes and the agent's text cleared, 30 days after the application is "
+                              "closed; untouched for 90 days counts as withdrawn"},
         "facts": facts(app),
         "readers": reader_counts([app]), "readers_note": AUTOMATION_BIAS,
         "precheck": None if pc is None else {
