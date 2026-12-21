@@ -34,21 +34,21 @@ Status: **met** (built and tested here), **partial** (built, with a stated limit
 | Third-party model (Anthropic) | 43–47 | 111–129 (117: accountability stays) | Model fixed in code; a new model or prompt fails the inventory test; recorded runs replayed offline | `tests/test_governance.py`, recordings | partial: no contract, audit rights or exit plan (para 45) |
 | Change log and versions | 40 | 100, 109 | Prompt and rules versions tied to the inventory; git history; ADRs | `tests/test_governance.py` | met |
 | Decision and exception records | 34 | — | Banker decisions with dates in ADRs; golden files signed `reviewed_by`; officer reasons on record (bonus month, closing) | ADRs, `golden/` | met |
-| Documentation, traceability | 23, 52 | 100 | ADR-001 to ADR-019; the audit view traces every figure to its document or bureau line and the officer ([ADR-016](adr/016-audit-and-retention.md)) | `tests/test_audit_retention.py` | met |
+| Documentation, traceability | 23, 52 | 100 | ADR-001 to ADR-021; the audit view traces every figure to its document or bureau line and the officer ([ADR-016](adr/016-audit-and-retention.md)) | `tests/test_audit_retention.py` | met |
 | Explainability | 49(1) | 150 | Every check cites its rule and policy version; a judgement shows the model's answer and citation | golden gate | met for the pre-check |
 | Hallucination control | 49(2) | — | Readers copy, code converts; unsure = blank; judgement checks: anything but a cited, unhedged answer goes to the officer | `tests/test_readers.py`, `tests/test_judge.py` | met |
 | Output variation | 49(5) | — | Each reader run 3 times on the same images | recordings: same values every run | met (measured) |
 | Bias and fairness | 49(3) | Sutra: fairness | — | — | **gap**: synthetic data has no real population to test |
-| Data and concept drift | 49(6) | — | Officer's changes counted per reader (`/governance/readers`) | `tests/test_audit_retention.py` | partial: counted, no threshold or alert |
+| Data and concept drift | 49(6) | — | Officer's changes counted per reader (`/governance/readers`); 20% or more changed opens an incident ([ADR-021](adr/021-incident-response.md)) | `tests/test_audit_retention.py`, `tests/test_incidents.py` | partial: the line is a guess on synthetic data |
 | Stress, adversarial, red-teaming | 50(i) | — | Scanned and dim-photo slip images; prompts say text in an image is content, not instructions | slip sets | partial: no red-team or injection test set |
 | Override, suspension, deactivation tested | 50(ii) | 162–164 | Seven kill switches (the agent's since Week 19), each falling back to the officer; a drill test per switch ([ADR-015](adr/015-kill-switches.md)); set through the service by anyone signed in, undone only by an admin, every change logged with who and why ([ADR-018](adr/018-switch-endpoint.md)) | `tests/test_killswitches.py` | met |
 | Generative / agentic safeguards | 54 | 137–145, 157 | Readers have no tools and a fixed output schema; the LangGraph workflow can only ask the officer. The completeness agent ([ADR-020](adr/020-completeness-agent.md)): its own key reaching only its tools, the record refusing any other change by it, the officer deciding every suggestion, stop conditions, every call logged with its stated reason; planted prompt injections in synthetic fields | `tests/test_agent_tools.py`, `tests/test_agent_loop.py`, `tests/test_agent_eval.py` | partial: scripted-model tests and one recorded live run (C19: the planted instruction not acted on); live evals on all 36: agent-v2 below target ([EVAL-agent-v2](../agent/EVAL-agent-v2.md)); agent-v3 100% recall and precision, 0 forbidden actions, one planted text quoted in a summary ([EVAL-agent-v3](../agent/EVAL-agent-v3.md)); agent-v4 on 12 held-out scenarios: recall and precision 100%, 0 forbidden actions, 0 of 2 injections acted on ([EVAL-agent-v4](../agent/EVAL-agent-v4.md)); not independently validated, no committee approval |
 | Human oversight, override, kill switch | 56 | 40–43, 101–103 | The officer confirms every field and decides every bureau loan; nothing a reader says reaches the file unconfirmed | `tests/test_documents.py`, `tests/test_bureau.py` | met |
-| Automation bias | 57 | — | Kept / changed per reader, read beside measured accuracy | `/governance/readers` | partial: measured, no action threshold |
+| Automation bias | 57 | — | Kept / changed per reader, read beside measured accuracy; an incident above 20% changed | `/governance/readers`, `tests/test_incidents.py` | partial: the threshold is not set against real traffic |
 | Reviewer expertise | 58 | — | — | — | **gap**: officer training is the bank's |
 | Consumer harm, grievance, disclosure | 24, 55 | 149–152 | An officer's tool, not customer-facing; never predicts the credit decision | design section 11 | not applicable as built |
 | Personal data | — | 77, 154, 157 | Notes masked before any model (fails closed); identity fields refused; images deleted, and notes and the agent's free text cleared, 30 days after closing (stored text overwritten on disk); model readers off by default | `tests/test_audit_retention.py`, `tests/test_agent_text_retention.py`, `tests/test_graph.py` | partial: slip and ITR images go whole to the model provider when its reader is on |
-| Incident response | — | 168–170 | Switches stop a component; refusals are events | — | **gap**: no detection, escalation or root-cause process |
+| Incident response | — | 168–170 | Six detection rules over the service's records (a switch turned on, an agent call refused, a failed retention run, abnormal agent stops, a reader corrected or failing too often), run hourly; escalation after 4 or 24 hours unacknowledged; closed only by an admin with the root cause and action ([ADR-021](adr/021-incident-response.md), proposed) | `tests/test_incidents.py` | partial: no paging or on-call; sees only what the service records |
 
 ## The gaps, in one place
 1. **No independent validation, no approver, no board policy, no MRMC.** A portfolio can't supply them; the inventory records
@@ -56,9 +56,9 @@ Status: **met** (built and tested here), **partial** (built, with a stated limit
 2. **No bias assessment.** Synthetic files have no real population; a pilot would need one before use.
 3. **Images go to a third-party model.** The OCR reader keeps them in-house but finds only 42% of fields on new layouts. A
    later option (not built): OCR in-house, mask the text, then a model finds the fields.
-4. **No red-team or prompt-injection test set**, and no incident process.
-5. **Nothing alerts when a switch is turned on.** Who turned it on, when and why is now recorded for switches set
-   through the service ([ADR-018](adr/018-switch-endpoint.md)); one set by environment or file is shown but its author
-   is only in the host's log.
+4. **No red-team or prompt-injection test set.** Incident response is built ([ADR-021](adr/021-incident-response.md)),
+   but has no paging or on-call rota: escalation is a log line and an optional webhook.
+5. **A switch set by environment or file opens no incident.** One turned on through the service opens a high incident
+   at once (ADR-021); one set by environment or file is shown but its author is only in the host's log.
 6. **Retention**: whether a salary slip is a record the PMLA rules keep for 10 years, and the bank's own period for loan
    documents, are for a bank's compliance team ([ADR-016](adr/016-audit-and-retention.md)).
