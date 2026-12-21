@@ -38,21 +38,21 @@ def run(store, aid, stop, at):
     store.run_end(r["run"], stop, 3, 0.01, at=at)
     return r["run"]
 
-def slip_apps(store, n_docs, changed, failed=0, prefix="aa"):
+def slip_apps(store, n_docs, changed, failed=0, prefix="aa", at=T0):
     """n_docs applications with one slip each, read by reader "model": the first `failed` reads failed (not confirmed),
     the next `changed` confirmed with net pay corrected by the officer, the rest confirmed as read."""
     for k in range(n_docs):
         aid = f"A-0000{prefix}{k:02d}"
-        a = A.create("home_loan", T0.date(), at=T0, application_id=aid)
-        a = A.move(a, "documents_pending", at=T0)
+        a = A.create("home_loan", at.date(), at=at, application_id=aid)
+        a = A.move(a, "documents_pending", at=at)
         fields = {"employer": "Example Textiles Pvt Ltd", "pay_month": "2026-12", "net_pay": 100000, "gross_pay": 130000,
                   "date_of_joining": "2022-07-11"}
         bad = k < failed
-        readings = {"model": D.failed("timeout", "salary_slip", by="m") if bad else D.Reading(at=T0, by="m", **fields)}
-        a = A.add_document(a, 0, f"{k:064d}", "image/png", 100, readings, at=T0)
+        readings = {"model": D.failed("timeout", "salary_slip", at=at, by="m") if bad else D.Reading(at=at, by="m", **fields)}
+        a = A.add_document(a, 0, f"{prefix}{k:062d}", "image/png", 100, readings, at=at)
         if not bad:
             a = A.confirm_document(a, a.documents[-1].id, {**fields, "net_pay": 99000} if k < failed + changed else fields,
-                                   at=T0)
+                                   at=at)
         store.save(a, 0)
 
 # ----------------------------------------------------------------- detection
@@ -104,7 +104,21 @@ def test_reader_changed_over_the_line(store):
     new = I.check(store, T0)["opened"]
     assert kinds(new) == ["reader_changed"] and new[0]["detail"]["fields"] == {"net_pay": 10}
     assert I.check(store, T0 + 24 * HOUR)["opened"] == []                # the same ISO week
-    assert len(I.check(store, T0 + 7 * 24 * HOUR)["opened"]) == 1        # next week, still over: a new one
+    assert len(I.check(store, T0 + 6 * 24 * HOUR)["opened"]) == 1        # next ISO week, reads 6 days old: a new one
+    assert I.check(store, T0 + 8 * 24 * HOUR)["opened"] == []            # reads 8 days old: no longer counted
+
+def test_only_the_last_7_days_of_reads_count(store):
+    # Anurag, 21 Dec 2026: an old fault stops counting once fixed, and a new one isn't hidden by a good history
+    slip_apps(store, 10, 10, prefix="0d", at=T0 - 10 * 24 * HOUR)        # 20% changed, 10 days ago
+    slip_apps(store, 10, 0, prefix="0e")                                 # all kept, today
+    assert I.check(store, T0)["opened"] == []                            # 0 of 50 in the window
+    store2 = A.Store()
+    slip_apps(store2, 40, 0, prefix="0d", at=T0 - 10 * 24 * HOUR)        # a long clean history
+    slip_apps(store2, 10, 10, prefix="0e")                               # this week: 10 of 50 changed
+    assert kinds(I.check(store2, T0)["opened"]) == ["reader_changed"]     # all-time it would be 10 of 250 = 4%
+    store2.close()
+    slip_apps(store, 10, 0, failed=2, prefix="0f", at=T0 + HOUR)         # read after the check's time: not counted
+    assert I.check(store, T0)["opened"] == []
 
 def test_reader_failures_over_the_line_and_switched_off_not_counted(store):
     slip_apps(store, 10, 0, failed=2)                                    # 2 of 10 failed = 20%

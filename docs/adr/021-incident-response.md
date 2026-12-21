@@ -1,6 +1,7 @@
 # ADR-021: Incident response: detection, escalation, root cause (Project 2)
 
-Date: 21 Dec 2026 · Status: proposed (Claude; for Anurag to accept) · Builds on ADR-015 and ADR-018 (kill switches),
+Date: 21 Dec 2026 · Status: **accepted** by Anurag, 21 Dec 2026, with the reader rules on the last 7 days (see
+Acceptance, at the end) · Builds on ADR-015 and ADR-018 (kill switches),
 ADR-016 (retention), ADR-020 (the agent's call log)
 
 ## Context
@@ -22,8 +23,8 @@ a reader's value (`/governance/readers`), and the retention job's failures (in t
    | `agent_refused` | a call by the agent's key refused by the allowlist (one per run) | high |
    | `retention_failed` | the retention job raised | high |
    | `agent_stops` | 3 or more agent runs on one day ending in an abnormal stop (step or cost cap, repeat, a tool failing twice, the model refusing, cut off or unavailable, 1A refusing, no finish); a stop by a kill switch is by design and not counted | medium |
-   | `reader_changed` | the officer changed 20% or more of a reader's fields judged, with at least 30 judged; per ISO week | medium |
-   | `reader_failed` | 20% or more of a reader's reads failed, with at least 10 reads (switched off not counted); per ISO week | medium |
+   | `reader_changed` | the officer changed 20% or more of a reader's fields judged, with at least 30 judged, over reads in the last 7 days; at most one incident per reader per ISO week | medium |
+   | `reader_failed` | 20% or more of a reader's reads failed, with at least 10 reads (switched off not counted), over the last 7 days; at most one incident per reader per ISO week | medium |
 
    The numbers are Claude's first proposal, in one place (`incidents.rules()`, also returned by the list route). The
    20% line sits above anything the readers' own evals measured on synthetic slips; it has not been set against real
@@ -59,10 +60,22 @@ a reader's value (`/governance/readers`), and the retention job's failures (in t
   bank's process. The webhook is not set on the hosted service.
 - **Only what the service records.** A switch set by environment or file, an outage of the model provider seen only as
   failed reads, or a wrong figure nobody corrected open nothing.
-- **Thresholds are guesses on synthetic data**, and the per-week reader rule counts every document ever read, so a
-  reader's old corrections keep counting.
+- **Thresholds are guesses on synthetic data.** With only 7 days counted, a branch reading fewer than 10 slips a week
+  (or with fewer than 30 fields judged) never reaches the reader rules' minimums.
 - **Root cause is free text**, written by the admin; nobody reviews it.
 
 ## Decision record
 Proposed by Claude, 21 Dec 2026. For Anurag: the six rules and their numbers, the 4- and 24-hour escalation, admin-only
 close, and turning the hourly job on in `fly.toml`.
+
+## Acceptance
+Accepted by Anurag on 21 Dec 2026: "fix the reader rule to 7 days, and accept ADR 021".
+- **The fix, made before acceptance.** Claude's review found that the reader rules, though keyed by ISO week, counted
+  every read ever made: a new fault could hide behind a good history, and an old one kept opening an incident every week
+  after it was fixed. They now count only reads made in the 7 days before the check (`READER_DAYS`,
+  `audit.reader_counts(since, until)`); the ISO week still keys the incident, so a reader opens at most one a week.
+  Tested in `tests/test_incidents.py` both ways (old faults drop out; a new fault shows through a clean history).
+- **Accepted as proposed:** the six rules and their numbers, escalation after 4 hours (high) and 24 hours (medium),
+  close by an admin only with the root cause, and the hourly job on in `fly.toml`.
+- **Still true:** escalation is a log line at ERROR and an optional webhook, which is not set on the hosted service. No
+  one is paged.

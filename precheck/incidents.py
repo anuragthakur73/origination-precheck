@@ -6,9 +6,10 @@
 #                 agent_refused      a call by the agent's key refused by the allowlist (403): it tried a route it lacks
 #                 agent_stops        AGENT_STOPS_PER_DAY or more agent runs on one day ending in an abnormal stop
 #                 reader_changed     a reader whose fields the officer changed in READER_CHANGED_RATE or more of those
-#                                    judged (at least READER_MIN_JUDGED), per ISO week: drift or a broken reader
+#                                    judged (at least READER_MIN_JUDGED), over reads in the last READER_DAYS days:
+#                                    drift or a broken reader; at most one incident per reader per ISO week
 #                 reader_failed      READER_FAILED_RATE or more of a reader's reads failed (switched off not counted),
-#                                    at least READER_MIN_READS, per ISO week
+#                                    at least READER_MIN_READS, over the same READER_DAYS days
 #                 retention_failed   the retention job raised: images or notes may be kept past their date
 #               Each occurrence has a key; a key opens one incident, ever. Details hold counts, ids and names of
 #               components, never customer data.
@@ -31,6 +32,7 @@ ABNORMAL_STOPS = {"step_cap", "cost_cap", "repeat", "tool_failed_twice", "model_
 AGENT_STOPS_PER_DAY = 3
 READER_CHANGED_RATE, READER_MIN_JUDGED = 0.20, 30
 READER_FAILED_RATE, READER_MIN_READS = 0.20, 10
+READER_DAYS = 7                # Anurag, 21 Dec 2026: only recent reads count, so an old fault stops counting once fixed
 
 def _now():
     return datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
@@ -45,7 +47,7 @@ def rules() -> dict:
     return {"severity": SEVERITY, "escalate_after_hours": ESCALATE_HOURS, "abnormal_stops": sorted(ABNORMAL_STOPS),
             "agent_stops_per_day": AGENT_STOPS_PER_DAY, "reader_changed_rate": READER_CHANGED_RATE,
             "reader_min_judged": READER_MIN_JUDGED, "reader_failed_rate": READER_FAILED_RATE,
-            "reader_min_reads": READER_MIN_READS, "causes": list(CAUSES)}
+            "reader_min_reads": READER_MIN_READS, "reader_days": READER_DAYS, "causes": list(CAUSES)}
 
 def detect_switches(store: A.Store) -> list[dict]:
     return [{"key": f"switch_on:{r['n']}", "kind": "switch_on",
@@ -77,17 +79,19 @@ def detect(store: A.Store, now: datetime.datetime | None = None) -> list[dict]:
                         "detail": {"day": day, "runs": [r["run"] for r in rs],
                                    "stops": {s: sum(r["stop"] == s for r in rs) for s in sorted({r["stop"] for r in rs})}}})
     week = _week(now)
-    for name, c in sorted(audit.reader_counts(store.list()).items()):
+    recent = audit.reader_counts(store.list(), since=now - datetime.timedelta(days=READER_DAYS), until=now)
+    for name, c in sorted(recent.items()):
         judged = c["kept"] + c["changed"]
         if judged >= READER_MIN_JUDGED and c["changed"] / judged >= READER_CHANGED_RATE:
             out.append({"key": f"reader_changed:{name}:{week}", "kind": "reader_changed",
-                        "summary": f"the officer changed {c['changed']} of {judged} fields reader {name} proposed",
+                        "summary": f"the officer changed {c['changed']} of {judged} fields reader {name} proposed "
+                                   f"in the last {READER_DAYS} days",
                         "detail": {"reader": name, "changed": c["changed"], "judged": judged,
                                    "fields": c["changed_fields"]}})
         reads = c["documents"] - c["switched_off"]
         if reads >= READER_MIN_READS and c["failed"] / reads >= READER_FAILED_RATE:
             out.append({"key": f"reader_failed:{name}:{week}", "kind": "reader_failed",
-                        "summary": f"{c['failed']} of {reads} reads by reader {name} failed",
+                        "summary": f"{c['failed']} of {reads} reads by reader {name} failed in the last {READER_DAYS} days",
                         "detail": {"reader": name, "failed": c["failed"], "reads": reads}})
     return out
 

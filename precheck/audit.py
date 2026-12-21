@@ -3,7 +3,7 @@
 # Design v0.3 section 8; RBI MRM guidance (final, 3 Dec 2026) para 34 (decision records), 52 (traceability); para 57:
 # automation bias, so each reader's proposals are counted as accepted or corrected by the officer.
 # Built from the application record alone: nothing here calls a model, and nothing here changes the record.
-import re
+import datetime, re
 from precheck import application as A, retention
 
 # Which document fields a filled fact rests on (precheck/documents.py summarise / summarise_itr)
@@ -48,14 +48,18 @@ def facts(app: A.Application) -> list[dict]:
         out.append(row)
     return out
 
-def reader_counts(apps: list[A.Application]) -> dict:
+def reader_counts(apps: list[A.Application], since: datetime.datetime | None = None,
+                  until: datetime.datetime | None = None) -> dict:
     """Per reader: fields it proposed, how many the officer kept or changed, blanks, failed reads. Only confirmed documents
     count towards kept and changed (an unconfirmed one has no officer's value yet). Once an image is deleted, the fields
-    cleared with it (employer, date of joining) are no longer counted for that document."""
+    cleared with it (employer, date of joining) are no longer counted for that document. since, until: only reads made in
+    that window (the incident rules' last 7 days, ADR-021); none for every read ever."""
     out: dict[str, dict] = {}
     for app in apps:
         for d in app.documents:
             for name, r in d.readings.items():
+                if (since and r.at < since) or (until and r.at > until):
+                    continue
                 c = out.setdefault(name, {"documents": 0, "failed": 0, "switched_off": 0, "proposed": 0, "blank": 0,
                                           "kept": 0, "changed": 0, "changed_fields": {}})
                 c["documents"] += 1

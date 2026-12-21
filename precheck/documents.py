@@ -100,9 +100,9 @@ def _now() -> datetime.datetime:
 def _ms(t: float) -> int:
     return int((time.perf_counter() - t) * 1000)
 
-def failed(why: str, kind: str = "salary_slip", **kw):
+def failed(why: str, kind: str = "salary_slip", at: datetime.datetime | None = None, **kw):
     """A read that gave nothing, and why: the document is kept and the officer types the fields."""
-    return KINDS[kind][1](at=_now(), error=why, **kw)
+    return KINDS[kind][1](at=at or _now(), error=why, **kw)
 
 class Document(_Strict):
     id: str = Field(pattern=r"^D\d{1,4}$")
