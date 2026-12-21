@@ -204,8 +204,11 @@ def summarise(docs: list[Document], product: str, as_on: datetime.date, applican
     need = NEEDED[product]
     if applicant.get("type") != "salaried":
         stop("not_salaried", "the applicant is not recorded as salaried")
-    if len(docs) < need:
-        stop("too_few", f"{len(docs)} of {need} salary slip{'s' if need > 1 else ''} on the application")
+    # months covered, not slips (ADR-009 decision 4, "the last 3 months"; Anurag 21 Dec 2026 on H01: two November slips
+    # and a December one are "same month twice, 3 months slip not available"). An unconfirmed slip counts as a month.
+    covered = len({d.confirmed.pay_month for d in docs if d.confirmed}) + sum(d.confirmed is None for d in docs)
+    if covered < need:
+        stop("too_few", f"{covered} of {need} month{'s' if need > 1 else ''} of salary slips on the application")
     waiting = [d.id for d in docs if d.confirmed is None]
     if waiting:
         stop("not_confirmed", "not confirmed by the officer yet: " + ", ".join(waiting))

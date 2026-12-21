@@ -53,8 +53,9 @@ What counts as missing (item codes for add_pending_item):
   is on in this service (run_reader says so) or its switch is on, it is the officer's: they type the fields.
 - income:<applicant>:<code> - what stops an applicant's uploaded slips or returns filling the income, judged from the
   officer's confirmed values. Only for an applicant with at least one document uploaded: an applicant with none has
-  typed income, which is a valid file, so no income item (the preview's doc:<code> covers a document the file needs). Salaried: too_few (fewer slips than the product needs: 3 for a home loan or LAP, 1 for a car loan),
-  not_confirmed (a document the officer has not confirmed), months_not_consecutive, same_month_twice, too_old (a slip's
+  typed income, which is a valid file, so no income item (the preview's doc:<code> covers a document the file needs).
+  Salaried: too_few (fewer months of slips than the product needs: 3 for a home loan or LAP, 1 for a car loan; two
+  slips for one month are one month), not_confirmed (a document the officer has not confirmed), months_not_consecutive, same_month_twice, too_old (a slip's
   month more than 3 months before the application date), future_month, net_over_gross, employer_differs,
   joining_differs, joined_after_slip. Self-employed: too_few (no return), not_confirmed, years_not_consecutive,
   same_year_twice, too_old (not the latest return expected), future_year, not_business_form (not ITR-3 or ITR-4),

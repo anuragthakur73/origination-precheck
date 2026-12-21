@@ -21,12 +21,16 @@ def _key(x):
 def test_weighted_to_the_gaps_the_branch_sees_with_rare_ones_labelled():
     """Anurag's review, 20 Dec 2026: a missing slip month and a slip older than 3 months are common; net pay above gross
     is never seen, an employer mismatch is rare. Rare gaps stay in the set, labelled; common ones outnumber them."""
-    freq = {s["id"]: s["frequency"] for s in SET["scenarios"]}
+    freq = {s["id"]: s["frequency"] for s in SET["scenarios"] if s["set"] == "tuned"}
     assert freq["C05"] == "not seen by the banker" and freq["C06"] == "rare"
     common = [i for i, f in freq.items() if f == "common"]
     rare = [i for i, f in freq.items() if f in ("rare", "not seen by the banker")]
     assert len(common) >= 5 * len(rare)
-    gaps = [s["gap"] for s in SET["scenarios"]]
+    held = {s["id"]: s["frequency"] for s in SET["scenarios"] if s["set"] == "held_out"}   # Anurag's review, 21 Dec 2026
+    assert {i for i, f in held.items() if f == "common"} == {"H01", "H05", "H06", "H12"}
+    assert {i: f for i, f in held.items() if f in ("rare", "not seen by the banker")} == {
+        "H02": "not seen by the banker", "H03": "not seen by the banker", "H04": "rare", "H08": "rare"}
+    gaps = [s["gap"] for s in SET["scenarios"] if s["set"] == "tuned"]
     assert gaps.count("slip_month_missing") >= 3 and gaps.count("slip_too_old") >= 3
     assert gaps.count("net_over_gross") == 1 and gaps.count("employer_mismatch") == 1
 

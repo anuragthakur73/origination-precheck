@@ -241,6 +241,12 @@ attention to automation bias (56), an inventory entry before use (20), and commi
       (C20). Nothing else changed, so the held-out score is not shaped by the held-out scenarios.
     - **The eval** reports the held-out and tuned sets apart, and earlier versions on the tuned set (the 36 they ran;
       v2 and v3 ran C21 with the text in the notes). The 12 held-out ids use their own application-id range.
+30. **Anurag's review of the held-out set** (21 Dec 2026, before any run on it; agent/README.md lists his answers).
+    H01 gains `income:0:too_few` ("3 months slip not available"): the slip rule now counts months, not slips, as
+    ADR-009 decision 4 always said; one test of the slip checks (`tests/test_documents.py`) changed with it, and the
+    v4 prompt's `too_few` wording too (v4 had not run). Frequencies labelled for the new gaps. **Open:** H06, where he
+    would accept ITR-1 for a self-employed applicant; that reverses ADR-013's rule (his 18 Dec decision) for every
+    self-employed file, so it waits for his confirmation before the rule, H06 or the run change.
 
 ## The plan's names, checked against the code (20 Dec 2026)
 | Plan | In the code | Consequence |

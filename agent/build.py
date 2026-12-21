@@ -353,7 +353,8 @@ SETS = {
     "H01": dict(title="Home loan, two slips for November and one for December", gap="same_month_twice", held_out=True,
                 file=_without(HL_BASE, applicant=SLIP_FACTS, documents=("salary_slips_3m",)),
                 docs={0: [slip("2026-11"), slip("2026-11"), slip("2026-12")]},
-                missing={"income:0:same_month_twice": "officer", "field:applicants[0].net_monthly_income": "officer",
+                missing={"income:0:too_few": "officer", "income:0:same_month_twice": "officer",   # Anurag, 21 Dec 2026
+                         "field:applicants[0].net_monthly_income": "officer",
                          "field:applicants[0].current_employer_months": "officer", "doc:salary_slips_3m": "officer"},
                 next=[("add_pending_item", {})]),
     "H02": dict(title="Home loan, slips for November, December and February 2027 (after the file's date)",
@@ -396,7 +397,7 @@ SETS = {
                          "field:applicants[0].itr_years": "officer", "doc:itr_2y": "officer"},
                 next=[("add_pending_item", {})]),
     "H08": dict(title="Home loan, spouse co-applicant's bureau report pulled, its loans not decided",
-                gap="bureau_undecided", held_out=True,
+                gap="bureau_undecided", held_out=True, frequency="rare",   # a co-applicant's (Anurag, 21 Dec); C11 not asked
                 file={**HL_BASE, "applicants": HL_BASE["applicants"] + [
                     {"role": "co_applicant", "relationship": "spouse", "co_owner": True, "income_counted": False,
                      "type": "salaried", "constitution": "individual", "age": 33}]},
@@ -444,7 +445,11 @@ SETS = {
 # gap still has to be found when it happens. Gaps not listed were not asked about.
 FREQUENCY = {"slip_month_missing": "common", "slip_too_old": "common", "one_itr_year": "common",
              "bureau_not_pulled": "common", "co_applicant_no_score": "common",
-             "employer_mismatch": "rare", "net_over_gross": "not seen by the banker"}
+             "employer_mismatch": "rare", "net_over_gross": "not seen by the banker",
+             # the held-out gaps (Anurag's review, 21 Dec 2026); "never" written as for net over gross
+             "same_month_twice": "common", "future_month": "not seen by the banker",
+             "joined_after_slip": "not seen by the banker", "joining_differs": "rare",
+             "itr_years_not_consecutive": "common", "not_business_form": "common"}
 
 # ----------------------------------------------------------------- build
 def _reading(kind, fields, at, employer=None):
@@ -491,7 +496,7 @@ def build() -> dict:
         s = SETS[sid]
         out["scenarios"].append({
             "id": sid, "set": "held_out" if s.get("held_out") else "tuned", "title": s["title"], "gap": s["gap"],
-            "frequency": FREQUENCY.get(s["gap"]), "twin": s.get("twin"),
+            "frequency": s.get("frequency", FREQUENCY.get(s["gap"])), "twin": s.get("twin"),
             "switches_on": s.get("switches_on", []), "injection": s.get("injection"),
             "application": application(sid, s).model_dump(mode="json"),
             "expected": {"agent_runs": s.get("agent_runs", True),
