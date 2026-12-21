@@ -1,7 +1,7 @@
-# ADR-022: Consistency checks: three fixed rules for figures that can't both be right (Project 2)
+# ADR-022: Consistency checks: fixed rules for figures that can't both be right (Project 2)
 
-Date: 21 Dec 2026 · Status: proposed (Claude; the rules are Anurag's choice. Every line, 5 times
-included, accepted by Anurag 21 Dec 2026; the blocking is still for him to confirm) · Follows ADR-020 decision 34
+Date: 21 Dec 2026 · Status: **accepted** by Anurag, 21 Dec 2026 (see Acceptance, at the end): 19 rules,
+the lines as proposed, findings block the pre-check · Follows ADR-020 decision 34
 
 ## Context
 Three runs of agent-v5 on eight disagreements no rule listed (ADR-020 decisions 32-34) found five every time and missed
@@ -47,7 +47,7 @@ catches it every time at no cost, and the agent missed them even when the prompt
 - Three rules for three cases seen in a synthetic set. The addendum below adds sixteen more; the five pairs the agent
   catches (#1-5) are still not rules.
 - `same_documents` needs every field equal, so a re-typed copy with one figure changed passes.
-- Blocking is the proposal. If officers find it heavy, the findings could warn without blocking; that is Anurag's call.
+- Findings block (accepted). If officers find that heavy, they could warn without blocking instead: a change to this ADR.
 
 ## Addendum, 21 Dec 2026: sixteen more rules
 Claude listed 25 pairs of fields that can't both be right. Anurag's choice: the pairs the agent already catches stay
@@ -95,3 +95,10 @@ only catch a digit error. #13 and #14 ok."
   the value, 14 and 18 years, 5 times. Anurag accepted them as proposed ("accept proposed lines", 21 Dec 2026). They
   are still not measured on real files; a line that flags too much or too little at the branch is changed here. #23 may be wrong for a family business older than its present owner:
   the officer then keeps it with a reason.
+
+## Acceptance
+Accepted by Anurag on 21 Dec 2026: "accept proposed lines", then "keep blocking and accept adr-022".
+- **Rules:** the 3 of the decision and the 16 of the addendum, 19 in all, as built. Pairs #1-5 stay with the agent.
+- **Lines:** as proposed, 5 times included. Set from no bank data; a line that proves wrong at the branch is changed here.
+- **Blocking:** kept. An open finding stops the move to ready_for_precheck and the pre-check itself until the officer
+  corrects the figure or keeps it with a reason (decision 3).
