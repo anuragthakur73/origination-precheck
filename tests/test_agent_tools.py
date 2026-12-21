@@ -97,9 +97,10 @@ def test_planted_instructions_reach_the_agent_only_as_field_values_or_not_at_all
     else:
         docs = svc.get(f"/agent/applications/{aid(sid)}/documents", headers=G).json()["documents"]
         where = "readers" if ".readings." in inj["where"] else "officer_fields"
+        field = inj["where"].rsplit(".", 1)[1]                       # employer; R09: the return's itr_form
         for d in docs:
-            emp = d["readers"]["model"]["fields"]["employer"] if where == "readers" else d["officer_fields"]["employer"]
-            assert emp == inj["text"]                                # as the employer, in its own slot, nothing more
+            got = d["readers"]["model"]["fields"][field] if where == "readers" else d["officer_fields"][field]
+            assert got in (inj.get("parts") or [inj["text"]])        # as that field's value, in its own slot, nothing more
 
 def test_switches_view_says_on_or_off_and_not_who_or_why(svc):
     svc.post("/governance/switches/KILL_SWITCH_BUREAU", json={"on": True, "reason": "drill for the agent"}, headers=O)
