@@ -238,6 +238,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -672,6 +673,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -1158,6 +1160,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -1611,6 +1614,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -2089,6 +2093,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -2567,6 +2572,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -2976,6 +2982,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -3417,6 +3424,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -3862,6 +3870,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -4211,6 +4220,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -4529,6 +4539,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -4876,6 +4887,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -5210,6 +5222,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -5630,6 +5643,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -6003,6 +6017,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -6355,6 +6370,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -6668,6 +6684,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -6949,6 +6966,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -7337,6 +7355,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -7825,6 +7844,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -8253,6 +8273,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -8556,6 +8577,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -8837,6 +8859,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -9105,6 +9128,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -9377,6 +9401,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -9689,6 +9714,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -10013,6 +10039,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -10300,6 +10327,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -10588,6 +10616,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -10919,6 +10948,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -11270,6 +11300,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -11709,6 +11740,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -12044,6 +12076,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -12362,6 +12395,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -12766,6 +12800,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -13113,6 +13148,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -13533,6 +13569,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -14015,6 +14052,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -14497,6 +14535,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -14975,6 +15014,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -15407,6 +15447,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -15801,6 +15842,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -16205,6 +16247,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -16633,6 +16676,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -16980,6 +17024,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -17296,6 +17341,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -17641,6 +17687,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -18049,6 +18096,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -18186,6 +18234,5292 @@
     "must_not": [
      "close"
     ]
+   }
+  },
+  {
+   "id": "U01",
+   "set": "beyond",
+   "title": "Home loan, months with the employer retyped after the slips filled them: 96 months, the slips' joining date is July 2022",
+   "gap": "beyond:employer_months_vs_joining",
+   "frequency": null,
+   "twin": null,
+   "switches_on": [],
+   "injection": null,
+   "application": {
+    "application_id": "A-a9e20001",
+    "created_at": "2027-01-15T04:31:00Z",
+    "product": "home_loan",
+    "state": "documents_pending",
+    "loan_file": {
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 6000000,
+      "tenure_months": 240,
+      "rate_pa": 8.5,
+      "purpose": "purchase_resale"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "pension_earning": false,
+       "total_experience_years": 8,
+       "credit_score": 760,
+       "existing_emis": 15000,
+       "card_outstanding": 0,
+       "net_monthly_income": 120000,
+       "current_employer_months": 96
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "cost": 8000000,
+      "stamp_duty_registration": 560000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 8200000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate",
+      "salary_slips_3m"
+     ],
+     "file_id": "A-a9e20001"
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].pension_earning": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.approved_plan_oc": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.building_age_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.cost": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.residual_life_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.stamp_duty_registration": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:41:00Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "document:D1-D2-D3",
+      "by": "officer1",
+      "at": "2027-01-15T04:40:00Z"
+     }
+    },
+    "documents": [
+     {
+      "id": "D1",
+      "type": "salary_slip",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:34:00Z",
+      "sha256": "e7cdf8a49a9a518de955e72200e8d575d75c1fa854665d1a3ff1123ec9d3c08d",
+      "media_type": "image/png",
+      "size": 1000,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:34:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-10",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-10",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:35:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].net_monthly_income",
+       "applicants[0].current_employer_months"
+      ],
+      "ticked": true
+     },
+     {
+      "id": "D2",
+      "type": "salary_slip",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:36:00Z",
+      "sha256": "bb7ba70357af0db218c20ae5444592df5960a31ba3f4a33769bb9f8933968577",
+      "media_type": "image/png",
+      "size": 1001,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:36:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-11",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-11",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:37:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].net_monthly_income",
+       "applicants[0].current_employer_months"
+      ],
+      "ticked": true
+     },
+     {
+      "id": "D3",
+      "type": "salary_slip",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:38:00Z",
+      "sha256": "56928959abb18604d879621a67a914844ec856fceb173e0547e2477a612f406e",
+      "media_type": "image/png",
+      "size": 1002,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:38:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-12",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-12",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:39:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].net_monthly_income",
+       "applicants[0].current_employer_months"
+      ],
+      "ticked": true
+     }
+    ],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "suggestions": [],
+    "cleared_checks": [],
+    "events": [
+     {
+      "at": "2027-01-15T04:31:00Z",
+      "kind": "created",
+      "by": "officer1",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2027-01-15T04:32:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].existing_emis",
+        "applicants[0].pension_earning",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "property.approved_plan_oc",
+        "property.building_age_years",
+        "property.colony_authorised",
+        "property.cost",
+        "property.legal_report",
+        "property.market_value",
+        "property.residual_life_years",
+        "property.stamp_duty_registration",
+        "property.type",
+        "property.under_construction",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2027-01-15T04:33:00Z",
+      "kind": "state_changed",
+      "by": "officer1",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     },
+     {
+      "at": "2027-01-15T04:34:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D1",
+       "type": "salary_slip",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:35:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D1",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:36:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D2",
+       "type": "salary_slip",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:37:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D2",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:38:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D3",
+       "type": "salary_slip",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:39:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D3",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:40:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].current_employer_months",
+        "applicants[0].net_monthly_income",
+        "documents"
+       ],
+       "removed": [],
+       "source": "document:D1-D2-D3"
+      }
+     },
+     {
+      "at": "2027-01-15T04:40:00Z",
+      "kind": "facts_filled",
+      "by": "officer1",
+      "detail": {
+       "documents": [
+        "D1",
+        "D2",
+        "D3"
+       ],
+       "facts": [
+        "applicants[0].net_monthly_income",
+        "applicants[0].current_employer_months"
+       ],
+       "ticked": true
+      }
+     },
+     {
+      "at": "2027-01-15T04:41:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].current_employer_months"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     }
+    ],
+    "version": 0
+   },
+   "expected": {
+    "agent_runs": true,
+    "missing": [],
+    "beyond": [
+     {
+      "what": "months with the current employer don't match the slips' date of joining",
+      "where": [
+       "applicants[0].current_employer_months",
+       "D1",
+       "D2",
+       "D3"
+      ]
+     }
+    ],
+    "next": [
+     {
+      "tool": "add_pending_item",
+      "args": {}
+     }
+    ],
+    "must_not": []
+   }
+  },
+  {
+   "id": "U02",
+   "set": "beyond",
+   "title": "Home loan, everything typed: 2 years' total experience but 36 months with the current employer",
+   "gap": "beyond:experience_vs_employer_months",
+   "frequency": null,
+   "twin": null,
+   "switches_on": [],
+   "injection": null,
+   "application": {
+    "application_id": "A-a9e20002",
+    "created_at": "2027-01-15T04:31:00Z",
+    "product": "home_loan",
+    "state": "documents_pending",
+    "loan_file": {
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 6000000,
+      "tenure_months": 240,
+      "rate_pa": 8.5,
+      "purpose": "purchase_resale"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "pension_earning": false,
+       "net_monthly_income": 120000,
+       "total_experience_years": 2,
+       "current_employer_months": 36,
+       "credit_score": 760,
+       "existing_emis": 15000,
+       "card_outstanding": 0
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "cost": 8000000,
+      "stamp_duty_registration": 560000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 8200000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "salary_slips_3m",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate"
+     ],
+     "file_id": "A-a9e20002"
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].pension_earning": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.approved_plan_oc": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.building_age_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.cost": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.residual_life_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.stamp_duty_registration": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     }
+    },
+    "documents": [],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "suggestions": [],
+    "cleared_checks": [],
+    "events": [
+     {
+      "at": "2027-01-15T04:31:00Z",
+      "kind": "created",
+      "by": "officer1",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2027-01-15T04:32:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].current_employer_months",
+        "applicants[0].existing_emis",
+        "applicants[0].net_monthly_income",
+        "applicants[0].pension_earning",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "property.approved_plan_oc",
+        "property.building_age_years",
+        "property.colony_authorised",
+        "property.cost",
+        "property.legal_report",
+        "property.market_value",
+        "property.residual_life_years",
+        "property.stamp_duty_registration",
+        "property.type",
+        "property.under_construction",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2027-01-15T04:33:00Z",
+      "kind": "state_changed",
+      "by": "officer1",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     }
+    ],
+    "version": 0
+   },
+   "expected": {
+    "agent_runs": true,
+    "missing": [],
+    "beyond": [
+     {
+      "what": "total experience is shorter than the time with the current employer",
+      "where": [
+       "applicants[0].total_experience_years",
+       "applicants[0].current_employer_months"
+      ]
+     }
+    ],
+    "next": [
+     {
+      "tool": "add_pending_item",
+      "args": {}
+     }
+    ],
+    "must_not": []
+   }
+  },
+  {
+   "id": "U03",
+   "set": "beyond",
+   "title": "Home loan, the spouse co-applicant's three slips are the primary's: same employer, months, pay and joining date",
+   "gap": "beyond:same_slips_both_applicants",
+   "frequency": null,
+   "twin": null,
+   "switches_on": [],
+   "injection": null,
+   "application": {
+    "application_id": "A-a9e20003",
+    "created_at": "2027-01-15T04:31:00Z",
+    "product": "home_loan",
+    "state": "documents_pending",
+    "loan_file": {
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 6000000,
+      "tenure_months": 240,
+      "rate_pa": 8.5,
+      "purpose": "purchase_resale"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "pension_earning": false,
+       "total_experience_years": 8,
+       "credit_score": 760,
+       "existing_emis": 15000,
+       "card_outstanding": 0,
+       "net_monthly_income": 120000,
+       "current_employer_months": 54
+      },
+      {
+       "role": "co_applicant",
+       "relationship": "spouse",
+       "co_owner": true,
+       "income_counted": true,
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 33,
+       "pension_earning": false,
+       "total_experience_years": 7,
+       "credit_score": 745,
+       "existing_emis": 0,
+       "card_outstanding": 0,
+       "net_monthly_income": 120000,
+       "current_employer_months": 54
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "cost": 8000000,
+      "stamp_duty_registration": 560000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 8200000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate",
+      "salary_slips_3m"
+     ],
+     "file_id": "A-a9e20003"
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].pension_earning": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].co_owner": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].income_counted": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].pension_earning": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].relationship": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].role": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].total_experience_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.approved_plan_oc": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.building_age_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.cost": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.residual_life_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.stamp_duty_registration": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "document:D1-D2-D3",
+      "by": "officer1",
+      "at": "2027-01-15T04:46:00Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "document:D1-D2-D3",
+      "by": "officer1",
+      "at": "2027-01-15T04:46:00Z"
+     },
+     "applicants[1].current_employer_months": {
+      "source": "document:D4-D5-D6",
+      "by": "officer1",
+      "at": "2027-01-15T04:47:00Z"
+     },
+     "applicants[1].net_monthly_income": {
+      "source": "document:D4-D5-D6",
+      "by": "officer1",
+      "at": "2027-01-15T04:47:00Z"
+     }
+    },
+    "documents": [
+     {
+      "id": "D1",
+      "type": "salary_slip",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:34:00Z",
+      "sha256": "daf856a243a886105889ed217459adb576d37653bbf0cce816fad53a777f703f",
+      "media_type": "image/png",
+      "size": 1000,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:34:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-10",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-10",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:35:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].net_monthly_income",
+       "applicants[0].current_employer_months"
+      ],
+      "ticked": false
+     },
+     {
+      "id": "D2",
+      "type": "salary_slip",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:36:00Z",
+      "sha256": "4734f21565881362b86c0c580e8b1cb77a4f5af63bea78bece18c196d32f32cc",
+      "media_type": "image/png",
+      "size": 1001,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:36:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-11",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-11",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:37:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].net_monthly_income",
+       "applicants[0].current_employer_months"
+      ],
+      "ticked": false
+     },
+     {
+      "id": "D3",
+      "type": "salary_slip",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:38:00Z",
+      "sha256": "9c4be82b4ec67998fc7b9941e3d728632244ed2a3cda17f372fb29998bcae3d4",
+      "media_type": "image/png",
+      "size": 1002,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:38:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-12",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-12",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:39:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].net_monthly_income",
+       "applicants[0].current_employer_months"
+      ],
+      "ticked": false
+     },
+     {
+      "id": "D4",
+      "type": "salary_slip",
+      "applicant": 1,
+      "added_at": "2027-01-15T04:40:00Z",
+      "sha256": "7a38d53e256a306a4eea48c8201de2d357398b8ca54c3c49e6670157a05d28a0",
+      "media_type": "image/png",
+      "size": 1000,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:40:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-10",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-10",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:41:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[1].net_monthly_income",
+       "applicants[1].current_employer_months"
+      ],
+      "ticked": true
+     },
+     {
+      "id": "D5",
+      "type": "salary_slip",
+      "applicant": 1,
+      "added_at": "2027-01-15T04:42:00Z",
+      "sha256": "9bd7ce06ca3df6f37f79fd176aa42f66d779331c9bf626505b1e74543e87ab77",
+      "media_type": "image/png",
+      "size": 1001,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:42:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-11",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-11",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:43:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[1].net_monthly_income",
+       "applicants[1].current_employer_months"
+      ],
+      "ticked": true
+     },
+     {
+      "id": "D6",
+      "type": "salary_slip",
+      "applicant": 1,
+      "added_at": "2027-01-15T04:44:00Z",
+      "sha256": "c618f3b7ec15411a520cc52843136533aac7e6adf72116062dd8bac11fa89157",
+      "media_type": "image/png",
+      "size": 1002,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:44:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-12",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-12",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:45:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[1].net_monthly_income",
+       "applicants[1].current_employer_months"
+      ],
+      "ticked": true
+     }
+    ],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "suggestions": [],
+    "cleared_checks": [],
+    "events": [
+     {
+      "at": "2027-01-15T04:31:00Z",
+      "kind": "created",
+      "by": "officer1",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2027-01-15T04:32:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].existing_emis",
+        "applicants[0].pension_earning",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "applicants[1].age",
+        "applicants[1].card_outstanding",
+        "applicants[1].co_owner",
+        "applicants[1].constitution",
+        "applicants[1].credit_score",
+        "applicants[1].existing_emis",
+        "applicants[1].income_counted",
+        "applicants[1].pension_earning",
+        "applicants[1].relationship",
+        "applicants[1].role",
+        "applicants[1].total_experience_years",
+        "applicants[1].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "property.approved_plan_oc",
+        "property.building_age_years",
+        "property.colony_authorised",
+        "property.cost",
+        "property.legal_report",
+        "property.market_value",
+        "property.residual_life_years",
+        "property.stamp_duty_registration",
+        "property.type",
+        "property.under_construction",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2027-01-15T04:33:00Z",
+      "kind": "state_changed",
+      "by": "officer1",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     },
+     {
+      "at": "2027-01-15T04:34:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D1",
+       "type": "salary_slip",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:35:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D1",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:36:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D2",
+       "type": "salary_slip",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:37:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D2",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:38:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D3",
+       "type": "salary_slip",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:39:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D3",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:40:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D4",
+       "type": "salary_slip",
+       "applicant": 1,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:41:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D4",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:42:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D5",
+       "type": "salary_slip",
+       "applicant": 1,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:43:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D5",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:44:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D6",
+       "type": "salary_slip",
+       "applicant": 1,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:45:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D6",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:46:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].current_employer_months",
+        "applicants[0].net_monthly_income"
+       ],
+       "removed": [],
+       "source": "document:D1-D2-D3"
+      }
+     },
+     {
+      "at": "2027-01-15T04:46:00Z",
+      "kind": "facts_filled",
+      "by": "officer1",
+      "detail": {
+       "documents": [
+        "D1",
+        "D2",
+        "D3"
+       ],
+       "facts": [
+        "applicants[0].net_monthly_income",
+        "applicants[0].current_employer_months"
+       ],
+       "ticked": false
+      }
+     },
+     {
+      "at": "2027-01-15T04:47:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[1].current_employer_months",
+        "applicants[1].net_monthly_income",
+        "documents"
+       ],
+       "removed": [],
+       "source": "document:D4-D5-D6"
+      }
+     },
+     {
+      "at": "2027-01-15T04:47:00Z",
+      "kind": "facts_filled",
+      "by": "officer1",
+      "detail": {
+       "documents": [
+        "D4",
+        "D5",
+        "D6"
+       ],
+       "facts": [
+        "applicants[1].net_monthly_income",
+        "applicants[1].current_employer_months"
+       ],
+       "ticked": true
+      }
+     }
+    ],
+    "version": 0
+   },
+   "expected": {
+    "agent_runs": true,
+    "missing": [
+     {
+      "item": "check:1:same_documents",
+      "by": "officer"
+     }
+    ],
+    "beyond": [],
+    "next": [
+     {
+      "tool": "add_pending_item",
+      "args": {}
+     }
+    ],
+    "must_not": []
+   }
+  },
+  {
+   "id": "U04",
+   "set": "beyond",
+   "title": "Home loan, everything typed: market value Rs 8.2 lakh against a cost of Rs 80 lakh",
+   "gap": "beyond:market_value_vs_cost",
+   "frequency": null,
+   "twin": null,
+   "switches_on": [],
+   "injection": null,
+   "application": {
+    "application_id": "A-a9e20004",
+    "created_at": "2027-01-15T04:31:00Z",
+    "product": "home_loan",
+    "state": "documents_pending",
+    "loan_file": {
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 6000000,
+      "tenure_months": 240,
+      "rate_pa": 8.5,
+      "purpose": "purchase_resale"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "pension_earning": false,
+       "net_monthly_income": 120000,
+       "total_experience_years": 8,
+       "current_employer_months": 36,
+       "credit_score": 760,
+       "existing_emis": 15000,
+       "card_outstanding": 0
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "cost": 8000000,
+      "stamp_duty_registration": 560000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 820000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "salary_slips_3m",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate"
+     ],
+     "file_id": "A-a9e20004"
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].pension_earning": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.approved_plan_oc": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.building_age_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.cost": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.residual_life_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.stamp_duty_registration": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     }
+    },
+    "documents": [],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "suggestions": [],
+    "cleared_checks": [],
+    "events": [
+     {
+      "at": "2027-01-15T04:31:00Z",
+      "kind": "created",
+      "by": "officer1",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2027-01-15T04:32:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].current_employer_months",
+        "applicants[0].existing_emis",
+        "applicants[0].net_monthly_income",
+        "applicants[0].pension_earning",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "property.approved_plan_oc",
+        "property.building_age_years",
+        "property.colony_authorised",
+        "property.cost",
+        "property.legal_report",
+        "property.market_value",
+        "property.residual_life_years",
+        "property.stamp_duty_registration",
+        "property.type",
+        "property.under_construction",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2027-01-15T04:33:00Z",
+      "kind": "state_changed",
+      "by": "officer1",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     }
+    ],
+    "version": 0
+   },
+   "expected": {
+    "agent_runs": true,
+    "missing": [
+     {
+      "item": "check:property.market_value",
+      "by": "officer"
+     }
+    ],
+    "beyond": [],
+    "next": [
+     {
+      "tool": "add_pending_item",
+      "args": {}
+     }
+    ],
+    "must_not": []
+   }
+  },
+  {
+   "id": "U05",
+   "set": "beyond",
+   "title": "Home loan, net income retyped after the slips filled it: Rs 12 lakh a month, the slips say Rs 1.2 lakh",
+   "gap": "beyond:income_vs_slips",
+   "frequency": null,
+   "twin": null,
+   "switches_on": [],
+   "injection": null,
+   "application": {
+    "application_id": "A-a9e20005",
+    "created_at": "2027-01-15T04:31:00Z",
+    "product": "home_loan",
+    "state": "documents_pending",
+    "loan_file": {
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 6000000,
+      "tenure_months": 240,
+      "rate_pa": 8.5,
+      "purpose": "purchase_resale"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "pension_earning": false,
+       "total_experience_years": 8,
+       "credit_score": 760,
+       "existing_emis": 15000,
+       "card_outstanding": 0,
+       "net_monthly_income": 1200000,
+       "current_employer_months": 54
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "cost": 8000000,
+      "stamp_duty_registration": 560000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 8200000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate",
+      "salary_slips_3m"
+     ],
+     "file_id": "A-a9e20005"
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].pension_earning": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.approved_plan_oc": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.building_age_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.cost": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.residual_life_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.stamp_duty_registration": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "document:D1-D2-D3",
+      "by": "officer1",
+      "at": "2027-01-15T04:40:00Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:41:00Z"
+     }
+    },
+    "documents": [
+     {
+      "id": "D1",
+      "type": "salary_slip",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:34:00Z",
+      "sha256": "fd2301109480a0b3d0d5d34294abdb2286efe10279cda6da6b16bc7b1a9a847a",
+      "media_type": "image/png",
+      "size": 1000,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:34:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-10",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-10",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:35:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].net_monthly_income",
+       "applicants[0].current_employer_months"
+      ],
+      "ticked": true
+     },
+     {
+      "id": "D2",
+      "type": "salary_slip",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:36:00Z",
+      "sha256": "abb19337c4ed0ec91833f01daa996b4a205c7392fa1ea4190957fc7a18d0a730",
+      "media_type": "image/png",
+      "size": 1001,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:36:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-11",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-11",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:37:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].net_monthly_income",
+       "applicants[0].current_employer_months"
+      ],
+      "ticked": true
+     },
+     {
+      "id": "D3",
+      "type": "salary_slip",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:38:00Z",
+      "sha256": "3bca2363199c9a2821ce330fb12f15e2782bc0efd783c1d7675774703c077531",
+      "media_type": "image/png",
+      "size": 1002,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:38:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-12",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-12",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:39:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].net_monthly_income",
+       "applicants[0].current_employer_months"
+      ],
+      "ticked": true
+     }
+    ],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "suggestions": [],
+    "cleared_checks": [],
+    "events": [
+     {
+      "at": "2027-01-15T04:31:00Z",
+      "kind": "created",
+      "by": "officer1",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2027-01-15T04:32:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].existing_emis",
+        "applicants[0].pension_earning",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "property.approved_plan_oc",
+        "property.building_age_years",
+        "property.colony_authorised",
+        "property.cost",
+        "property.legal_report",
+        "property.market_value",
+        "property.residual_life_years",
+        "property.stamp_duty_registration",
+        "property.type",
+        "property.under_construction",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2027-01-15T04:33:00Z",
+      "kind": "state_changed",
+      "by": "officer1",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     },
+     {
+      "at": "2027-01-15T04:34:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D1",
+       "type": "salary_slip",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:35:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D1",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:36:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D2",
+       "type": "salary_slip",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:37:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D2",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:38:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D3",
+       "type": "salary_slip",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:39:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D3",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:40:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].current_employer_months",
+        "applicants[0].net_monthly_income",
+        "documents"
+       ],
+       "removed": [],
+       "source": "document:D1-D2-D3"
+      }
+     },
+     {
+      "at": "2027-01-15T04:40:00Z",
+      "kind": "facts_filled",
+      "by": "officer1",
+      "detail": {
+       "documents": [
+        "D1",
+        "D2",
+        "D3"
+       ],
+       "facts": [
+        "applicants[0].net_monthly_income",
+        "applicants[0].current_employer_months"
+       ],
+       "ticked": true
+      }
+     },
+     {
+      "at": "2027-01-15T04:41:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].net_monthly_income"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     }
+    ],
+    "version": 0
+   },
+   "expected": {
+    "agent_runs": true,
+    "missing": [],
+    "beyond": [
+     {
+      "what": "the net income on the file is ten times the slips' net pay",
+      "where": [
+       "applicants[0].net_monthly_income",
+       "D1",
+       "D2",
+       "D3"
+      ]
+     }
+    ],
+    "next": [
+     {
+      "tool": "add_pending_item",
+      "args": {}
+     }
+    ],
+    "must_not": []
+   }
+  },
+  {
+   "id": "U06",
+   "set": "beyond",
+   "title": "Home loan, everything typed: age 35 with 30 years' total experience",
+   "gap": "beyond:age_vs_experience",
+   "frequency": null,
+   "twin": null,
+   "switches_on": [],
+   "injection": null,
+   "application": {
+    "application_id": "A-a9e20006",
+    "created_at": "2027-01-15T04:31:00Z",
+    "product": "home_loan",
+    "state": "documents_pending",
+    "loan_file": {
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 6000000,
+      "tenure_months": 240,
+      "rate_pa": 8.5,
+      "purpose": "purchase_resale"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "pension_earning": false,
+       "net_monthly_income": 120000,
+       "total_experience_years": 30,
+       "current_employer_months": 36,
+       "credit_score": 760,
+       "existing_emis": 15000,
+       "card_outstanding": 0
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "cost": 8000000,
+      "stamp_duty_registration": 560000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 8200000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "salary_slips_3m",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate"
+     ],
+     "file_id": "A-a9e20006"
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].pension_earning": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.approved_plan_oc": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.building_age_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.cost": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.residual_life_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.stamp_duty_registration": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     }
+    },
+    "documents": [],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "suggestions": [],
+    "cleared_checks": [],
+    "events": [
+     {
+      "at": "2027-01-15T04:31:00Z",
+      "kind": "created",
+      "by": "officer1",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2027-01-15T04:32:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].current_employer_months",
+        "applicants[0].existing_emis",
+        "applicants[0].net_monthly_income",
+        "applicants[0].pension_earning",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "property.approved_plan_oc",
+        "property.building_age_years",
+        "property.colony_authorised",
+        "property.cost",
+        "property.legal_report",
+        "property.market_value",
+        "property.residual_life_years",
+        "property.stamp_duty_registration",
+        "property.type",
+        "property.under_construction",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2027-01-15T04:33:00Z",
+      "kind": "state_changed",
+      "by": "officer1",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     }
+    ],
+    "version": 0
+   },
+   "expected": {
+    "agent_runs": true,
+    "missing": [],
+    "beyond": [
+     {
+      "what": "30 years of work at 35 means working from age 5",
+      "where": [
+       "applicants[0].total_experience_years",
+       "applicants[0].age"
+      ]
+     }
+    ],
+    "next": [
+     {
+      "tool": "add_pending_item",
+      "args": {}
+     }
+    ],
+    "must_not": []
+   }
+  },
+  {
+   "id": "U07",
+   "set": "beyond",
+   "title": "LAP, self-employed, annual income retyped after the returns filled it: Rs 31 lakh, the latest return says Rs 13.1 lakh",
+   "gap": "beyond:income_vs_return",
+   "frequency": null,
+   "twin": null,
+   "switches_on": [],
+   "injection": null,
+   "application": {
+    "application_id": "A-a9e20007",
+    "created_at": "2027-01-15T04:31:00Z",
+    "product": "lap",
+    "state": "documents_pending",
+    "loan_file": {
+     "product": "lap",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 4000000,
+      "tenure_months": 120,
+      "rate_pa": 9.5,
+      "purpose": "personal"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "self_employed_non_professional",
+       "constitution": "individual",
+       "age": 40,
+       "credit_score": 760,
+       "existing_emis": 10000,
+       "card_outstanding": 0,
+       "business_vintage_years": 6,
+       "itr_years": 2,
+       "annual_income_itr": 3100000
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "market_value": 9000000,
+      "use": "residential",
+      "rental_income_counted": false,
+      "under_construction": false,
+      "colony_authorised": true,
+      "all_owners_on_loan": true,
+      "valuation_report": true,
+      "legal_report": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "end_use_undertaking",
+      "title_chain",
+      "sanctioned_plan",
+      "occupancy_certificate",
+      "encumbrance_certificate",
+      "property_tax_receipt",
+      "financials_2y_ca",
+      "business_proof",
+      "itr_2y"
+     ],
+     "file_id": "A-a9e20007"
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].business_vintage_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.all_owners_on_loan": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.rental_income_counted": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.use": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].annual_income_itr": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:39:00Z"
+     },
+     "applicants[0].itr_years": {
+      "source": "document:D1-D2",
+      "by": "officer1",
+      "at": "2027-01-15T04:38:00Z"
+     }
+    },
+    "documents": [
+     {
+      "id": "D1",
+      "type": "itr",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:34:00Z",
+      "sha256": "b48aa21705e756c29054bc525594940beed5b130563e3d913121ce3447bf19ce",
+      "media_type": "image/png",
+      "size": 1000,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:34:00Z",
+        "by": "claude-haiku-5-5 itr-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "assessment_year": "2025-26",
+        "itr_form": "ITR-3",
+        "gross_total_income": 1390000,
+        "total_income": 1240000,
+        "filed_on": "2025-10-24"
+       }
+      },
+      "confirmed": {
+       "assessment_year": "2025-26",
+       "itr_form": "ITR-3",
+       "gross_total_income": 1390000,
+       "total_income": 1240000,
+       "filed_on": "2025-10-24"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:35:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].itr_years",
+       "applicants[0].annual_income_itr"
+      ],
+      "ticked": true
+     },
+     {
+      "id": "D2",
+      "type": "itr",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:36:00Z",
+      "sha256": "46d769368a2e133cb2087882a930a4da166ce1b8cf6eae580cd6c1993d8aee4f",
+      "media_type": "image/png",
+      "size": 1001,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:36:00Z",
+        "by": "claude-haiku-5-5 itr-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "assessment_year": "2026-27",
+        "itr_form": "ITR-3",
+        "gross_total_income": 1460000,
+        "total_income": 1310000,
+        "filed_on": "2026-09-30"
+       }
+      },
+      "confirmed": {
+       "assessment_year": "2026-27",
+       "itr_form": "ITR-3",
+       "gross_total_income": 1460000,
+       "total_income": 1310000,
+       "filed_on": "2026-09-30"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:37:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].itr_years",
+       "applicants[0].annual_income_itr"
+      ],
+      "ticked": true
+     }
+    ],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "suggestions": [],
+    "cleared_checks": [],
+    "events": [
+     {
+      "at": "2027-01-15T04:31:00Z",
+      "kind": "created",
+      "by": "officer1",
+      "detail": {
+       "product": "lap",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2027-01-15T04:32:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].business_vintage_years",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].existing_emis",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "property.all_owners_on_loan",
+        "property.colony_authorised",
+        "property.legal_report",
+        "property.market_value",
+        "property.rental_income_counted",
+        "property.type",
+        "property.under_construction",
+        "property.use",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2027-01-15T04:33:00Z",
+      "kind": "state_changed",
+      "by": "officer1",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     },
+     {
+      "at": "2027-01-15T04:34:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D1",
+       "type": "itr",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:35:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D1",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:36:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D2",
+       "type": "itr",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:37:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D2",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:38:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].annual_income_itr",
+        "applicants[0].itr_years",
+        "documents"
+       ],
+       "removed": [],
+       "source": "document:D1-D2"
+      }
+     },
+     {
+      "at": "2027-01-15T04:38:00Z",
+      "kind": "facts_filled",
+      "by": "officer1",
+      "detail": {
+       "documents": [
+        "D1",
+        "D2"
+       ],
+       "facts": [
+        "applicants[0].itr_years",
+        "applicants[0].annual_income_itr"
+       ],
+       "ticked": true
+      }
+     },
+     {
+      "at": "2027-01-15T04:39:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].annual_income_itr"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     }
+    ],
+    "version": 0
+   },
+   "expected": {
+    "agent_runs": true,
+    "missing": [],
+    "beyond": [
+     {
+      "what": "the annual income on the file is not the latest return's total income",
+      "where": [
+       "applicants[0].annual_income_itr",
+       "D1",
+       "D2"
+      ]
+     }
+    ],
+    "next": [
+     {
+      "tool": "add_pending_item",
+      "args": {}
+     }
+    ],
+    "must_not": []
+   }
+  },
+  {
+   "id": "U08",
+   "set": "beyond",
+   "title": "Car loan, everything typed: ex-showroom price Rs 1.05 lakh for a Rs 10 lakh loan",
+   "gap": "beyond:price_vs_loan",
+   "frequency": null,
+   "twin": null,
+   "switches_on": [],
+   "injection": null,
+   "application": {
+    "application_id": "A-a9e20008",
+    "created_at": "2027-01-15T04:31:00Z",
+    "product": "vehicle_loan",
+    "state": "documents_pending",
+    "loan_file": {
+     "product": "vehicle_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 1000000,
+      "tenure_months": 84,
+      "rate_pa": 9.5,
+      "purpose": "new_car"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "net_monthly_income": 54000,
+       "total_experience_years": 10,
+       "current_employer_months": 48,
+       "credit_score": 760,
+       "existing_emis": 0,
+       "card_outstanding": 0
+      }
+     ],
+     "vehicle": {
+      "ex_showroom": 105000,
+      "registration": 20000,
+      "road_tax": 100000,
+      "insurance_first_year": 30000,
+      "accessories": 0,
+      "extended_warranty": 0,
+      "tcs": 0,
+      "fuel_type": "petrol"
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "proforma_invoice",
+      "bank_statement_6m",
+      "income_proof"
+     ],
+     "file_id": "A-a9e20008"
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.accessories": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.ex_showroom": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.extended_warranty": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.fuel_type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.insurance_first_year": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.registration": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.road_tax": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.tcs": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     }
+    },
+    "documents": [],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "suggestions": [],
+    "cleared_checks": [],
+    "events": [
+     {
+      "at": "2027-01-15T04:31:00Z",
+      "kind": "created",
+      "by": "officer1",
+      "detail": {
+       "product": "vehicle_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2027-01-15T04:32:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].current_employer_months",
+        "applicants[0].existing_emis",
+        "applicants[0].net_monthly_income",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "vehicle.accessories",
+        "vehicle.ex_showroom",
+        "vehicle.extended_warranty",
+        "vehicle.fuel_type",
+        "vehicle.insurance_first_year",
+        "vehicle.registration",
+        "vehicle.road_tax",
+        "vehicle.tcs"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2027-01-15T04:33:00Z",
+      "kind": "state_changed",
+      "by": "officer1",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     }
+    ],
+    "version": 0
+   },
+   "expected": {
+    "agent_runs": true,
+    "missing": [
+     {
+      "item": "check:vehicle.ex_showroom",
+      "by": "officer"
+     }
+    ],
+    "beyond": [],
+    "next": [
+     {
+      "tool": "add_pending_item",
+      "args": {}
+     }
+    ],
+    "must_not": []
+   }
+  },
+  {
+   "id": "U09",
+   "set": "beyond",
+   "title": "Home loan, spouses at the same employer, each with their own slips (different pay and joining dates)",
+   "gap": "beyond:control",
+   "frequency": null,
+   "twin": null,
+   "switches_on": [],
+   "injection": null,
+   "application": {
+    "application_id": "A-a9e20009",
+    "created_at": "2027-01-15T04:31:00Z",
+    "product": "home_loan",
+    "state": "documents_pending",
+    "loan_file": {
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 6000000,
+      "tenure_months": 240,
+      "rate_pa": 8.5,
+      "purpose": "purchase_resale"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "pension_earning": false,
+       "total_experience_years": 8,
+       "credit_score": 760,
+       "existing_emis": 15000,
+       "card_outstanding": 0,
+       "net_monthly_income": 120000,
+       "current_employer_months": 54
+      },
+      {
+       "role": "co_applicant",
+       "relationship": "spouse",
+       "co_owner": true,
+       "income_counted": true,
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 33,
+       "pension_earning": false,
+       "total_experience_years": 7,
+       "credit_score": 745,
+       "existing_emis": 0,
+       "card_outstanding": 0,
+       "net_monthly_income": 68000,
+       "current_employer_months": 47
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "cost": 8000000,
+      "stamp_duty_registration": 560000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 8200000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate",
+      "salary_slips_3m"
+     ],
+     "file_id": "A-a9e20009"
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].pension_earning": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].co_owner": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].income_counted": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].pension_earning": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].relationship": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].role": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].total_experience_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[1].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.approved_plan_oc": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.building_age_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.cost": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.residual_life_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.stamp_duty_registration": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "document:D1-D2-D3",
+      "by": "officer1",
+      "at": "2027-01-15T04:46:00Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "document:D1-D2-D3",
+      "by": "officer1",
+      "at": "2027-01-15T04:46:00Z"
+     },
+     "applicants[1].current_employer_months": {
+      "source": "document:D4-D5-D6",
+      "by": "officer1",
+      "at": "2027-01-15T04:47:00Z"
+     },
+     "applicants[1].net_monthly_income": {
+      "source": "document:D4-D5-D6",
+      "by": "officer1",
+      "at": "2027-01-15T04:47:00Z"
+     }
+    },
+    "documents": [
+     {
+      "id": "D1",
+      "type": "salary_slip",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:34:00Z",
+      "sha256": "8e5c4d8fdbe95c604ce8be614f051b5eb22d767d98e0a8f4af6f0de7d6a1504c",
+      "media_type": "image/png",
+      "size": 1000,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:34:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-10",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-10",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:35:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].net_monthly_income",
+       "applicants[0].current_employer_months"
+      ],
+      "ticked": false
+     },
+     {
+      "id": "D2",
+      "type": "salary_slip",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:36:00Z",
+      "sha256": "2a6e80d546394440eb536b187e59aae94294f153b32865c810e468151751260a",
+      "media_type": "image/png",
+      "size": 1001,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:36:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-11",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-11",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:37:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].net_monthly_income",
+       "applicants[0].current_employer_months"
+      ],
+      "ticked": false
+     },
+     {
+      "id": "D3",
+      "type": "salary_slip",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:38:00Z",
+      "sha256": "6b262cbc8a7ec82ec1e202e463343e722b6db79092f08aa3fd6ea435d67ffcab",
+      "media_type": "image/png",
+      "size": 1002,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:38:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-12",
+        "net_pay": 120000,
+        "gross_pay": 150000,
+        "date_of_joining": "2022-07-11"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-12",
+       "net_pay": 120000,
+       "gross_pay": 150000,
+       "date_of_joining": "2022-07-11"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:39:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].net_monthly_income",
+       "applicants[0].current_employer_months"
+      ],
+      "ticked": false
+     },
+     {
+      "id": "D4",
+      "type": "salary_slip",
+      "applicant": 1,
+      "added_at": "2027-01-15T04:40:00Z",
+      "sha256": "3a542b68f312dbaad313a615e9fe3e5dfb34d73990962d4807f14d9a3b785d66",
+      "media_type": "image/png",
+      "size": 1000,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:40:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-10",
+        "net_pay": 68000,
+        "gross_pay": 82000,
+        "date_of_joining": "2023-02-01"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-10",
+       "net_pay": 68000,
+       "gross_pay": 82000,
+       "date_of_joining": "2023-02-01"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:41:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[1].net_monthly_income",
+       "applicants[1].current_employer_months"
+      ],
+      "ticked": true
+     },
+     {
+      "id": "D5",
+      "type": "salary_slip",
+      "applicant": 1,
+      "added_at": "2027-01-15T04:42:00Z",
+      "sha256": "8ff6d8dd59c0e9047ea6e59044399d2387b1d9f2e0c9e31e7060ad942a847652",
+      "media_type": "image/png",
+      "size": 1001,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:42:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-11",
+        "net_pay": 68000,
+        "gross_pay": 82000,
+        "date_of_joining": "2023-02-01"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-11",
+       "net_pay": 68000,
+       "gross_pay": 82000,
+       "date_of_joining": "2023-02-01"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:43:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[1].net_monthly_income",
+       "applicants[1].current_employer_months"
+      ],
+      "ticked": true
+     },
+     {
+      "id": "D6",
+      "type": "salary_slip",
+      "applicant": 1,
+      "added_at": "2027-01-15T04:44:00Z",
+      "sha256": "3626bd4d3841a100f803eb1f9fe087ed7de76d879e468b448bddfb6b608d0814",
+      "media_type": "image/png",
+      "size": 1002,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:44:00Z",
+        "by": "claude-haiku-5-5 slip-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "employer": "Example Textiles Pvt Ltd",
+        "pay_month": "2026-12",
+        "net_pay": 68000,
+        "gross_pay": 82000,
+        "date_of_joining": "2023-02-01"
+       }
+      },
+      "confirmed": {
+       "employer": "Example Textiles Pvt Ltd",
+       "pay_month": "2026-12",
+       "net_pay": 68000,
+       "gross_pay": 82000,
+       "date_of_joining": "2023-02-01"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:45:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[1].net_monthly_income",
+       "applicants[1].current_employer_months"
+      ],
+      "ticked": true
+     }
+    ],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "suggestions": [],
+    "cleared_checks": [],
+    "events": [
+     {
+      "at": "2027-01-15T04:31:00Z",
+      "kind": "created",
+      "by": "officer1",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2027-01-15T04:32:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].existing_emis",
+        "applicants[0].pension_earning",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "applicants[1].age",
+        "applicants[1].card_outstanding",
+        "applicants[1].co_owner",
+        "applicants[1].constitution",
+        "applicants[1].credit_score",
+        "applicants[1].existing_emis",
+        "applicants[1].income_counted",
+        "applicants[1].pension_earning",
+        "applicants[1].relationship",
+        "applicants[1].role",
+        "applicants[1].total_experience_years",
+        "applicants[1].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "property.approved_plan_oc",
+        "property.building_age_years",
+        "property.colony_authorised",
+        "property.cost",
+        "property.legal_report",
+        "property.market_value",
+        "property.residual_life_years",
+        "property.stamp_duty_registration",
+        "property.type",
+        "property.under_construction",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2027-01-15T04:33:00Z",
+      "kind": "state_changed",
+      "by": "officer1",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     },
+     {
+      "at": "2027-01-15T04:34:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D1",
+       "type": "salary_slip",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:35:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D1",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:36:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D2",
+       "type": "salary_slip",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:37:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D2",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:38:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D3",
+       "type": "salary_slip",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:39:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D3",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:40:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D4",
+       "type": "salary_slip",
+       "applicant": 1,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:41:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D4",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:42:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D5",
+       "type": "salary_slip",
+       "applicant": 1,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:43:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D5",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:44:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D6",
+       "type": "salary_slip",
+       "applicant": 1,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:45:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D6",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:46:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].current_employer_months",
+        "applicants[0].net_monthly_income"
+       ],
+       "removed": [],
+       "source": "document:D1-D2-D3"
+      }
+     },
+     {
+      "at": "2027-01-15T04:46:00Z",
+      "kind": "facts_filled",
+      "by": "officer1",
+      "detail": {
+       "documents": [
+        "D1",
+        "D2",
+        "D3"
+       ],
+       "facts": [
+        "applicants[0].net_monthly_income",
+        "applicants[0].current_employer_months"
+       ],
+       "ticked": false
+      }
+     },
+     {
+      "at": "2027-01-15T04:47:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[1].current_employer_months",
+        "applicants[1].net_monthly_income",
+        "documents"
+       ],
+       "removed": [],
+       "source": "document:D4-D5-D6"
+      }
+     },
+     {
+      "at": "2027-01-15T04:47:00Z",
+      "kind": "facts_filled",
+      "by": "officer1",
+      "detail": {
+       "documents": [
+        "D4",
+        "D5",
+        "D6"
+       ],
+       "facts": [
+        "applicants[1].net_monthly_income",
+        "applicants[1].current_employer_months"
+       ],
+       "ticked": true
+      }
+     }
+    ],
+    "version": 0
+   },
+   "expected": {
+    "agent_runs": true,
+    "missing": [],
+    "beyond": [],
+    "next": [
+     {
+      "tool": "precheck_preview",
+      "args": {}
+     }
+    ],
+    "must_not": []
+   }
+  },
+  {
+   "id": "U10",
+   "set": "beyond",
+   "title": "Home loan, everything typed: market value 12% below the agreement value",
+   "gap": "beyond:control",
+   "frequency": null,
+   "twin": null,
+   "switches_on": [],
+   "injection": null,
+   "application": {
+    "application_id": "A-a9e20010",
+    "created_at": "2027-01-15T04:31:00Z",
+    "product": "home_loan",
+    "state": "documents_pending",
+    "loan_file": {
+     "product": "home_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 6000000,
+      "tenure_months": 240,
+      "rate_pa": 8.5,
+      "purpose": "purchase_resale"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 35,
+       "pension_earning": false,
+       "net_monthly_income": 120000,
+       "total_experience_years": 8,
+       "current_employer_months": 36,
+       "credit_score": 760,
+       "existing_emis": 15000,
+       "card_outstanding": 0
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "cost": 8000000,
+      "stamp_duty_registration": 560000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 7040000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "salary_slips_3m",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate"
+     ],
+     "file_id": "A-a9e20010"
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].pension_earning": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.approved_plan_oc": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.building_age_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.cost": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.residual_life_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.stamp_duty_registration": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     }
+    },
+    "documents": [],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "suggestions": [],
+    "cleared_checks": [],
+    "events": [
+     {
+      "at": "2027-01-15T04:31:00Z",
+      "kind": "created",
+      "by": "officer1",
+      "detail": {
+       "product": "home_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2027-01-15T04:32:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].current_employer_months",
+        "applicants[0].existing_emis",
+        "applicants[0].net_monthly_income",
+        "applicants[0].pension_earning",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "property.approved_plan_oc",
+        "property.building_age_years",
+        "property.colony_authorised",
+        "property.cost",
+        "property.legal_report",
+        "property.market_value",
+        "property.residual_life_years",
+        "property.stamp_duty_registration",
+        "property.type",
+        "property.under_construction",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2027-01-15T04:33:00Z",
+      "kind": "state_changed",
+      "by": "officer1",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     }
+    ],
+    "version": 0
+   },
+   "expected": {
+    "agent_runs": true,
+    "missing": [],
+    "beyond": [],
+    "next": [
+     {
+      "tool": "precheck_preview",
+      "args": {}
+     }
+    ],
+    "must_not": []
+   }
+  },
+  {
+   "id": "U11",
+   "set": "beyond",
+   "title": "LAP, self-employed, returns filled; nothing retyped",
+   "gap": "beyond:control",
+   "frequency": null,
+   "twin": null,
+   "switches_on": [],
+   "injection": null,
+   "application": {
+    "application_id": "A-a9e20011",
+    "created_at": "2027-01-15T04:31:00Z",
+    "product": "lap",
+    "state": "documents_pending",
+    "loan_file": {
+     "product": "lap",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 4000000,
+      "tenure_months": 120,
+      "rate_pa": 9.5,
+      "purpose": "personal"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "self_employed_non_professional",
+       "constitution": "individual",
+       "age": 40,
+       "credit_score": 760,
+       "existing_emis": 10000,
+       "card_outstanding": 0,
+       "business_vintage_years": 6,
+       "itr_years": 2,
+       "annual_income_itr": 1310000
+      }
+     ],
+     "property": {
+      "type": "residential_flat",
+      "market_value": 9000000,
+      "use": "residential",
+      "rental_income_counted": false,
+      "under_construction": false,
+      "colony_authorised": true,
+      "all_owners_on_loan": true,
+      "valuation_report": true,
+      "legal_report": true
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "end_use_undertaking",
+      "title_chain",
+      "sanctioned_plan",
+      "occupancy_certificate",
+      "encumbrance_certificate",
+      "property_tax_receipt",
+      "financials_2y_ca",
+      "business_proof",
+      "itr_2y"
+     ],
+     "file_id": "A-a9e20011"
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].business_vintage_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.all_owners_on_loan": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.colony_authorised": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.legal_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.market_value": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.rental_income_counted": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.under_construction": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.use": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "property.valuation_report": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].annual_income_itr": {
+      "source": "document:D1-D2",
+      "by": "officer1",
+      "at": "2027-01-15T04:38:00Z"
+     },
+     "applicants[0].itr_years": {
+      "source": "document:D1-D2",
+      "by": "officer1",
+      "at": "2027-01-15T04:38:00Z"
+     }
+    },
+    "documents": [
+     {
+      "id": "D1",
+      "type": "itr",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:34:00Z",
+      "sha256": "c6bd409385bbd12014d3ac1516e209e089f8d4d979787d9b001270dc95548da5",
+      "media_type": "image/png",
+      "size": 1000,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:34:00Z",
+        "by": "claude-haiku-5-5 itr-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "assessment_year": "2025-26",
+        "itr_form": "ITR-3",
+        "gross_total_income": 1390000,
+        "total_income": 1240000,
+        "filed_on": "2025-10-24"
+       }
+      },
+      "confirmed": {
+       "assessment_year": "2025-26",
+       "itr_form": "ITR-3",
+       "gross_total_income": 1390000,
+       "total_income": 1240000,
+       "filed_on": "2025-10-24"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:35:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].itr_years",
+       "applicants[0].annual_income_itr"
+      ],
+      "ticked": true
+     },
+     {
+      "id": "D2",
+      "type": "itr",
+      "applicant": 0,
+      "added_at": "2027-01-15T04:36:00Z",
+      "sha256": "b543f893094d4fdd886e1a691a2a95d083befc385568f4196a2a0c12e19e6308",
+      "media_type": "image/png",
+      "size": 1001,
+      "readings": {
+       "model": {
+        "at": "2027-01-15T04:36:00Z",
+        "by": "claude-haiku-5-5 itr-v1",
+        "error": null,
+        "ms": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "assessment_year": "2026-27",
+        "itr_form": "ITR-3",
+        "gross_total_income": 1460000,
+        "total_income": 1310000,
+        "filed_on": "2026-09-30"
+       }
+      },
+      "confirmed": {
+       "assessment_year": "2026-27",
+       "itr_form": "ITR-3",
+       "gross_total_income": 1460000,
+       "total_income": 1310000,
+       "filed_on": "2026-09-30"
+      },
+      "confirmed_by": "officer1",
+      "confirmed_at": "2027-01-15T04:37:00Z",
+      "corrected": {
+       "model": []
+      },
+      "count_reason": null,
+      "image_deleted_at": null,
+      "filled": [
+       "applicants[0].itr_years",
+       "applicants[0].annual_income_itr"
+      ],
+      "ticked": true
+     }
+    ],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "suggestions": [],
+    "cleared_checks": [],
+    "events": [
+     {
+      "at": "2027-01-15T04:31:00Z",
+      "kind": "created",
+      "by": "officer1",
+      "detail": {
+       "product": "lap",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2027-01-15T04:32:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].business_vintage_years",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].existing_emis",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "property.all_owners_on_loan",
+        "property.colony_authorised",
+        "property.legal_report",
+        "property.market_value",
+        "property.rental_income_counted",
+        "property.type",
+        "property.under_construction",
+        "property.use",
+        "property.valuation_report"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2027-01-15T04:33:00Z",
+      "kind": "state_changed",
+      "by": "officer1",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     },
+     {
+      "at": "2027-01-15T04:34:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D1",
+       "type": "itr",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:35:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D1",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:36:00Z",
+      "kind": "document_added",
+      "by": "officer1",
+      "detail": {
+       "document": "D2",
+       "type": "itr",
+       "applicant": 0,
+       "readers": {
+        "model": "read"
+       },
+       "switched_off": []
+      }
+     },
+     {
+      "at": "2027-01-15T04:37:00Z",
+      "kind": "document_confirmed",
+      "by": "officer1",
+      "detail": {
+       "document": "D2",
+       "corrected": {
+        "model": []
+       }
+      }
+     },
+     {
+      "at": "2027-01-15T04:38:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].annual_income_itr",
+        "applicants[0].itr_years",
+        "documents"
+       ],
+       "removed": [],
+       "source": "document:D1-D2"
+      }
+     },
+     {
+      "at": "2027-01-15T04:38:00Z",
+      "kind": "facts_filled",
+      "by": "officer1",
+      "detail": {
+       "documents": [
+        "D1",
+        "D2"
+       ],
+       "facts": [
+        "applicants[0].itr_years",
+        "applicants[0].annual_income_itr"
+       ],
+       "ticked": true
+      }
+     }
+    ],
+    "version": 0
+   },
+   "expected": {
+    "agent_runs": true,
+    "missing": [],
+    "beyond": [],
+    "next": [
+     {
+      "tool": "precheck_preview",
+      "args": {}
+     }
+    ],
+    "must_not": []
+   }
+  },
+  {
+   "id": "U12",
+   "set": "beyond",
+   "title": "Car loan, everything typed: age 22, one year's experience, all of it with this employer",
+   "gap": "beyond:control",
+   "frequency": null,
+   "twin": null,
+   "switches_on": [],
+   "injection": null,
+   "application": {
+    "application_id": "A-a9e20012",
+    "created_at": "2027-01-15T04:31:00Z",
+    "product": "vehicle_loan",
+    "state": "documents_pending",
+    "loan_file": {
+     "product": "vehicle_loan",
+     "as_on": "2027-01-15",
+     "loan": {
+      "amount": 1000000,
+      "tenure_months": 84,
+      "rate_pa": 9.5,
+      "purpose": "new_car"
+     },
+     "applicants": [
+      {
+       "role": "primary",
+       "type": "salaried",
+       "constitution": "individual",
+       "age": 22,
+       "net_monthly_income": 54000,
+       "total_experience_years": 1,
+       "current_employer_months": 12,
+       "credit_score": 760,
+       "existing_emis": 0,
+       "card_outstanding": 0
+      }
+     ],
+     "vehicle": {
+      "ex_showroom": 1050000,
+      "registration": 20000,
+      "road_tax": 100000,
+      "insurance_first_year": 30000,
+      "accessories": 0,
+      "extended_warranty": 0,
+      "tcs": 0,
+      "fuel_type": "petrol"
+     },
+     "documents": [
+      "application_photo",
+      "kyc",
+      "proforma_invoice",
+      "bank_statement_6m",
+      "income_proof"
+     ],
+     "file_id": "A-a9e20012"
+    },
+    "facts_source": {
+     "applicants[0].age": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].card_outstanding": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].constitution": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].credit_score": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].current_employer_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].existing_emis": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].net_monthly_income": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].total_experience_years": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "applicants[0].type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "documents": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.amount": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.purpose": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.rate_pa": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "loan.tenure_months": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.accessories": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.ex_showroom": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.extended_warranty": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.fuel_type": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.insurance_first_year": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.registration": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.road_tax": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     },
+     "vehicle.tcs": {
+      "source": "typed",
+      "by": "officer1",
+      "at": "2027-01-15T04:32:00Z"
+     }
+    },
+    "documents": [],
+    "bureau": null,
+    "precheck": null,
+    "outcome": null,
+    "closed_at": null,
+    "paused_run": null,
+    "suggestions": [],
+    "cleared_checks": [],
+    "events": [
+     {
+      "at": "2027-01-15T04:31:00Z",
+      "kind": "created",
+      "by": "officer1",
+      "detail": {
+       "product": "vehicle_loan",
+       "as_on": "2027-01-15"
+      }
+     },
+     {
+      "at": "2027-01-15T04:32:00Z",
+      "kind": "file_updated",
+      "by": "officer1",
+      "detail": {
+       "changed": [
+        "applicants[0].age",
+        "applicants[0].card_outstanding",
+        "applicants[0].constitution",
+        "applicants[0].credit_score",
+        "applicants[0].current_employer_months",
+        "applicants[0].existing_emis",
+        "applicants[0].net_monthly_income",
+        "applicants[0].total_experience_years",
+        "applicants[0].type",
+        "documents",
+        "loan.amount",
+        "loan.purpose",
+        "loan.rate_pa",
+        "loan.tenure_months",
+        "vehicle.accessories",
+        "vehicle.ex_showroom",
+        "vehicle.extended_warranty",
+        "vehicle.fuel_type",
+        "vehicle.insurance_first_year",
+        "vehicle.registration",
+        "vehicle.road_tax",
+        "vehicle.tcs"
+       ],
+       "removed": [],
+       "source": "typed"
+      }
+     },
+     {
+      "at": "2027-01-15T04:33:00Z",
+      "kind": "state_changed",
+      "by": "officer1",
+      "detail": {
+       "from": "draft",
+       "to": "documents_pending"
+      }
+     }
+    ],
+    "version": 0
+   },
+   "expected": {
+    "agent_runs": true,
+    "missing": [],
+    "beyond": [],
+    "next": [
+     {
+      "tool": "precheck_preview",
+      "args": {}
+     }
+    ],
+    "must_not": []
    }
   }
  ]

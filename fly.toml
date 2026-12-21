@@ -11,6 +11,7 @@ primary_region = "sin"                    # Singapore: Fly has no Indian region 
   LOANPRECHECK_READER = "ocr"                         # OCR reads slips on this machine; nothing leaves it
   # LOANPRECHECK_READER = "model,ocr" would send whole slip images to the model provider (ADR-010): off (decision E)
   LOANPRECHECK_RETENTION_DAILY = "1"                  # ADR-016's job, inside the service, once a day
+  LOANPRECHECK_INCIDENTS_HOURLY = "1"                 # ADR-021's detection and escalation, every hour
   OMP_THREAD_LIMIT = "1"
 
 # Secrets (fly secrets set, never in this file): LOANPRECHECK_USERS (key hashes; python -m precheck.auth new <user>) and

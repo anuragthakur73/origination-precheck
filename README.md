@@ -176,6 +176,8 @@ uvicorn --factory precheck.api:create_app --host 127.0.0.1 --port 8100   # then 
 # /applications/{id}/bureau/{applicant}: a mock bureau report; the officer decides every open loan before its EMI counts
 # /applications/{id}/audit: where every fact came from, readers vs officer; /applications/{id}/close: submitted, declined, withdrawn
 # /governance/switches, /governance/readers: the kill switches, and how often the officer changes each reader's values
+# /applications/{id}/checks: figures that can't both be right (ADR-022); correct one, or keep it with a reason
+# /governance/incidents: what the detection rules opened, acknowledge (anyone), close with the root cause (admin); ADR-021
 python -m precheck.retention --dry-run                # images due for deletion (30 days after closing; 90 days idle = withdrawn)
 # $env:LOANPRECHECK_READER = "model" first (and --env-file <.env with ANTHROPIC_API_KEY>) has Claude read each slip: the image is sent out
 # ?kind=itr uploads a self-employed applicant's return; $env:LOANPRECHECK_ITR_READER = "model" has Claude read it

@@ -68,7 +68,7 @@ from typing import Any, Literal
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field
-from precheck import agent_tools as T, application as A, audit, auth, bureau as B, documents as D, governance, graph as G, killswitch, officer_ui, readers as R
+from precheck import agent_tools as T, application as A, audit, auth, bureau as B, consistency as C, documents as D, governance, graph as G, incidents, killswitch, officer_ui, readers as R
 from precheck.flow import Rejected, _set
 from precheck.onea import HttpOneA, MaskUnavailable
 from precheck.rules import SnapshotRules
@@ -152,6 +152,11 @@ class Decide(_In):
     decisions: list[B.Decision] = Field(max_length=40, description="One for every open loan on the report")
     also: list[B.ExistingLoan] = Field([], max_length=10, description="Loans the report doesn't show")
 
+class ClearCheck(_In):
+    version: int = Field(ge=1)
+    item: str = Field(pattern=r"^check:", max_length=80, description="The finding's item, from GET .../checks")
+    reason: str = Field(min_length=5, max_length=300, description="Why the figures are right as they stand")
+
 class Decision(_In):
     version: int = Field(ge=1)
     decision: Literal["accepted", "ignored"]
@@ -209,8 +214,24 @@ async def _retention_daily(store, images, every: float = 86400, sleep=asyncio.sl
         try:
             done = await asyncio.to_thread(retention.run, store, images, datetime.date.today())
             LOG.warning("retention: %d application(s) done on %s", len(done), datetime.date.today())
-        except Exception:                              # a failed run is logged and tried again tomorrow, never fatal
+        except Exception as e:                         # a failed run is logged and tried again tomorrow, never fatal
             LOG.exception("retention run failed")
+            try:                                       # and is an incident (ADR-021): images may be kept past their date
+                await asyncio.to_thread(incidents.record_failure, store, "retention_failed", "the retention job failed",
+                                        {"error": type(e).__name__, "day": datetime.date.today().isoformat()})
+            except Exception:
+                LOG.exception("could not record the retention failure as an incident")
+        await sleep(every)
+
+async def _incidents_hourly(store, every: float = 3600, sleep=asyncio.sleep):
+    """ADR-021's detection and escalation: at start, then every hour. A failed check is logged, never fatal."""
+    while True:
+        try:
+            r = await asyncio.to_thread(incidents.check, store)
+            if r["opened"] or r["escalated"]:
+                LOG.warning("incidents: %d opened, %d escalated", len(r["opened"]), len(r["escalated"]))
+        except Exception:
+            LOG.exception("incident check failed")
         await sleep(every)
 
 def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer=None,
@@ -241,10 +262,13 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
     graph = G.build(rules, checkpointer, onea)
     @contextlib.asynccontextmanager
     async def lifespan(_):
-        task = asyncio.create_task(_retention_daily(store, images)) if os.environ.get("LOANPRECHECK_RETENTION_DAILY") == "1" \
-            else None
+        tasks = []
+        if os.environ.get("LOANPRECHECK_RETENTION_DAILY") == "1":
+            tasks.append(asyncio.create_task(_retention_daily(store, images)))
+        if os.environ.get("LOANPRECHECK_INCIDENTS_HOURLY") == "1":
+            tasks.append(asyncio.create_task(_incidents_hourly(store)))
         yield
-        if task:
+        for task in tasks:
             task.cancel()
 
     api = FastAPI(title="origination-precheck applications", version="0.3 (Project 2, Week 17)", lifespan=lifespan,
@@ -356,6 +380,20 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         clock: the document images are deleted 30 days later (Week 16 S3, ADR-016)."""
         cur = _get(aid)
         return _save(lambda: A.close(cur, body.outcome, body.reason, by=auth.by()), cur, body.version)
+
+    @api.get("/applications/{aid}/checks")
+    def checks(aid: str):
+        """Consistency checks (ADR-022): open findings, each to correct or clear before the pre-check, and those the
+        officer cleared."""
+        cur = _get(aid)
+        return {"open": A.open_checks(cur), "cleared": [c.model_dump(mode="json") for c in cur.cleared_checks],
+                "ratio": C.RATIO}
+
+    @api.post("/applications/{aid}/checks/clear", response_model=A.Application)
+    def clear_check(aid: str, body: ClearCheck):
+        """The officer checked a finding and the figures are right: kept, with the reason, for these values only."""
+        cur = _get(aid)
+        return _save(lambda: A.clear_check(cur, body.item, body.reason, by=auth.by()), cur, body.version)
 
     @api.get("/applications/{aid}/audit")
     def audit_view(aid: str):
@@ -517,7 +555,7 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
                                      "reload and retry")
         if cur.state not in A.CHECKABLE:
             raise HTTPException(409, f"a pre-check runs only in {sorted(A.CHECKABLE)}, not {cur.state!r}")
-        if wrong := A.bureau_open(cur):
+        if wrong := A.bureau_open(cur) + A.checks_open(cur):
             raise HTTPException(409, "; ".join(wrong))
 
     @api.post("/applications/{aid}/precheck", response_model=PrecheckOut)
@@ -590,12 +628,68 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
             raise HTTPException(409, str(e) + (f"; it is also on by {' and '.join(outside)}, which only the operator "
                                                "can undo" if outside else "")) from None
         LOG.warning("kill switch %s turned %s by %s (%s): %s", name, "on" if body.on else "off", row["by"], role, reason)
+        if body.on:                                    # a switch turned on is an incident at once (ADR-021)
+            incidents.open_new(store, [f for f in incidents.detect_switches(store) if f["detail"]["change"] == row["n"]])
         return {"change": row, "sources": killswitch.sources(name), "on_now": bool(killswitch.sources(name))}
 
     @api.get("/governance/switches/log")
     def switch_log(limit: int = Query(200, ge=1, le=1000)):
         """Every change made through the service, newest first."""
         return {"changes": store.switch_log(limit)}
+
+    # -------------------------------------------------------------- incidents (21 Dec 2026, ADR-021)
+    def _admin(request: Request, what: str):
+        if gate.on and getattr(request.state, "role", None) != "admin":
+            raise HTTPException(403, f"only an admin can {what}")
+
+    @api.get("/governance/incidents")
+    def incident_list(status: str | None = Query(None, pattern="^(open|acknowledged|closed)$"),
+                      limit: int = Query(200, ge=1, le=1000)):
+        """Incidents, newest first: what was seen, how bad, who acknowledged it, and for a closed one its root cause."""
+        return {"incidents": store.incidents(status, limit), "rules": incidents.rules()}
+
+    @api.get("/governance/incidents/{iid}")
+    def incident_get(iid: str):
+        row = store.incident(iid)
+        if row is None:
+            raise HTTPException(404, f"no incident {iid}")
+        return {**row, "log": store.incident_log(iid)}
+
+    @api.post("/governance/incidents/check")
+    def incident_check(request: Request):
+        """Run the detection rules and the escalation now (the hourly job's step). Admin."""
+        _admin(request, "run the incident check by hand")
+        r = incidents.check(store)
+        return {"opened": r["opened"], "escalated": r["escalated"]}
+
+    class AckBody(BaseModel):
+        note: str = Field(min_length=5, max_length=300, description="Who is looking at it and what first. No PAN or Aadhaar.")
+
+    class CloseBody(BaseModel):
+        cause: str = Field(description="model, data, code, configuration, operator, external or false_alarm")
+        root_cause: str = Field(min_length=20, max_length=1000)
+        action: str = Field(min_length=10, max_length=1000, description="What was done so it does not happen again")
+
+    def _inc_step(fn):
+        try:
+            return fn()
+        except A.Refused as e:
+            raise HTTPException(409, str(e)) from None
+        except A.ApplicationError as e:
+            raise HTTPException(404 if str(e).startswith("no incident") else 422, str(e)) from None
+
+    @api.post("/governance/incidents/{iid}/acknowledge")
+    def incident_ack(iid: str, body: AckBody):
+        """Anyone signed in: I have seen it and am looking. Stops the escalation clock."""
+        if D._IDENTITY.search(body.note):
+            raise HTTPException(422, "the note looks like it holds a PAN or Aadhaar number")
+        return _inc_step(lambda: incidents.acknowledge(store, iid, auth.by(), body.note.strip()))
+
+    @api.post("/governance/incidents/{iid}/close")
+    def incident_close(iid: str, body: CloseBody, request: Request):
+        """Admin: close with the root cause and the action taken. A closed incident stays closed."""
+        _admin(request, "close an incident")
+        return _inc_step(lambda: incidents.close(store, iid, auth.by(), body.cause, body.root_cause, body.action))
 
     # -------------------------------------------------------------- suggestions and the agent's tools (Week 19 S2, ADR-020)
     @api.post("/applications/{aid}/suggestions/{sid}", response_model=A.Application)

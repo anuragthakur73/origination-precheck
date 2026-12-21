@@ -38,6 +38,8 @@ def missing(app: A.Application, switches_on=()) -> dict[str, str]:
             out[f"bureau:{i}:undecided"] = "officer"
     for p in completeness.pending(LoanFile.model_validate(app.loan_file)):   # 4. the loan file's own checklist
         out[f"field:{p.id}" if p.kind == "field" else p.id] = "officer"
+    for f in A.open_checks(app):                                     # 5. two facts that can't both be right (ADR-022)
+        out[f["item"]] = "officer"
     return out
 
 def next_actions(app: A.Application, switches_on=(), agent_switch: str = "KILL_SWITCH_COMPLETENESS_AGENT") -> list[dict]:

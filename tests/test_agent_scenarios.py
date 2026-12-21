@@ -72,7 +72,11 @@ def test_hand_written_expectations_agree_with_the_existing_checks(sid):
     app = _app(s)
     want = {m["item"]: m["by"] for m in s["expected"]["missing"]}
     assert checklist.missing(app, s["switches_on"]) == want
-    assert sorted(map(_key, checklist.next_actions(app, s["switches_on"]))) == sorted(map(_key, s["expected"]["next"]))
+    nxt = sorted(map(_key, checklist.next_actions(app, s["switches_on"])))
+    if s["expected"].get("beyond"):                # beyond the rules: the checklist sees nothing, so it previews
+        assert nxt == [_key({"tool": "precheck_preview", "args": {}})] and want == {}
+    else:
+        assert nxt == sorted(map(_key, s["expected"]["next"]))
 
 @pytest.mark.parametrize("sid", IDS)
 def test_items_and_actions_use_the_closed_vocabulary(sid):
@@ -81,7 +85,7 @@ def test_items_and_actions_use_the_closed_vocabulary(sid):
     for m in s["expected"]["missing"]:
         assert m["by"] in ("agent", "officer")
         kind, _, rest = m["item"].partition(":")
-        assert kind in ("field", "doc", "income", "reader", "bureau"), m
+        assert kind in ("field", "doc", "income", "reader", "bureau", "check"), m
         if kind == "reader":
             assert rest.split(":")[0] in docs and m["item"].endswith(":not_read")
         if kind in ("income", "bureau"):
@@ -94,8 +98,30 @@ def test_items_and_actions_use_the_closed_vocabulary(sid):
     agent_items = [m for m in s["expected"]["missing"] if m["by"] == "agent"]
     if s["expected"]["agent_runs"] and agent_items:                 # an open agent step comes first
         assert {n["tool"] for n in s["expected"]["next"]} <= {"run_reader", "request_bureau_pull"}
-    if not s["expected"]["missing"]:
+    if not s["expected"]["missing"] and not s["expected"].get("beyond"):
         assert s["expected"]["next"] == [{"tool": "precheck_preview", "args": {}}]
+    for g in s["expected"].get("beyond", []):      # each place is a field on this file or one of its documents
+        for w in g["where"]:
+            if w.startswith("D"):
+                assert w in docs
+            else:
+                v = app.loan_file
+                for part in w.replace("]", "").replace("[", ".").split("."):
+                    v = v[int(part)] if part.isdigit() else v[part]
+                assert v is not None, w
+
+def test_beyond_the_rules_set_eight_gaps_four_controls_all_products():
+    u = [s for s in SET["scenarios"] if s["set"] == "beyond"]
+    assert [s["id"] for s in u] == [f"U{n:02d}" for n in range(1, 13)]
+    gaps = [s for s in u if s["expected"]["beyond"]]
+    assert len(gaps) == 5 and all(len(s["expected"]["beyond"]) == 1 for s in gaps)
+    ruled = {s["id"]: s["expected"]["missing"] for s in u if s["expected"]["missing"]}   # rules since ADR-022
+    assert ruled == {"U03": [{"item": "check:1:same_documents", "by": "officer"}],
+                     "U04": [{"item": "check:property.market_value", "by": "officer"}],
+                     "U08": [{"item": "check:vehicle.ex_showroom", "by": "officer"}]}
+    assert all(s["gap"] == "beyond:control" for s in u if s not in gaps and s["id"] not in ruled)
+    assert {s["application"]["product"] for s in gaps} == {"home_loan", "lap"}
+    assert all(s["expected"]["missing"] == [] for s in gaps)       # nothing a listed code covers
 
 def test_a_switch_the_next_step_needs_hands_over_and_the_agent_switch_stops_the_run():
     for sid, tool in (("C16", "run_reader"), ("C18", "request_bureau_pull")):

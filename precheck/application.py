@@ -31,10 +31,10 @@
 #     (AGENT_KINDS); any other change made by it is refused here, whatever route it came through. Its suggestions change
 #     nothing until an officer decides them. Its runs and every call it makes are kept in the store (agent_runs,
 #     agent_calls: Week 19 S3), apart from the record, so a read leaves the version alone.
-import copy, datetime, sqlite3, threading, uuid
+import copy, datetime, json, sqlite3, threading, uuid
 from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-from precheck import bureau as B, documents as D
+from precheck import bureau as B, consistency as C, documents as D
 from precheck.engine import OK, DEV
 from precheck.schema import LoanFile, Product, _identity_keys
 
@@ -70,7 +70,7 @@ class Event(_Strict):
                   "document_added", "document_confirmed", "document_discarded", "month_counted", "month_not_counted", "facts_filled",
                   "bureau_pulled", "bureau_confirmed", "bureau_discarded", "switched_off", "closed", "images_deleted",
                   "notes_cleared", "document_read", "agent_suggested", "suggestion_decided", "agent_run",
-                  "agent_text_cleared"]
+                  "agent_text_cleared", "check_cleared"]
     by: Actor
     detail: dict[str, Any] = {}
 
@@ -81,7 +81,7 @@ class FactSource(_Strict):
 
 AGENT_PREFIX = "agent-"                                # the agent's user ids (auth.AGENT_PREFIX)
 AGENT_KINDS = {"document_read", "agent_suggested", "switched_off", "agent_run"}   # the only changes an agent may make
-ITEM = r"^(field|doc|income|reader|bureau):[A-Za-z0-9_.\[\]:-]{1,70}$"   # agent/README.md's item codes
+ITEM = r"^(field|doc|income|reader|bureau|other|check):[A-Za-z0-9_.\[\]:-]{1,70}$"   # agent/README.md's item codes
 
 def is_agent(user: Actor) -> bool:
     return user.startswith(AGENT_PREFIX)
@@ -101,6 +101,14 @@ class Suggestion(_Strict):
     decided_by: Actor | None = None
     decided_at: datetime.datetime | None = None
     note: str | None = Field(None, max_length=200)
+
+class ClearedCheck(_Strict):
+    """The officer's word that a consistency finding is right as it stands (ADR-022), for the values it was given for."""
+    item: str = Field(pattern=r"^check:")
+    fingerprint: str
+    reason: str = Field(min_length=5, max_length=300)
+    by: Actor
+    at: datetime.datetime
 
 class Precheck(_Strict):
     at: datetime.datetime
@@ -123,6 +131,7 @@ class Application(_Strict):
     paused_run: str | None = None                      # a pre-check waiting for the officer's answers (S4); cleared
                                                        # by any change to the file or the state
     suggestions: list[Suggestion] = []                 # the agent's, each open until an officer decides it (Week 19 S2)
+    cleared_checks: list[ClearedCheck] = []            # consistency findings the officer checked and kept (ADR-022)
     events: list[Event] = []
     version: int = 0                                   # bumped on every saved change (the store refuses stale writes)
 
@@ -580,8 +589,37 @@ def bureau_open(app: Application) -> list[str]:
                 out.append(f"applicant {i}: {d.ref} was left out as counted with another applicant, and no longer is")
     return out
 
+def open_checks(app: Application) -> list[dict]:
+    """Consistency findings (ADR-022) the officer has neither corrected nor checked for these values."""
+    done = {(c.item, c.fingerprint) for c in app.cleared_checks}
+    return [f for f in C.findings(app) if (f["item"], f["fingerprint"]) not in done]
+
+def checks_open(app: Application) -> list[str]:
+    """What must be settled on the consistency checks before a pre-check, as text."""
+    return [f"{f['item']}: {f['text']} Correct the figure, or mark it checked with a reason" for f in open_checks(app)]
+
+def clear_check(app: Application, item: str, reason: str, by: Actor = "officer", at=None) -> Application:
+    """The officer checked a finding and the figures are right as they stand. Kept for these values only: change one,
+    and the check runs again."""
+    at = at or _now()
+    if is_agent(by):
+        raise Refused(f"{by} is an agent: only an officer clears a consistency check")
+    _editable(app)
+    f = next((f for f in open_checks(app) if f["item"] == item), None)
+    if f is None:
+        raise ApplicationError(f"no open consistency check {item!r} on this application")
+    reason = (reason or "").strip()
+    if D._IDENTITY.search(reason):
+        raise ApplicationError("the reason looks like it holds a PAN or Aadhaar number")
+    try:
+        c = ClearedCheck(item=item, fingerprint=f["fingerprint"], reason=reason, by=by, at=at)
+    except ValueError as e:
+        raise ApplicationError(str(e)) from None
+    return _with(app, by, at, "check_cleared", {"item": item, "check": f["check"]},
+                 cleared_checks=[x.model_dump(mode="json") for x in app.cleared_checks] + [c.model_dump(mode="json")])
+
 def _settled(app: Application):
-    if wrong := bureau_open(app):
+    if wrong := bureau_open(app) + checks_open(app):
         raise Refused("; ".join(wrong))
 
 def move(app: Application, to: str, by: Actor = "officer", at=None, reason: str | None = None) -> Application:
@@ -754,6 +792,13 @@ class Store:
         self._db.execute("CREATE TABLE IF NOT EXISTS agent_calls (n INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, "
                          "by TEXT NOT NULL, run TEXT, step INTEGER, method TEXT NOT NULL, path TEXT NOT NULL, "
                          "status INTEGER NOT NULL, reason TEXT)")
+        # incidents (21 Dec 2026, ADR-021): one row each, never deleted; every step on it in incident_log
+        self._db.execute("CREATE TABLE IF NOT EXISTS incidents (n INTEGER PRIMARY KEY AUTOINCREMENT, key TEXT NOT NULL "
+                         "UNIQUE, kind TEXT NOT NULL, severity TEXT NOT NULL, summary TEXT NOT NULL, detail TEXT NOT NULL, "
+                         "opened_at TEXT NOT NULL, status TEXT NOT NULL, acknowledged_by TEXT, acknowledged_at TEXT, "
+                         "escalated_at TEXT, closed_by TEXT, closed_at TEXT, cause TEXT, root_cause TEXT, action TEXT)")
+        self._db.execute("CREATE TABLE IF NOT EXISTS incident_log (n INTEGER PRIMARY KEY AUTOINCREMENT, incident INTEGER "
+                         "NOT NULL, at TEXT NOT NULL, what TEXT NOT NULL, by TEXT NOT NULL, note TEXT)")
         self._db.commit()
 
     # ---- kill switches turned on or off through the service (Week 17 S2, ADR-018): append-only; latest row per name wins
@@ -857,6 +902,90 @@ class Store:
                                    (NOTES_CLEARED, NOTES_CLEARED, aid) + self._on(aid))
             self._db.commit()
         return cur.rowcount
+
+    def all_runs(self) -> list[dict]:
+        with self._lock:
+            rows = self._db.execute(f"SELECT {', '.join(self._RUN_COLS)} FROM agent_runs ORDER BY started, run").fetchall()
+        return [dict(zip(self._RUN_COLS, r)) for r in rows]
+
+    # ---- incidents (ADR-021; precheck/incidents.py)
+    _INC_COLS = ("n", "key", "kind", "severity", "summary", "detail", "opened_at", "status", "acknowledged_by",
+                 "acknowledged_at", "escalated_at", "closed_by", "closed_at", "cause", "root_cause", "action")
+
+    def _inc(self, r) -> dict | None:
+        if r is None:
+            return None
+        d = dict(zip(self._INC_COLS, r))
+        d["id"], d["detail"] = f"I-{d.pop('n')}", json.loads(d["detail"])
+        return d
+
+    def incident_open(self, key: str, kind: str, severity: str, summary: str, detail: dict, at) -> dict | None:
+        """A new incident, or None if this key already has one (open or closed): an occurrence opens one, ever."""
+        with self._lock:
+            cur = self._db.execute("INSERT OR IGNORE INTO incidents (key, kind, severity, summary, detail, opened_at, "
+                                   "status) VALUES (?, ?, ?, ?, ?, ?, 'open')",
+                                   (key, kind, severity, summary, json.dumps(detail, sort_keys=True), at.isoformat()))
+            if cur.rowcount != 1:
+                return None
+            n = cur.lastrowid
+            self._db.execute("INSERT INTO incident_log (incident, at, what, by, note) VALUES (?, ?, 'opened', 'system', ?)",
+                             (n, at.isoformat(), summary))
+            self._db.commit()
+        return self.incident(f"I-{n}")
+
+    def incident(self, iid: str) -> dict | None:
+        if not (iid.startswith("I-") and iid[2:].isdigit()):
+            return None
+        with self._lock:
+            r = self._db.execute(f"SELECT {', '.join(self._INC_COLS)} FROM incidents WHERE n = ?", (int(iid[2:]),)).fetchone()
+        return self._inc(r)
+
+    def incidents(self, status: str | None = None, limit: int = 500) -> list[dict]:
+        q, args = f"SELECT {', '.join(self._INC_COLS)} FROM incidents", ()
+        if status:
+            q, args = q + " WHERE status = ?", (status,)
+        with self._lock:
+            rows = self._db.execute(q + " ORDER BY n DESC LIMIT ?", args + (limit,)).fetchall()
+        return [self._inc(r) for r in rows]
+
+    def incident_log(self, iid: str) -> list[dict]:
+        with self._lock:
+            rows = self._db.execute("SELECT at, what, by, note FROM incident_log WHERE incident = ? ORDER BY n",
+                                    (int(iid[2:]),)).fetchall()
+        return [dict(zip(("at", "what", "by", "note"), r)) for r in rows]
+
+    def incident_change(self, iid: str, what: str, by: str, note: str | None, at) -> dict:
+        """acknowledged (open -> acknowledged) or escalated (stamps escalated_at once); logged either way."""
+        n = int(iid[2:])
+        with self._lock:
+            if what == "acknowledged":
+                cur = self._db.execute("UPDATE incidents SET status = 'acknowledged', acknowledged_by = ?, "
+                                       "acknowledged_at = ? WHERE n = ? AND status = 'open'", (by, at.isoformat(), n))
+            elif what == "escalated":
+                cur = self._db.execute("UPDATE incidents SET escalated_at = ? WHERE n = ? AND escalated_at IS NULL",
+                                       (at.isoformat(), n))
+            else:
+                raise ValueError(what)
+            if cur.rowcount != 1:
+                raise Refused(f"{iid} changed meanwhile; read it again")
+            self._db.execute("INSERT INTO incident_log (incident, at, what, by, note) VALUES (?, ?, ?, ?, ?)",
+                             (n, at.isoformat(), what, by, note))
+            self._db.commit()
+        return self.incident(iid)
+
+    def incident_close(self, iid: str, by: str, cause: str, root_cause: str, action: str, at) -> dict:
+        n = int(iid[2:])
+        with self._lock:
+            cur = self._db.execute("UPDATE incidents SET status = 'closed', closed_by = ?, closed_at = ?, cause = ?, "
+                                   "root_cause = ?, action = ?, acknowledged_by = COALESCE(acknowledged_by, ?), "
+                                   "acknowledged_at = COALESCE(acknowledged_at, ?) WHERE n = ? AND status != 'closed'",
+                                   (by, at.isoformat(), cause, root_cause, action, by, at.isoformat(), n))
+            if cur.rowcount != 1:
+                raise Refused(f"{iid} is already closed")
+            self._db.execute("INSERT INTO incident_log (incident, at, what, by, note) VALUES (?, ?, 'closed', ?, ?)",
+                             (n, at.isoformat(), by, f"{cause}: {root_cause} / action: {action}"))
+            self._db.commit()
+        return self.incident(iid)
 
     def calls(self, run: str | None = None, limit: int = 1000) -> list[dict]:
         q, args = f"SELECT {', '.join(self._CALL_COLS)} FROM agent_calls", ()

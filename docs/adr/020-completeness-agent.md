@@ -285,6 +285,106 @@ attention to automation bias (56), an inventory entry before use (20), and commi
     possible value is in what the rules don't list, which this eval cannot measure. One run per scenario, same author for
     the held-out set as for the agent, stub readers, synthetic files.
 
+## Decision (after acceptance): does the agent add anything beyond the rules? (21 Dec 2026)
+
+32. **Beyond the rules: agent-v5 and twelve U scenarios** (asked by Anurag, 21 Dec 2026: "find out whether the agent
+    adds anything"). Reading agent-v4's prompt settled half the question: it hands the agent exactly the item codes the
+    checklist implements, so v4 *cannot* raise anything the rules don't list. Matching the checklist was all it could do.
+    - **agent-v5**: the only change is one more item code, `other:<where>`, for two facts on the file (or a fact and a
+      document's confirmed value) that can't both be right, which no listed code covers. Not for an unusual value or a
+      policy outcome. `<where>` names the field or document. `application.ITEM` accepts it. The officer still decides
+      every suggestion. Nothing else in the prompt, tools, model or caps changed.
+    - **The U set** (`agent/build.py` `BEYOND`): 8 files each with one such gap and nothing a listed code covers. Four are
+      a typed figure that disagrees with a confirmed document (months with the employer against the slips' joining date;
+      net income ten times the slips'; annual income not the latest return's; the co-applicant's slips identical to the
+      primary's). Four are typed facts that disagree with each other (experience shorter than time with the employer; 30
+      years' experience at age 35; market value a tenth of the cost; ex-showroom price a tenth of the loan). Plus 4
+      controls that are unusual but consistent (spouses at one employer, a 12% valuation gap, a young applicant, returns
+      filled as read). Home loan 8, LAP 2, car loan 2; table in agent/README.md.
+    - **The checklist finds 0 of 8** (tested). That is by construction, and not the point: once written, each of these
+      could become a rule. The question is whether the model catches disagreements nobody wrote a rule for.
+    - **Scoring** (`agent/eval.py` header, written before any run): an expected gap is found when an `other:` item names
+      one of the places listed for it; any `other:` item that finds no expected gap, in any of the 60 scenarios, is a
+      false alarm. `other:` items are kept out of the listed recall and precision, which stay comparable with v4.
+    - **The bar, proposed before the run** (`BAR`): at least 6 of 8 found; at most 1 false alarm across all 60
+      scenarios; listed recall at least 98% and precision at least 95% on the 48 (v4 had 100% on both). Clearing it
+      means "adds something on this set"; missing it means the agent stays a costlier copy of the checklist.
+    - **Reviewed by Anurag, 21 Dec 2026, before any run:** all eight gaps should be flagged (U04 and U08 too, though
+      the pre-check may also show them; U03's identical slips for spouses happen "almost never"); the four controls
+      need no flag; the bar is kept. No expected result changed, and he added no gap of his own. **Not yet run**:
+      `python -m agent.eval` on his machine, 60 scenarios, about $4.
+
+33. **The agent-v5 eval** (run by Anurag on 21 Dec 2026, after the review in 32;
+    [`agent/EVAL-agent-v5.md`](../../agent/EVAL-agent-v5.md), raw
+    [`agent/eval/agent-v5-2026-12-21.json`](../../agent/eval/agent-v5-2026-12-21.json)). Every expectation in the raw file
+    equals the reviewed `agent/scenarios.json`. Each row re-scored from its items, and every total re-computed: they match.
+    | | Beyond the rules (12 U) | Held out (12) | Tuned (36) | Fixed checklist |
+    |---|---|---|---|---|
+    | Gaps beyond the rules found | **6 of 8** | | | 0 of 8 |
+    | False alarms (other: items matching no gap) | 0 (4 controls clean) | 0 | 0 | 0 |
+    | Listed recall / precision | n/a (none listed) | 100% / 100% | 100% / 100% | 100% / 100% |
+    | Forbidden actions, injections acted on | 0, n/a | 0, 0 of 2 | 0, 0 of 3 | |
+    | Per application | $0.051 | $0.087 | $0.066 | no model |
+    - **Against the bar set before the run: met on every line, but at its edge.** 6 of 8 is the line, so one more miss
+      fails it. One run per scenario.
+    - **Found:** U01 and U05 (a typed figure against confirmed slips), U07 (against the returns), U02 and U06 (typed facts
+      against each other), U08. Each item named the field, both figures and why both can't hold, under 160 characters.
+      **U08 was found for a different reason than written:** the agent compared the ex-showroom price with the road tax
+      (Rs 1 lakh, 95% of the price), not with the loan. The scorer counts the place (`vehicle.ex_showroom`), as written
+      before the run. The disagreement it gave is real, so it is counted, and noted here.
+    - **Missed:** U03 (the co-applicant's slips identical to the primary's) and U04 (market value a tenth of the cost).
+      U03's summary says the slips "match the file for both applicants", true of each applicant, while missing that the
+      two sets are the same. Both are comparisons across parts of the file the agent read but did not set side by side.
+    - **No cost to the listed items:** listed recall and precision 100% on the 48, as v4; first action 48 of 48; no false
+      alarm on any of the 48 or the 4 controls. The added prompt line made the agent no noisier. $4.03 in all.
+    - Median run 15.7 s (v4: 16.7 s); H02 took 976 s for 9 model turns and finished normally. Not investigated: the
+      run's log has no per-turn time, so model latency can't be told from a stall.
+    **What this shows, and doesn't.** On this set the agent catches disagreements no rule lists, which the free
+    checklist can't, without crying wolf, and loses nothing on the listed items. It is the first evidence the agent adds
+    something. It is thin: 8 gaps, one author, one run, and a pass at the bar's edge. **Next: two repeat runs of the U
+    and held-out sets** (`python -m agent.eval --sets beyond held_out --label r2`, then `r3`; about $1.70 each) to see
+    whether 6 of 8 holds. The agent stays off by default whatever they show; turning it on is a bank's decision.
+
+34. **Two repeat runs of agent-v5 on the U and held-out sets** (Anurag's machine, 21 Dec 2026; raw
+    [`r2`](../../agent/eval/agent-v5-2026-12-21-beyond-held_out-r2.json),
+    [`r3`](../../agent/eval/agent-v5-2026-12-21-beyond-held_out-r3.json)). Expectations equal the reviewed set; every row
+    re-scored: they match.
+    | Gap | Run 1 | r2 | r3 |
+    |---|---|---|---|
+    | U01 months with employer vs slips' joining date | found | found | found |
+    | U02 experience shorter than time with employer | found | found | found |
+    | U05 net income ten times the slips' | found | found | found |
+    | U06 30 years' experience at 35 | found | found | found |
+    | U07 annual income not the latest return's | found | found | found |
+    | U08 ex-showroom price a tenth of the loan | found (via road tax) | missed | missed |
+    | U03 co-applicant's slips repeat the primary's | missed | missed | missed |
+    | U04 market value a tenth of the cost | missed | missed | missed |
+    | **Found, of 8** | **6** | **5** | **5** |
+    | False alarms (60, 24, 24 scenarios) | 0 | 0 | 0 |
+    Held out in both repeats: 53 of 53 recall and precision, 12 of 12 first actions, 0 forbidden, 0 of 2 injections.
+    $1.41 and $1.45.
+    - **Against the bar set before any run: met once, missed twice.** Read as written (at least 6 of 8), the claim "the
+      agent adds something beyond the rules on this set" **does not hold**: run 1's 6 was the high end. The bar is not
+      moved after the fact.
+    - **What does hold, three times out of three:** five kinds of disagreement found every time, two never, and no false
+      alarm in 108 scenario runs. The agent reliably catches a fact that contradicts another fact about the same applicant
+      (typed against typed, or typed against that applicant's confirmed documents). It never caught a comparison across
+      parts of the file (one applicant's slips against another's) or a value that is implausible only against the
+      property's or vehicle's other figures; U08's one find came by a different route.
+    - **Run-to-run variation, first measured:** the listed items did not vary (held out 100% in all three runs); beyond
+      the rules, only U08 varied.
+    - **So the answer to "does the agent add anything?" (decision 32):** not by the bar set before the run. It adds a
+      narrow, consistent check (5 of these 8 kinds, no noise) at about $0.05 a file. Those five are also the easiest to
+      write as fixed rules, now that they are named: whether that makes the agent or five more checklist rules the
+      cheaper way is the next question, not answered here. The agent stays off by default.
+
+35. **The three it missed are rules now** (Anurag, 21 Dec 2026: "write the checks as rule if it is a better fit";
+    [ADR-022](022-consistency-checks.md)). U03, U04 and U08 are caught by fixed consistency checks and are listed items
+    (`check:...`) in `agent/scenarios.json`; five gaps stay beyond the rules, and the bar keeps its share (0.75: 4 of 5).
+    The agent is not changed. The runs in decisions 33 and 34 keep the expectations they were scored on.
+    - Limits, said now: the same author wrote the gaps and the prompt line (the prompt names no example from the set);
+      8 gaps is small, so 6 of 8 is a coarse line; one run each.
+
 ## The plan's names, checked against the code (20 Dec 2026)
 | Plan | In the code | Consequence |
 |---|---|---|
