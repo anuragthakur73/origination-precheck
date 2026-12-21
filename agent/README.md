@@ -157,7 +157,9 @@ narrow (contradictions within one applicant's facts and documents) and consisten
     python -m agent.eval --sets beyond held_out --label r2     # how the repeats were run (about $1.45 each)
 
 **Since then (ADR-022):** the three it missed are fixed rules. U03, U04 and U08 are listed `check:` items for the officer
-now, found by the checklist, and the U set has five gaps beyond the rules. The table above is the set as run.
+now, found by the checklist, and the U set has five gaps beyond the rules. The table above is the set as run. Sixteen
+more pairs became rules the same day (ADR-022 addendum); the five the agent catches every time (U01, U02, U05, U06, U07)
+stay with the agent.
 
 Does the agent find anything the checklist can't? agent-v4 could not have: its prompt lists exactly the checklist's item
 codes. agent-v5 adds one, `other:<where>`, for two facts that can't both be right. Twelve scenarios (`U..`), each

@@ -44,7 +44,53 @@ catches it every time at no cost, and the agent missed them even when the prompt
   U08.
 
 ## Limits
-- Three rules for three cases seen in a synthetic set. Other implausible pairs (a car's insurance above its price, a
-  LAP loan far above the property value) are not checked.
+- Three rules for three cases seen in a synthetic set. The addendum below adds sixteen more; the five pairs the agent
+  catches (#1-5) are still not rules.
 - `same_documents` needs every field equal, so a re-typed copy with one figure changed passes.
 - Blocking is the proposal. If officers find it heavy, the findings could warn without blocking; that is Anurag's call.
+
+## Addendum, 21 Dec 2026: sixteen more rules
+Claude listed 25 pairs of fields that can't both be right. Anurag's choice: the pairs the agent already catches stay
+with the agent, and the others become rules. "#10 check if stamp-duty logic flags implausible ratio. #21 and #25 should
+only catch a digit error. #13 and #14 ok."
+
+| # | Pair | Rule | Fires when |
+|---|---|---|---|
+| 1-5 | Employer months, experience, age, slip pay, return income against the file | none: the agent's | it caught all five in all three v5 runs |
+| 6 | First-year insurance, ex-showroom | `insurance_vs_price` | above 50% of the price |
+| 7 | Road tax, ex-showroom | `road_tax_vs_price` | above 50% of the price |
+| 8 | Registration, ex-showroom | `registration_vs_price` | above 20% of the price |
+| 9 | Accessories or extended warranty, ex-showroom | `addon_vs_price` | either above 50% of the price |
+| 10 | Stamp duty and registration, cost | `stamp_duty_vs_cost` | below 2% or above 20% of cost; 0 is not checked |
+| 11 | LAP loan, market value | `lap_loan_vs_value` | loan 5 times the value or more |
+| 12 | Plot price + construction estimate, market value | `plot_vs_value` | 5 times apart or more, either way |
+| 13 | Building age, under construction | `age_under_construction` | under construction and age above 0 |
+| 14 | Building age, residual life | `building_life` | together above 100 years |
+| 15 | LAP rent, market value | `rent_vs_value` | a year's rent above 50% of the value |
+| 16, 17, 20 | Return total and gross, slip net and gross, co-applicant's documents | already rules | `total_over_gross`, `net_over_gross`, `same_documents` |
+| 18 | Slip's joining date, age | `joined_before_14` | the joining date is surely before the 14th birthday |
+| 19 | Return filed date, assessment year | already a stop | `filed_date` in `documents.py`: filed before 1 April of the year |
+| 21 | Existing EMIs, monthly income | `emis_vs_income` | EMIs 5 times the applicant's monthly income or more |
+| 22 | Card outstanding, monthly income | `card_vs_income` | 5 times the applicant's monthly income or more |
+| 23 | Business vintage, age | `business_vs_age` | the business started before the applicant was 18 |
+| 24 | Years of returns, business vintage | `itr_years_vs_business` | more returns than vintage + 1 |
+| 25 | The loan's EMI, income | `loan_emi_vs_income` | EMI 5 times the counted applicants' monthly income or more |
+
+- **#10.** DB-HL-010 (`engine.py`) only decides whether stamp duty counts in the cost (cost at or below the policy's
+  line). It never checks the ratio, so #10 is a rule. A 0 is left alone: building on land the customer owns pays none
+  (golden F53, F54).
+- **#21, #22 and #25 catch a digit error only.** Their line is 5 times the monthly income (`RATIO`). An EMI of 83% of
+  income passes (tested): that is FOIR's to judge, and the engine already does. Monthly income is the take-home, or the
+  latest return's income over 12. #25 sums the applicants whose income is counted and computes the EMI with the
+  engine's own formula.
+- **#18.** The file holds age, not date of birth (DPDP). The rule fires only when the joining date falls before the 14th
+  birthday for every birth date that age allows, so age 17 with a 2022 joining date fires and 18 does not.
+- **When the price is in doubt, only the price is flagged.** If `price_vs_loan` fires, the car charges are not compared
+  with that price: one lost digit would otherwise give two or three findings. U08 still shows one.
+- **Items.** Per-applicant findings use the field path (`check:applicants[0].existing_emis`), the rest the property or
+  vehicle field.
+- **Checked.** No new rule fires on the 54 golden files, the banker set or the 60 scenarios. Each is tested at its line
+  and just inside it (`tests/test_consistency.py`).
+- **Lines.** Every line is Claude's proposal, set from no bank data: the shares of the price, 2-20%, 100 years, 50% of
+  the value, 14 and 18 years. Anurag to confirm. #23 may be wrong for a family business older than its present owner:
+  the officer then keeps it with a reason.
