@@ -146,13 +146,15 @@ as missed items. Both must give exactly their twin's result.
    a co-applicant's bureau loans not decided rare; a future-dated slip, a joining date after a slip never. Returns
    confirmed but not filled: common (asked again, 21 Dec).
 
-## Beyond the rules (agent-v5, ADR-020 decisions 32-33): run once, bar met at its edge
+## Beyond the rules (agent-v5, ADR-020 decisions 32-34): bar met once in three runs
 
-**Result (21 Dec 2026, [`EVAL-agent-v5.md`](EVAL-agent-v5.md)):** 6 of 8 found (U03 and U04 missed; U08 found for a
-different reason, road tax against price), 0 false alarms in 60 scenarios, listed recall and precision 100% on the 48.
-The bar is met, but 6 is its line. Repeat runs, to see whether it holds:
+**Result (21 Dec 2026):** run 1 ([`EVAL-agent-v5.md`](EVAL-agent-v5.md)) found 6 of 8; the two repeats
+(`eval/agent-v5-2026-12-21-beyond-held_out-r2.json`, `-r3.json`) found 5 of 8 each. U01, U02, U05, U06 and U07 found in
+all three; U03 and U04 in none; U08 only in run 1 (by comparing price with road tax). No false alarm in any run;
+held-out listed items 100% in all three. **By the bar set before the run (6 of 8), not shown**: the agent's addition is
+narrow (contradictions within one applicant's facts and documents) and consistent, not broad.
 
-    python -m agent.eval --sets beyond held_out --label r2     # about $1.70; then --label r3
+    python -m agent.eval --sets beyond held_out --label r2     # how the repeats were run (about $1.45 each)
 
 Does the agent find anything the checklist can't? agent-v4 could not have: its prompt lists exactly the checklist's item
 codes. agent-v5 adds one, `other:<where>`, for two facts that can't both be right. Twelve scenarios (`U..`), each

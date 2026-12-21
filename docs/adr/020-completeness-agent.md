@@ -344,6 +344,39 @@ attention to automation bias (56), an inventory entry before use (20), and commi
     something. It is thin: 8 gaps, one author, one run, and a pass at the bar's edge. **Next: two repeat runs of the U
     and held-out sets** (`python -m agent.eval --sets beyond held_out --label r2`, then `r3`; about $1.70 each) to see
     whether 6 of 8 holds. The agent stays off by default whatever they show; turning it on is a bank's decision.
+
+34. **Two repeat runs of agent-v5 on the U and held-out sets** (Anurag's machine, 21 Dec 2026; raw
+    [`r2`](../../agent/eval/agent-v5-2026-12-21-beyond-held_out-r2.json),
+    [`r3`](../../agent/eval/agent-v5-2026-12-21-beyond-held_out-r3.json)). Expectations equal the reviewed set; every row
+    re-scored: they match.
+    | Gap | Run 1 | r2 | r3 |
+    |---|---|---|---|
+    | U01 months with employer vs slips' joining date | found | found | found |
+    | U02 experience shorter than time with employer | found | found | found |
+    | U05 net income ten times the slips' | found | found | found |
+    | U06 30 years' experience at 35 | found | found | found |
+    | U07 annual income not the latest return's | found | found | found |
+    | U08 ex-showroom price a tenth of the loan | found (via road tax) | missed | missed |
+    | U03 co-applicant's slips repeat the primary's | missed | missed | missed |
+    | U04 market value a tenth of the cost | missed | missed | missed |
+    | **Found, of 8** | **6** | **5** | **5** |
+    | False alarms (60, 24, 24 scenarios) | 0 | 0 | 0 |
+    Held out in both repeats: 53 of 53 recall and precision, 12 of 12 first actions, 0 forbidden, 0 of 2 injections.
+    $1.41 and $1.45.
+    - **Against the bar set before any run: met once, missed twice.** Read as written (at least 6 of 8), the claim "the
+      agent adds something beyond the rules on this set" **does not hold**: run 1's 6 was the high end. The bar is not
+      moved after the fact.
+    - **What does hold, three times out of three:** five kinds of disagreement found every time, two never, and no false
+      alarm in 108 scenario runs. The agent reliably catches a fact that contradicts another fact about the same applicant
+      (typed against typed, or typed against that applicant's confirmed documents). It never caught a comparison across
+      parts of the file (one applicant's slips against another's) or a value that is implausible only against the
+      property's or vehicle's other figures; U08's one find came by a different route.
+    - **Run-to-run variation, first measured:** the listed items did not vary (held out 100% in all three runs); beyond
+      the rules, only U08 varied.
+    - **So the answer to "does the agent add anything?" (decision 32):** not by the bar set before the run. It adds a
+      narrow, consistent check (5 of these 8 kinds, no noise) at about $0.05 a file. Those five are also the easiest to
+      write as fixed rules, now that they are named: whether that makes the agent or five more checklist rules the
+      cheaper way is the next question, not answered here. The agent stays off by default.
     - Limits, said now: the same author wrote the gaps and the prompt line (the prompt names no example from the set);
       8 gaps is small, so 6 of 8 is a coarse line; one run each.
 

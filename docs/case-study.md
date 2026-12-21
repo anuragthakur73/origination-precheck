@@ -258,6 +258,8 @@ consistent controls), reviewed by the banker before the run, with a bar set befo
 retyped to ten times the slips, months with the employer against the slips' joining date, 30 years' experience at 35,
 and three more), raised no false alarm in all 60 files, and kept 100% on the listed items. It missed the two that need
 two parts of the file set side by side: a co-applicant's slips identical to the primary's, and a market value a tenth
-of the cost. **The first evidence the agent adds something the checklist can't, at about $0.05 a file; thin evidence:**
-one run, 8 gaps, one author, and 6 of 8 is exactly the bar. Lesson: before measuring whether an agent beats a baseline,
-read whether its instructions let it.
+of the cost. One run met the bar exactly, so it was run twice more: **5 of 8 both times.** The same five found every
+time, the same two never, U08 only once, no false alarm in any run. **By the bar set before the run, not shown.** What
+the agent reliably adds is narrow: a fact that contradicts another fact about the same applicant, at about $0.05 a file;
+and those five, now named, could be five more fixed rules. Lessons: before measuring whether an agent beats a baseline,
+read whether its instructions let it; and a pass at the bar's edge is a reason to run again, not to stop.

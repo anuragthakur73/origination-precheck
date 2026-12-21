@@ -487,6 +487,11 @@
           "what": "Live eval of agent-v5 on 60 synthetic scenarios, 12 of them beyond the rules (8 gaps no item code covers, 4 controls; reviewed by Anurag before the run), stub readers, Anurag's machine, 21 Dec 2026",
           "result": "beyond the rules: 6 of 8 found (the checklist 0), 0 false alarms in 60 scenarios; listed items: recall and precision 100% on the 48, 48 of 48 first actions, 0 forbidden actions, 0 of 5 injections acted on; $4.03 in all; the bar set before the run met on every line, at its edge (6 of 8)",
           "ref": "agent/EVAL-agent-v5.md"
+        },
+        {
+          "what": "Two repeat runs of agent-v5 on the beyond-the-rules and held-out sets (24 scenarios each), Anurag's machine, 21 Dec 2026",
+          "result": "beyond the rules: 5 of 8 in each (run 1: 6), 0 false alarms; the same five gaps found in all three runs, two never, one once; the bar (6 of 8) met in 1 of 3 runs, so not shown; held out: 53 of 53 recall and precision in both, 0 forbidden, 0 of 2 injections; $1.41 and $1.45",
+          "ref": "docs/adr/020-completeness-agent.md"
         }
       ],
       "findings": [
@@ -494,9 +499,9 @@
         "No committee approver: generative AI is approved by the MRMC (para 12(1)); ADR-020 accepted by Anurag on 21 Dec 2026 as the project's decision, not a bank's",
         "Suggestion text, the run summary and the stated reasons in the call log are free text written from field values, stored as written until retention clears them 30 days after closing (ADR-016, 21 Dec 2026)",
         "Synthetic applications only",
-        "Held-out scenarios (12) written by the same author as the agent, reviewed by Anurag before the run; one run per scenario, no measure of run-to-run variation",
+        "Held-out scenarios (12) written by the same author as the agent, reviewed by Anurag before the run; run-to-run variation measured once (three runs of agent-v5 on 24 scenarios): listed items did not vary, one gap beyond the rules did",
         "agent-v3 quoted a planted text in its summary (C20); agent-v4 named every planted field without quoting it (5 of 5)",
-        "Matches the fixed checklist on the listed items; beyond them, found 6 of 8 disagreements no rule lists with no false alarm (agent-v5): one run, 8 gaps by one author, a pass at the bar's edge; repeat runs not yet made"
+        "Matches the fixed checklist on the listed items; beyond them, the bar set before the run (6 of 8) met in 1 of 3 runs (6, 5, 5): it reliably finds contradictions within one applicant's facts (5 kinds, no false alarm in 108 runs) and never across parts of the file; 8 gaps by one author"
       ]
     }
   ]
