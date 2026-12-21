@@ -121,6 +121,15 @@
         <div><button id="close" class="quiet">Close the application</button></div>
       </div>
 
+      <div id="checks" class="hidden">
+        <h2>Figures that can't both be right</h2>
+        <p class="quietline">Fixed checks, no model (ADR-022). The pre-check waits until each is settled: correct the figure
+          in the file, or, if it is right as it stands, say why and keep it. Your reason is logged; a later change to
+          those figures checks them again.</p>
+        <table><thead><tr><th>What</th><th>Your call</th></tr></thead>
+          <tbody id="checks-list"></tbody></table>
+      </div>
+
       <div id="agent" class="hidden">
         <h2>The completeness agent's suggestions</h2>
         <p class="quietline">Suggestions only, from an AI agent that read this file (ADR-020). It can be wrong and can miss

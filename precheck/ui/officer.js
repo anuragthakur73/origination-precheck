@@ -170,6 +170,7 @@ function setApp(a) {
   fillExamples($("#load-example"), a.product, false);
   drawFile(a.loan_file);
   drawAgent(a);
+  drawChecks(a).catch((e) => show(e.message));
   $("#app").scrollIntoView({ block: "start" });
 }
 
@@ -383,6 +384,46 @@ function drawAgent(a) {
     tr.append(what, why, st, act);
     body.append(tr);
   }
+}
+
+async function drawChecks(a) {
+  const got = await api("GET", `/applications/${a.application_id}/checks`);
+  const open = got.open || [];
+  $("#checks").classList.toggle("hidden", !open.length);
+  const body = $("#checks-list");
+  body.replaceChildren();
+  for (const f of open) {
+    const tr = document.createElement("tr");
+    const what = document.createElement("td");
+    what.textContent = f.text;
+    const code = document.createElement("div");
+    code.className = "tag";
+    code.textContent = f.item;
+    what.append(code);
+    const act = document.createElement("td");
+    if (EDITABLE.has(a.state) && a.state !== "closed") {
+      const why = document.createElement("input");
+      why.maxLength = 300; why.size = 28; why.placeholder = "why the figures are right";
+      why.setAttribute("aria-label", `Reason for keeping ${f.item}`);
+      const keep = document.createElement("button");
+      keep.className = "quiet"; keep.textContent = "Checked: keep as it is";
+      keep.dataset.item = f.item;
+      keep.addEventListener("click", async () => {
+        keep.disabled = true;
+        try { await clearCheck(f.item, why.value); } catch (e) { show(e.message); } finally { keep.disabled = false; }
+      });
+      act.append(why, keep);
+    }
+    tr.append(what, act);
+    body.append(tr);
+  }
+}
+
+async function clearCheck(item, reason) {
+  setApp(await api("POST", `/applications/${APP.application_id}/checks/clear`,
+    { version: APP.version, item, reason: (reason || "").trim() }));
+  await listApps();
+  show(`${item} kept as it is. Logged with your name and reason.`, true);
 }
 
 async function decide(sid, decision, note) {

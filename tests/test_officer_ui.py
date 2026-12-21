@@ -166,3 +166,17 @@ def test_the_agents_suggestions_are_apart_from_the_file_with_their_reasons_and_a
     assert re.search(r'api\("POST", `/applications/\$\{APP.application_id\}/suggestions/', js)
     assert '[[yes, "accepted"], [no, "ignored"]]' in js and "drawAgent(a);" in js
     assert "accept all" not in js.lower()                                        # one at a time, never in bulk
+
+def test_consistency_findings_have_their_own_panel_kept_only_with_a_reason():
+    # ADR-022: fixed checks, shown apart from the agent's suggestions; the officer keeps a finding only with a reason,
+    # and the text is set as text, never as markup.
+    page = (UI / "officer.html").read_text(encoding="utf-8")
+    panel = re.search(r'<div id="checks" class="hidden">(.*?)\n      </div>', page, re.S).group(1)
+    for words in ("no model", "pre-check waits", "say why", "logged", "checks them again"):
+        assert words in " ".join(panel.split()), words
+    js = (UI / "officer.js").read_text(encoding="utf-8")
+    body = js[js.index("async function drawChecks("):js.index("async function decide(")]
+    assert "what.textContent = f.text" in body and "innerHTML" not in body
+    assert re.search(r'api\("GET", `/applications/\$\{a.application_id\}/checks`\)', body)
+    assert "/checks/clear`" in body and "reason: (reason || \"\").trim()" in body
+    assert "drawChecks(a)" in js

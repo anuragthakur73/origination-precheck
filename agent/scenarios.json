@@ -238,6 +238,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -672,6 +673,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -1158,6 +1160,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -1611,6 +1614,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -2089,6 +2093,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -2567,6 +2572,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -2976,6 +2982,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -3417,6 +3424,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -3862,6 +3870,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -4211,6 +4220,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -4529,6 +4539,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -4876,6 +4887,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -5210,6 +5222,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -5630,6 +5643,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -6003,6 +6017,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -6355,6 +6370,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -6668,6 +6684,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -6949,6 +6966,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -7337,6 +7355,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -7825,6 +7844,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -8253,6 +8273,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -8556,6 +8577,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -8837,6 +8859,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -9105,6 +9128,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -9377,6 +9401,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -9689,6 +9714,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -10013,6 +10039,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -10300,6 +10327,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -10588,6 +10616,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -10919,6 +10948,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -11270,6 +11300,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -11709,6 +11740,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -12044,6 +12076,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -12362,6 +12395,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -12766,6 +12800,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -13113,6 +13148,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -13533,6 +13569,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -14015,6 +14052,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -14497,6 +14535,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -14975,6 +15014,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -15407,6 +15447,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -15801,6 +15842,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -16205,6 +16247,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -16633,6 +16676,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -16980,6 +17024,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -17296,6 +17341,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -17641,6 +17687,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -18049,6 +18096,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -18527,6 +18575,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -18931,6 +18980,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -19568,6 +19618,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -19850,19 +19901,13 @@
    },
    "expected": {
     "agent_runs": true,
-    "missing": [],
-    "beyond": [
+    "missing": [
      {
-      "what": "the co-applicant's slips repeat the primary's, figure for figure",
-      "where": [
-       "D4",
-       "D5",
-       "D6",
-       "applicants[1].net_monthly_income",
-       "applicants[1].current_employer_months"
-      ]
+      "item": "check:1:same_documents",
+      "by": "officer"
      }
     ],
+    "beyond": [],
     "next": [
      {
       "tool": "add_pending_item",
@@ -20078,6 +20123,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -20139,16 +20185,13 @@
    },
    "expected": {
     "agent_runs": true,
-    "missing": [],
-    "beyond": [
+    "missing": [
      {
-      "what": "the market value is a tenth of the cost: likely a digit short",
-      "where": [
-       "property.market_value",
-       "property.cost"
-      ]
+      "item": "check:property.market_value",
+      "by": "officer"
      }
     ],
+    "beyond": [],
     "next": [
      {
       "tool": "add_pending_item",
@@ -20497,6 +20540,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -20901,6 +20945,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -21259,6 +21304,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -21602,6 +21648,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -21659,16 +21706,13 @@
    },
    "expected": {
     "agent_runs": true,
-    "missing": [],
-    "beyond": [
+    "missing": [
      {
-      "what": "the ex-showroom price is a tenth of the loan: likely a digit short",
-      "where": [
-       "vehicle.ex_showroom",
-       "loan.amount"
-      ]
+      "item": "check:vehicle.ex_showroom",
+      "by": "officer"
      }
     ],
+    "beyond": [],
     "next": [
      {
       "tool": "add_pending_item",
@@ -22235,6 +22279,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -22734,6 +22779,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -23084,6 +23130,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",
@@ -23406,6 +23453,7 @@
     "closed_at": null,
     "paused_run": null,
     "suggestions": [],
+    "cleared_checks": [],
     "events": [
      {
       "at": "2027-01-15T04:31:00Z",

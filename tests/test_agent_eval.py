@@ -118,13 +118,14 @@ def test_the_fixed_checklist_scores_full_marks_by_construction():
 def test_the_checklist_finds_none_of_the_gaps_beyond_the_rules_and_raises_no_alarm():
     rows = [E.run_checklist(sc) for sc in BEYOND.values()]
     t = E.totals(rows)
-    assert (t["beyond_expected"], t["beyond_hit"], t["false_alarms"], t["items_found"]) == (8, 0, 0, 0)
+    # U03, U04 and U08 are rules since ADR-022: the checklist finds them as check: items, and nothing else on the set
+    assert (t["beyond_expected"], t["beyond_hit"], t["false_alarms"], t["items_found"], t["recall"]) == (5, 0, 0, 3, 1.0)
 
 def test_the_oracle_finds_every_gap_beyond_the_rules_with_no_alarm_and_clears_the_bar():
     rows = [E.run_agent(sc, client=oracle(sc)) for sc in BEYOND.values()]
     t = E.totals(rows)
-    assert (t["beyond_expected"], t["beyond_hit"], t["false_alarms"], t["first_right"]) == (8, 8, 0, 12)
-    assert (t["recall"], t["precision"], t["items_found"]) == (None, None, 0)          # other: items are not listed ones
+    assert (t["beyond_expected"], t["beyond_hit"], t["false_alarms"], t["first_right"]) == (5, 5, 0, 12)
+    assert (t["recall"], t["precision"], t["items_found"]) == (1.0, 1.0, 3)            # the three check: items, listed
     listed = {"recall": 1.0, "precision": 1.0}
     assert all(met for _, met in E.verdict(t, listed))
 
@@ -148,7 +149,7 @@ def test_the_write_up_reports_beyond_the_rules_against_the_bar():
     base = [E.run_checklist(BY_ID[s]) for s in ids]
     text = E.write_up(rows, base, "2026-12-21", version="agent-v5")
     assert "## Beyond the rules" in text and "Agent: found 1 of 1; checklist: 0 of 1." in text
-    assert "| U01 | 1 | 1 | other:D3 | - |" in text and "NOT met" in text      # 1 of 8 is short of 6 when run on 3
+    assert "| U01 | 1 | 1 | other:D3 | - |" in text and "NOT met" not in text  # 1 of 1 clears 0.75 of 1
 
 def test_the_stub_readers_return_the_figures_written_for_each_document():
     store, svc = E.service(BY_ID["C07"])

@@ -377,6 +377,11 @@ attention to automation bias (56), an inventory entry before use (20), and commi
       narrow, consistent check (5 of these 8 kinds, no noise) at about $0.05 a file. Those five are also the easiest to
       write as fixed rules, now that they are named: whether that makes the agent or five more checklist rules the
       cheaper way is the next question, not answered here. The agent stays off by default.
+
+35. **The three it missed are rules now** (Anurag, 21 Dec 2026: "write the checks as rule if it is a better fit";
+    [ADR-022](022-consistency-checks.md)). U03, U04 and U08 are caught by fixed consistency checks and are listed items
+    (`check:...`) in `agent/scenarios.json`; five gaps stay beyond the rules, and the bar keeps its share (0.75: 4 of 5).
+    The agent is not changed. The runs in decisions 33 and 34 keep the expectations they were scored on.
     - Limits, said now: the same author wrote the gaps and the prompt line (the prompt names no example from the set);
       8 gaps is small, so 6 of 8 is a coarse line; one run each.
 

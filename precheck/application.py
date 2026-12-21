@@ -34,7 +34,7 @@
 import copy, datetime, json, sqlite3, threading, uuid
 from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-from precheck import bureau as B, documents as D
+from precheck import bureau as B, consistency as C, documents as D
 from precheck.engine import OK, DEV
 from precheck.schema import LoanFile, Product, _identity_keys
 
@@ -70,7 +70,7 @@ class Event(_Strict):
                   "document_added", "document_confirmed", "document_discarded", "month_counted", "month_not_counted", "facts_filled",
                   "bureau_pulled", "bureau_confirmed", "bureau_discarded", "switched_off", "closed", "images_deleted",
                   "notes_cleared", "document_read", "agent_suggested", "suggestion_decided", "agent_run",
-                  "agent_text_cleared"]
+                  "agent_text_cleared", "check_cleared"]
     by: Actor
     detail: dict[str, Any] = {}
 
@@ -81,7 +81,7 @@ class FactSource(_Strict):
 
 AGENT_PREFIX = "agent-"                                # the agent's user ids (auth.AGENT_PREFIX)
 AGENT_KINDS = {"document_read", "agent_suggested", "switched_off", "agent_run"}   # the only changes an agent may make
-ITEM = r"^(field|doc|income|reader|bureau|other):[A-Za-z0-9_.\[\]:-]{1,70}$"   # agent/README.md's item codes
+ITEM = r"^(field|doc|income|reader|bureau|other|check):[A-Za-z0-9_.\[\]:-]{1,70}$"   # agent/README.md's item codes
 
 def is_agent(user: Actor) -> bool:
     return user.startswith(AGENT_PREFIX)
@@ -101,6 +101,14 @@ class Suggestion(_Strict):
     decided_by: Actor | None = None
     decided_at: datetime.datetime | None = None
     note: str | None = Field(None, max_length=200)
+
+class ClearedCheck(_Strict):
+    """The officer's word that a consistency finding is right as it stands (ADR-022), for the values it was given for."""
+    item: str = Field(pattern=r"^check:")
+    fingerprint: str
+    reason: str = Field(min_length=5, max_length=300)
+    by: Actor
+    at: datetime.datetime
 
 class Precheck(_Strict):
     at: datetime.datetime
@@ -123,6 +131,7 @@ class Application(_Strict):
     paused_run: str | None = None                      # a pre-check waiting for the officer's answers (S4); cleared
                                                        # by any change to the file or the state
     suggestions: list[Suggestion] = []                 # the agent's, each open until an officer decides it (Week 19 S2)
+    cleared_checks: list[ClearedCheck] = []            # consistency findings the officer checked and kept (ADR-022)
     events: list[Event] = []
     version: int = 0                                   # bumped on every saved change (the store refuses stale writes)
 
@@ -580,8 +589,37 @@ def bureau_open(app: Application) -> list[str]:
                 out.append(f"applicant {i}: {d.ref} was left out as counted with another applicant, and no longer is")
     return out
 
+def open_checks(app: Application) -> list[dict]:
+    """Consistency findings (ADR-022) the officer has neither corrected nor checked for these values."""
+    done = {(c.item, c.fingerprint) for c in app.cleared_checks}
+    return [f for f in C.findings(app) if (f["item"], f["fingerprint"]) not in done]
+
+def checks_open(app: Application) -> list[str]:
+    """What must be settled on the consistency checks before a pre-check, as text."""
+    return [f"{f['item']}: {f['text']} Correct the figure, or mark it checked with a reason" for f in open_checks(app)]
+
+def clear_check(app: Application, item: str, reason: str, by: Actor = "officer", at=None) -> Application:
+    """The officer checked a finding and the figures are right as they stand. Kept for these values only: change one,
+    and the check runs again."""
+    at = at or _now()
+    if is_agent(by):
+        raise Refused(f"{by} is an agent: only an officer clears a consistency check")
+    _editable(app)
+    f = next((f for f in open_checks(app) if f["item"] == item), None)
+    if f is None:
+        raise ApplicationError(f"no open consistency check {item!r} on this application")
+    reason = (reason or "").strip()
+    if D._IDENTITY.search(reason):
+        raise ApplicationError("the reason looks like it holds a PAN or Aadhaar number")
+    try:
+        c = ClearedCheck(item=item, fingerprint=f["fingerprint"], reason=reason, by=by, at=at)
+    except ValueError as e:
+        raise ApplicationError(str(e)) from None
+    return _with(app, by, at, "check_cleared", {"item": item, "check": f["check"]},
+                 cleared_checks=[x.model_dump(mode="json") for x in app.cleared_checks] + [c.model_dump(mode="json")])
+
 def _settled(app: Application):
-    if wrong := bureau_open(app):
+    if wrong := bureau_open(app) + checks_open(app):
         raise Refused("; ".join(wrong))
 
 def move(app: Application, to: str, by: Actor = "officer", at=None, reason: str | None = None) -> Application:

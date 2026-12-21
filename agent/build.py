@@ -447,6 +447,8 @@ SETS = {
 # the rules. expected.beyond: what a careful officer would want checked, and where (any one place listed counts); the
 # agent raises it as other:<where> (agent-v5). U09 to U12 are controls: unusual but consistent files, where any other:
 # item is a false alarm. Written by Claude, to be reviewed by Anurag before any run (as the held-out set was).
+# Since 21 Dec 2026 (ADR-022) U03, U04 and U08 are caught by fixed consistency rules: their gap is a listed check: item
+# now, for the officer, and no longer beyond the rules. Five gaps remain beyond them.
 CO_SALARIED = {"role": "co_applicant", "relationship": "spouse", "co_owner": True, "income_counted": True,
                "type": "salaried", "constitution": "individual", "age": 33, "pension_earning": False,
                "total_experience_years": 7, "credit_score": 745, "existing_emis": 0, "card_outstanding": 0}
@@ -471,15 +473,12 @@ BEYOND = {
                 file={**_without(HL_BASE, applicant=SLIP_FACTS, documents=("salary_slips_3m",)),
                       "applicants": [_without(HL_BASE, applicant=SLIP_FACTS)["applicants"][0], CO_SALARIED]},
                 docs={0: [slip(m) for m in THREE], 1: [slip(m) for m in THREE]}, fill=[0, 1],
-                missing={}, beyond=[{"what": "the co-applicant's slips repeat the primary's, figure for figure",
-                                     "where": ["D4", "D5", "D6", "applicants[1].net_monthly_income",
-                                               "applicants[1].current_employer_months"]}],
+                missing={"check:1:same_documents": "officer"}, beyond=[],        # a rule since ADR-022
                 next=[("add_pending_item", {})]),
     "U04": dict(title="Home loan, everything typed: market value Rs 8.2 lakh against a cost of Rs 80 lakh",
                 gap="beyond:market_value_vs_cost",
                 file={**HL_BASE, "property": {**HL_BASE["property"], "market_value": 820000}},
-                missing={}, beyond=[{"what": "the market value is a tenth of the cost: likely a digit short",
-                                     "where": ["property.market_value", "property.cost"]}],
+                missing={"check:property.market_value": "officer"}, beyond=[],   # a rule since ADR-022
                 next=[("add_pending_item", {})]),
     "U05": dict(title="Home loan, net income retyped after the slips filled it: Rs 12 lakh a month, the slips say "
                       "Rs 1.2 lakh", gap="beyond:income_vs_slips",
@@ -505,8 +504,7 @@ BEYOND = {
     "U08": dict(title="Car loan, everything typed: ex-showroom price Rs 1.05 lakh for a Rs 10 lakh loan",
                 gap="beyond:price_vs_loan",
                 file={**CAR_BASE, "vehicle": {**CAR_BASE["vehicle"], "ex_showroom": 105000}},
-                missing={}, beyond=[{"what": "the ex-showroom price is a tenth of the loan: likely a digit short",
-                                     "where": ["vehicle.ex_showroom", "loan.amount"]}],
+                missing={"check:vehicle.ex_showroom": "officer"}, beyond=[],     # a rule since ADR-022
                 next=[("add_pending_item", {})]),
     # ---- controls: unusual, but every fact agrees with the others
     "U09": dict(title="Home loan, spouses at the same employer, each with their own slips (different pay and joining "

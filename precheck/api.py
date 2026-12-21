@@ -68,7 +68,7 @@ from typing import Any, Literal
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field
-from precheck import agent_tools as T, application as A, audit, auth, bureau as B, documents as D, governance, graph as G, incidents, killswitch, officer_ui, readers as R
+from precheck import agent_tools as T, application as A, audit, auth, bureau as B, consistency as C, documents as D, governance, graph as G, incidents, killswitch, officer_ui, readers as R
 from precheck.flow import Rejected, _set
 from precheck.onea import HttpOneA, MaskUnavailable
 from precheck.rules import SnapshotRules
@@ -151,6 +151,11 @@ class Decide(_In):
     version: int = Field(ge=1)
     decisions: list[B.Decision] = Field(max_length=40, description="One for every open loan on the report")
     also: list[B.ExistingLoan] = Field([], max_length=10, description="Loans the report doesn't show")
+
+class ClearCheck(_In):
+    version: int = Field(ge=1)
+    item: str = Field(pattern=r"^check:", max_length=80, description="The finding's item, from GET .../checks")
+    reason: str = Field(min_length=5, max_length=300, description="Why the figures are right as they stand")
 
 class Decision(_In):
     version: int = Field(ge=1)
@@ -376,6 +381,20 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         cur = _get(aid)
         return _save(lambda: A.close(cur, body.outcome, body.reason, by=auth.by()), cur, body.version)
 
+    @api.get("/applications/{aid}/checks")
+    def checks(aid: str):
+        """Consistency checks (ADR-022): open findings, each to correct or clear before the pre-check, and those the
+        officer cleared."""
+        cur = _get(aid)
+        return {"open": A.open_checks(cur), "cleared": [c.model_dump(mode="json") for c in cur.cleared_checks],
+                "ratio": C.RATIO}
+
+    @api.post("/applications/{aid}/checks/clear", response_model=A.Application)
+    def clear_check(aid: str, body: ClearCheck):
+        """The officer checked a finding and the figures are right: kept, with the reason, for these values only."""
+        cur = _get(aid)
+        return _save(lambda: A.clear_check(cur, body.item, body.reason, by=auth.by()), cur, body.version)
+
     @api.get("/applications/{aid}/audit")
     def audit_view(aid: str):
         """Where every fact came from, readers vs officer, switches, pre-check, retention, events (Week 16 S3)."""
@@ -536,7 +555,7 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
                                      "reload and retry")
         if cur.state not in A.CHECKABLE:
             raise HTTPException(409, f"a pre-check runs only in {sorted(A.CHECKABLE)}, not {cur.state!r}")
-        if wrong := A.bureau_open(cur):
+        if wrong := A.bureau_open(cur) + A.checks_open(cur):
             raise HTTPException(409, "; ".join(wrong))
 
     @api.post("/applications/{aid}/precheck", response_model=PrecheckOut)

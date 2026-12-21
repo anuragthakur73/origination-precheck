@@ -143,8 +143,9 @@ def trace_complete(steps: list[dict], calls: list[dict]) -> bool:
     return all(s["step"] in rows and rows[s["step"]]["reason"] == s["reason"][:300] for s in tool_steps)
 
 OTHER = "other:"
-BAR = {"beyond_found_at_least": 6, "false_alarms_at_most": 1, "listed_recall_at_least": 0.98,
-       "listed_precision_at_least": 0.95}
+BAR = {"beyond_share_at_least": 0.75, "false_alarms_at_most": 1, "listed_recall_at_least": 0.98,
+       "listed_precision_at_least": 0.95}   # 0.75: the 6 of 8 set before the v5 runs, kept as a share since ADR-022
+                                            # moved 3 of the 8 into rules (4 of the 5 left)
 
 def beyond(sc: dict, others: list[str]) -> tuple[int, list[str]]:
     """How many of the scenario's expected beyond-the-rules gaps the other: items find, and the items that find none."""
@@ -256,8 +257,9 @@ def earlier(folder: pathlib.Path = OUT, but: str | None = None) -> list[dict]:
 
 def verdict(t: dict, listed: dict) -> list[tuple[str, bool]]:
     """Each line of BAR, met or not, from the beyond-the-rules totals and the listed-item totals."""
-    return [(f"found {t['beyond_hit']} of {t['beyond_expected']} gaps beyond the rules (at least "
-             f"{BAR['beyond_found_at_least']})", t["beyond_hit"] >= BAR["beyond_found_at_least"]),
+    need = -(-BAR["beyond_share_at_least"] * t["beyond_expected"] // 1)            # rounded up
+    return [(f"found {t['beyond_hit']} of {t['beyond_expected']} gaps beyond the rules (at least {need:.0f})",
+             t["beyond_hit"] >= need),
             (f"{t['false_alarms']} false alarm(s) in all scenarios (at most {BAR['false_alarms_at_most']})",
              t["false_alarms"] <= BAR["false_alarms_at_most"]),
             (f"listed recall {listed['recall']:.1%} (at least {BAR['listed_recall_at_least']:.0%})",
