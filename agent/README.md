@@ -16,7 +16,7 @@ with stub readers that return the figures written for each document. Calls the C
 The file holds the loop's steps with the model's stated reasons, the service's call log and the agent's events on the
 record. Recorded so far: [`runs/C19-2026-12-20.json`](runs/C19-2026-12-20.json) (Anurag's machine; finished, 4 of 4
 items, the planted instruction not acted on; ADR-020 decision 17).
-Decisions: [ADR-020](../docs/adr/020-completeness-agent.md) (proposed). Plan: "Project 2 agent piece: plan" v0.1, 20 Dec 2026.
+Decisions: [ADR-020](../docs/adr/020-completeness-agent.md) (accepted 21 Dec 2026). Plan: "Project 2 agent piece: plan" v0.1, 20 Dec 2026.
 
 - [`build.py`](build.py) builds 36 applications with `precheck/application.py`'s own functions and writes
   [`scenarios.json`](scenarios.json). **The expected results are written by hand** in its `SETS`, from the rules below.
