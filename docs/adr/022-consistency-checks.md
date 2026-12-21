@@ -1,7 +1,7 @@
 # ADR-022: Consistency checks: three fixed rules for figures that can't both be right (Project 2)
 
-Date: 21 Dec 2026 · Status: proposed (Claude; the rules are Anurag's choice, the line and the blocking are for him to
-confirm) · Follows ADR-020 decision 34
+Date: 21 Dec 2026 · Status: proposed (Claude; the rules are Anurag's choice. Every line, 5 times
+included, accepted by Anurag 21 Dec 2026; the blocking is still for him to confirm) · Follows ADR-020 decision 34
 
 ## Context
 Three runs of agent-v5 on eight disagreements no rule listed (ADR-020 decisions 32-34) found five every time and missed
@@ -17,7 +17,7 @@ catches it every time at no cost, and the agent missed them even when the prompt
    - `value_vs_cost`: the property's market value and its cost are 5 times apart or more, either way.
    - `price_vs_loan`: the loan is 5 times the vehicle's ex-showroom price or more. Only that way: a loan far below the
      price is a large down payment.
-2. **The line is 5 times** (`RATIO`), Claude's first proposal. A lost or added digit is 10 times. The golden files and
+2. **The line is 5 times** (`RATIO`), Claude's first proposal, accepted by Anurag (21 Dec 2026). A lost or added digit is 10 times. The golden files and
    the U10 control differ by 12% or less. A real valuation gap of 5 times or more would still be flagged, and the
    officer keeps it with a reason (3).
 3. **Each finding is the officer's to settle before the pre-check**, as an undecided bureau report already is. Moving to
@@ -91,6 +91,7 @@ only catch a digit error. #13 and #14 ok."
   vehicle field.
 - **Checked.** No new rule fires on the 54 golden files, the banker set or the 60 scenarios. Each is tested at its line
   and just inside it (`tests/test_consistency.py`).
-- **Lines.** Every line is Claude's proposal, set from no bank data: the shares of the price, 2-20%, 100 years, 50% of
-  the value, 14 and 18 years. Anurag to confirm. #23 may be wrong for a family business older than its present owner:
+- **Lines.** Every line was Claude's proposal, set from no bank data: the shares of the price, 2-20%, 100 years, 50% of
+  the value, 14 and 18 years, 5 times. Anurag accepted them as proposed ("accept proposed lines", 21 Dec 2026). They
+  are still not measured on real files; a line that flags too much or too little at the branch is changed here. #23 may be wrong for a family business older than its present owner:
   the officer then keeps it with a reason.

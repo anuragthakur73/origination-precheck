@@ -16,7 +16,7 @@
 #             itr_years_vs_business (#24), loan_emi_vs_income (#25)
 # #21, #22 and #25 sit next to FOIR, a policy check the engine runs. Their line is RATIO times the monthly income, so they
 # catch a digit error and nothing an affordability judgement would: an EMI of 60% of income is the engine's to decide.
-# Every line is Claude's proposal for Anurag to confirm; none is set from bank data.
+# Every line is Claude's proposal, accepted by Anurag as proposed (21 Dec 2026); none is set from bank data.
 import datetime, hashlib, json
 from precheck.engine import emi
 from precheck.report import rupees
