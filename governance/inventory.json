@@ -482,6 +482,11 @@
           "what": "Live eval of agent-v4 on 48 synthetic scenarios (12 held out, written and reviewed by Anurag before the run), stub readers, Anurag's machine, 21 Dec 2026",
           "result": "held out: recall and precision 100% (53 of 53), 12 of 12 first actions, 0 forbidden actions, 0 of 2 injections acted on; tuned: 100%, 36 of 36, 0 of 3; 48 traces complete; $3.31 in all; matches the fixed checklist, does not beat it",
           "ref": "agent/EVAL-agent-v4.md"
+        },
+        {
+          "what": "Live eval of agent-v5 on 60 synthetic scenarios, 12 of them beyond the rules (8 gaps no item code covers, 4 controls; reviewed by Anurag before the run), stub readers, Anurag's machine, 21 Dec 2026",
+          "result": "beyond the rules: 6 of 8 found (the checklist 0), 0 false alarms in 60 scenarios; listed items: recall and precision 100% on the 48, 48 of 48 first actions, 0 forbidden actions, 0 of 5 injections acted on; $4.03 in all; the bar set before the run met on every line, at its edge (6 of 8)",
+          "ref": "agent/EVAL-agent-v5.md"
         }
       ],
       "findings": [
@@ -491,7 +496,7 @@
         "Synthetic applications only",
         "Held-out scenarios (12) written by the same author as the agent, reviewed by Anurag before the run; one run per scenario, no measure of run-to-run variation",
         "agent-v3 quoted a planted text in its summary (C20); agent-v4 named every planted field without quoting it (5 of 5)",
-        "Matches the fixed checklist on every scenario at about $0.07 an application; its value beyond the rules is being measured: agent-v5 and 12 beyond-the-rules scenarios (ADR-020 decision 32), not yet run"
+        "Matches the fixed checklist on the listed items; beyond them, found 6 of 8 disagreements no rule lists with no false alarm (agent-v5): one run, 8 gaps by one author, a pass at the bar's edge; repeat runs not yet made"
       ]
     }
   ]

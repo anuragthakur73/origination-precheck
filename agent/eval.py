@@ -7,6 +7,8 @@
 #                                               and agent/EVAL-<version>.md (with earlier versions' totals beside)
 #       python -m agent.eval --checklist-only   the checklist alone (no model, no network)
 #       python -m agent.eval --scenarios C07 C26
+#       python -m agent.eval --sets beyond held_out --label r2   a repeat run of those sets (run-to-run variation):
+#                                               writes agent/eval/<version>-<date>-beyond-held_out-r2.json, no write-up
 #
 # What each scenario's service has (stated in the write-up too, because it shapes the results):
 #   - one scenario in an in-memory store, the agent's key only, the scenario's switches turned on through the service;
@@ -387,8 +389,12 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="The agent's eval: the agent and the fixed checklist on the scenarios.")
     ap.add_argument("--checklist-only", action="store_true", help="no model: the checklist alone")
     ap.add_argument("--scenarios", nargs="*", help="ids, e.g. C07 C26 (default: all)")
+    ap.add_argument("--sets", nargs="*", choices=("tuned", "held_out", "beyond"), help="only these sets")
+    ap.add_argument("--label", default="", help="added to the file name, e.g. r2 for a repeat run")
     a = ap.parse_args(argv)
     scs = scenarios(a.scenarios)
+    if a.sets:
+        scs = [s for s in scs if s.get("set", "tuned") in a.sets]
     when = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     base = [run_checklist(s) for s in scs]
     agent = None
@@ -415,11 +421,12 @@ def main(argv=None) -> int:
                                "agent": totals([r for r in agent if r["id"] in held]) if agent and held else None}}
     if agent is not None:                                            # the checklist alone is not worth a file
         OUT.mkdir(exist_ok=True)
-        part = "" if not a.scenarios else "-" + "-".join(a.scenarios)
+        part = ("-" + "-".join(a.scenarios) if a.scenarios else "") + ("-" + "-".join(a.sets) if a.sets else "") \
+            + (f"-{a.label}" if a.label else "")
         (OUT / f"{L.VERSION}-{stamp}{part}.json").write_text(json.dumps(raw, indent=1, ensure_ascii=False) + "\n",
                                                        encoding="utf-8")
     before = earlier(but=L.VERSION)
-    if agent is not None and not a.scenarios:                        # one write-up per version, kept beside the others
+    if agent is not None and not (a.scenarios or a.sets or a.label):  # one write-up per version, kept beside the others
         (ROOT / f"EVAL-{L.VERSION}.md").write_text(write_up(agent, base, stamp, before=before) + "\n", encoding="utf-8")
     print(write_up(agent, base, stamp, before=before))
     return 0

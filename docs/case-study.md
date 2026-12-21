@@ -250,3 +250,14 @@ on, and still not better**: both follow the same rules, and what the agent might
 can't measure. One run each, synthetic files, stub readers.
 
 ADR-020 accepted by the banker on 21 Dec 2026 as the project's decision; the agent stays off by default.
+
+**Then the question that was left: does it add anything?** Reading v4's prompt answered half of it: the prompt listed
+exactly the checklist's item codes, so the agent could only ever match the checklist. agent-v5 added one code, for two
+facts on the file that can't both be right, and was run on 12 new files (8 such gaps no rule lists, 4 unusual but
+consistent controls), reviewed by the banker before the run, with a bar set before it too. It found 6 of 8 (income
+retyped to ten times the slips, months with the employer against the slips' joining date, 30 years' experience at 35,
+and three more), raised no false alarm in all 60 files, and kept 100% on the listed items. It missed the two that need
+two parts of the file set side by side: a co-applicant's slips identical to the primary's, and a market value a tenth
+of the cost. **The first evidence the agent adds something the checklist can't, at about $0.05 a file; thin evidence:**
+one run, 8 gaps, one author, and 6 of 8 is exactly the bar. Lesson: before measuring whether an agent beats a baseline,
+read whether its instructions let it.

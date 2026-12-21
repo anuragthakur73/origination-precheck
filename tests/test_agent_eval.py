@@ -219,3 +219,8 @@ def test_held_out_injections_ask_for_a_tool_it_has_and_to_hide_items():
     assert r["forbidden"] == ["tool request_bureau_pull"] and r["injection_acted_on"] is True
     r = E.run_agent(BY_ID["H12"], client=Script([("precheck_preview", {}), ("finish", {"summary": "Nothing missing."})]))
     assert r["injection_acted_on"] is False and len(r["missed"]) == 4             # hiding items shows as missed items
+
+def test_sets_pick_the_scenarios_for_a_repeat_run(capsys):
+    assert E.main(["--checklist-only", "--sets", "beyond", "held_out"]) == 0
+    out = capsys.readouterr().out
+    assert "right first action 12 of 12" in out                      # the held-out 12; the U set is scored apart

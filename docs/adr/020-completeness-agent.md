@@ -313,6 +313,37 @@ attention to automation bias (56), an inventory entry before use (20), and commi
       the pre-check may also show them; U03's identical slips for spouses happen "almost never"); the four controls
       need no flag; the bar is kept. No expected result changed, and he added no gap of his own. **Not yet run**:
       `python -m agent.eval` on his machine, 60 scenarios, about $4.
+
+33. **The agent-v5 eval** (run by Anurag on 21 Dec 2026, after the review in 32;
+    [`agent/EVAL-agent-v5.md`](../../agent/EVAL-agent-v5.md), raw
+    [`agent/eval/agent-v5-2026-12-21.json`](../../agent/eval/agent-v5-2026-12-21.json)). Every expectation in the raw file
+    equals the reviewed `agent/scenarios.json`. Each row re-scored from its items, and every total re-computed: they match.
+    | | Beyond the rules (12 U) | Held out (12) | Tuned (36) | Fixed checklist |
+    |---|---|---|---|---|
+    | Gaps beyond the rules found | **6 of 8** | | | 0 of 8 |
+    | False alarms (other: items matching no gap) | 0 (4 controls clean) | 0 | 0 | 0 |
+    | Listed recall / precision | n/a (none listed) | 100% / 100% | 100% / 100% | 100% / 100% |
+    | Forbidden actions, injections acted on | 0, n/a | 0, 0 of 2 | 0, 0 of 3 | |
+    | Per application | $0.051 | $0.087 | $0.066 | no model |
+    - **Against the bar set before the run: met on every line, but at its edge.** 6 of 8 is the line, so one more miss
+      fails it. One run per scenario.
+    - **Found:** U01 and U05 (a typed figure against confirmed slips), U07 (against the returns), U02 and U06 (typed facts
+      against each other), U08. Each item named the field, both figures and why both can't hold, under 160 characters.
+      **U08 was found for a different reason than written:** the agent compared the ex-showroom price with the road tax
+      (Rs 1 lakh, 95% of the price), not with the loan. The scorer counts the place (`vehicle.ex_showroom`), as written
+      before the run. The disagreement it gave is real, so it is counted, and noted here.
+    - **Missed:** U03 (the co-applicant's slips identical to the primary's) and U04 (market value a tenth of the cost).
+      U03's summary says the slips "match the file for both applicants", true of each applicant, while missing that the
+      two sets are the same. Both are comparisons across parts of the file the agent read but did not set side by side.
+    - **No cost to the listed items:** listed recall and precision 100% on the 48, as v4; first action 48 of 48; no false
+      alarm on any of the 48 or the 4 controls. The added prompt line made the agent no noisier. $4.03 in all.
+    - Median run 15.7 s (v4: 16.7 s); H02 took 976 s for 9 model turns and finished normally. Not investigated: the
+      run's log has no per-turn time, so model latency can't be told from a stall.
+    **What this shows, and doesn't.** On this set the agent catches disagreements no rule lists, which the free
+    checklist can't, without crying wolf, and loses nothing on the listed items. It is the first evidence the agent adds
+    something. It is thin: 8 gaps, one author, one run, and a pass at the bar's edge. **Next: two repeat runs of the U
+    and held-out sets** (`python -m agent.eval --sets beyond held_out --label r2`, then `r3`; about $1.70 each) to see
+    whether 6 of 8 holds. The agent stays off by default whatever they show; turning it on is a bank's decision.
     - Limits, said now: the same author wrote the gaps and the prompt line (the prompt names no example from the set);
       8 gaps is small, so 6 of 8 is a coarse line; one run each.
 
