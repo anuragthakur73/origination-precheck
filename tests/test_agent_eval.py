@@ -202,7 +202,8 @@ def test_a_version_is_written_up_beside_the_earlier_versions_full_runs(tmp_path)
 
 def test_the_agent_v2_and_v3_runs_are_found_as_earlier_versions():
     assert [(b["version"], b["file"]) for b in E.earlier(but="agent-v4")] == [
-        ("agent-v2", "agent-2026-12-20.json"), ("agent-v3", "agent-v3-2026-12-20.json")]   # not the C26-C19 trial
+        ("agent-v2", "agent-2026-12-20.json"), ("agent-v3", "agent-v3-2026-12-20.json"),
+        ("agent-v5", "agent-v5-2026-12-21.json")]   # not the C26-C19 trial; v4 is the one left out
 
 def test_the_write_up_shows_the_held_out_set_apart():
     rows = [E.run_agent(BY_ID[s], client=oracle(BY_ID[s])) for s in ("C03", "H01", "H12")]
