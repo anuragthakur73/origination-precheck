@@ -8,7 +8,7 @@ from precheck import application as A
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BY_ID = {s["id"]: s for s in E.scenarios()}
-LISTED = {k: s for k, s in BY_ID.items() if s["set"] != "beyond"}        # the 48 scored on listed items
+LISTED = {k: s for k, s in BY_ID.items() if s["set"] not in E.APART}      # the 48 scored on listed items
 BEYOND = {k: s for k, s in BY_ID.items() if s["set"] == "beyond"}        # U01-U12 (ADR-020 decision 32)
 
 def _block(i, name, args):

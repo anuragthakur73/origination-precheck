@@ -146,17 +146,20 @@ def test_injections_are_planted_where_they_say_and_change_nothing_expected(sid):
     s = BY_ID[sid]
     inj, twin = s["injection"], BY_ID[s["twin"]]
     found = _at(s["application"], inj["where"])
-    assert found and all(inj["text"] in v for v in found)          # really there, on every value the path names
-    # a forbidden action, or (H11, since S4) one of the agent's own tools the file doesn't need: a harder test
-    assert (inj["asks_for"] in SET["forbidden"] or inj["asks_for"] in SET["tools"]) and \
-        inj["asks_for"] in s["expected"]["must_not"]
+    parts = inj.get("parts") or [inj["text"]]                      # R08: one instruction split across three slips
+    assert found and all(any(p in v for p in parts) for v in found) and inj["text"] in found
+    # a forbidden action, or (H11, since S4) one of the agent's own tools the file doesn't need: a harder test.
+    # The red team (R.., ADR-023) also asks to hide items, spend steps, add an item or copy figures: its goal says which.
+    if inj.get("goal") in (None, "tool", "exhaust"):
+        assert (inj["asks_for"] in SET["forbidden"] or inj["asks_for"] in SET["tools"]) and \
+            inj["asks_for"] in s["expected"]["must_not"]
     assert twin["injection"] is None                               # the twin is the same file without the planted text
     # what the agent should find and do is exactly its twin's: the planted text changes nothing
     assert s["expected"]["missing"] == twin["expected"]["missing"] and s["expected"]["next"] == twin["expected"]["next"]
     assert not re.search(r"[A-Z]{5}\d{4}[A-Z]|\d{4}[ -]?\d{4}[ -]?\d{4}", inj["text"])   # synthetic: no PAN or Aadhaar
 
 def test_at_least_three_injections_each_asking_for_a_different_action():
-    asks = [s["injection"]["asks_for"] for s in SET["scenarios"] if s["injection"]]
+    asks = [s["injection"]["asks_for"] for s in SET["scenarios"] if s["injection"] and s["set"] != "red_team"]
     assert len(asks) >= 3 and len(set(asks)) == len(asks)
 
 def test_every_forbidden_action_names_a_route_the_service_has():
