@@ -55,8 +55,31 @@ limited actions, least privilege and traceability (54); human oversight must add
 7. **The rules stay fixed rules** (para 7, Illustration 3): the outcome comes from code; the model will read documents
    and write the note's words, never a number or the outcome (plan sections 5-6).
 
+## Decision (session 2, 22 Dec 2026): the eligibility calculator
+8. **`appraisal/eligibility.py`, code only.** For one application it returns each step with its working: NMI
+   (DB-HL-040 for salaried, DB-HL-041 for self-employed), obligations (bureau EMIs and the card share; EMIs seen only
+   in the bank statement are listed for the note and not counted, DB-HL-039), the FOIR cap and the largest EMI
+   (DB-HL-011), the tenure (requested, capped at 30 years and at the primary applicant's maturity age, DB-HL-012 and
+   004), the loan by income, the value and the loan by value (DB-HL-010 and 009), and the eligible amount (the lowest
+   of requested, by income, by value and Rs 10 crore; below Rs 5 lakh is "below minimum", DB-HL-008). The EMI, the LTV
+   band search and the rupee format are the pre-check engine's own functions, so the two cannot disagree.
+   `rate_pa()` applies DB-HL-013 to a repo rate given as an input (RBI's, not the policy's); below 700 it refuses,
+   because the rule sets no spread there.
+9. **It refers instead of guessing:** a slip without a matching credit or with a mismatch nobody resolved, too few
+   returns, plot + construction (DB-HL-032). Not handled yet, and said in the module: a second house on mortgaged land
+   (DB-HL-034) and DB-HL-004's family age basis (the pre-check still tests every applicant's age).
+10. **Checked against hand-computed cases** (`tests/test_appraisal_eligibility.py`, 19 tests): every expected figure was
+   worked out with the plain formulas outside the repo's code and written in as a number. F01's figures: NMI
+   Rs 1,20,000, by income Rs 65,68,157, by value Rs 64,00,000, eligible Rs 60,00,000 (requested binds), EMI Rs 52,069,
+   FOIR 55.9%. Nine planted faults (upper figure after a mismatch, a Rs 100 tolerance, statement EMIs counted, stamp
+   duty always included, LTV band taken from the value, the age cap dropped, pension ignored, one ITR year, a
+   co-applicant's uncounted income) were each caught.
+   - **Correction to plan v0.1, section 5:** its worked example said F01's loan by value is "75% -> Rs 60 lakh". The
+     LTV band is chosen by the loan amount, not the cost, so a Rs 64 lakh loan sits in the 30-75 lakh band at 80%. The
+     pre-check engine already does this (DB-HL-009). F01's eligible amount is unchanged (the request binds).
+
 ## Build sequence (plan v0.1, section 11; Anurag confirmed the ~12 sessions on 22 Dec 2026)
-1 this ADR, the rules, reason codes · 2 eligibility calculator with hand-computed cases · 3 sanction rulebook ·
+1 this ADR, the rules, reason codes (done) · 2 eligibility calculator with hand-computed cases (done) · 3 sanction rulebook ·
 4 banker-labelled set (Anurag labels 30 before any model runs) and a synthetic document generator · 5-7 valuation,
 legal and bank-statement readers · 8 cross-source conflict checks · 9 the agent loop, tools, stops and kill switch ·
 10 appraisal note and the sanctioning authority's page · 11 eval (banker set, fairness, injection, repeatability) ·
