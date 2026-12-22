@@ -76,13 +76,13 @@ def test_status_change_is_drift():
 
 def test_new_version_in_1a_is_drift():
     def c(s):
-        v = copy.deepcopy(s["home_loan_1.1.0"])
-        s["home_loan_1.1.0"]["effective_to"] = "2027-03-31"
-        v.update(version="1.2.0", effective_from="2027-04-01")
-        s["home_loan_1.2.0"] = v
+        v = copy.deepcopy(s["home_loan_1.2.0"])
+        s["home_loan_1.2.0"]["effective_to"] = "2027-06-30"
+        v.update(version="1.3.0", effective_from="2027-07-01")
+        s["home_loan_1.3.0"] = v
     got = S.check(live(c))
-    assert "home_loan v1.2.0: served by 1A, no snapshot saved" in got
-    assert "home_loan v1.1.0: effective_to None saved, '2027-03-31' live" in got
+    assert "home_loan v1.3.0: served by 1A, no snapshot saved" in got
+    assert "home_loan v1.2.0: effective_to None saved, '2027-06-30' live" in got
 
 def test_version_gone_from_1a_is_drift():
     def c(s):
@@ -109,7 +109,7 @@ def test_check_writes_nothing(tmp_path):
 
 def test_cli_exit_codes(capsys):
     assert S.main(["--check"], live()) == 0
-    assert capsys.readouterr().out.startswith("no drift: 4 policy versions, 107 rules match")
+    assert capsys.readouterr().out.startswith("no drift: 5 policy versions, 148 rules match")
     def c(s):
         rule(s, "home_loan_1.1.0", "DB-HL-030")["params"]["max_deviations_per_loan"] = 3
     assert S.main(["--check"], live(c)) == 1

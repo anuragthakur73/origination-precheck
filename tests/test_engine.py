@@ -184,6 +184,7 @@ def test_approved_policies_carry_no_notice():
 
 def test_snapshots_cover_every_version():
     got = {(p.product, p.version) for p in RULES.policies}
-    assert got == {("home_loan", "1.0.0"), ("home_loan", "1.1.0"), ("vehicle_loan", "1.0.0"), ("lap", "1.0.0")}
+    assert got == {("home_loan", "1.0.0"), ("home_loan", "1.1.0"), ("home_loan", "1.2.0"), ("vehicle_loan", "1.0.0"),
+                   ("lap", "1.0.0")}
     for p in RULES.policies:
         assert all(r["policy_version"] == p.version for r in p.rules.values())

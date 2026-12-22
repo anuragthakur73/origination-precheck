@@ -1,0 +1,71 @@
+# ADR-024: The Appraisal copilot, Project 2C: rules, scope and reason codes (session 1)
+
+Date: 22 Dec 2026 · Status: **proposed** (the rules are Anurag's decisions of 22 Dec 2026; the ADR as a whole waits for
+his acceptance at the end of the build, as ADR-020 did) · Builds on ADR-008 (application record), ADR-009 (officer
+confirms every field), ADR-020 (completeness agent), 1A ADR-010 (policy versions) and 1A ADR-024 (snapshot drift)
+
+## Context
+Project 2 stops before sanction: the pre-check and the completeness agent never make or predict the credit decision
+(design v0.3, sections 1 and 11). The sanction-agent plan (v0.1, 20 Dec 2026, a Claude Doc) proposes a separate module
+that recommends an outcome to the sanctioning authority. Anurag decided on 20 Dec 2026 to build it inside this repo,
+with its own ADR, inventory entry and kill switch, and on 22 Dec 2026 to call it Project 2C. The rule decisions below
+were reviewed in the draft "Project 2C sanction module: rules and design" (Claude Doc, 21-22 Dec 2026).
+
+RBI's Model Risk Management guidance (final, 3 Dec 2026) shapes it: a tool that passes or fails applicants on fixed
+criteria is not a model, while one that computes a repayment score is (para 7, Illustration 3); agentic models need
+limited actions, least privilege and traceability (54); human oversight must address automation bias (56-58).
+
+## Decision
+1. **Name: Appraisal copilot, Project 2C**, code folder `appraisal/` (Anurag, 22 Dec 2026).
+2. **It recommends; a person sanctions.** For one home-loan application, after the completeness agent and the officer's
+   pre-check, it computes eligibility in code, applies the rules and hands the sanctioning authority one of: sanction,
+   sanction with deviation, decline, refer. The authority sanctions, modifies or declines every case; an override
+   needs a reason code and a line of text. Every decline is reviewed by a person before the customer hears.
+   Home loan only in v1. Not in scope: automatic sanction, contacting the applicant, pricing, any repayment score.
+3. **The design's section 11 is amended** (Anurag, 22 Dec 2026): "The pre-check and the completeness agent never make
+   or predict the credit decision. Project 2C, the Appraisal copilot, is the only place a recommendation exists. It
+   recommends only; the sanctioning authority decides every case, and every decline is reviewed by a person before the
+   customer hears." Everything this repo already does keeps its line: "ready to submit" is not "will be approved".
+4. **Seven new rules, home-loan policy v1.2.0, in force from 1 Apr 2027**, written in 1A
+   (`policy/demo_bank/home_loan_v1_2.yaml`) and saved here as `rules_snapshot/home_loan_1.2.0.json`:
+
+   | Rule | Anurag's decision (22 Dec 2026) | Deviation |
+   |---|---|---|
+   | DB-HL-035 Title | Advocate's opinion "clear, marketable and free from encumbrance"; at least 15 years of title searched | none |
+   | DB-HL-036 Valuation report age | at most 6 months before sanction | up to 1 year, Regional Credit Head |
+   | DB-HL-037 Repayment track | no payment 30+ days past due in 12 months, any applicant | none |
+   | DB-HL-038 Written-off or settled | none in 36 months, any applicant | none |
+   | DB-HL-039 EMIs not in the bureau | **not counted** in FOIR; listed in the note for information | n/a |
+   | DB-HL-040 Salary credit cross-check | slip net pay equals the month's salary credit to the rupee, no exceptions; else refer | none |
+   | DB-HL-041 Self-employed NMI | average total income of the last 2 ITRs, divided by 12 | (1-year ITR deviation: that year) |
+
+   DB-HL-030 (deviations) changes with them: a valuation report up to 1 year old is added to the allowed deviations,
+   and DB-HL-035, 037 and 038 to the rules on which none is permitted. Every other v1.1 rule is unchanged (tested in 1A).
+   Two details are Claude's wording in the reviewed draft, not separate answers: after a DB-HL-040 conflict is
+   resolved the lower figure is used; with the 1-year ITR deviation, DB-HL-041 uses that one year.
+5. **Why 1 Apr 2027, not 1 Jan:** v1.1 is in force from 1 Jan 2027, and every golden file, banker file and agent
+   scenario is dated 15 Jan 2027. Starting v1.2 later leaves all of them on v1.1, so nothing already measured
+   changes. A file dated on or after 1 Apr 2027 is checked against v1.2: the existing pre-check reads the rules it
+   already knows and does not yet apply 035 to 041 (no check exists for them; session 3).
+6. **Reason codes** (`appraisal/reasons.py`): one per new rule, with the outcome it leads to, whether it may be
+   deviated, and the plain line for a letter or the officer's request (none for DB-HL-039). A `Reason` record carries
+   the rule, its version and date, the value observed, the limit, the source document and field, and the officer who
+   confirmed the value: a reason never rests on an unconfirmed value (ADR-009). `tests/test_appraisal_reasons.py`
+   checks every code against the saved v1.2 rules.
+7. **The rules stay fixed rules** (para 7, Illustration 3): the outcome comes from code; the model will read documents
+   and write the note's words, never a number or the outcome (plan sections 5-6).
+
+## Build sequence (plan v0.1, section 11; Anurag confirmed the ~12 sessions on 22 Dec 2026)
+1 this ADR, the rules, reason codes · 2 eligibility calculator with hand-computed cases · 3 sanction rulebook ·
+4 banker-labelled set (Anurag labels 30 before any model runs) and a synthetic document generator · 5-7 valuation,
+legal and bank-statement readers · 8 cross-source conflict checks · 9 the agent loop, tools, stops and kill switch ·
+10 appraisal note and the sanctioning authority's page · 11 eval (banker set, fairness, injection, repeatability) ·
+12 inventory, tiering, RBI mapping, case study, video, and this ADR's acceptance.
+
+## Consequences
+- 1A serves three home-loan versions; `rules_snapshot/` has five files, and the 1A drift check passes on both sides.
+  Deployed 1A must be redeployed (and its policy re-indexed) before the hosted service's snapshot check matches.
+- README and the case study still say the service stops before sanction, which stays true until the module is built
+  and accepted.
+- The rules are a fictional bank's, set by one banker. No bank's policy or RBI requirement is claimed for them
+  (`bank_discretion: true`, `vs_rbi: not_applicable`).

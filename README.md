@@ -82,8 +82,8 @@ flowchart LR
   S --> O[Officer report<br>Markdown + HTML]
 ```
 
-- **Rules come from Project 1A**, [`bank-policy-qa`](https://github.com/anuragthakur73/bank-policy-qa): four policy
-  versions (home loan v1.0 and v1.1, car v1.0, LAP v1.0; 107 rules, 42 tied to an RBI paragraph), each with
+- **Rules come from Project 1A**, [`bank-policy-qa`](https://github.com/anuragthakur73/bank-policy-qa): five policy
+  versions (home loan v1.0, v1.1 and v1.2, car v1.0, LAP v1.0; 148 rules, 58 tied to an RBI paragraph), each with
   machine-readable limits. The checks read only those limits, so a policy change in 1A changes the result here without
   a code change. A **drift check** fails if this repo's saved copy of the rules differs from what 1A serves; 1A runs it
   on every push and daily.
