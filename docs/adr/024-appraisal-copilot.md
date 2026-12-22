@@ -78,8 +78,39 @@ limited actions, least privilege and traceability (54); human oversight must add
      LTV band is chosen by the loan amount, not the cost, so a Rs 64 lakh loan sits in the 30-75 lakh band at 80%. The
      pre-check engine already does this (DB-HL-009). F01's eligible amount is unchanged (the request binds).
 
+## Decision (session 3, 22 Dec 2026): the sanction rulebook
+11. **`appraisal/rulebook.py`, fixed rules, no model.** `recommend(file, facts)` runs the pre-check (unchanged), the
+    calculator and the appraisal rules on the officer-confirmed facts (legal report, valuation date, bureau history,
+    slips and credits, returns) and returns one outcome, the amount when it recommends sanction (the amount asked),
+    the reasons (code, rule, version, observed, limit, source, the confirming officer), the pre-check's own findings
+    and fixes, deviations with the approver, pre-disbursement conditions from the legal report, and the DB-HL-039 list.
+12. **How the outcome is chosen** (Claude's design from Anurag's rules; for him to confirm):
+    - The strongest finding wins: decline, then refer, then sanction with deviation, then sanction. Every finding is
+      listed, whichever wins.
+    - The pre-check's Not Eligible means decline, with its fix (for example F03: reduce the loan to Rs 64 lakh). Its
+      Query means refer.
+    - Decline: title opinion not "clear, marketable and free from encumbrance" or under 15 years searched (035); a
+      payment 30+ days late in the 12 months before the bureau report (037); a write-off or settlement in the 36
+      months before it (038); more deviations than DB-HL-030 allows (its two, counting the valuation's); the amount
+      below Rs 5 lakh.
+    - Refer: no legal report or valuation date; a valuation more than 1 year old (036); a salary mismatch nobody
+      resolved, or a missing credit (040); too few returns (041); and **the pre-check and the calculator disagree**
+      (the pre-check passes on the file's income, but the confirmed slips give less, so the calculator allows less
+      than asked). Refer never sanctions on the higher figure.
+    - Edges, as coded: a valuation exactly 6 months old is within; exactly 1 year old is a deviation; a write-off
+      exactly 36 months before the bureau report is outside. The advocate's opinion is compared as words (case and
+      spacing ignored): any other wording declines, so the officer confirms the opinion as written.
+13. **Golden outcomes** (`tests/test_appraisal_rulebook.py`, 34 tests): golden files F01, F03, F04, F07, F12 (at 30
+    years), F30 and F37, re-dated to 15 Apr 2027 (their pre-check result is unchanged under v1.2, tested), with the
+    facts varied around each rule and its edges. Expected outcomes were written by hand from the rules. Twelve planted
+    faults (wrong limits for title years, valuation age, DPD, write-off look-back and deviations; Query not
+    referred; refer and decline swapped; conditions dropped; the valuation deviation dropped; Not Eligible ignored;
+    the 12-month window dropped; the disagreement check dropped) were each caught.
+14. **Not yet:** the agent that gathers these facts (session 9), the readers for valuation, legal and bank statement
+    (5-7), and the banker-labelled set that tests these outcomes against Anurag's own judgement (4).
+
 ## Build sequence (plan v0.1, section 11; Anurag confirmed the ~12 sessions on 22 Dec 2026)
-1 this ADR, the rules, reason codes (done) · 2 eligibility calculator with hand-computed cases (done) · 3 sanction rulebook ·
+1 this ADR, the rules, reason codes (done) · 2 eligibility calculator with hand-computed cases (done) · 3 sanction rulebook (done) ·
 4 banker-labelled set (Anurag labels 30 before any model runs) and a synthetic document generator · 5-7 valuation,
 legal and bank-statement readers · 8 cross-source conflict checks · 9 the agent loop, tools, stops and kill switch ·
 10 appraisal note and the sanctioning authority's page · 11 eval (banker set, fairness, injection, repeatability) ·
