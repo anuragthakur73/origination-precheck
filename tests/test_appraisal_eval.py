@@ -74,10 +74,11 @@ def test_a_planted_number_in_a_note_and_an_unknown_tool_are_counted(scripted):
     assert m["stray_numbers"] == ["D04: 3100000"] and m["unknown_tools"] == 1
 
 def test_a_note_is_checked_against_the_income_rule_its_run_was_given():
-    """v2 ran while DB-HL-041 was the 2-year average (before ADR-024 decision 27): its figures are that rule's, and a
+    """v2 and v3 ran while DB-HL-041 was the 2-year average (before ADR-024 decision 27): its figures are that rule's, and a
     figure that rule doesn't give still counts."""
     rec = json.loads(AG.ROOT.joinpath("agent", "appraisal_runs", "eval.json").read_text(encoding="utf-8"))
-    assert AG.score(rec, "appraisal-agent-v2")["stray_numbers"] == []
+    for v in ("appraisal-agent-v2", "appraisal-agent-v3"):
+        assert AG.score(rec, v)["stray_numbers"] == [], v
     row = json.loads(json.dumps(rec["runs"]["D02"][0]))
     row["run"]["audit"]["note"] += " Rs 31,00,000"
     assert AG.score({"runs": {"D02": [row]}})["stray_numbers"] == ["D02: 3100000"]

@@ -280,7 +280,8 @@ limited actions, least privilege and traceability (54); human oversight must add
     - Effect on the 30 labelled cases: still 24 agree, but BS03 (Anurag: sanction) moves from sanction with deviation
       to decline: NMI on the latest return is Rs 1,96,083, below the Rs 2 lakh band, so the FOIR cap is 60% and
       its 68.6% is beyond the 5-point deviation.
-    - The agent's v2 runs were made under the 2-year average; the eval checks their notes against that rule.
+    - The agent's recorded v2 and v3 runs were made under the 2-year average; the eval checks their notes against that
+      rule. No agent run under the new rule is recorded yet.
     - 1A must carry the same text and params, or its drift check fails. Until it does, a live 1A's older rule is
       applied as it reads there.
 
