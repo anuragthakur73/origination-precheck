@@ -16,6 +16,8 @@ const FIGS = [
   ["applicants.0.age", "Main applicant's age (years)", "int"],
   ["applicants.0.net_monthly_income", "Net monthly income (Rs)", "int"],
   ["applicants.0.annual_income_itr", "Annual income in latest ITR (Rs)", "int"],
+  ["applicants.0.previous_itr_income", "Annual income in the previous year's ITR (Rs)", "int", ["home_loan"]],
+  ["applicants.0.third_itr_income", "Annual income in the third year's ITR (Rs)", "int", ["home_loan"]],
   ["applicants.0.existing_emis", "Existing EMIs, total (Rs a month)", "int"],
   ["applicants.0.credit_score", "Credit score (-1 = no history)", "int"],
   ["property.cost", "Property cost (Rs)", "int", ["home_loan", "lap"]],

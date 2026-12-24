@@ -147,8 +147,9 @@ def apply_answers(state, ans: dict, qs: list[dict]) -> tuple[dict | None, str | 
             "answers": state.get("answers", []) + [{"id": k, "value": v, "round": rnd} for k, v in ans.items()
                                                    if v is not None]}, None
 
-def completeness_step(state) -> dict:
-    return {"pending": [p.dict() for p in pending(_lf(state))]}
+def completeness_step(state, in_force=None) -> dict:
+    f = _lf(state)
+    return {"pending": [p.dict() for p in pending(f, in_force(f.product, f.as_on) if in_force else None)]}
 
 def policy_step(state, in_force) -> dict:
     f = _lf(state)
@@ -224,7 +225,7 @@ def check(data: dict, rules, onea, answers: dict | None = None, as_on: datetime.
     in_force = memo_in_force(rules)
     state = intake(data, onea, as_on)
     _lf(state)
-    state.update(completeness_step(state))
+    state.update(completeness_step(state, in_force))
     qs = questions(state)
     if qs:
         if answers is None:
@@ -234,7 +235,7 @@ def check(data: dict, rules, onea, answers: dict | None = None, as_on: datetime.
             return {"questions": qs, "error": error}
         state.update(upd)
         _lf(state)
-        state.update(completeness_step(state))
+        state.update(completeness_step(state, in_force))
     state.update(policy_step(state, in_force))
     if state["policy"]:
         state.update(checks_step(state, in_force))

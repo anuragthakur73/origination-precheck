@@ -251,7 +251,7 @@ def run(product: str, co_applicants: int, values_json: str, docs_json: str = "[]
     except ValidationError as e:
         out["error"] = _readable(e, labels)
         return json.dumps(out)
-    state.update(F.completeness_step(state))
+    state.update(F.completeness_step(state, demo.RULES.in_force))
     qs = [q for q in F.questions(state) if q["id"] not in deferred]
     if qs:
         for q in qs:

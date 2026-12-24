@@ -1136,10 +1136,13 @@
    "effective_to": null,
    "section": "appraisal",
    "title": "Net monthly income of a self-employed applicant",
-   "text": "For a self-employed applicant, net monthly income is the average of the total income in the last 2 income tax returns, divided by 12. When the deviation for 1 year's return instead of 2 (DB-HL-030) is approved, that one year's total income divided by 12 is used.",
+   "text": "For a self-employed applicant, net monthly income is the total income in the latest income tax return, divided by 12. When that income is more than 30% above or below the previous year's, the average of the total income in the last 3 income tax returns, divided by 12, is used instead; without a third return the case is referred. When the deviation for 1 year's return instead of 2 (DB-HL-030) is approved, that one year's total income divided by 12 is used.",
    "params": {
     "itr_years": 2,
-    "basis": "average_total_income",
+    "basis": "latest_year",
+    "yoy_variation_pct": 30,
+    "variation_basis": "average_total_income",
+    "variation_itr_years": 3,
     "months": 12,
     "one_year_deviation_basis": "single_year"
    },
@@ -1149,7 +1152,7 @@
    "review": "ok",
    "synthetic": true,
    "link": "policy/demo_bank/home_loan_v1_2.yaml#DB-HL-041",
-   "content_hash": "17d2cdfc7fadb7d89476ac9bc41b8bbbc4b406a8ea75cb89cb764021eb19b076"
+   "content_hash": "e92aae2ad4aafc6947b8e206c238a966435903ee1c8fc679fea2656af9047b41"
   }
  ]
 }

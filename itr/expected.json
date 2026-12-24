@@ -8,7 +8,8 @@
    "type": "self_employed_non_professional",
    "facts": {
     "itr_years": 2,
-    "annual_income_itr": 1310000
+    "annual_income_itr": 1310000,
+    "previous_itr_income": 1240000
    },
    "problems": [],
    "notices": [],
@@ -43,7 +44,8 @@
    "type": "self_employed_non_professional",
    "facts": {
     "itr_years": 2,
-    "annual_income_itr": 685000
+    "annual_income_itr": 685000,
+    "previous_itr_income": 620000
    },
    "problems": [],
    "notices": [],
@@ -78,7 +80,8 @@
    "type": "self_employed_professional",
    "facts": {
     "itr_years": 2,
-    "annual_income_itr": 1450000
+    "annual_income_itr": 1450000,
+    "previous_itr_income": 900000
    },
    "problems": [],
    "notices": [
@@ -241,7 +244,8 @@
    "type": "self_employed_non_professional",
    "facts": {
     "itr_years": 2,
-    "annual_income_itr": 1115000
+    "annual_income_itr": 1115000,
+    "previous_itr_income": 1060000
    },
    "problems": [],
    "notices": [

@@ -148,8 +148,8 @@ def test_s15_precheck_not_eligible_declines_with_its_fix():
     assert ltv["status"] == "fail" and ltv["fix"]["to"] == 6400000
 
 def test_s16_self_employed_one_return_on_the_deviation():
-    # F30: one ITR of Rs 18,00,000 on the DB-HL-030 deviation -> NMI 1,50,000; no DB-HL-041 reason (2-year average
-    # not used).
+    # F30: one ITR of Rs 18,00,000 on the DB-HL-030 deviation -> NMI 1,50,000; no DB-HL-041 reason (the
+    # deviation is the reason).
     f = file("F30"); r = recommend(f, facts(f))
     assert (r.outcome, r.deviations, codes(r)) == ("sanction_with_deviation", ["DB-HL-005"], [])
     assert r.eligibility.step("nmi") == 150000

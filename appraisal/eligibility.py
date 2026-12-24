@@ -5,7 +5,8 @@
 # formatting are the pre-check engine's own (precheck/engine.py), so both always agree.
 #
 # Rules applied:  DB-HL-040 salary (slip net pay vs the month's salary credit, to the rupee; lower once resolved)
-#                 DB-HL-041 self-employed NMI (average total income of the last 2 ITRs / 12; 1 year on the deviation)
+#                 DB-HL-041 self-employed NMI (latest ITR / 12, or the average of the last 3 when
+#                 income changed by more than 30%; 1 year on the deviation)
 #                 DB-HL-039 obligations (bureau EMIs only; EMIs seen only in the bank statement are listed, not counted)
 #                 DB-HL-011 FOIR cap by NMI band, card outstanding counted at its share
 #                 DB-HL-012 + DB-HL-004 tenure (requested, capped at the maximum and at the maturity age)
@@ -17,7 +18,7 @@
 import datetime, math
 from dataclasses import dataclass, field
 
-from precheck.engine import _band, _max_loan_by_band, _rupees, emi
+from precheck.engine import _band, _max_loan_by_band, _rupees, emi, itr_income
 from precheck.rules import SnapshotRules
 
 @dataclass(frozen=True)
@@ -108,13 +109,11 @@ def _nmi(a: Applicant, P) -> tuple[float | None, str, list[str]]:
         v = sum(used) / len(used)
         return v, f"average of {len(used)} months ({', '.join(_rupees(x) for x in used)}) = {_rupees(v)}", []
     p = P("DB-HL-041")
-    n = 1 if a.itr_one_year_deviation else p["itr_years"]
-    if len(a.itr_total_incomes) < n:
-        return None, "", [f"{n} income tax return(s) needed, {len(a.itr_total_incomes)} confirmed (DB-HL-041)"]
-    yrs = a.itr_total_incomes[:n]
-    v = sum(yrs) / n / p["months"]
-    return v, (f"average of {n} returns ({', '.join(_rupees(x) for x in yrs)}) ÷ 12 = {_rupees(v)}" if n > 1 else
-               f"one return {_rupees(yrs[0])} ÷ 12 = {_rupees(v)} (1-year deviation, DB-HL-030)"), []
+    annual, how = itr_income(a.itr_total_incomes, p, one_year=a.itr_one_year_deviation)
+    if annual is None:
+        return None, "", [f"{how} (DB-HL-041)"]
+    v = annual / p["months"]
+    return v, f"{how}; ÷ {p['months']} = {_rupees(v)}", []
 
 def calculate(x: Inputs, rules=None) -> Result:
     pol = _policy(rules, x.product, x.as_on)

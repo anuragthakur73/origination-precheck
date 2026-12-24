@@ -31,7 +31,8 @@ CODES = (
     Code("SALARY_CREDIT_MISMATCH", "DB-HL-040", "refer", False,
          "The salary on your slips does not match the salary credited to your bank account."),
     Code("ITR_AVERAGE_BASIS", "DB-HL-041", "information", False,
-         "Your income has been taken as the average of your last two income tax returns."),
+         "Your income has been taken from your latest income tax return, or as the average of your last three returns "
+         "if it changed by more than 30% in the latest year."),
 )
 BY_CODE = {c.code: c for c in CODES}
 BY_RULE = {c.rule_id: c for c in CODES}
