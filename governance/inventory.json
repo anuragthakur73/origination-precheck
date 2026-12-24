@@ -676,12 +676,13 @@
    "model_basis": "Fixed pass/fail rules and arithmetic over Demo Bank policy v1.2; RBI Illustration 3: fixed criteria are not a model. Material, so governed (para 7(3))",
    "kind": "deterministic rules and calculation",
    "source": "in-house",
-   "engine": "appraisal/rulebook.py, appraisal/eligibility.py + rules_snapshot (1A /v1/rules)",
+   "engine": "appraisal/rulebook.py, appraisal/eligibility.py, appraisal/conflicts.py + rules_snapshot (1A /v1/rules)",
    "version": null,
    "code": [
     "appraisal/rulebook.py",
     "appraisal/eligibility.py",
-    "appraisal/reasons.py"
+    "appraisal/reasons.py",
+    "appraisal/conflicts.py"
    ],
    "purpose": "Recommend sanction, sanction with deviation, refer or decline, with every reason tied to a rule, for the sanctioning authority",
    "not_for": "Sanctioning: the sanctioning authority decides every loan (ADR-024 decision 2)",
@@ -718,6 +719,11 @@
      "what": "Banker-labelled set v1 (30 cases, Anurag)",
      "result": "24 of 30 decisions; first result 22 of 30",
      "ref": "banker/appraisal_v1/RESULTS.md"
+    },
+    {
+     "what": "Cross-source conflict checks: 10 synthetic document sets give the banker cases' recommendation; 14 planted conflicts",
+     "result": "10 of 10 the same; 14 of 14 planted conflicts flagged (eval.conflicts)",
+     "ref": "tests/test_appraisal_conflicts.py"
     }
    ],
    "findings": [

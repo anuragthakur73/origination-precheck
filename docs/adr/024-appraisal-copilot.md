@@ -177,11 +177,26 @@ limited actions, least privilege and traceability (54); human oversight must add
     debits to be left out (which would hide a Rs 4,800 statement-only EMI). `eval.statement` scores the table, the
     period and balances, and the salary credits and EMI lines that code finds from the read, against the same bar.
     No accuracy figure until Anurag's live run (`python -m eval.statement --record --repeat 3`).
+21. **Cross-source conflict checks** (session 8, `appraisal/conflicts.py`), code only, after the officer has
+    confirmed each reading. It sets the documents against each other and the file: slip net pay against that month's
+    salary credit (DB-HL-040), the bureau's EMIs against the statement's EMI debits (the smallest set of lines that adds
+    up to the bureau's total is the bureau's; the rest are statement-only, listed under DB-HL-039), EMIs not debited
+    every month, bounced payments, the valuer's market value against the cost (DB-HL-009, LTV on the lower) and
+    against the file's value, property type and building age, and the legal report's conditions (DB-HL-035). Each
+    conflict names both sources, both values, the rule and what follows: refer, the lower value is used, listed,
+    a condition before disbursement, or the officer checks or corrects. It also hands the rulebook what the documents
+    give (credits per slip month, statement-only EMIs, the legal report, the valuation date), and a new
+    `Facts.refer_notes` refers the case when the statement is missing or does not add up. **Confirmed by Anurag
+    (24 Dec 2026):** a check or correction (bureau EMI not in the statement, an EMI that stops, a bounce, the file
+    differing from the valuer) also refers the case until the officer clears it by name with a reason; conditions
+    and the lower value cannot be cleared away. Results (`python -m eval.conflicts`): the 10 document sets give the
+    same recommendation as the banker cases' stored facts (10 of 10, the fairness twins identical), and 14 planted
+    conflicts are all flagged with their own kind. The agent (session 9) will explain conflicts, never find or clear one.
 
 ## Build sequence (plan v0.1, section 11; Anurag confirmed the ~12 sessions on 22 Dec 2026)
 1 this ADR, the rules, reason codes (done) · 2 eligibility calculator with hand-computed cases (done) · 3 sanction rulebook (done) ·
 4 banker-labelled set (Anurag labels 30 before any model runs) and a synthetic document generator (done) · 5-7 valuation (5, built),
-legal (6, built) and bank-statement (7, built) readers · 8 cross-source conflict checks · 9 the agent loop, tools, stops and kill switch ·
+legal (6, built) and bank-statement (7, built) readers · 8 cross-source conflict checks (built) · 9 the agent loop, tools, stops and kill switch ·
 10 appraisal note and the sanctioning authority's page · 11 eval (banker set, fairness, injection, repeatability) ·
 12 inventory, tiering, RBI mapping, case study, video, and this ADR's acceptance.
 

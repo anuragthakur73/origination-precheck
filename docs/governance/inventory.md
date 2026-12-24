@@ -201,5 +201,6 @@ Purpose: Recommend sanction, sanction with deviation, refer or decline, with eve
 
 - Validation: Golden outcomes and hand-computed eligibility: 34 + 19 tests (more since) (tests/test_appraisal_rulebook.py)
 - Validation: Banker-labelled set v1 (30 cases, Anurag): 24 of 30 decisions; first result 22 of 30 (banker/appraisal_v1/RESULTS.md)
+- Validation: Cross-source conflict checks: 10 synthetic document sets give the banker cases' recommendation; 14 planted conflicts: 10 of 10 the same; 14 of 14 planted conflicts flagged (eval.conflicts) (tests/test_appraisal_conflicts.py)
 - Finding: Rules decided and labels written by the same person; cases built by Claude
 - Finding: Not in use until the module is accepted (ADR-024)

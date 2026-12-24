@@ -61,6 +61,8 @@ class Facts:
     slips: tuple[tuple[E.SlipMonth, ...], ...] = ()     # per applicant (salaried)
     itrs: tuple[tuple[float, ...], ...] = ()            # per applicant (self-employed): total income, latest first
     statement_only_emis: tuple[tuple[float, ...], ...] = ()
+    refer_notes: tuple[str, ...] = ()                   # cross-source conflicts that stop the documents being used
+                                                        # (appraisal/conflicts.py, session 8): each refers the case
 
 @dataclass
 class Recommendation:
@@ -127,6 +129,8 @@ def recommend(f: LoanFile, x: Facts, rules=None) -> Recommendation:
         rec.refer.append("the pre-check is waiting for documents or the officer's answers")
         hit("refer")
     rec.deviations += rep.deviations
+    for n in x.refer_notes:
+        rec.refer.append(n); hit("refer")
 
     # 2. Title (DB-HL-035)
     p = P("DB-HL-035")
