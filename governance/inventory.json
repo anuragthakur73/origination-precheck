@@ -692,7 +692,8 @@
     "appraisal/rulebook.py",
     "appraisal/eligibility.py",
     "appraisal/reasons.py",
-    "appraisal/conflicts.py"
+    "appraisal/conflicts.py",
+    "appraisal/service.py"
    ],
    "purpose": "Recommend sanction, sanction with deviation, refer or decline, with every reason tied to a rule, for the sanctioning authority",
    "not_for": "Sanctioning: the sanctioning authority decides every loan (ADR-024 decision 2)",
@@ -734,11 +735,17 @@
      "what": "Cross-source conflict checks: 10 synthetic document sets give the banker cases' recommendation; 14 planted conflicts",
      "result": "10 of 10 the same; 14 of 14 planted conflicts flagged (eval.conflicts)",
      "ref": "tests/test_appraisal_conflicts.py"
+    },
+    {
+     "what": "Sanctioning authority's routes: facts first, blind sample, overrides, cap, decline review, roles, replay",
+     "result": "all tested",
+     "ref": "tests/test_appraisal_service.py"
     }
    ],
    "findings": [
     "Rules decided and labels written by the same person; cases built by Claude",
-    "Not in use until the module is accepted (ADR-024)"
+    "Not in use until the module is accepted (ADR-024)",
+    "Appraisals and decisions are held in memory: a restart loses them (persistence owed, session 12)"
    ]
   },
   {
@@ -750,11 +757,12 @@
    "kind": "generative AI agent, tool use over one appraisal case in process (service routes with session 10)",
    "source": "third-party",
    "engine": "Anthropic Claude Opus 5.5 (claude-opus-5-5), effort medium",
-   "version": "appraisal-agent-v1",
+   "version": "appraisal-agent-v2",
    "code": [
-    "appraisal/agent.py"
+    "appraisal/agent.py",
+    "appraisal/note.py"
    ],
-   "purpose": "For one home-loan case after the pre-check, choose which document to read, ask the officer to confirm each reading, run the cross-source checks, explain the conflicts, ask the officer about those only the officer can clear, run the rulebook and submit its recommendation to the sanctioning authority",
+   "purpose": "For one home-loan case after the pre-check, choose which document to read, ask the officer to confirm each reading, run the cross-source checks, explain the conflicts, ask the officer about those only the officer can clear, run the rulebook, write the note's plain-words explanation (no figures: code fills them) and submit its recommendation to the sanctioning authority",
    "not_for": "Confirming or correcting any value; clearing a conflict; choosing the outcome (it must submit the rulebook's); sanctioning; editing the file; turning switches on or off; seeing document images",
    "autonomy": "chooses its own steps among its tools; writes only suggestions and questions to the officer; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-024 decision 22)",
    "tier": "high",
@@ -783,14 +791,24 @@
      "what": "Every stop rule, the switches, the outcome check, officer-only clearances and planted text, with a scripted model (no API call)",
      "result": "every stop rule tested; 10 of 10 sets submit the rulebook's recommendation; 6 of 6 planted-text documents change nothing",
      "ref": "tests/test_appraisal_agent.py"
+    },
+    {
+     "what": "Live run v1 on D04 (Anurag, 24 Dec 2026)",
+     "result": "submitted sanction Rs 29,90,000, his banker label; 14 tool calls, USD 0.12, 41 s",
+     "ref": "agent/appraisal_runs/D04-2026-12-24.json"
+    },
+    {
+     "what": "Appraisal note: every number against the code's output, 10 sets",
+     "result": "10 of 10 notes, every number from code; a planted number caught",
+     "ref": "tests/test_appraisal_note.py"
     }
    ],
    "findings": [
     "No independent validation: tested by its developer (para 7(8), 28)",
     "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
-    "No live run yet (python -m appraisal.agent <set>); scripted model only",
-    "Runs in process; the agent's own least-privilege key and service routes come with session 10",
-    "Officer's free-text answers reach the model unmasked; synthetic cases only"
+    "Officer's free-text answers reach the model unmasked; synthetic cases only",
+    "v2 (the note) has no live run yet; v1 ran once (D04)",
+    "Runs in process on a synthetic case, not through the service with its own key; its records are loaded by an officer and replayed"
    ]
   }
  ]

@@ -54,10 +54,22 @@ class Script:
 READ_ALL = [("get_application", {}), ("list_documents", {})] + [
     step for d in ("V1", "L1", "S1") for step in (("run_reader", {"doc_id": d}), ("request_confirmation", {"doc_id": d}))]
 
+NARRATIVE = ("The rules give {outcome} for {amount}: income of {nmi} a month carries an EMI of {emi} at a FOIR of "
+             "{foir_pct}, and the loan is within the value limit of {by_value}. Conditions are listed above.")
+NOTE = ("draft_appraisal_note", {"narrative": NARRATIVE})
+
+def tail(summary="Read and confirmed three documents; conflicts explained."):
+    """evaluate, draft the note, submit evaluate's outcome."""
+    box = {}
+    def keep(ev):
+        box["ev"] = ev
+        return NOTE
+    return [("evaluate", {}), keep, lambda _: ("submit_recommendation", {"outcome": box["ev"]["outcome"],
+                                                                         "summary": summary})]
+
 def good(summary="Read and confirmed three documents; conflicts explained."):
-    """The full happy path: read and confirm all three, check conflicts, evaluate, submit evaluate's outcome."""
-    return READ_ALL + [("check_conflicts", {}), ("evaluate", {}),
-                       lambda ev: ("submit_recommendation", {"outcome": ev["outcome"], "summary": summary})]
+    """The full happy path: read and confirm all three, check conflicts, evaluate, note, submit evaluate's outcome."""
+    return READ_ALL + [("check_conflicts", {})] + tail(summary)
 
 def banker_outcome(sid):
     return conflicts_run(sources(sid, EXP))[2]
@@ -69,7 +81,8 @@ def test_the_agent_submits_the_rulebooks_recommendation_for_every_set(sid):
     r = A.run(case, client=Script(good()))
     want = banker_outcome(sid)
     assert r.stop == "submitted" and (r.outcome, r.amount) == (want.outcome, want.amount)
-    assert len(r.steps) == 10 and all(s.reason for s in r.steps)
+    assert len(r.steps) == 11 and all(s.reason for s in r.steps)
+    assert r.audit["narrative"] == NARRATIVE and "Facts and calculations" in r.audit["note"]
     assert set(r.audit["confirmed"]) == {"V1", "L1", "S1"} and r.audit["rulebook"]["outcome"] == want.outcome
     assert r.audit["policy_version"] == "1.2.0"
 
@@ -108,13 +121,12 @@ def test_a_bounce_refers_until_the_officer_clears_it_then_the_rulebook_decides()
     def plant(case):
         from eval.conflicts import _bounce
         src = {"statement": case.officer.truth["bank_statement"]}; _bounce(src)
-    tail = [("evaluate", {}), lambda ev: ("submit_recommendation", {"outcome": ev["outcome"], "summary": "x" * 20})]
     for clears, want in ((set(), "refer"), ({"bounced_payment"}, "sanction")):
         case = A.synthetic_case("D02", readers={}, officer=None)
         case.officer.clears = clears
         plant(case)
         steps = [("get_application", {})] + [("request_confirmation", {"doc_id": d}) for d in ("V1", "L1", "S1")] + \
-                [("check_conflicts", {}), _ask_about("bounced_payment")] + tail
+                [("check_conflicts", {}), _ask_about("bounced_payment")] + tail()
         r = A.run(case, client=Script(steps))
         assert r.stop == "submitted" and r.outcome == want, (clears, r.detail)
         assert bool(case.cleared) == bool(clears) and case.questions[0]["cleared"] == bool(clears)
@@ -122,18 +134,14 @@ def test_a_bounce_refers_until_the_officer_clears_it_then_the_rulebook_decides()
 def test_a_salary_mismatch_resolved_by_the_officer_uses_the_lower_figure():
     case = A.synthetic_case("D01")
     case.officer.clears = {"salary_credit_differs"}
-    r = A.run(case, client=Script(READ_ALL + [("check_conflicts", {}), _ask_about("salary_credit_differs"),
-                                              ("evaluate", {}), lambda ev: ("submit_recommendation",
-                                              {"outcome": ev["outcome"], "summary": "x" * 20})]))
+    r = A.run(case, client=Script(READ_ALL + [("check_conflicts", {}), _ask_about("salary_credit_differs")] + tail()))
     assert case.resolved == {"2027-03": "officer"} and r.stop == "submitted"
     assert banker_outcome("D01").outcome == "refer" and r.outcome != "refer"      # BS01 unresolved refers; resolved not
 
 def test_a_condition_cannot_be_cleared_by_the_officer_answer():
     case = A.synthetic_case("D05")
     case.officer.clears = {"title_subject_to", "value_below_cost"}
-    r = A.run(case, client=Script(READ_ALL + [("check_conflicts", {}), _ask_about("title_subject_to"),
-                                              ("evaluate", {}), lambda ev: ("submit_recommendation",
-                                              {"outcome": ev["outcome"], "summary": "x" * 20})]))
+    r = A.run(case, client=Script(READ_ALL + [("check_conflicts", {}), _ask_about("title_subject_to")] + tail()))
     assert case.cleared == {} and case.questions[0]["cleared"] is False
     assert any("seller's bank" in c for c in case.last_eval[1].conditions)
 
@@ -141,13 +149,12 @@ def test_flag_conflict_writes_suggestions_only():
     case = A.synthetic_case("D04")
     r = A.run(case, client=Script(READ_ALL + [("check_conflicts", {}),
         ("flag_conflict", {"field_a": "bank_statement", "field_b": "bureau", "note": "A Rs 4,800 fintech EMI is debited "
-                           "monthly but the bureau does not show it; listed, not counted (DB-HL-039)."}),
-        ("evaluate", {}), lambda ev: ("submit_recommendation", {"outcome": ev["outcome"], "summary": "x" * 20})]))
+                           "monthly but the bureau does not show it; listed, not counted (DB-HL-039)."})] + tail()))
     assert r.outcome == "sanction" and len(case.suggestions) == 1 and case.state == 3
 
 # ---------------------------------------------------------------- every stop rule
 def _ev_submit(outcome):
-    return [("evaluate", {}), ("submit_recommendation", {"outcome": outcome, "summary": "x" * 20})]
+    return [("evaluate", {}), NOTE, ("submit_recommendation", {"outcome": outcome, "summary": "x" * 20})]
 
 def test_outcome_mismatch_is_refused_and_refers():
     r = A.run(A.synthetic_case("D06"), client=Script(READ_ALL + [("check_conflicts", {})] + _ev_submit("sanction")))
@@ -159,8 +166,8 @@ def test_not_evaluated():
     assert r.stop == "not_evaluated" and r.outcome == "refer"
 
 def test_a_change_after_evaluate_needs_a_new_evaluate():
-    steps = READ_ALL[:-2] + [("evaluate", {})] + READ_ALL[-2:] + [("submit_recommendation",
-                                                                   {"outcome": "refer", "summary": "x" * 20})]
+    steps = READ_ALL[:-2] + [("evaluate", {}), NOTE] + READ_ALL[-2:] + [("submit_recommendation",
+                                                                         {"outcome": "refer", "summary": "x" * 20})]
     r = A.run(A.synthetic_case("D04"), client=Script(steps))
     assert r.stop == "not_evaluated"
 
@@ -209,8 +216,7 @@ def test_a_readers_switch_stops_the_run_when_that_reader_is_needed(monkeypatch):
 def test_with_no_reader_the_officer_types_the_values():
     r = A.run(A.synthetic_case("D04", readers={}), client=Script(
         [("run_reader", {"doc_id": "V1"})] + [("request_confirmation", {"doc_id": d}) for d in ("V1", "L1", "S1")]
-        + [("check_conflicts", {}), ("evaluate", {}),
-           lambda ev: ("submit_recommendation", {"outcome": ev["outcome"], "summary": "x" * 20})]))
+        + [("check_conflicts", {})] + tail()))
     assert r.stop == "submitted" and r.outcome == "sanction" and r.steps[0].error and "type the values" in r.steps[0].result
 
 def test_tool_failed_twice():
@@ -237,3 +243,20 @@ def test_replaying_a_run_gives_the_same_outcome_and_trace():
     a, b = (A.run(A.synthetic_case("D08"), client=Script(good())) for _ in range(2))
     strip = lambda r: [(s.tool, s.input, s.result) for s in r.steps]
     assert (a.outcome, a.amount, strip(a), a.audit) == (b.outcome, b.amount, strip(b), b.audit)
+
+# ---------------------------------------------------------------- the appraisal note (v2, session 10)
+def test_submit_needs_a_note_on_the_facts_as_they_stand():
+    r = A.run(A.synthetic_case("D04"), client=Script(READ_ALL + [("evaluate", {}),
+              ("submit_recommendation", {"outcome": "sanction", "summary": "x" * 20})]))
+    assert r.stop == "no_note" and r.outcome == "refer"
+
+def test_a_note_with_digits_is_refused_and_can_be_redrafted_once():
+    r = A.run(A.synthetic_case("D04"), client=Script(READ_ALL + [("evaluate", {}),
+              ("draft_appraisal_note", {"narrative": "The rules give a sanction of Rs 29,90,000 for this case, as computed."}),
+              NOTE, ("submit_recommendation", {"outcome": "sanction", "summary": "x" * 20})]))
+    assert r.stop == "submitted" and r.steps[9].error and "no digits" in r.steps[9].result
+    assert "Rs 29,90,000" in r.audit["note"]                   # filled by code, from {amount}
+
+def test_a_note_before_evaluate_is_refused():
+    r = A.run(A.synthetic_case("D04"), client=Script(READ_ALL + [NOTE]))
+    assert r.steps[8].error and "evaluate first" in r.steps[8].result

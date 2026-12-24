@@ -25,8 +25,10 @@ from fastapi import HTTPException, Request
 
 ACTOR: contextvars.ContextVar[str] = contextvars.ContextVar("actor", default="officer")
 PUBLIC = {"/health", "/docs", "/openapi.json", "/docs/oauth2-redirect", "/redoc",
-          "/ui", "/ui/app.js"}               # the officer page and its script hold no data (ADR-019)
-ROLES = {"officer", "admin", "agent"}
+          "/ui", "/ui/app.js",               # the officer page and its script hold no data (ADR-019)
+          "/appraisal/ui", "/appraisal/ui/app.js"}   # the sanctioning authority's page, the same (Project 2C S10)
+# authority: the sanctioning authority (Project 2C S10, ADR-024 decision 23): decides appraisals; only it and admin may
+ROLES = {"officer", "admin", "agent", "authority"}
 AGENT_PREFIX = "agent-"                 # agent ids start with it, and only agent ids do
 # (method, route as FastAPI declares it) an agent key may call: its tools (Week 19 S2). Deny by default. A raw route is
 # never added (GET /applications/{aid}, for one, carries the officer's unmasked notes).

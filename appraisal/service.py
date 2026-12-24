@@ -1,0 +1,247 @@
+# The sanctioning authority's routes and page (Project 2C session 10, ADR-024 decision 23; plan v0.1 section 7).
+#
+# A person sanctions every loan. The authority sees the facts, calculations and conflicts first and the recommendation
+# only when they ask for it (RBI para 57, automation bias); one case in ten is decided blind, its recommendation shown
+# only after the decision. Sanction, modify or decline: any decision that is not the recommendation needs a reason code
+# and a line of text, a modified amount may not exceed what the calculator allows, and every decline waits for a
+# second person's review before the customer hears. Every step is kept with who and when. Synthetic cases only.
+#
+#   POST /appraisals                       an appraisal from a synthetic set, with or without the agent's run record
+#                                          (officer, admin); the run is replayed and must give the same outcome
+#   GET  /appraisals                       the list: id, set, status, blind
+#   GET  /appraisals/stats                 decisions, agreement with the recommendation (blind and seen), overrides
+#   GET  /appraisals/{id}                  the facts, calculations and conflicts; no recommendation
+#   POST /appraisals/{id}/reveal           the recommendation and the note (authority, admin); refused before a blind
+#                                          case is decided
+#   POST /appraisals/{id}/decision         sanction | modify | decline (authority, admin)
+#   POST /appraisals/{id}/review           a second person confirms a decline (authority, admin)
+#   GET  /appraisal/ui, /appraisal/ui/app.js   the page (open: it holds no data, as the officer page)
+#
+# Appraisals are kept in this process's memory (a restart clears them; persistence is session 12's). The agent's key
+# reaches none of these routes: they are not among its tools (precheck/auth.py, AGENT_ROUTES).
+import copy, datetime, hashlib, threading
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse, Response
+from pydantic import BaseModel, ConfigDict, Field
+
+from precheck import auth
+from precheck.documents import _IDENTITY
+from precheck.engine import _rupees
+from precheck.officer_ui import CSP_PAGE, HEADERS, UI as _UI
+from appraisal import note as N
+
+UI = _UI.parent.parent / "appraisal" / "ui"
+DECIDERS = {"authority", "admin"}
+MAKERS = {"officer", "admin"}
+SANCTION = {"sanction", "sanction_with_deviation"}
+OVERRIDE_REASONS = {
+    "INCOME_VERIFIED_OTHERWISE": "income verified another way (employer letter, Form 16, bank's own records)",
+    "PROPERTY_OR_TITLE_CONCERN": "a concern about the property, its value or its title the rules do not capture",
+    "REPAYMENT_RISK_JUDGEMENT": "the authority's judgement of repayment risk",
+    "DOCUMENT_ISSUE": "a document is doubtful, incomplete or inconsistent",
+    "AMOUNT_REDUCED": "a smaller loan, tenure or different terms",
+    "DEVIATION_DECIDED": "a deviation approved or refused by the named approver",
+    "OWN_APPRAISAL_OF_A_REFER": "the case was referred and the authority appraised it by hand",
+    "OTHER": "another reason, given in the text"}
+BLIND_ONE_IN = 10
+
+class NewAppraisal(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    set: str = Field(min_length=2, max_length=12)
+    run: dict | None = None                  # an agent run record's "run" (python -m appraisal.agent writes it)
+
+class Decision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    decision: Literal["sanction", "modify", "decline"]
+    amount: int | None = Field(default=None, ge=0)
+    reason_code: str | None = None
+    text: str | None = Field(default=None, max_length=300)
+    deviation_approved_by: str | None = Field(default=None, max_length=60)
+
+class Review(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    agree: bool
+    text: str = Field(min_length=5, max_length=300)
+
+def _now() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+
+def blind(aid: str) -> bool:
+    return int(hashlib.sha256(aid.encode()).hexdigest(), 16) % BLIND_ONE_IN == 0
+
+def build(set_id: str, run: dict | None):
+    """The appraisal's case rebuilt from the synthetic set: with an agent run, its confirmed values, resolutions,
+    clearances and questions; without one, the officer's own confirmed values (no agent)."""
+    from appraisal.agent import synthetic_case
+    from appraisal.rulebook import recommend
+    case = synthetic_case(set_id, readers={})
+    if run:
+        a = run.get("audit") or {}
+        case.confirmed = copy.deepcopy(a.get("confirmed") or {})
+        case.resolved, case.cleared = dict(a.get("resolved") or {}), dict(a.get("cleared") or {})
+        case.questions = list(a.get("questions") or [])
+    else:
+        case.confirmed = {d.doc_id: copy.deepcopy(case.officer.truth[d.kind]) for d in case.docs.values()}
+    facts, cc = case.facts()
+    return case, recommend(case.file, facts, case.rules), cc
+
+def add(api: FastAPI, *, gate) -> None:
+    store: dict[str, dict] = {}
+    api.state.appraisals = store
+    lock = threading.Lock()
+
+    def role(request: Request, allowed: set[str], what: str):
+        r = getattr(request.state, "role", None)
+        if gate.on and r not in allowed:
+            raise HTTPException(403, f"{what}: only {' or '.join(sorted(allowed))}; you are {r}")
+
+    def get(aid: str) -> dict:
+        if aid not in store:
+            raise HTTPException(404, f"no appraisal {aid}")
+        return store[aid]
+
+    def event(ap: dict, what: str, **kw):
+        ap["events"].append({"at": _now(), "by": auth.by(), "what": what, **kw})
+
+    @api.post("/appraisals", status_code=201)
+    def create(body: NewAppraisal, request: Request):
+        role(request, MAKERS, "starting an appraisal")
+        from eval.appraisal_reads import expected
+        if body.set not in expected()["sets"]:
+            raise HTTPException(404, f"no synthetic set {body.set}")
+        run = body.run
+        if run is not None and run.get("stop") != "submitted":
+            raise HTTPException(422, f"the agent run did not submit (stop {run.get('stop')!r}): the case is referred; "
+                                     "start it without the run to appraise by hand")
+        case, r, cc = build(body.set, run)
+        if run is not None and (r.outcome, r.amount) != (run.get("outcome"), run.get("amount")):
+            raise HTTPException(409, f"replaying the run gives {r.outcome} {r.amount}, the run says {run.get('outcome')} "
+                                     f"{run.get('amount')}: not taken")
+        narrative = (run.get("audit") or {}).get("narrative") if run else None
+        note = N.render(r, case.file, cc.conflicts, narrative, case.questions)
+        stray = N.stray_numbers(note, r, case.file, cc.conflicts, case.questions)
+        if stray:
+            raise HTTPException(409, f"the note holds numbers no code output gives: {', '.join(stray)}")
+        with lock:
+            aid = f"AP-{len(store) + 1:04d}"
+            store[aid] = {"id": aid, "set": body.set, "case": case.case_id, "status": "awaiting_sanction",
+                          "blind": blind(aid), "source": (f"agent run ({run.get('version')}, {run.get('model')})" if run
+                                                          else "officer, no agent"),
+                          "facts": N.facts_section(r, case.file, cc.conflicts, case.questions),
+                          "recommendation": {"outcome": r.outcome, "amount": r.amount, "eligible":
+                                             r.eligibility.eligible if r.eligibility else None,
+                                             "deviations": r.deviations, "approver": r.approver,
+                                             "conditions": r.conditions,
+                                             "lines": N.recommendation_section(r)},
+                          "note": note, "events": [], "decision": None, "review": None}
+            event(store[aid], "created", source=store[aid]["source"])
+        return {"id": aid, "status": "awaiting_sanction", "blind": store[aid]["blind"]}
+
+    @api.get("/appraisals")
+    def listing():
+        return {"appraisals": [{k: ap[k] for k in ("id", "set", "status", "blind", "source")} for ap in store.values()]}
+
+    @api.get("/appraisals/stats")
+    def stats():
+        done = [ap for ap in store.values() if ap["decision"]]
+        def rate(xs):
+            return round(100 * sum(x["decision"]["agrees"] for x in xs) / len(xs), 1) if xs else None
+        codes: dict[str, int] = {}
+        for ap in done:
+            if not ap["decision"]["agrees"]:
+                codes[ap["decision"]["reason_code"]] = codes.get(ap["decision"]["reason_code"], 0) + 1
+        return {"appraisals": len(store), "decided": len(done),
+                "agreement_pct_seen": rate([x for x in done if not x["blind"]]),
+                "agreement_pct_blind": rate([x for x in done if x["blind"]]),
+                "overrides": sum(not x["decision"]["agrees"] for x in done), "override_reasons": codes,
+                "declines_awaiting_review": sum(x["status"] == "decline_awaiting_review" for x in store.values())}
+
+    @api.get("/appraisals/{aid}")
+    def one(aid: str):
+        ap = get(aid)
+        shown = bool(ap["decision"]) or (not ap["blind"] and any(e["what"] == "revealed" for e in ap["events"]))
+        return {k: ap[k] for k in ("id", "set", "case", "status", "blind", "source", "facts", "decision", "review",
+                                   "events")} | {"recommendation_shown": shown,
+                                                 "reasons": {k: v for k, v in OVERRIDE_REASONS.items()}}
+
+    @api.post("/appraisals/{aid}/reveal")
+    def reveal(aid: str, request: Request):
+        role(request, DECIDERS, "the recommendation")
+        ap = get(aid)
+        if ap["blind"] and not ap["decision"]:
+            raise HTTPException(409, "this case is in the blind sample: decide it first, then see the recommendation")
+        event(ap, "revealed")
+        return {"recommendation": ap["recommendation"], "note": ap["note"]}
+
+    @api.post("/appraisals/{aid}/decision")
+    def decide(aid: str, body: Decision, request: Request):
+        role(request, DECIDERS, "a sanction decision")
+        ap = get(aid)
+        if ap["decision"]:
+            raise HTTPException(409, "already decided")
+        if not ap["blind"] and not any(e["what"] == "revealed" for e in ap["events"]):
+            raise HTTPException(409, "read the facts, then ask for the recommendation (reveal) before you decide")
+        rec = ap["recommendation"]
+        cap = rec["eligible"]
+        amount = body.amount
+        if body.decision == "decline":
+            amount = None
+        elif body.decision == "sanction":
+            amount = amount if amount is not None else (rec["amount"] if rec["outcome"] in SANCTION else None)
+            if amount is None:
+                raise HTTPException(422, "give the amount to sanction")
+        else:
+            if amount is None or not 0 < amount:
+                raise HTTPException(422, "modify needs the amount")
+        if amount is not None and cap is not None and amount > cap:
+            raise HTTPException(422, f"{_rupees(amount)} is more than the calculator allows ({_rupees(cap)})")
+        agrees = ((body.decision == "sanction" and rec["outcome"] in SANCTION and amount == rec["amount"])
+                  or (body.decision == "decline" and rec["outcome"] == "decline"))
+        text = (body.text or "").strip()
+        if not agrees:
+            if body.reason_code not in OVERRIDE_REASONS:
+                raise HTTPException(422, "a decision that is not the recommendation needs a reason code: "
+                                         + ", ".join(OVERRIDE_REASONS))
+            if len(text) < 10:
+                raise HTTPException(422, "and a line of text, 10 to 300 characters")
+        if text and _IDENTITY.search(text):
+            raise HTTPException(422, "the text looks like it holds a PAN or Aadhaar number")
+        if body.decision != "decline" and rec["deviations"] and not (body.deviation_approved_by or "").strip():
+            raise HTTPException(422, f"this case has deviations ({', '.join(rec['deviations'])}): name who approved "
+                                     f"them ({rec['approver']})")
+        ap["decision"] = {"decision": body.decision, "amount": amount, "agrees": agrees,
+                          "reason_code": None if agrees else body.reason_code, "text": text or None,
+                          "deviation_approved_by": body.deviation_approved_by, "by": auth.by(), "at": _now(),
+                          "recommendation": rec["outcome"], "blind": ap["blind"]}
+        ap["status"] = "decline_awaiting_review" if body.decision == "decline" else (
+            "sanctioned" if body.decision == "sanction" else "sanctioned_modified")
+        event(ap, "decided", decision=body.decision, amount=amount, agrees=agrees)
+        return {"status": ap["status"], "agrees": agrees,
+                "recommendation": rec if ap["blind"] else None}
+
+    @api.post("/appraisals/{aid}/review")
+    def review(aid: str, body: Review, request: Request):
+        role(request, DECIDERS, "reviewing a decline")
+        ap = get(aid)
+        if ap["status"] != "decline_awaiting_review":
+            raise HTTPException(409, "only a decline awaiting review can be reviewed")
+        if gate.on and auth.by() == ap["decision"]["by"]:
+            raise HTTPException(409, "a second person reviews a decline, not the one who declined it")
+        ap["review"] = {"agree": body.agree, "text": body.text.strip(), "by": auth.by(), "at": _now()}
+        ap["status"] = "declined" if body.agree else "awaiting_sanction"
+        if not body.agree:
+            ap["decision"] = None                # back to the authority, with the review on record
+        event(ap, "decline reviewed", agree=body.agree)
+        return {"status": ap["status"]}
+
+    @api.get("/appraisal/ui", include_in_schema=False)
+    def page():
+        return HTMLResponse((UI / "authority.html").read_text(encoding="utf-8"),
+                            headers={**HEADERS, "Content-Security-Policy": CSP_PAGE})
+
+    @api.get("/appraisal/ui/app.js", include_in_schema=False)
+    def script():
+        return Response((UI / "authority.js").read_text(encoding="utf-8"), media_type="text/javascript",
+                        headers={**HEADERS, "Content-Security-Policy": CSP_PAGE})

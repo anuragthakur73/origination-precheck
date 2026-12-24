@@ -19,7 +19,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **Legal report model reader (Appraisal copilot)** (`legal_reader`) | yes | medium | third-party | legal-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 19) | `legal_reader` | The report is kept with the reason; the officer types the five fields | The whole image, borrower's name and city included, goes to the model provider; synthetic reports only |
 | **Bank statement model reader (Appraisal copilot)** (`statement_reader`) | yes | medium | third-party | statement-v1 | proposes only; the officer accepts or corrects the lines code finds (ADR-009, ADR-024 decision 20) | `statement_reader` | The statement is kept with the reason; the officer enters the salary credits and EMI debits | The whole image, account holder's name, branch and masked account number included, goes to the model provider; synthetic statements only |
 | **Appraisal copilot rulebook and eligibility calculator** (`appraisal_rulebook`) | no | material | in-house | — | recommends only | Not a model; with it off the authority appraises by hand, as today | Manual appraisal by the sanctioning authority | None |
-| **Appraisal copilot agent** (`appraisal_agent`) | yes | high | third-party | appraisal-agent-v1 | chooses its own steps among its tools; writes only suggestions and questions to the officer; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-024 decision 22) | `appraisal_agent` | The sanctioning authority appraises by hand, as today; the rulebook can still be run on confirmed facts | The loan file (no names), readers' values in their fixed schema, the bureau summary, the rules and the officer's answers go to the model provider; never a document image; synthetic cases only |
+| **Appraisal copilot agent** (`appraisal_agent`) | yes | high | third-party | appraisal-agent-v2 | chooses its own steps among its tools; writes only suggestions and questions to the officer; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-024 decision 22) | `appraisal_agent` | The sanctioning authority appraises by hand, as today; the rulebook can still be run on confirmed facts | The loan file (no names), readers' values in their fixed schema, the bureau summary, the rules and the officer's answers go to the model provider; never a document image; synthetic cases only |
 
 ## Roles, dates and links (para 21)
 
@@ -206,18 +206,22 @@ Purpose: Recommend sanction, sanction with deviation, refer or decline, with eve
 - Validation: Golden outcomes and hand-computed eligibility: 34 + 19 tests (more since) (tests/test_appraisal_rulebook.py)
 - Validation: Banker-labelled set v1 (30 cases, Anurag): 24 of 30 decisions; first result 22 of 30 (banker/appraisal_v1/RESULTS.md)
 - Validation: Cross-source conflict checks: 10 synthetic document sets give the banker cases' recommendation; 14 planted conflicts: 10 of 10 the same; 14 of 14 planted conflicts flagged (eval.conflicts) (tests/test_appraisal_conflicts.py)
+- Validation: Sanctioning authority's routes: facts first, blind sample, overrides, cap, decline review, roles, replay: all tested (tests/test_appraisal_service.py)
 - Finding: Rules decided and labels written by the same person; cases built by Claude
 - Finding: Not in use until the module is accepted (ADR-024)
+- Finding: Appraisals and decisions are held in memory: a restart loses them (persistence owed, session 12)
 
 ### Appraisal copilot agent (`appraisal_agent`)
 
 Why a model: Generative AI choosing its own steps and tools over several turns (an agentic model, para 54); chatbots and similar AI are models (Illustration 4).
 
-Purpose: For one home-loan case after the pre-check, choose which document to read, ask the officer to confirm each reading, run the cross-source checks, explain the conflicts, ask the officer about those only the officer can clear, run the rulebook and submit its recommendation to the sanctioning authority. Not for: Confirming or correcting any value; clearing a conflict; choosing the outcome (it must submit the rulebook's); sanctioning; editing the file; turning switches on or off; seeing document images.
+Purpose: For one home-loan case after the pre-check, choose which document to read, ask the officer to confirm each reading, run the cross-source checks, explain the conflicts, ask the officer about those only the officer can clear, run the rulebook, write the note's plain-words explanation (no figures: code fills them) and submit its recommendation to the sanctioning authority. Not for: Confirming or correcting any value; clearing a conflict; choosing the outcome (it must submit the rulebook's); sanctioning; editing the file; turning switches on or off; seeing document images.
 
 - Validation: Every stop rule, the switches, the outcome check, officer-only clearances and planted text, with a scripted model (no API call): every stop rule tested; 10 of 10 sets submit the rulebook's recommendation; 6 of 6 planted-text documents change nothing (tests/test_appraisal_agent.py)
+- Validation: Live run v1 on D04 (Anurag, 24 Dec 2026): submitted sanction Rs 29,90,000, his banker label; 14 tool calls, USD 0.12, 41 s (agent/appraisal_runs/D04-2026-12-24.json)
+- Validation: Appraisal note: every number against the code's output, 10 sets: 10 of 10 notes, every number from code; a planted number caught (tests/test_appraisal_note.py)
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
-- Finding: No live run yet (python -m appraisal.agent <set>); scripted model only
-- Finding: Runs in process; the agent's own least-privilege key and service routes come with session 10
 - Finding: Officer's free-text answers reach the model unmasked; synthetic cases only
+- Finding: v2 (the note) has no live run yet; v1 ran once (D04)
+- Finding: Runs in process on a synthetic case, not through the service with its own key; its records are loaded by an officer and replayed

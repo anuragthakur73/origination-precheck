@@ -118,7 +118,8 @@ def test_the_page_is_not_in_the_api_schema_but_the_report_is(c):
     assert "/applications/{aid}/report.html" in paths and "/ui/examples" in paths
 
 def test_only_the_page_and_its_script_were_opened():
-    assert auth.PUBLIC - {"/health", "/docs", "/openapi.json", "/docs/oauth2-redirect", "/redoc"} == {"/ui", "/ui/app.js"}
+    assert auth.PUBLIC - {"/health", "/docs", "/openapi.json", "/docs/oauth2-redirect", "/redoc"} == {"/ui", "/ui/app.js", "/appraisal/ui",
+                                                                                         "/appraisal/ui/app.js"}   # Project 2C S10
 
 def test_the_script_knows_every_state_and_product():
     js = (UI / "officer.js").read_text(encoding="utf-8")

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Bank appraisal · sanctioning authority</title>
+<style>
+  :root { --ink:#1d1d1b; --quiet:#5f5e5a; --line:#d8d6cf; --bg:#faf9f6; --card:#fff; --accent:#1f5f99; --bad:#a32d2d; --good:#2f6b2f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:16px 24px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:20px; }
+  .banner { margin:8px 0 0; color:var(--quiet); font-size:13px; }
+  main { max-width:1000px; margin:0 auto; padding:16px 24px 48px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin:16px 0; }
+  h2 { font-size:16px; margin:0 0 12px; }
+  label { display:block; font-size:13px; color:var(--quiet); margin:8px 0 2px; }
+  input, select, textarea, button { font:inherit; }
+  input, select, textarea { padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; max-width:100%; }
+  textarea { width:100%; }
+  button { padding:6px 12px; border:1px solid var(--accent); border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; margin:8px 8px 0 0; }
+  button.quiet { background:#fff; color:var(--accent); }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .msg { padding:8px 12px; border-radius:6px; margin:12px 0; white-space:pre-wrap; }
+  .msg.err { background:#fbebeb; color:var(--bad); }
+  .msg.ok { background:#e5f4e4; color:var(--good); }
+  .hidden { display:none !important; }
+  pre { background:#f4f3ef; padding:12px; border-radius:6px; overflow:auto; white-space:pre-wrap; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Appraisal: sanctioning authority</h1>
+  <p class="banner">Demo Bank is fictional; every case here is synthetic. You decide every loan. Read the facts first; the recommendation shows only when you ask for it, and one case in ten is decided blind.</p>
+</header>
+<main>
+  <div id="msg" class="msg hidden"></div>
+  <section id="signin">
+    <h2>Sign in</h2>
+    <label for="key">Your API key (kept in this page only; reloading signs you out)</label>
+    <input id="key" type="password" autocomplete="off" size="50">
+    <button id="go">Sign in</button>
+  </section>
+  <section id="list" class="hidden">
+    <h2>Cases awaiting you</h2>
+    <table><thead><tr><th>Case</th><th>Set</th><th>Status</th><th>From</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <button class="quiet" id="refresh">Refresh</button>
+  </section>
+  <section id="case" class="hidden">
+    <h2 id="title"></h2>
+    <p id="blindline" class="banner"></p>
+    <h2>Facts, calculations and conflicts</h2>
+    <pre id="facts"></pre>
+    <button id="reveal">Show the recommendation</button>
+    <pre id="note" class="hidden"></pre>
+    <div id="decide">
+      <h2>Your decision</h2>
+      <label for="decision">Decision</label>
+      <select id="decision"><option value="sanction">Sanction</option><option value="modify">Sanction a modified amount</option><option value="decline">Decline</option></select>
+      <label for="amount">Amount (Rs; for sanction, leave empty to take the recommended amount)</label>
+      <input id="amount" type="number" min="0" step="1000">
+      <label for="reason">Reason code (needed if you decide other than the recommendation)</label>
+      <select id="reason"><option value="">(none)</option></select>
+      <label for="text">One line on why (10 to 300 characters; no PAN or Aadhaar)</label>
+      <textarea id="text" rows="2" maxlength="300"></textarea>
+      <label for="approver">Deviations approved by (only if the case has deviations)</label>
+      <input id="approver" maxlength="60">
+      <button id="submit">Record the decision</button>
+    </div>
+    <div id="reviewbox" class="hidden">
+      <h2>Review this decline (a second person)</h2>
+      <label for="rtext">Your note</label>
+      <textarea id="rtext" rows="2" maxlength="300"></textarea>
+      <button id="ragree">Agree: decline stands</button>
+      <button class="quiet" id="rback">Disagree: back to the authority</button>
+    </div>
+    <h2>Record</h2>
+    <pre id="events"></pre>
+  </section>
+</main>
+<script src="/appraisal/ui/app.js"></script>
+</body>
+</html>

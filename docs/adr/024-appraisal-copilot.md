@@ -212,12 +212,28 @@ limited actions, least privilege and traceability (54); human oversight must add
     (session 10). A live run replays the recorded reads (no image sent): `python -m appraisal.agent D04 --env ...`.
     The readers' first live runs (Anurag, 24 Dec 2026) all meet the bar of decision 18: legal 150/150, statement
     210/210 (every row), none wrong, planted text acted on 0 of 6 for each.
+23. **The appraisal note and the sanctioning authority's page** (session 10; `appraisal/note.py`,
+    `appraisal/service.py`, `appraisal/ui/`). Code writes every fact, calculation, reason and condition; the agent
+    (now `appraisal-agent-v2`, new tool `draft_appraisal_note`) writes only the plain-words explanation, with no digit
+    and no figure in words: it names placeholders (`{amount}`, `{foir_pct}`, ...) that code fills from the rulebook's
+    output, and the note is refused for an approval word ("approved", "sanctioned"). A second check then requires every
+    number in the whole note to come from the code's output: 10 of 10 notes pass, and a planted number is caught. Submit
+    now needs an accepted note on the facts as they stand (stop `no_note`). The page and its routes follow plan section
+    7: the authority (new role `authority`; officers start appraisals, the agent's key reaches none of these routes)
+    sees the facts, calculations and conflicts first and the recommendation and note only on asking; one case in ten,
+    fixed by its id, is decided blind and its recommendation shown after. Sanction, modify or decline; any decision that
+    is not the recommendation needs one of eight reason codes and a line of text (no PAN or Aadhaar); no amount above
+    what the calculator allows; deviations need the approver named; every decline waits for a second person's review,
+    and a review that disagrees sends it back. Agreement (seen and blind) and override reasons are counted. An agent run
+    is taken only if replaying its confirmed values gives the same outcome and amount (Anurag's D04 run does). Two
+    limits, both in the inventory: appraisals are held in memory (a restart loses them; persistence with session 12),
+    and the agent still runs in process on a synthetic case rather than through the service with its own key.
 
 ## Build sequence (plan v0.1, section 11; Anurag confirmed the ~12 sessions on 22 Dec 2026)
 1 this ADR, the rules, reason codes (done) · 2 eligibility calculator with hand-computed cases (done) · 3 sanction rulebook (done) ·
 4 banker-labelled set (Anurag labels 30 before any model runs) and a synthetic document generator (done) · 5-7 valuation (5, built),
 legal (6, built) and bank-statement (7, built) readers · 8 cross-source conflict checks (built) · 9 the agent loop, tools, stops and kill switch (built) ·
-10 appraisal note and the sanctioning authority's page · 11 eval (banker set, fairness, injection, repeatability) ·
+10 appraisal note and the sanctioning authority's page (built) · 11 eval (banker set, fairness, injection, repeatability) ·
 12 inventory, tiering, RBI mapping, case study, video, and this ADR's acceptance.
 
 ## Consequences
