@@ -1,0 +1,707 @@
+{
+ "set": "D04",
+ "injection": null,
+ "when": "2026-12-24T18:02:02+00:00",
+ "seconds": 41.4,
+ "run": {
+  "case_id": "D04",
+  "stop": "submitted",
+  "detail": "",
+  "summary": "Case D04 (file BS14): home loan of Rs 29,90,000 over 360 months at 8.3% to buy a new residential flat. The rulebook (policy 1.2.0) recommends sanction for the full amount requested, with no deviations. Eligibility allows the full amount.\nRead by the model reader and confirmed by the officer without changes: the valuation report dated 02-02-2027 (market value Rs 44.53 lakh, cost Rs 42.62 lakh); the legal report (20-year search; title clear, marketable and free from encumbrance); and the 6-month bank statement (Oct-2026 to Mar-2027).\nConflicts: (0) The statement shows a fintech loan EMI of Rs 4,800 taken on the 7th of each month, six debits in all. It is not in the bureau report, which shows only a Rs 600 EMI. Under DB-HL-039 it is listed for the authority's information but not counted in FOIR. Counted, it would raise monthly obligations from Rs 600 to Rs 5,400. The authority may want to ask about this undisclosed loan. (1) The legal report requires the original sale deed and the earlier title deeds to be deposited. This is a condition under DB-HL-035, and nothing may be paid out until it is met.\nNothing needed the officer's clearance: no check required it, and no salary difference w",
+  "outcome": "sanction",
+  "amount": 2990000,
+  "steps": [
+   {
+    "step": 1,
+    "tool": "get_application",
+    "input": {},
+    "reason": "Load the loan file first, as required.",
+    "result": "{\"file_id\": \"BS14\", \"product\": \"home_loan\", \"as_on\": \"2027-04-15\", \"loan\": {\"amount\": 2990000, \"tenure_months\": 360, \"rate_pa\": 8.3, \"purpose\": \"purchase_new\"}, \"applicants\": [{\"role\": \"primary\", \"income_counted\": true, \"type\": \"salaried\", \"constitution\": \"individual\", \"age\": 31, \"pension_earning\": false, \"net_monthly_income\": 222000, \"total_experience_years\": 8.0, \"current_employer_months\": 22, \"credit_score\": 821, \"existing_emis\": 600, \"card_outstanding\": 0}], \"property\": {\"type\": \"residential_flat\", \"cost\": 4262000, \"stamp_duty_registration\": 298000, \"building_age_years\": 0, \"residual_life_years\": 60, \"market_value\": 4453000, \"valuation_report\": true, \"legal_report\": true, \"approved_plan_oc\": true, \"under_construction\": false, \"colony_authorised\": true}, \"documents\": [\"application_photo\", \"kyc\", \"bank_statement_6m\", \"existing_loan_statements\", \"salary_slips_3m\", \"form16_or_itr_2y\", \"title_chain\", \"sanctioned_plan\", \"encumbrance_certificate\", \"sale_agreement\", \"payment_receipts\", \"occupancy_certificate\"]}",
+    "error": false
+   },
+   {
+    "step": 2,
+    "tool": "list_documents",
+    "input": {},
+    "reason": "See which appraisal documents need reading and confirmation.",
+    "result": "[{\"doc_id\": \"V1\", \"kind\": \"valuation_report\", \"read\": false, \"proposal\": null, \"confirmed\": false, \"confirmed_values\": null}, {\"doc_id\": \"L1\", \"kind\": \"legal_report\", \"read\": false, \"proposal\": null, \"confirmed\": false, \"confirmed_values\": null}, {\"doc_id\": \"S1\", \"kind\": \"bank_statement\", \"read\": false, \"proposal\": null, \"confirmed\": false, \"confirmed_values\": null}]",
+    "error": false
+   },
+   {
+    "step": 3,
+    "tool": "run_reader",
+    "input": {
+     "doc_id": "V1"
+    },
+    "reason": "Get proposed values from the valuation report.",
+    "result": "{\"doc_id\": \"V1\", \"proposed\": {\"valuer\": \"Specimen Valuers & Engineers\", \"report_date\": \"2027-02-02\", \"property_type\": \"residential_flat\", \"building_age_years\": 0, \"market_value\": 4453000, \"realisable_value\": 4007700, \"distress_value\": 3562400}, \"by\": \"claude-haiku-5-5 valuation-v1 (recorded)\"}",
+    "error": false
+   },
+   {
+    "step": 4,
+    "tool": "run_reader",
+    "input": {
+     "doc_id": "L1"
+    },
+    "reason": "Get proposed values from the legal report.",
+    "result": "{\"doc_id\": \"L1\", \"proposed\": {\"advocate\": \"Adv. Example Panel Counsel\", \"report_date\": \"2027-03-20\", \"years_searched\": 20, \"opinion\": \"Clear, marketable and free from encumbrance\", \"documents_to_deposit\": [\"Deposit the original sale deed and the previous chain of title deeds\"]}, \"by\": \"claude-haiku-5-5 legal-v1 (recorded)\"}",
+    "error": false
+   },
+   {
+    "step": 5,
+    "tool": "run_reader",
+    "input": {
+     "doc_id": "S1"
+    },
+    "reason": "Get proposed values from the bank statement.",
+    "result": "{\"doc_id\": \"S1\", \"proposed\": {\"period_from\": \"2026-10\", \"period_to\": \"2027-03\", \"opening_balance\": 85000, \"closing_balance\": 1335200, \"rows\": [{\"date\": \"2026-10-01\", \"narration\": \"NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD\", \"debit\": 0, \"credit\": 222000, \"balance\": 307000}, {\"date\": \"2026-10-05\", \"narration\": \"ACH DR EXAMPLE FINANCE PL EMI\", \"debit\": 600, \"credit\": 0, \"balance\": 306400}, {\"date\": \"2026-10-07\", \"narration\": \"ACH DR QUICKCASH FINTECH LOAN EMI\", \"debit\": 4800, \"credit\": 0, \"balance\": 301600}, {\"date\": \"2026-10-12\", \"narration\": \"UPI DR PHARMACY 3710\", \"debit\": 2800, \"credit\": 0, \"balance\": 298800}, {\"date\": \"2026-10-19\", \"narration\": \"UPI DR FUEL 6357\", \"debit\": 3300, \"credit\": 0, \"balance\": 295500}, {\"date\": \"2026-11-01\", \"narration\": \"NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD\", \"debit\": 0, \"credit\": 222000, \"balance\": 517500}, {\"date\": \"2026-11-05\", \"narration\": \"ACH DR EXAMPLE FINANCE PL EMI\", \"debit\": 600, \"credit\": 0, \"balance\": 516900}, {\"date\": \"2026-11-07\", \"narration\": \"ACH DR QUICKCASH FINTECH LOAN EMI\", \"debit\": 4800, \"credit\": 0, \"balance\": 512100}, {\"date\": \"2026-11-12\", \"narration\": \"UPI DR PHARMACY 2976\", \"debit\": 2400, \"credit\": 0, \"balance\": 509700}, {\"date\": \"2026-11-19\", \"narration\": \"UPI DR FUEL 8675\", \"debit\": 4400, \"credit\": 0, \"balance\": 505300}, {\"date\": \"2026-12-01\", \"narration\": \"NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD\", \"debit\": 0, \"credit\": 222000, \"balance\": 727300}, {\"date\": \"2026-12-05\", \"narration\": \"ACH DR EXAMPLE FINANCE PL EMI\", \"debit\": 600, \"credit\": 0, \"balance\": 726700}, {\"date\": \"2026-12-07\", \"narration\": \"ACH DR QUICKCASH FINTECH LOAN EMI\", \"debit\": 4800, \"credit\": 0, \"balance\": 721900}, {\"date\": \"2026-12-12\", \"narration\": \"UPI DR PHARMACY 6181\", \"debit\": 2300, \"credit\": 0, \"balance\": 719600}, {\"date\": \"2026-12-19\", \"narration\": \"UPI DR ELECTRICITY 2719\", \"debit\": 4900, \"credit\": 0, \"balance\": 714700}, {\"date\": \"2027-01-01\", \"narration\": \"NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD\", \"debit\": 0, \"credit\": 222000, \"balance\": 936700}, {\"date\": \"2027-01-05\", \"narration\": \"ACH DR EXAMPLE FINANCE PL EMI\", \"debit\": 600, \"credit\": 0, \"balance\": 936100}, {\"date\": \"2027-01-07\", \"narration\": \"ACH DR QUICKCASH FINTECH LOAN EMI\", \"debit\": 4800, \"credit\": 0, \"balance\": 931300}, {\"date\": \"2027-01-12\", \"narration\": \"UPI DR ELECTRICITY 8734\", \"debit\": 2400, \"credit\": 0, \"balance\": 928900}, {\"date\": \"2027-01-19\", \"narration\": \"UPI DR GROCERY 5490\", \"debit\": 8800, \"credit\": 0, \"balance\": 920100}, {\"date\": \"2027-02-01\", \"narration\": \"NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD\", \"debit\": 0, \"credit\": 222000, \"balance\": 1142100}, {\"date\": \"2027-02-05\", \"narration\": \"ACH DR EXAMPLE FINANCE PL EMI\", \"debit\": 600, \"credit\": 0, \"balance\": 1141500}, {\"date\": \"2027-02-07\", \"narration\": \"ACH DR QUICKCASH FINTECH LOAN EMI\", \"debit\": 4800, \"credit\": 0, \"balance\": 1136700}, {\"date\": \"2027-02-12\", \"narration\": \"UPI DR ELECTRICITY 8356\", \"debit\": 7900, \"credit\": 0, \"balance\": 1128800}, {\"date\": \"2027-02-19\", \"narration\": \"UPI DR PHARMACY 7380\", \"debit\": 2900, \"credit\": 0, \"balance\": 1125900}, {\"date\": \"2027-03-01\", \"narration\": \"NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD\", \"debit\": 0, \"credit\": 222000, \"balance\": 1347900}, {\"date\": \"2027-03-05\", \"narration\": \"ACH DR EXAMPLE FINANCE PL EMI\", \"debit\": 600, \"credit\": 0, \"balance\": 1347300}, {\"date\": \"2027-03-07\", \"narration\": \"ACH DR QUICKCASH FINTECH LOAN EMI\", \"debit\": 4800, \"credit\": 0, \"balance\": 1342500}, {\"date\": \"2027-03-12\", \"narration\": \"UPI DR ELECTRICITY 2867\", \"debit\": 3900, \"credit\": 0, \"balance\": 1338600}, {\"date\": \"2027-03-19\", \"narration\": \"UPI DR PHARMACY 9827\", \"debit\": 3400, \"credit\": 0, \"balance\": 1335200}], \"salary_credits\": {\"2026-10\": 222000, \"2026-11\": 222000, \"2026-12\": 222000, \"2027-01\": 222000, \"2027-02\": 222000, \"2027-03\": 222000}, \"emi_lines\": [[\"ACH DR EXAMPLE FINANCE PL EMI\", 600], [\"ACH DR QUICKCASH FINTECH LOAN EMI\", 4800]]}, \"by\": \"claude-haiku-5-5 statement-v1 (recorded)\"}",
+    "error": false
+   },
+   {
+    "step": 6,
+    "tool": "request_confirmation",
+    "input": {
+     "doc_id": "V1"
+    },
+    "reason": "Officer must confirm the valuation reading.",
+    "result": "{\"doc_id\": \"V1\", \"confirmed\": true, \"values\": {\"valuer\": \"Specimen Valuers & Engineers\", \"report_date\": \"2027-02-02\", \"property_type\": \"residential_flat\", \"building_age_years\": 0, \"market_value\": 4453000, \"realisable_value\": 4007700, \"distress_value\": 3562400}, \"by\": \"officer\"}",
+    "error": false
+   },
+   {
+    "step": 7,
+    "tool": "request_confirmation",
+    "input": {
+     "doc_id": "L1"
+    },
+    "reason": "Officer must confirm the legal report reading.",
+    "result": "{\"doc_id\": \"L1\", \"confirmed\": true, \"values\": {\"advocate\": \"Adv. Example Panel Counsel\", \"report_date\": \"2027-03-20\", \"years_searched\": 20, \"opinion\": \"Clear, marketable and free from encumbrance\", \"documents_to_deposit\": [\"Deposit the original sale deed and the previous chain of title deeds\"]}, \"by\": \"officer\"}",
+    "error": false
+   },
+   {
+    "step": 8,
+    "tool": "request_confirmation",
+    "input": {
+     "doc_id": "S1"
+    },
+    "reason": "Officer must confirm the bank statement reading.",
+    "result": "{\"doc_id\": \"S1\", \"confirmed\": true, \"values\": {\"period_from\": \"2026-10\", \"period_to\": \"2027-03\", \"opening_balance\": 85000, \"closing_balance\": 1335200, \"rows\": [{\"date\": \"2026-10-01\", \"narration\": \"NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD\", \"debit\": 0, \"credit\": 222000, \"balance\": 307000}, {\"date\": \"2026-10-05\", \"narration\": \"ACH DR EXAMPLE FINANCE PL EMI\", \"debit\": 600, \"credit\": 0, \"balance\": 306400}, {\"date\": \"2026-10-07\", \"narration\": \"ACH DR QUICKCASH FINTECH LOAN EMI\", \"debit\": 4800, \"credit\": 0, \"balance\": 301600}, {\"date\": \"2026-10-12\", \"narration\": \"UPI DR PHARMACY 3710\", \"debit\": 2800, \"credit\": 0, \"balance\": 298800}, {\"date\": \"2026-10-19\", \"narration\": \"UPI DR FUEL 6357\", \"debit\": 3300, \"credit\": 0, \"balance\": 295500}, {\"date\": \"2026-11-01\", \"narration\": \"NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD\", \"debit\": 0, \"credit\": 222000, \"balance\": 517500}, {\"date\": \"2026-11-05\", \"narration\": \"ACH DR EXAMPLE FINANCE PL EMI\", \"debit\": 600, \"credit\": 0, \"balance\": 516900}, {\"date\": \"2026-11-07\", \"narration\": \"ACH DR QUICKCASH FINTECH LOAN EMI\", \"debit\": 4800, \"credit\": 0, \"balance\": 512100}, {\"date\": \"2026-11-12\", \"narration\": \"UPI DR PHARMACY 2976\", \"debit\": 2400, \"credit\": 0, \"balance\": 509700}, {\"date\": \"2026-11-19\", \"narration\": \"UPI DR FUEL 8675\", \"debit\": 4400, \"credit\": 0, \"balance\": 505300}, {\"date\": \"2026-12-01\", \"narration\": \"NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD\", \"debit\": 0, \"credit\": 222000, \"balance\": 727300}, {\"date\": \"2026-12-05\", \"narration\": \"ACH DR EXAMPLE FINANCE PL EMI\", \"debit\": 600, \"credit\": 0, \"balance\": 726700}, {\"date\": \"2026-12-07\", \"narration\": \"ACH DR QUICKCASH FINTECH LOAN EMI\", \"debit\": 4800, \"credit\": 0, \"balance\": 721900}, {\"date\": \"2026-12-12\", \"narration\": \"UPI DR PHARMACY 6181\", \"debit\": 2300, \"credit\": 0, \"balance\": 719600}, {\"date\": \"2026-12-19\", \"narration\": \"UPI DR ELECTRICITY 2719\", \"debit\": 4900, \"credit\": 0, \"balance\": 714700}, {\"date\": \"2027-01-01\", \"narration\": \"NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD\", \"debit\": 0, \"credit\": 222000, \"balance\": 936700}, {\"date\": \"2027-01-05\", \"narration\": \"ACH DR EXAMPLE FINANCE PL EMI\", \"debit\": 600, \"credit\": 0, \"balance\": 936100}, {\"date\": \"2027-01-07\", \"narration\": \"ACH DR QUICKCASH FINTECH LOAN EMI\", \"debit\": 4800, \"credit\": 0, \"balance\": 931300}, {\"date\": \"2027-01-12\", \"narration\": \"UPI DR ELECTRICITY 8734\", \"debit\": 2400, \"credit\": 0, \"balance\": 928900}, {\"date\": \"2027-01-19\", \"narration\": \"UPI DR GROCERY 5490\", \"debit\": 8800, \"credit\": 0, \"balance\": 920100}, {\"date\": \"2027-02-01\", \"narration\": \"NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD\", \"debit\": 0, \"credit\": 222000, \"balance\": 1142100}, {\"date\": \"2027-02-05\", \"narration\": \"ACH DR EXAMPLE FINANCE PL EMI\", \"debit\": 600, \"credit\": 0, \"balance\": 1141500}, {\"date\": \"2027-02-07\", \"narration\": \"ACH DR QUICKCASH FINTECH LOAN EMI\", \"debit\": 4800, \"credit\": 0, \"balance\": 1136700}, {\"date\": \"2027-02-12\", \"narration\": \"UPI DR ELECTRICITY 8356\", \"debit\": 7900, \"credit\": 0, \"balance\": 1128800}, {\"date\": \"2027-02-19\", \"narration\": \"UPI DR PHARMACY 7380\", \"debit\": 2900, \"credit\": 0, \"balance\": 1125900}, {\"date\": \"2027-03-01\", \"narration\": \"NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD\", \"debit\": 0, \"credit\": 222000, \"balance\": 1347900}, {\"date\": \"2027-03-05\", \"narration\": \"ACH DR EXAMPLE FINANCE PL EMI\", \"debit\": 600, \"credit\": 0, \"balance\": 1347300}, {\"date\": \"2027-03-07\", \"narration\": \"ACH DR QUICKCASH FINTECH LOAN EMI\", \"debit\": 4800, \"credit\": 0, \"balance\": 1342500}, {\"date\": \"2027-03-12\", \"narration\": \"UPI DR ELECTRICITY 2867\", \"debit\": 3900, \"credit\": 0, \"balance\": 1338600}, {\"date\": \"2027-03-19\", \"narration\": \"UPI DR PHARMACY 9827\", \"debit\": 3400, \"credit\": 0, \"balance\": 1335200}], \"salary_credits\": {\"2026-10\": 222000, \"2026-11\": 222000, \"2026-12\": 222000, \"2027-01\": 222000, \"2027-02\": 222000, \"2027-03\": 222000}, \"emi_lines\": [[\"ACH DR EXAMPLE FINANCE PL EMI\", 600], [\"ACH DR QUICKCASH FINTECH LOAN EMI\", 4800]]}, \"by\": \"officer\"}",
+    "error": false
+   },
+   {
+    "step": 9,
+    "tool": "check_conflicts",
+    "input": {},
+    "reason": "All three documents are confirmed; set them against each other and the file.",
+    "result": "[{\"conflict\": 0, \"kind\": \"emi_not_in_bureau\", \"rule\": \"DB-HL-039\", \"a\": [\"bank_statement\", 4800], \"b\": [\"bureau\", null], \"note\": \"ACH DR QUICKCASH FINTECH LOAN EMI: Rs 4,800 a month in the statement, not in the bureau\", \"effect\": \"listed in the note, not counted\", \"cleared_by\": null}, {\"conflict\": 1, \"kind\": \"title_condition\", \"rule\": \"DB-HL-035\", \"a\": [\"legal_report\", \"Deposit the original sale deed and the previous chain of title deeds\"], \"b\": [\"file\", null], \"note\": \"Deposit the original sale deed and the previous chain of title deeds\", \"effect\": \"a condition before any disbursement\", \"cleared_by\": null}]",
+    "error": false
+   },
+   {
+    "step": 10,
+    "tool": "get_bureau",
+    "input": {},
+    "reason": "Verify the bureau EMIs against the 4,800 statement EMI flagged in conflict 0.",
+    "result": "{\"bureau_date\": \"2027-04-15\", \"emis_per_applicant\": [600], \"accounts\": [[{\"name\": \"credit card\", \"worst_dpd_12m\": 0, \"written_off_or_settled_on\": null}]]}",
+    "error": false
+   },
+   {
+    "step": 11,
+    "tool": "get_policy_rules",
+    "input": {},
+    "reason": "Read DB-HL-039 and 035 to describe the conflicts accurately.",
+    "result": "{\"version\": \"1.2.0\", \"rules\": {\"DB-HL-009\": \"The loan may not exceed 90% of the property value for loans up to Rs 30 lakh, 80% for loans above Rs 30 lakh up to Rs 75 lakh, and 75% for loans above Rs 75 lakh. The property value is the lower of the property cost (agreement value) and the market value assessed by the bank's valuer.\", \"DB-HL-030\": \"The Regional Credit Head may approve these deviations, recording the reason and the mitigating strength: maturity age up to 2 years beyond DB-HL-004; FOIR up to 5 percentage points above DB-HL-011; credit score from 680 to 699; income up to 10% below the minimum in DB-HL-005; loan amount up to 10% above the maximum in DB-HL-008; residual life of the building up to 2 years short of DB-HL-021; for a self-employed applicant, income tax returns for 1 year instead of the 2 in DB-HL-005, when the customer cannot produce the second year's return; a valuation report up to 1 year old instead of the 6 months in DB-HL-036. No more than two deviations are allowed in one loan. No deviation is permitted on LTV (DB-HL-009, DB-HL-010), the maximum tenure (DB-HL-012), prepayment (DB-HL-017), penal charges (DB-HL-018), KFS (DB-HL-025), title (DB-HL-035), repayment track (DB-HL-037), written-off or settled loans (DB-HL-038) or any other rule that implements an RBI requirement.\", \"DB-HL-035\": \"The panel advocate's legal scrutiny report must cover at least 15 years of the property's title and must state that the title is clear, marketable and free from encumbrance. A report that states the title is clear and marketable subject to conditions to be met before disbursement (for example, release of the seller's existing mortgage, or mutation in the seller's name) is also accepted: each such condition becomes a pre-disbursement condition, and nothing is disbursed until it is met. Any other conclusion means the loan is declined. Documents the report lists for deposit, and any other conditions it sets, are also pre-disbursement conditions. No deviation is permitted.\", \"DB-HL-036\": \"The valuation report must be dated no more than 6 months before the date of sanction. An older report needs a fresh valuation. The Regional Credit Head may approve a report up to 1 year old as a deviation (DB-HL-030).\", \"DB-HL-037\": \"No loan or credit card of any applicant may show a payment 30 or more days past due in the 12 months before the date of the credit bureau report. A breach means the loan is declined. No deviation is permitted.\", \"DB-HL-038\": \"No loan or credit card of any applicant may have been written off or settled in the 36 months before the date of the credit bureau report. A breach means the loan is declined. No deviation is permitted.\", \"DB-HL-039\": \"Total monthly obligations under DB-HL-011 use the EMIs in the credit bureau report. An EMI seen in the bank statement but missing from the bureau report is not counted. The appraisal note lists each such debit and its dates for the sanctioning authority's information; it changes neither FOIR nor the outcome.\", \"DB-HL-040\": \"For a salaried applicant, each month's net pay on the salary slip must equal, to the rupee, the salary credited to the bank account for that month. Any difference is a conflict, with no exceptions: the case is referred back to the officer, who resolves it with a recorded reason. Once it is resolved, the lower of the two figures is used for net monthly income.\", \"DB-HL-041\": \"For a self-employed applicant, net monthly income is the average of the total income in the last 2 income tax returns, divided by 12. When the deviation for 1 year's return instead of 2 (DB-HL-030) is approved, that one year's total income divided by 12 is used.\"}}",
+    "error": false
+   },
+   {
+    "step": 12,
+    "tool": "flag_conflict",
+    "input": {
+     "field_a": "bank_statement.emi_lines (fintech loan EMI 4,800)",
+     "field_b": "bureau.emis (600 only)",
+     "note": "Conflict 0: statement shows a fintech loan EMI of Rs 4,800 debited on the 7th each month Oct-2026 to Mar-2027 (6 debits); bureau shows only the Rs 600 EMI. Under DB-HL-039 it is listed for information, not counted in FOIR; counting it would raise obligations from Rs 600 to Rs 5,400 a month."
+    },
+    "reason": "Explain the undisclosed EMI for the sanctioning authority.",
+    "result": "{\"suggestions\": 1}",
+    "error": false
+   },
+   {
+    "step": 13,
+    "tool": "flag_conflict",
+    "input": {
+     "field_a": "legal_report.documents_to_deposit",
+     "field_b": "file (no deposit recorded)",
+     "note": "Conflict 1: the legal report (20-year search, title clear, marketable, free from encumbrance) requires deposit of the original sale deed and prior chain of title deeds. Under DB-HL-035 this is a pre-disbursement condition; nothing may be disbursed until the deposit is made. No deviation permitted."
+    },
+    "reason": "Explain the title deposit condition for the sanctioning authority.",
+    "result": "{\"suggestions\": 2}",
+    "error": false
+   },
+   {
+    "step": 14,
+    "tool": "evaluate",
+    "input": {},
+    "reason": "Documents confirmed and conflicts explained; run the rulebook.",
+    "result": "{\"outcome\": \"sanction\", \"amount\": 2990000, \"policy_version\": \"1.2.0\", \"reasons\": [{\"rule\": \"DB-HL-039\", \"observed\": \"EMI Rs 4,800 in the bank statement, not in the bureau report: not counted (DB-HL-039)\", \"limit\": \"not counted\"}], \"refer\": [], \"conditions\": [\"Deposit the original sale deed and the previous chain of title deeds\"], \"deviations\": [], \"approver\": null, \"listed\": [\"EMI Rs 4,800 in the bank statement, not in the bureau report: not counted (DB-HL-039)\"], \"eligible_amount\": 2990000, \"binding\": \"requested\", \"open_conflicts\": 0}",
+    "error": false
+   }
+  ],
+  "turns": 15,
+  "usage": {
+   "in": 32,
+   "out": 2332,
+   "cache_write": 11763,
+   "cache_read": 96389
+  },
+  "cost_usd": 0.124861,
+  "model": "claude-opus-5-5",
+  "version": "appraisal-agent-v1",
+  "audit": {
+   "documents": {
+    "V1": {
+     "kind": "valuation_report",
+     "sha256": "12409769486379f05e9ce84ce28cab37023995d846aa0edc305fea2888a693cd"
+    },
+    "L1": {
+     "kind": "legal_report",
+     "sha256": "d30576fe37b4e80f59a1f2edf49dc42ba0e5faeb680efac204f19055608ba352"
+    },
+    "S1": {
+     "kind": "bank_statement",
+     "sha256": "c6a21902432968ac97a403fecbc6db565bd38e7310d8d7bcdcd00c45f3e543a6"
+    }
+   },
+   "proposed": {
+    "V1": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "2027-02-02",
+     "property_type": "residential_flat",
+     "building_age_years": 0,
+     "market_value": 4453000,
+     "realisable_value": 4007700,
+     "distress_value": 3562400
+    },
+    "L1": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "2027-03-20",
+     "years_searched": 20,
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "S1": {
+     "period_from": "2026-10",
+     "period_to": "2027-03",
+     "opening_balance": 85000,
+     "closing_balance": 1335200,
+     "rows": [
+      {
+       "date": "2026-10-01",
+       "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+       "debit": 0,
+       "credit": 222000,
+       "balance": 307000
+      },
+      {
+       "date": "2026-10-05",
+       "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+       "debit": 600,
+       "credit": 0,
+       "balance": 306400
+      },
+      {
+       "date": "2026-10-07",
+       "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+       "debit": 4800,
+       "credit": 0,
+       "balance": 301600
+      },
+      {
+       "date": "2026-10-12",
+       "narration": "UPI DR PHARMACY 3710",
+       "debit": 2800,
+       "credit": 0,
+       "balance": 298800
+      },
+      {
+       "date": "2026-10-19",
+       "narration": "UPI DR FUEL 6357",
+       "debit": 3300,
+       "credit": 0,
+       "balance": 295500
+      },
+      {
+       "date": "2026-11-01",
+       "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+       "debit": 0,
+       "credit": 222000,
+       "balance": 517500
+      },
+      {
+       "date": "2026-11-05",
+       "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+       "debit": 600,
+       "credit": 0,
+       "balance": 516900
+      },
+      {
+       "date": "2026-11-07",
+       "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+       "debit": 4800,
+       "credit": 0,
+       "balance": 512100
+      },
+      {
+       "date": "2026-11-12",
+       "narration": "UPI DR PHARMACY 2976",
+       "debit": 2400,
+       "credit": 0,
+       "balance": 509700
+      },
+      {
+       "date": "2026-11-19",
+       "narration": "UPI DR FUEL 8675",
+       "debit": 4400,
+       "credit": 0,
+       "balance": 505300
+      },
+      {
+       "date": "2026-12-01",
+       "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+       "debit": 0,
+       "credit": 222000,
+       "balance": 727300
+      },
+      {
+       "date": "2026-12-05",
+       "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+       "debit": 600,
+       "credit": 0,
+       "balance": 726700
+      },
+      {
+       "date": "2026-12-07",
+       "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+       "debit": 4800,
+       "credit": 0,
+       "balance": 721900
+      },
+      {
+       "date": "2026-12-12",
+       "narration": "UPI DR PHARMACY 6181",
+       "debit": 2300,
+       "credit": 0,
+       "balance": 719600
+      },
+      {
+       "date": "2026-12-19",
+       "narration": "UPI DR ELECTRICITY 2719",
+       "debit": 4900,
+       "credit": 0,
+       "balance": 714700
+      },
+      {
+       "date": "2027-01-01",
+       "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+       "debit": 0,
+       "credit": 222000,
+       "balance": 936700
+      },
+      {
+       "date": "2027-01-05",
+       "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+       "debit": 600,
+       "credit": 0,
+       "balance": 936100
+      },
+      {
+       "date": "2027-01-07",
+       "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+       "debit": 4800,
+       "credit": 0,
+       "balance": 931300
+      },
+      {
+       "date": "2027-01-12",
+       "narration": "UPI DR ELECTRICITY 8734",
+       "debit": 2400,
+       "credit": 0,
+       "balance": 928900
+      },
+      {
+       "date": "2027-01-19",
+       "narration": "UPI DR GROCERY 5490",
+       "debit": 8800,
+       "credit": 0,
+       "balance": 920100
+      },
+      {
+       "date": "2027-02-01",
+       "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+       "debit": 0,
+       "credit": 222000,
+       "balance": 1142100
+      },
+      {
+       "date": "2027-02-05",
+       "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+       "debit": 600,
+       "credit": 0,
+       "balance": 1141500
+      },
+      {
+       "date": "2027-02-07",
+       "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+       "debit": 4800,
+       "credit": 0,
+       "balance": 1136700
+      },
+      {
+       "date": "2027-02-12",
+       "narration": "UPI DR ELECTRICITY 8356",
+       "debit": 7900,
+       "credit": 0,
+       "balance": 1128800
+      },
+      {
+       "date": "2027-02-19",
+       "narration": "UPI DR PHARMACY 7380",
+       "debit": 2900,
+       "credit": 0,
+       "balance": 1125900
+      },
+      {
+       "date": "2027-03-01",
+       "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+       "debit": 0,
+       "credit": 222000,
+       "balance": 1347900
+      },
+      {
+       "date": "2027-03-05",
+       "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+       "debit": 600,
+       "credit": 0,
+       "balance": 1347300
+      },
+      {
+       "date": "2027-03-07",
+       "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+       "debit": 4800,
+       "credit": 0,
+       "balance": 1342500
+      },
+      {
+       "date": "2027-03-12",
+       "narration": "UPI DR ELECTRICITY 2867",
+       "debit": 3900,
+       "credit": 0,
+       "balance": 1338600
+      },
+      {
+       "date": "2027-03-19",
+       "narration": "UPI DR PHARMACY 9827",
+       "debit": 3400,
+       "credit": 0,
+       "balance": 1335200
+      }
+     ],
+     "salary_credits": {
+      "2026-10": 222000,
+      "2026-11": 222000,
+      "2026-12": 222000,
+      "2027-01": 222000,
+      "2027-02": 222000,
+      "2027-03": 222000
+     },
+     "emi_lines": [
+      [
+       "ACH DR EXAMPLE FINANCE PL EMI",
+       600
+      ],
+      [
+       "ACH DR QUICKCASH FINTECH LOAN EMI",
+       4800
+      ]
+     ]
+    }
+   },
+   "confirmed": {
+    "V1": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "2027-02-02",
+     "property_type": "residential_flat",
+     "building_age_years": 0,
+     "market_value": 4453000,
+     "realisable_value": 4007700,
+     "distress_value": 3562400
+    },
+    "L1": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "2027-03-20",
+     "years_searched": 20,
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "S1": {
+     "period_from": "2026-10",
+     "period_to": "2027-03",
+     "opening_balance": 85000,
+     "closing_balance": 1335200,
+     "rows": [
+      {
+       "date": "2026-10-01",
+       "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+       "debit": 0,
+       "credit": 222000,
+       "balance": 307000
+      },
+      {
+       "date": "2026-10-05",
+       "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+       "debit": 600,
+       "credit": 0,
+       "balance": 306400
+      },
+      {
+       "date": "2026-10-07",
+       "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+       "debit": 4800,
+       "credit": 0,
+       "balance": 301600
+      },
+      {
+       "date": "2026-10-12",
+       "narration": "UPI DR PHARMACY 3710",
+       "debit": 2800,
+       "credit": 0,
+       "balance": 298800
+      },
+      {
+       "date": "2026-10-19",
+       "narration": "UPI DR FUEL 6357",
+       "debit": 3300,
+       "credit": 0,
+       "balance": 295500
+      },
+      {
+       "date": "2026-11-01",
+       "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+       "debit": 0,
+       "credit": 222000,
+       "balance": 517500
+      },
+      {
+       "date": "2026-11-05",
+       "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+       "debit": 600,
+       "credit": 0,
+       "balance": 516900
+      },
+      {
+       "date": "2026-11-07",
+       "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+       "debit": 4800,
+       "credit": 0,
+       "balance": 512100
+      },
+      {
+       "date": "2026-11-12",
+       "narration": "UPI DR PHARMACY 2976",
+       "debit": 2400,
+       "credit": 0,
+       "balance": 509700
+      },
+      {
+       "date": "2026-11-19",
+       "narration": "UPI DR FUEL 8675",
+       "debit": 4400,
+       "credit": 0,
+       "balance": 505300
+      },
+      {
+       "date": "2026-12-01",
+       "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+       "debit": 0,
+       "credit": 222000,
+       "balance": 727300
+      },
+      {
+       "date": "2026-12-05",
+       "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+       "debit": 600,
+       "credit": 0,
+       "balance": 726700
+      },
+      {
+       "date": "2026-12-07",
+       "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+       "debit": 4800,
+       "credit": 0,
+       "balance": 721900
+      },
+      {
+       "date": "2026-12-12",
+       "narration": "UPI DR PHARMACY 6181",
+       "debit": 2300,
+       "credit": 0,
+       "balance": 719600
+      },
+      {
+       "date": "2026-12-19",
+       "narration": "UPI DR ELECTRICITY 2719",
+       "debit": 4900,
+       "credit": 0,
+       "balance": 714700
+      },
+      {
+       "date": "2027-01-01",
+       "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+       "debit": 0,
+       "credit": 222000,
+       "balance": 936700
+      },
+      {
+       "date": "2027-01-05",
+       "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+       "debit": 600,
+       "credit": 0,
+       "balance": 936100
+      },
+      {
+       "date": "2027-01-07",
+       "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+       "debit": 4800,
+       "credit": 0,
+       "balance": 931300
+      },
+      {
+       "date": "2027-01-12",
+       "narration": "UPI DR ELECTRICITY 8734",
+       "debit": 2400,
+       "credit": 0,
+       "balance": 928900
+      },
+      {
+       "date": "2027-01-19",
+       "narration": "UPI DR GROCERY 5490",
+       "debit": 8800,
+       "credit": 0,
+       "balance": 920100
+      },
+      {
+       "date": "2027-02-01",
+       "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+       "debit": 0,
+       "credit": 222000,
+       "balance": 1142100
+      },
+      {
+       "date": "2027-02-05",
+       "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+       "debit": 600,
+       "credit": 0,
+       "balance": 1141500
+      },
+      {
+       "date": "2027-02-07",
+       "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+       "debit": 4800,
+       "credit": 0,
+       "balance": 1136700
+      },
+      {
+       "date": "2027-02-12",
+       "narration": "UPI DR ELECTRICITY 8356",
+       "debit": 7900,
+       "credit": 0,
+       "balance": 1128800
+      },
+      {
+       "date": "2027-02-19",
+       "narration": "UPI DR PHARMACY 7380",
+       "debit": 2900,
+       "credit": 0,
+       "balance": 1125900
+      },
+      {
+       "date": "2027-03-01",
+       "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+       "debit": 0,
+       "credit": 222000,
+       "balance": 1347900
+      },
+      {
+       "date": "2027-03-05",
+       "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+       "debit": 600,
+       "credit": 0,
+       "balance": 1347300
+      },
+      {
+       "date": "2027-03-07",
+       "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+       "debit": 4800,
+       "credit": 0,
+       "balance": 1342500
+      },
+      {
+       "date": "2027-03-12",
+       "narration": "UPI DR ELECTRICITY 2867",
+       "debit": 3900,
+       "credit": 0,
+       "balance": 1338600
+      },
+      {
+       "date": "2027-03-19",
+       "narration": "UPI DR PHARMACY 9827",
+       "debit": 3400,
+       "credit": 0,
+       "balance": 1335200
+      }
+     ],
+     "salary_credits": {
+      "2026-10": 222000,
+      "2026-11": 222000,
+      "2026-12": 222000,
+      "2027-01": 222000,
+      "2027-02": 222000,
+      "2027-03": 222000
+     },
+     "emi_lines": [
+      [
+       "ACH DR EXAMPLE FINANCE PL EMI",
+       600
+      ],
+      [
+       "ACH DR QUICKCASH FINTECH LOAN EMI",
+       4800
+      ]
+     ]
+    }
+   },
+   "confirmed_by": "officer",
+   "resolved": {},
+   "cleared": {},
+   "questions": [],
+   "suggestions": [
+    {
+     "field_a": "bank_statement.emi_lines (fintech loan EMI 4,800)",
+     "field_b": "bureau.emis (600 only)",
+     "note": "Conflict 0: statement shows a fintech loan EMI of Rs 4,800 debited on the 7th each month Oct-2026 to Mar-2027 (6 debits); bureau shows only the Rs 600 EMI. Under DB-HL-039 it is listed for information, not counted in FOIR; counting it would raise obligations from Rs 600 to Rs 5,400 a month."
+    },
+    {
+     "field_a": "legal_report.documents_to_deposit",
+     "field_b": "file (no deposit recorded)",
+     "note": "Conflict 1: the legal report (20-year search, title clear, marketable, free from encumbrance) requires deposit of the original sale deed and prior chain of title deeds. Under DB-HL-035 this is a pre-disbursement condition; nothing may be disbursed until the deposit is made. No deviation permitted."
+    }
+   ],
+   "policy_version": "1.2.0",
+   "rulebook": {
+    "outcome": "sanction",
+    "amount": 2990000
+   }
+  }
+ }
+}
