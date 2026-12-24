@@ -5,8 +5,9 @@
 # clearly one value is blank. A figure printed twice with two values is blank. Figures that must tie (gross less
 # deductions is net; gross total income less deductions is total income; every running balance) and don't are all blank.
 #
-# Rules version pdf-text-v1 was written on pdf_docs/files and then frozen; pdf_docs/held_out was drawn afterwards. Change a
-# rule = change RULES_VERSION and score again (python -m eval.pdfs).
+# pdf-text-v1 was written on pdf_docs/files and frozen; held-out set 1 was drawn afterwards and scored (0 wrong, 22 of 115
+# blank). pdf-text-v2 learnt from set 1 and was frozen; set 2 was drawn after that. First scores: pdf_docs/RESULTS.md.
+# Change a rule = change RULES_VERSION, and a new set of layouts is needed for a score that counts.
 import re
 from dataclasses import dataclass, field
 
@@ -14,7 +15,7 @@ from precheck import slip_text as T
 from precheck.pdfs import Page, Word
 from precheck.slip_ocr import DATE as _DATE4, FIRM
 
-RULES_VERSION = "pdf-text-v1"
+RULES_VERSION = "pdf-text-v2"
 PAN = re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b")
 DATE = rf"{_DATE4}|\d{{1,2}}[/.-]\d{{1,2}}[/.-]\d{{2}}(?!\d)|\d{{1,2}}[\s-]{T._NAME}[\s-]\d{{2}}(?!\d)"
 MONEY = re.compile(r"(?:rs\.?|inr|₹)?\s*[-(]?\s*\d[\d,]*(?:\.\d{1,2})?\s*\)?\s*(?:/-)?\s*\(?(?:cr|dr)?\.?\)?", re.I)
@@ -30,7 +31,7 @@ class Cell:
     @property
     def text(self): return " ".join(w.text for w in self.words)
     @property
-    def x0(self): return self.words[0].x0
+    def x0(self): return min(w.x0 for w in self.words)
     @property
     def x1(self): return max(w.x1 for w in self.words)
     @property
@@ -252,6 +253,15 @@ def _month_in(s: str) -> str | None:
     m = re.search(rf"\b{T._NAME}[\s.,'’-]*(?:20\d\d|\d\d)\b|(?<![\d/.-])\d{{1,2}}\s?[/-]\s?20\d\d\b|\b20\d\d-\d\d\b", s, re.I)
     return m[0] if m else None
 
+def _largest(top: list[Cell]) -> Cell | None:
+    """A firm without 'Ltd' or the like: the first thing on the page, if it is printed clearly larger than the rest."""
+    if not top:
+        return None
+    first, size = top[0], lambda c: max(w.bottom - w.top for w in c.words)
+    rest = sorted(size(c) for c in top[1:])
+    return first if rest and size(first) > 1.2 * rest[-1] and re.fullmatch(r"[A-Za-z&.,'() -]{4,80}", first.text) \
+        and not SLIP_TITLE.search(first.text) and T.employer(first.text) else None
+
 def slip(pages: list[Page]) -> TextRead:
     ls, ps = _all(pages)
     notes = []
@@ -268,7 +278,7 @@ def slip(pages: list[Page]) -> TextRead:
                and (m := _month_in(p.values[0].text)) and not re.search(DATE, p.values[0].text, re.I)]
     top = [c for p in pages[:1] for ln in ls[p.n] for c in ln if c.top < p.height * .25]
     firm = next((c for c in top if re.search(FIRM, c.text, re.I) and not SLIP_TITLE.search(c.text) and ":" not in c.text
-                 and T.employer(c.text)), None)
+                 and T.employer(c.text)), None) or _largest(top)
     found = {"employer": Found(firm.text, firm.box) if firm else _labelled(ps, re.compile(r"(name of )?(the )?(employer|company|organisation)( name)?"), T.employer),
              "pay_month": _pick(months, T.month), "net_pay": net, "gross_pay": gross, "date_of_joining": _labelled(ps, JOINED, T.date)}
     return _read(found, notes)
@@ -277,13 +287,13 @@ def slip(pages: list[Page]) -> TextRead:
 GTI = re.compile(r"gross total income")
 TI = re.compile(r"(total|net|total taxable|net taxable|taxable) income( rounded off.*)?|total income .*rounded.*")
 VIA = re.compile(r"(less )?(total )?(deductions?( allowable)?( (under|u s))?( chapter)?( vi ?a)?|chapter vi ?a)( deductions?)?( 80[a-z0-9 ]*)?")
-FILED = re.compile(r"(date of|e )?(filing|submission)( date| of return)?|(e )?(filed|submitted) on|date of (e )?filing( of return)?|return filed on|filing date")
+FILED = re.compile(r"(date of |e )?(filing|submission)( date| of return)?|(e )?(filed|submitted) on|date of (e )?filing( of return)?|return filed on|filing date")
 AY = re.compile(r"(?:assessment\s+year|\bA\.?\s?Y\.?)\s*\)?\s*[:\-]?\s*(20\d\d\s*[-–]\s*(?:20)?\d\d)\b", re.I)
 FY = re.compile(r"(?:financial\s+year|previous\s+year|tax\s+year|\bF\.?\s?Y\.?)\s*(?:\(F\.?\s?Y\.?\))?\s*[:\-]?\s*(20\d\d)\s*[-–]\s*(?:20)?(\d\d)\b", re.I)
 ENDED = re.compile(r"year\s+ended\s+(?:on\s+)?(?:31(?:st)?\s*(?:march|mar|[./-]0?3[./-])[\s,]*)(20\d\d)", re.I)
 FORM = re.compile(r"\bITR\s*[-–]?\s*[1-7]\b", re.I)
 BUSINESS = {"turnover": re.compile(r"(gross |total )?(turnover|receipts|sales)( (or|and))?( gross)?( receipts| turnover)?( (for the|of) (year|business|profession))?|(total )?revenue from operations"),
-            "net_profit": re.compile(r"(net )?profits?( and gains)?( as per profit and loss account| (from|of) business( or profession)?)"),
+            "net_profit": re.compile(r"(net )?profits?( and gains)?( as per profit and loss account| (from|of) business( or profession)?)|net profit|profit before tax"),
             "depreciation": re.compile(r"depreciation( (u s|under section) 32)?( allowable| allowed)?"),
             "interest": re.compile(r"interest( (paid|expenses?|debited|on (borrowings|loans|borrowed capital)( debited)?))")}
 
@@ -352,12 +362,18 @@ def _headings(c: Cell) -> list[Column]:
     """The heading in this cell, or the several of them where they are printed close together."""
     if k := _heading(c.text):
         return [Column(k, c.x0, c.x1)]
-    out, i, n = [], 0, len(c.words)
+    words = []
+    for w in c.words:                                  # 'NoWithdrawal': two headings that touch; split in proportion
+        bits, at = re.split(r"(?<=[a-z])(?=[A-Z][a-z]{3})", w.text), w.x0
+        for b in bits:
+            end = at + (w.x1 - w.x0) * len(b) / len(w.text)
+            words.append(Word(b, at, w.top, end, w.bottom)); at = end
+    out, i, n = [], 0, len(words)
     while i < n:
-        j = next((j for j in range(n, i, -1) if _heading(" ".join(w.text for w in c.words[i:j]))), None)
+        j = next((j for j in range(n, i, -1) if _heading(" ".join(w.text for w in words[i:j]))), None)
         if j is None:
             return [Column("other", c.x0, c.x1)]
-        ws = c.words[i:j]
+        ws = words[i:j]
         out.append(Column(_heading(" ".join(w.text for w in ws)), ws[0].x0, ws[-1].x1)); i = j
     return out
 
@@ -368,6 +384,23 @@ def head_of(ln: list[Cell]) -> list[Column] | None:
     ok = "narration" in kinds and kinds.count("balance") == 1 and ("date" in kinds or "value_date" in kinds) and (
         kinds.count("debit") == kinds.count("credit") == 1 or kinds.count("amount") == 1)
     return cols if ok else None
+
+def heads(ls: list[list[Cell]]) -> dict[int, tuple[list[Column], int]]:
+    """Line number -> (columns, how many lines the heading takes): some banks print it over two."""
+    out = {}
+    for i, ln in enumerate(ls):
+        if h := head_of(ln):
+            out[i] = (h, 1)
+        elif i + 1 < len(ls) and i - 1 not in out and len(ln) > 3 and not any(re.search(r"\d", c.text) for c in ln + ls[i + 1]) \
+                and ls[i + 1][0].top - ln[0].bottom < ln[0].bottom - ln[0].top:
+            both, rest = [], list(ls[i + 1])
+            for c in ln:
+                under = [d for d in rest if min(c.x1, d.x1) > max(c.x0, d.x0)]
+                rest = [d for d in rest if d not in under]
+                both.append(Cell(c.words + [w for d in under for w in d.words], c.page))
+            if h := head_of(sorted(both + rest, key=lambda c: c.x0)):
+                out[i] = (h, 2)
+    return out
 
 RIGHT = {"debit", "credit", "amount", "balance"}
 
@@ -410,11 +443,14 @@ class Table:
 def table(page: Page, ls: list[list[Cell]], cols: list[Column] | None) -> Table:
     """The transactions on one page. A page without a heading goes on with the columns of the page before."""
     t = Table([], [], [], [], set(), None, cols)
-    inside, last_bottom = cols is not None and not any(head_of(x) for x in ls), None
+    hs = heads(ls)
+    inside, last_bottom = cols is not None and not hs, None
     for i, ln in enumerate(ls):
-        if h := head_of(ln):
-            t.cols, inside = h, True
-            t.heads.add(i)
+        if i in t.heads:                               # the second line of a heading
+            continue
+        if i in hs:
+            t.cols, inside = hs[i][0], True
+            t.heads |= set(range(i, i + hs[i][1]))
             t.first = i if t.first is None else t.first
             last_bottom = None
             continue
@@ -463,7 +499,7 @@ def _period(ls_all) -> tuple[Found, Found]:
         for ln in ls[:25]:
             c = Cell([w for x in ln for w in x.words], n)
             s = c.text
-            if head_of(ln) or not re.search(r"\b(from|period|statement|between)\b", s, re.I):
+            if not re.search(r"\b(from|period|statement|between)\b", s, re.I):
                 continue
             found = [m[0] for m in re.finditer(DATE, s, re.I)]
             if len(found) != 2:
@@ -491,6 +527,11 @@ def statement(pages: list[Page]) -> tuple[TextRead, list[tuple]]:
     lab = lambda pat: [(v.text, v.box) for _, pl in ps for q in pl if pat.fullmatch(q.label) for v in q.values[:1] if paise(v.text) is not None]
     op, cl = _pick(opening + lab(OPEN), paise), _pick(closing + lab(CLOSE), paise)
     a, b = _period(ls_all)
+    if a.text is None:
+        lab = lambda which: _labelled(ps, re.compile(rf"(statement |period )?{which}( date)?"), day)
+        x, y = lab("(from|start)"), lab("(to|end)")
+        if x.text and y.text and day(x.text) <= day(y.text):
+            a, b = Found(day(x.text)[:7], x.where), Found(day(y.text)[:7], y.where)
     r = _read({"period_from": a, "period_to": b, "opening_balance": op, "closing_balance": cl}, notes)
     r.printed["rows"] = rows or None
     return r, where
@@ -519,12 +560,14 @@ class About:
     number: int | None                                 # 'Page 2 of 5' -> 2
     year: str | None                                   # an ITR page's assessment year, a slip's month
     titled: bool
+    columns: tuple | None = None                       # a statement page's table headings, in order
 
 def about(page: Page) -> About:
     ls = lines(page)
     text = "\n".join(" ".join(c.text for c in ln) for ln in ls)
     score = {k: sum(bool(x.search(text)) for x in pats) for k, pats in KIND.items()}
-    if any(head_of(ln) for ln in ls):
+    hs = heads(ls)
+    if hs:
         score["bank_statement"] += 3
     top = sorted(score.items(), key=lambda x: -x[1])
     kind = top[0][0] if top[0][1] >= 2 and top[0][1] > top[1][1] else None
@@ -540,10 +583,11 @@ def about(page: Page) -> About:
     if kind == "salary_slip":
         year = T.month(slip([page]).printed["pay_month"])
     only = lambda s: next(iter(s)) if len(s) == 1 else None
-    return About(page.n, kind, only(pans), only(names), only(acc), int(num[1]) if num else None, year, bool(SLIP_TITLE.search(text)))
+    return About(page.n, kind, only(pans), only(names), only(acc), int(num[1]) if num else None, year, bool(SLIP_TITLE.search(text)),
+                 tuple(c.kind for c in next(iter(hs.values()))[0]) if hs else None)
 
 def _nameish(s: str) -> bool:
-    s = PAN.sub("", s)
+    s = re.sub(r"\(\s*\)", "", PAN.sub("", s))
     return bool(re.fullmatch(r"[A-Za-z][A-Za-z .']{2,60}", s.strip()))
 
 @dataclass
@@ -561,7 +605,7 @@ def sort(abouts: list[About]) -> list[Group]:
         new = cur is None or a.kind != cur.kind
         if not new:
             clash = lambda k: getattr(a, k) and seen.get(k) and getattr(a, k) != seen[k]
-            new = bool(a.kind is None or clash("pan") or clash("name") or clash("account") or clash("year")
+            new = bool(a.kind is None or clash("pan") or clash("name") or clash("account") or clash("year") or clash("columns")
                        or a.kind == "salary_slip" and a.titled or a.number == 1)
         if a.kind is None and cur is not None and cur.kind and a.number and a.number > 1 and a.number == (seen.get("number") or 0) + 1:
             new = False                                # not enough on it to know, but it is numbered as the next page
@@ -569,7 +613,7 @@ def sort(abouts: list[About]) -> list[Group]:
             cur, seen = Group(a.kind, []), {}
             out.append(cur)
         cur.pages.append(a.n)
-        for k in ("pan", "name", "account", "year", "number"):
+        for k in ("pan", "name", "account", "year", "number", "columns"):
             seen[k] = getattr(a, k) or seen.get(k)
         cur.__dict__["_who"] = {k: seen.get(k) for k in ("pan", "name", "account")}
     for g in out:
@@ -592,7 +636,7 @@ def private(pages: list[Page], kind: str) -> dict[int, list[tuple]] | None:
     name was found to hide, so no page of it is sent. On a statement everything above the table goes, except the period
     and the balances."""
     ls_all, out, hide, named = {p.n: lines(p) for p in pages}, {p.n: [] for p in pages}, set(), False
-    starts = {n: next((i for i, ln in enumerate(ls) if head_of(ln)), None if n == pages[0].n else 0)
+    starts = {n: next(iter(heads(ls)), None if n == pages[0].n else 0)
               for n, ls in ls_all.items()} if kind == "bank_statement" else {}
     if starts and starts[pages[0].n] is None:
         return None
