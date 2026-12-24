@@ -4,3 +4,5 @@ slips/expected.json text eol=lf
 *.png binary
 *.jpg binary
 itr/expected.json text eol=lf
+*.pdf binary
+pdf_docs/*.json text eol=lf
