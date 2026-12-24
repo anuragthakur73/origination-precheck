@@ -95,6 +95,22 @@ def _month_words(s: str) -> str:
 def command() -> str | None:
     return os.environ.get("TESSERACT_CMD") or shutil.which("tesseract") or (str(WINDOWS) if WINDOWS.exists() else None)
 
+def available() -> bool:
+    return not killswitch.off("ocr_reader") and command() is not None
+
+def page_words(image: bytes, width: float) -> list:
+    """The words of a scanned PDF page with their places, to sort pages by (ADR-027); [] if the read failed. In points."""
+    from precheck.pdfs import Word
+    import io
+    from PIL import Image
+    try:
+        s = width / Image.open(io.BytesIO(image)).width
+        rows = [r.split("\t") for r in OcrReader()._tesseract(image).splitlines()[1:]]
+    except Exception:
+        return []
+    return [Word(c[11].strip(), *(round(float(x) * s, 1) for x in (c[6], c[7], int(c[6]) + int(c[8]), int(c[7]) + int(c[9]))))
+            for c in rows if len(c) >= 12 and c[0] == "5" and c[11].strip()]
+
 class OcrReader:
     version = RULES_VERSION
 
