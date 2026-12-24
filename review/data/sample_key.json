@@ -1,0 +1,1588 @@
+{
+ "HL0001": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0002": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0003": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0004": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0005": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0006": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0007": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0008": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0009": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0010": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0011": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0012": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0013": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0014": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0015": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0016": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0017": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0018": {
+  "planted": "document_missing",
+  "outcome": "cannot_verify",
+  "rules": [
+   "DB-HL-024"
+  ]
+ },
+ "HL0019": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0020": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0021": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0022": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0023": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0024": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0025": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0026": {
+  "planted": "wrong_approver",
+  "outcome": "wrong_approver",
+  "rules": [
+   "DB-HL-030"
+  ]
+ },
+ "HL0027": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0028": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0029": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0030": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0031": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0032": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0033": {
+  "planted": "foir_unrecorded",
+  "outcome": "deviation_not_recorded",
+  "rules": [
+   "DB-HL-011"
+  ]
+ },
+ "HL0034": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0035": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0036": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0037": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0038": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0039": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0040": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0041": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0042": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0043": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0044": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0045": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0046": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0047": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0048": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0049": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0050": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0051": {
+  "planted": "foir_unrecorded",
+  "outcome": "deviation_not_recorded",
+  "rules": [
+   "DB-HL-011"
+  ]
+ },
+ "HL0052": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0053": {
+  "planted": "late_value",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-009"
+  ],
+  "earlier": "1.0.0"
+ },
+ "HL0054": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0055": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0056": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0057": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0058": {
+  "planted": "document_missing",
+  "outcome": "cannot_verify",
+  "rules": [
+   "DB-HL-024"
+  ]
+ },
+ "HL0059": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0060": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0061": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0062": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0063": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0064": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0065": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0066": {
+  "planted": "foir_far",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-011"
+  ]
+ },
+ "HL0067": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0068": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0069": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0070": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0071": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0072": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0073": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0074": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0075": {
+  "planted": "late_income",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-011"
+  ],
+  "earlier": "1.1.0"
+ },
+ "HL0076": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0077": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0078": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0079": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0080": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0081": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0082": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0083": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0084": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0085": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0086": {
+  "planted": "late_value",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-009"
+  ],
+  "earlier": "1.0.0"
+ },
+ "HL0087": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0088": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0089": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0090": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0091": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0092": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0093": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0094": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0095": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0096": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0097": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0098": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0099": {
+  "planted": "ltv_high",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-009"
+  ]
+ },
+ "HL0100": {
+  "planted": "score_unrecorded",
+  "outcome": "deviation_not_recorded",
+  "rules": [
+   "DB-HL-007"
+  ]
+ },
+ "HL0101": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0102": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0103": {
+  "planted": "wrong_approver",
+  "outcome": "wrong_approver",
+  "rules": [
+   "DB-HL-030"
+  ]
+ },
+ "HL0104": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0105": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0106": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0107": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0108": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0109": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0110": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0111": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0112": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0113": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0114": {
+  "planted": "late_value",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-009"
+  ],
+  "earlier": "1.0.0"
+ },
+ "HL0115": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0116": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0117": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0118": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0119": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0120": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0121": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0122": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0123": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0124": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0125": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0126": {
+  "planted": "ltv_high",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-009"
+  ]
+ },
+ "HL0127": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0128": {
+  "planted": "late_income",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-011"
+  ],
+  "earlier": "1.1.0"
+ },
+ "HL0129": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0130": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0131": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0132": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0133": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0134": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0135": {
+  "planted": "document_missing",
+  "outcome": "cannot_verify",
+  "rules": [
+   "DB-HL-024"
+  ]
+ },
+ "HL0136": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0137": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0138": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0139": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0140": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0141": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0142": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0143": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0144": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0145": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0146": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0147": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0148": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0149": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0150": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0151": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0152": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0153": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0154": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0155": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0156": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0157": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0158": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0159": {
+  "planted": "not_needed",
+  "outcome": "record_mismatch",
+  "rules": [
+   "DB-HL-011"
+  ]
+ },
+ "HL0160": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0161": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0162": {
+  "planted": "foir_unrecorded",
+  "outcome": "deviation_not_recorded",
+  "rules": [
+   "DB-HL-011"
+  ]
+ },
+ "HL0163": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0164": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0165": {
+  "planted": "late_income",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-011"
+  ],
+  "earlier": "1.1.0"
+ },
+ "HL0166": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0167": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0168": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0169": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0170": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0171": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0172": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0173": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0174": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0175": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0176": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0177": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0178": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0179": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0180": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0181": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0182": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0183": {
+  "planted": "late_value",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-009"
+  ],
+  "earlier": "1.0.0"
+ },
+ "HL0184": {
+  "planted": "score_unrecorded",
+  "outcome": "deviation_not_recorded",
+  "rules": [
+   "DB-HL-007"
+  ]
+ },
+ "HL0185": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0186": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0187": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0188": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0189": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0190": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0191": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0192": {
+  "planted": "late_value",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-009"
+  ],
+  "earlier": "1.0.0"
+ },
+ "HL0193": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0194": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0195": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0196": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0197": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0198": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0199": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0200": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0201": {
+  "planted": "late_value",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-009"
+  ],
+  "earlier": "1.0.0"
+ },
+ "HL0202": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0203": {
+  "planted": "document_missing",
+  "outcome": "cannot_verify",
+  "rules": [
+   "DB-HL-024"
+  ]
+ },
+ "HL0204": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0205": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0206": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0207": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0208": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0209": {
+  "planted": "foir_unrecorded",
+  "outcome": "deviation_not_recorded",
+  "rules": [
+   "DB-HL-011"
+  ]
+ },
+ "HL0210": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0211": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0212": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0213": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0214": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0215": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0216": {
+  "planted": "document_missing",
+  "outcome": "cannot_verify",
+  "rules": [
+   "DB-HL-024"
+  ]
+ },
+ "HL0217": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0218": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0219": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0220": {
+  "planted": "ltv_high",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-009"
+  ]
+ },
+ "HL0221": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0222": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0223": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0224": {
+  "planted": "score_unrecorded",
+  "outcome": "deviation_not_recorded",
+  "rules": [
+   "DB-HL-007"
+  ]
+ },
+ "HL0225": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0226": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0227": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0228": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0229": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0230": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0231": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0232": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0233": {
+  "planted": "foir_far",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-011"
+  ]
+ },
+ "HL0234": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0235": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0236": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0237": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0238": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0239": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0240": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0241": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0242": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0243": {
+  "planted": "late_value",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-009"
+  ],
+  "earlier": "1.0.0"
+ },
+ "HL0244": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0245": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0246": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0247": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0248": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0249": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0250": {
+  "planted": "foir_far",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-011"
+  ]
+ },
+ "HL0251": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0252": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0253": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0254": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0255": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0256": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0257": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0258": {
+  "planted": "late_value",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-009"
+  ],
+  "earlier": "1.0.0"
+ },
+ "HL0259": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0260": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0261": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0262": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0263": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0264": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0265": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0266": {
+  "planted": "foir_unrecorded",
+  "outcome": "deviation_not_recorded",
+  "rules": [
+   "DB-HL-011"
+  ]
+ },
+ "HL0267": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0268": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0269": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0270": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0271": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0272": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0273": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0274": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0275": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0276": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0277": {
+  "planted": "late_value",
+  "outcome": "outside_policy",
+  "rules": [
+   "DB-HL-009"
+  ],
+  "earlier": "1.0.0"
+ },
+ "HL0278": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0279": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0280": {
+  "planted": "wrong_approver",
+  "outcome": "wrong_approver",
+  "rules": [
+   "DB-HL-030"
+  ]
+ },
+ "HL0281": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0282": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0283": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0284": {
+  "planted": "not_needed",
+  "outcome": "record_mismatch",
+  "rules": [
+   "DB-HL-011"
+  ]
+ },
+ "HL0285": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0286": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0287": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0288": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0289": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0290": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0291": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0292": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0293": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0294": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0295": {
+  "planted": "document_missing",
+  "outcome": "cannot_verify",
+  "rules": [
+   "DB-HL-024"
+  ]
+ },
+ "HL0296": {
+  "planted": "deviation_right",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0297": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0298": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0299": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ },
+ "HL0300": {
+  "planted": "clean",
+  "outcome": "in_order",
+  "rules": []
+ }
+}

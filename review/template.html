@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sanction review</title>
+<meta name="claude:search" content="A review report for a book of sanctioned home loans. Every loan is a square, checked against the credit policy in force on its sanction date; the reader filters exceptions, draws a random sample to compare, and opens a loan to see the rule, the figure and the arithmetic. White page, serif headline, deep teal. Also known as a loan audit dashboard or credit exception register.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e9eeee);--soft:light-dark(#525a5e,#a9b5b6);--rule:light-dark(#cfd5d6,#2f3b3e);--teal:light-dark(#0b5d63,#6cc5ca);--band:light-dark(#0b5d63,#0a3f44);--ok:light-dark(#c3dadb,#24474b);--red:light-dark(#c2281d,#ff7a6b);--och:light-dark(#b86e00,#f0b04a);--grey:light-dark(#7d878a,#8d999b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:22ch}h2{font-size:clamp(24px,2.8vw,32px)}
+p{max-width:68ch;margin:0 0 14px}.note{font-size:14px;color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.per{margin:0 0 18px}.per h3{font-size:14px;margin:0 0 6px;font-weight:600}.per h3 span{font-weight:400;color:var(--soft)}
+.tiles{display:flex;flex-wrap:wrap;gap:4px}
+.tiles button{width:18px;height:18px;padding:0;border:0;border-radius:2px;background:var(--ok);cursor:pointer}
+.tiles .r{background:var(--red)}.tiles .o{background:var(--och)}.tiles .g{background:var(--grey)}
+.sampling .tiles button:not(.in-s){opacity:.16}.sampling .tiles .in-s{outline:2px solid var(--ink);outline-offset:1px}
+.tiles button:hover{outline:2px solid var(--teal)}:focus-visible{outline:3px solid var(--teal)!important;outline-offset:2px}
+#say{min-height:3.1em;margin:6px 0 0}
+dl{margin:0;border-top:2px solid var(--ink)}dl div{border-bottom:1px solid var(--rule);padding:12px 0}
+dt{font-size:14px;color:var(--soft)}dd{margin:0;font:400 30px/1.15 "Libre Caslon Text",Georgia,serif}
+dd small{display:block;font:14px/1.45 Inter,system-ui,sans-serif;color:var(--soft);margin-top:4px}
+.btn,select{font:600 16px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:4px;border:1px solid var(--teal);background:var(--bg);color:var(--teal);cursor:pointer;max-width:100%}
+.btn[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.teal{background:var(--band);color:#fff}.teal .note{color:#cfe6e7}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px 48px;margin-top:18px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:15px}
+.trk{display:flex;height:16px;background:#ffffff24}.trk i{display:block;height:100%}.trk .e{background:#ffd27d}.trk .x{background:#ff9a8c}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.key{display:inline-block;width:12px;height:12px;margin:0 6px 0 0;vertical-align:-1px}
+details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{display:grid;grid-template-columns:14px 5em 8.5em 7em minmax(0,1fr);gap:12px;padding:12px 0;cursor:pointer;align-items:baseline;list-style:none}
+summary::-webkit-details-marker{display:none}summary i{width:12px;height:12px;border-radius:2px;background:var(--grey)}
+summary .r{background:var(--red)}summary .o{background:var(--och)}summary b{font-weight:600}
+.body{padding:2px 0 18px 26px}.f{margin:0 0 14px;max-width:74ch}.f b{display:block}.f .early{color:var(--red);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 56px}ul{margin:0;padding-left:1.1em}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}summary{grid-template-columns:14px 4.6em minmax(0,1fr) auto}summary span:last-child{grid-column:2/-1}.body{padding-left:0}}
+@media(max-width:480px){.bar{grid-template-columns:7em minmax(0,1fr) 4.4em}}
+</style></head><body>
+<header class="band"><div class="in">
+<h1 id="h"></h1><p id="lead"></p><p class="note" id="src"></p>
+<div class="top"><section aria-label="Every loan reviewed"><div id="map"></div>
+<div class="row"><button class="btn" id="draw">Draw a 10% random sample</button><button class="btn" id="all" hidden>Show every loan</button></div>
+<p id="say" aria-live="polite">Each square is a loan, in order of sanction date. Select one to see its result.</p></section>
+<dl id="figs"></dl></div></div></header>
+<section class="band teal"><div class="in"><h2 id="bh"></h2>
+<p class="note"><span class="key" style="background:#ff9a8c"></span>within the policy that had just ended &nbsp; <span class="key" style="background:#ffd27d"></span>other exceptions</p>
+<div class="bars" id="bars"></div></div></section>
+<section class="band"><div class="in"><h2>Findings to follow up</h2>
+<div class="row"><select id="kind" aria-label="Type of finding"></select><select id="branch" aria-label="Branch"></select><button class="btn" id="copy">Copy as CSV</button></div>
+<p class="note" id="n" aria-live="polite"></p><div id="list"></div></div></section>
+<section class="band" style="border-top:1px solid var(--rule)"><div class="in"><h2>What this review does not say</h2><div class="cols">
+<div><p>It reads the exported figures, not the documents. A finding is a question for the auditor who has the file, and the amount shown is the loan amount, not an expected loss.</p></div>
+<div id="nt"><p>These rules were in force for some loans, but the export has no column to test them:</p><ul id="ntl"></ul></div></div></div></section>
+<script>
+{const D=/*DATA*/null;
+const $=i=>document.getElementById(i),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const K={outside_policy:['Outside policy','r'],deviation_not_recorded:['Deviation not recorded','o'],wrong_approver:['Wrong approver','o'],not_read:['Row not read','g'],cannot_verify:['Cannot be verified','g'],record_mismatch:['Record and figures differ','g'],in_order:['In order','']};
+const EX=['outside_policy','deviation_not_recorded','wrong_approver'],inr=n=>n==null?'':'₹'+Number(n).toLocaleString('en-IN');
+const big=n=>n>=1e7?'₹'+(n/1e7).toFixed(1)+' crore':n>=1e5?'₹'+(n/1e5).toFixed(1)+' lakh':inr(n);
+const day=s=>s?new Date(s+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'no date';
+const pc=['DB-HL-009','DB-HL-011','DB-HL-034'],rs=['DB-HL-005','DB-HL-008'];
+const say=(v,r)=>v==null?'':v==='regional_credit_head'?'Regional Credit Head':typeof v==='number'?(pc.includes(r)?v+'%':rs.includes(r)?inr(v):String(v)):typeof v==='string'?v.replaceAll('_',' '):Array.isArray(v)?v.join(', ').replaceAll('_',' '):Object.entries(v).map(x=>x.join(' ')).join(', ');
+const L=D.loans.slice().sort((a,b)=>(a.sanction_date||'~').localeCompare(b.sanction_date||'~')||a.ref.localeCompare(b.ref)),tile={},early=l=>l.findings.some(f=>f.earlier_version);
+$('h').textContent=D.exceptions?`${D.exceptions} of ${D.total} loans did not follow the policy in force that day`:`No policy exceptions found in ${D.total} loans`;
+$('lead').textContent=D.earlier_policy?`${D.earlier_policy} of them would have been within the policy version that had just ended, which suggests the change had not reached the people sanctioning.`:'Each loan was checked against the policy version in force on its sanction date.';
+$('src').textContent=D.label;
+const many=L.length>2000,shown=many?L.filter(l=>l.outcome!=='in_order'):L,per={};
+shown.forEach(l=>(per[l.policy_version||'none']??=[]).push(l));
+for(const[v,ls]of Object.entries(per)){const s=mk('div','per'),h=mk('h3','',v==='none'?'No policy version ':'Policy v'+v+' ');h.append(mk('span','',`${ls.length} loans${many?' with findings':''}, ${day(ls[0].sanction_date)} to ${day(ls.at(-1).sanction_date)}`));const t=mk('div','tiles');
+ls.forEach(l=>{const b=mk('button',K[l.outcome][1]);b.type='button';b.title=`${l.ref}, ${l.branch}: ${K[l.outcome][0]}`;b.setAttribute('aria-label',b.title);b.onclick=()=>pick(l);tile[l.ref]=b;t.append(b)});s.append(h,t);$('map').append(s)}
+const S=D.sample,fig=(t,d,s)=>{const x=mk('div'),y=mk('dd','',d);y.append(mk('small','',s));x.append(mk('dt','',t),y);$('figs').append(x)};
+const c=D.counts;fig('Loans on exception',big(D.exception_amount),`of ${big(D.amount)} sanctioned: ${c.outside_policy} outside policy, ${c.deviation_not_recorded} with no recorded approval, ${c.wrong_approver} approved by the wrong authority`);
+fig(`A ${S.pct}% sample would find`,`about ${S.expected_found} of ${D.exceptions}`,`on average, if ${S.size} loans were picked at random. Real audits also pick by risk.`);
+fig('Could not be fully checked',c.cannot_verify+c.not_read,'a document or figure is missing from the export, so the loan is not counted as in order');
+if(many)$('draw').hidden=true;
+$('draw').onclick=()=>{const p=L.slice();for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}const s=p.slice(0,S.size);Object.values(tile).forEach(b=>b.classList.remove('in-s'));s.forEach(l=>tile[l.ref].classList.add('in-s'));$('map').classList.add('sampling');$('all').hidden=false;$('draw').textContent='Draw another sample';
+const k=s.filter(l=>EX.includes(l.outcome)).length;$('say').textContent=`This sample of ${S.size} loans found ${k} of the ${D.exceptions} exceptions and missed ${D.exceptions-k}.`};
+$('all').onclick=()=>{$('map').classList.remove('sampling');$('all').hidden=true;$('say').textContent='Each square is a loan, in order of sanction date. Select one to see its result.'};
+function pick(l){if(l.outcome==='in_order'){$('say').textContent=`${l.ref}, ${l.branch}, ${inr(l.amount)}, sanctioned ${day(l.sanction_date)}: every check it could run on policy v${l.policy_version} passed.`;return}
+$('kind').value='';$('branch').value='';list();const d=$('l-'+l.ref);d.open=true;d.scrollIntoView({block:'center'});d.firstChild.focus({preventScroll:true})}
+const B=Object.entries(D.branches).sort((a,b)=>b[1].exceptions/b[1].loans-a[1].exceptions/a[1].loans||a[0].localeCompare(b[0])),mx=Math.max(...B.map(b=>b[1].exceptions/b[1].loans),.01);
+$('bh').textContent=B.length&&B[0][1].exceptions?`${B[0][0]} has the highest share of exceptions`:'No branch has an exception';
+B.forEach(([n,b])=>{const r=mk('div','bar'),t=mk('span','trk');[['x',b.earlier_policy],['e',b.exceptions-b.earlier_policy]].forEach(([k,v])=>{const i=mk('i',k);i.style.width=100*v/b.loans/mx+'%';t.append(i)});r.append(mk('span','',n),t,mk('span','',`${b.exceptions} of ${b.loans}`));$('bars').append(r)});
+const opt=(s,v,t)=>{const o=mk('option','',t);o.value=v;s.append(o)};opt($('kind'),'','All findings');if(D.earlier_policy)opt($('kind'),'early','Within the policy that had ended');Object.keys(K).filter(k=>k!=='in_order'&&c[k]).forEach(k=>opt($('kind'),k,`${K[k][0]} (${c[k]})`));
+opt($('branch'),'','All branches');Object.keys(D.branches).sort().forEach(b=>opt($('branch'),b,b));
+const rank=Object.keys(K),chosen=()=>L.filter(l=>l.outcome!=='in_order'&&(!$('branch').value||l.branch===$('branch').value)&&(!$('kind').value||($('kind').value==='early'?early(l):l.outcome===$('kind').value))).sort((a,b)=>rank.indexOf(a.outcome)-rank.indexOf(b.outcome)||(b.amount||0)-(a.amount||0));
+const name=f=>f.rule_id?`${D.titles[f.rule_id]||f.rule_id} (${f.rule_id})`:'Row in the export';
+function list(){const x=chosen();$('n').textContent=`${x.length} loans, ${big(x.reduce((s,l)=>s+(l.amount||0),0))}. Select a loan for the evidence.`;$('list').replaceChildren(...x.map(l=>{const d=mk('details'),s=mk('summary');d.id='l-'+l.ref;s.append(mk('i',K[l.outcome][1]),mk('b','',l.ref),mk('span','',l.branch),mk('span','',inr(l.amount)),mk('span','',`${K[l.outcome][0]}: ${l.findings[0].rule_id?D.titles[l.findings[0].rule_id]||l.findings[0].rule_id:l.findings[0].text}`));
+const b=mk('div','body');b.append(mk('p','note',`Sanctioned ${day(l.sanction_date)}${l.policy_version?`, checked on policy v${l.policy_version}`:''}`));
+l.findings.forEach(f=>{const q=mk('div','f');q.append(mk('b','',name(f)));const o=say(f.observed,f.rule_id),m=say(f.limit,f.rule_id);if(o||m)q.append(mk('div','',[o&&`On the file: ${o}`,m&&`Policy: ${m}`].filter(Boolean).join('. ')+'.'));q.append(mk('div','',f.text[0].toUpperCase()+f.text.slice(1)+'.'));if(f.working)q.append(mk('div','note',f.working));if(f.earlier_version)q.append(mk('div','early',`Passes on policy v${f.earlier_version}, which ended on ${day(f.earlier_ended)}.`));b.append(q)});d.append(s,b);return d}))}
+$('kind').onchange=$('branch').onchange=list;list();
+const q=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replaceAll('"','""')+'"':v};
+$('copy').onclick=async()=>{const t=[['loan_ref','branch','sanction_date','loan_amount','outcome','rule','finding','on_file','policy_limit','passes_on_earlier_version'],...chosen().flatMap(l=>l.findings.map(f=>[l.ref,l.branch,l.sanction_date,l.amount,K[l.outcome][0],f.rule_id,f.text,say(f.observed,f.rule_id),say(f.limit,f.rule_id),f.earlier_version]))].map(r=>r.map(q).join(',')).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy was blocked'}setTimeout(()=>$('copy').textContent='Copy as CSV',1800)};
+const nt=Object.entries(D.not_tested);$('nt').hidden=!nt.length;nt.forEach(([r,t])=>$('ntl').append(mk('li','',`${t[0].toUpperCase()+t.slice(1)} (${r})`)))}
+</script></body></html>

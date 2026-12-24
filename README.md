@@ -16,6 +16,10 @@ disburses. Demo Bank is a fictional bank and every loan file is synthetic; no re
 **[Try it in your browser](https://anuragthakur73.github.io/origination-precheck/demo/)** — pick an example file, change the
 loan amount, income or score, and re-check it. It runs in the browser itself: no install, no key, nothing sent anywhere.
 
+**Two products built on it:** the [Appraisal desk](docs/adr/028-appraisal-desk.md), the copilot as a page to work through
+(`python -m desk.build out`), and the [sanction review](docs/adr/027-sanction-review.md), which checks loans already sanctioned
+against the policy of their day (`python -m review --sample --out out`). Both on synthetic data; neither has a user yet.
+
 **Example reports:** [all examples](docs/reports/index.md) ([as a web page](https://anuragthakur73.github.io/origination-precheck/)) ·
 [F36 options](docs/reports/F36.md) · [F39 LAP](docs/reports/F39.md) · [F17 officer's notes](docs/reports/F17.md)
 

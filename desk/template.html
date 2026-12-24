@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Appraisal desk</title>
+<meta name="claude:search" content="A working desk for appraising home loans. The user picks a case, reads three documents beside the figures taken from them, sees where they disagree, follows the eligibility arithmetic, then records a decision with reasons and copies the appraisal note. White page, serif headings, deep teal. Also known as a credit appraisal copilot or loan sanction workbench demo.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e9eeee);--soft:light-dark(#525a5e,#a9b5b6);--rule:light-dark(#cfd5d6,#2f3b3e);--teal:light-dark(#0b5d63,#6cc5ca);--band:light-dark(#0b5d63,#0a3f44);--tint:light-dark(#e4efef,#15292c);--red:light-dark(#b3261e,#ff8a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.12;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,42px)}h2{font-size:clamp(24px,2.8vw,30px)}h3{font-size:21px}
+p{margin:0 0 12px;max-width:70ch}.note{font-size:14px;color:var(--soft)}
+header{background:var(--band);color:#fff;padding:22px max(4vw,16px)}header .in{display:flex;flex-wrap:wrap;gap:14px 48px;justify-content:space-between;align-items:end}
+header p{margin:0;color:#d6e9ea}.tally{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px}.tally b{display:block;font:400 26px/1.1 "Libre Caslon Text",Georgia,serif}
+.in{max-width:1240px;margin:auto}
+main{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 clamp(20px,3.5vw,48px);padding:24px max(4vw,16px) 60px;max-width:1340px;margin:auto}
+nav button{display:grid;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;color:inherit;font:inherit;padding:11px 10px;min-height:44px;cursor:pointer}
+nav button[aria-current=true]{background:var(--tint);box-shadow:inset 0 0 0 1px var(--teal)}nav b{font-weight:600}nav span{font-size:14px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px 24px;border-block:1px solid var(--rule);padding:14px 0;margin:0 0 28px}.facts dt{font-size:13px;color:var(--soft)}.facts dd{margin:0;font-weight:600}
+section{margin:0 0 34px}
+.btn,select,input,textarea{font:16px/1.3 Inter,system-ui,sans-serif;min-height:44px;padding:10px 14px;border-radius:4px;border:1px solid var(--teal);background:var(--bg);color:var(--ink);max-width:100%}
+.btn{font-weight:600;color:var(--teal);cursor:pointer}.btn.go{background:var(--teal);color:var(--bg)}.btn[disabled]{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.tab[aria-selected=true]{background:var(--teal);color:var(--bg)}
+.doc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.paper{max-height:430px;overflow:auto;border:1px solid var(--rule);background:#fff}.paper img{display:block;width:100%}
+table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}td:last-child{font-weight:600;overflow-wrap:anywhere}
+.chk{border-top:1px solid var(--rule);padding:12px 0}.chk b{display:block}.stop b{color:var(--red)}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;border-bottom:1px solid var(--rule);padding:9px 0}.st small{grid-column:1/-1;font-size:14px;color:var(--soft)}.st b{font-variant-numeric:tabular-nums}
+.rec{background:var(--tint);padding:20px 22px;margin:0 0 20px}.rec .big{font:400 clamp(24px,3vw,32px)/1.15 "Libre Caslon Text",Georgia,serif;margin:0 0 10px}ul{margin:0 0 12px;padding-left:1.1em}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 20px}label{display:grid;gap:4px;font-size:14px;color:var(--soft)}.w{grid-column:1/-1}.err{color:var(--red);font-weight:600;min-height:1.5em;margin:0}
+ol{margin:0;padding-left:1.3em;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}nav{display:flex;overflow-x:auto;gap:8px;margin:0 0 22px;padding-bottom:6px}nav button{flex:none;width:168px;border:1px solid var(--rule)}.doc{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="in"><div><h1>Appraisal desk</h1><p>The agent prepares the file, the bank's rules decide, and a person sanctions.</p></div><div class="tally" id="tally" aria-live="polite"></div></div></header>
+<main><nav id="queue" aria-label="Cases"></nav><div id="case">
+<h2 id="t" tabindex="-1"></h2><p class="note" id="sub"></p><dl class="facts" id="facts"></dl>
+<section><h3>Documents</h3><div class="row" id="tabs" role="tablist"></div><div class="doc"><div class="paper" tabindex="0"><img id="img" alt=""></div><div><table><tbody id="vals"></tbody></table><div class="row"><button class="btn go" id="ok"></button></div><p class="note">The reader copied these figures from the page. Nothing is used until the officer confirms it.</p></div></div></section>
+<p id="wait"></p>
+<div id="after"><section><h3>Where the documents disagree</h3><div id="checks"></div><div class="row"><button class="btn" id="what"></button></div></section>
+<section id="calc"><h3>How the amount is worked out</h3><div id="steps"></div></section>
+<section><h3>Decision</h3><div id="blind" class="note"></div><button class="btn" id="reveal">Show the recommendation</button><div class="rec" id="rec" hidden></div>
+<form id="f" novalidate><label>Decision<select id="d-kind"><option value="sanction">Sanction</option><option value="modify">Sanction a different amount</option><option value="decline">Decline</option></select></label>
+<label>Amount in rupees<input id="d-amount" inputmode="numeric" autocomplete="off"></label>
+<label class="w">Reason, if you differ from the recommendation<select id="d-reason"></select></label>
+<label class="w">In a line, why<textarea id="d-text" rows="2" maxlength="300"></textarea></label>
+<p class="err w" id="err" role="alert"></p><div class="w"><button class="btn go">Record the decision</button></div></form>
+<div id="done" hidden><p id="said"></p><form id="second" hidden novalidate><label class="w">Second officer's note on this decline<textarea id="s-text" rows="2" maxlength="300"></textarea></label><div class="w row"><button class="btn go" value="yes">Agree, the decline stands</button><button class="btn" value="no">Send it back</button></div><p class="err w" id="err2" role="alert"></p></form></div></section></div>
+<section><h3>Record of this case</h3><ol id="log"></ol><div class="row"><button class="btn" id="copy">Copy the appraisal note</button><button class="btn" id="reset">Start this case again</button></div></section>
+<p class="note">Sample cases at a fictional bank. The people and documents are made up. Readings and explanations are from recorded runs of the live models; checks, arithmetic and recommendations come from the rule engine. Your decisions stay in this browser.</p>
+</div></main>
+<script>
+{const D=/*DATA*/null;
+const $=i=>document.getElementById(i),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),rs=s=>{s=String(s).replaceAll('Rs ','₹').replace(/^applicant 0: /,'').replace(/ \(DB-HL-\d+\)$/,'').replace(/\b(20\d\d)-(\d\d)(?!-?\d)/g,(m,y,n)=>MON[n-1]+' '+y);return s[0].toUpperCase()+s.slice(1)},day=s=>new Date(s+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const OUT={sanction:'Sanction',sanction_with_deviation:'Sanction, with a deviation',refer:'Refer: the authority appraises by hand',decline:'Decline'},YES=['sanction','sanction_with_deviation'];
+const fresh=()=>({ok:[],what:false,seen:false,dec:null,rev:null,log:[]}),K='appraisal-desk-1';let S={cur:D.cases[0].id,doc:0,c:{}};
+const boot=x=>{if(x&&x.c&&D.cases.some(c=>c.id===x.cur))S=x;draw()};
+const C=()=>D.cases.find(c=>c.id===S.cur),W=(id=S.cur)=>S.c[id]??=fresh(),T=(c=C())=>W(c.id).what?c.what_if.state:c.state;
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}},log=t=>{W().log.push([Date.now(),t])};
+const status=c=>{const w=S.c[c.id];if(!w||!w.dec)return w&&w.ok.length?`${w.ok.length} of ${c.docs.length} documents confirmed`:'To appraise';return w.dec.kind==='decline'&&!w.rev?'Decline, needs a second officer':w.dec.kind==='decline'?'Declined':`Sanctioned ${inr(w.dec.amount)}`};
+const rule=r=>r?`${D.titles[r]||r} (${r})`:'';
+function draw(){const c=C(),w=W(),t=T(),all=w.ok.length===c.docs.length;keep();
+const ds=D.cases.map(x=>S.c[x.id]?.dec).filter(Boolean);$('tally').replaceChildren(...[[ds.length+' of '+D.cases.length,'decided'],[ds.filter(d=>d.agrees).length,'as recommended'],[ds.filter(d=>!d.agrees).length,'decided differently']].map(([a,b])=>{const e=mk('span','',b);e.prepend(mk('b','',a));return e}));
+$('queue').replaceChildren(...D.cases.map(x=>{const b=mk('button');b.type='button';b.setAttribute('aria-current',x.id===c.id);b.append(mk('b','',`${x.id}, ${inr(x.asked)}`),mk('span','',status(x)));b.onclick=()=>{S.cur=x.id;S.doc=0;clearForm();draw();$('t').focus({preventScroll:true})};return b}));
+$('t').textContent=`Home loan of ${inr(c.asked)}`;$('sub').textContent=`Case ${c.id}. The agent's run took ${Math.round(c.agent.seconds)} seconds and cost US$${c.agent.usd.toFixed(2)}. Checked on policy v${t.policy}, in force on ${day(c.as_on)}.`;
+$('facts').replaceChildren(...[['Applicant',c.who],['Credit score',c.score===-1?'No history':c.score],['Tenure',c.tenure+' months'],['Rate',c.rate+'%'],['Property cost',inr(c.cost)]].map(([a,b])=>{const e=mk('div');e.append(mk('dt','',a),mk('dd','',b));return e}));
+$('tabs').replaceChildren(...c.docs.map((d,i)=>{const b=mk('button','btn tab',d.title+(w.ok.includes(d.id)?', confirmed':''));b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',i===S.doc);b.onclick=()=>{S.doc=i;draw()};return b}));
+const d=c.docs[S.doc];if($('img').getAttribute('src')!==d.img)$('img').src=d.img;$('img').alt=`${d.title} for case ${c.id}, a made-up document`;
+$('vals').replaceChildren(...d.values.map(([a,b,k])=>{const r=mk('tr');r.append(mk('td','',rs(a)),mk('td','',k==='rs'?inr(b):k==='date'?day(b):b));return r}));
+const got=w.ok.includes(d.id);$('ok').textContent=got?'Confirmed':'Confirm these figures';$('ok').disabled=got;
+$('wait').hidden=all;$('wait').textContent=`Confirm ${c.docs.length-w.ok.length===1?'the last document':`all ${c.docs.length} documents`} to run the checks.`;$('after').hidden=!all;
+$('checks').replaceChildren(...t.checks.map(x=>{const stop=x.effect.startsWith('refer'),e=mk('div','chk'+(stop?' stop':''));e.append(mk('b','',rs(x.note)),mk('span','note',`${rule(x.rule)}. ${stop?'Stops the case until the officer explains it':x.effect[0].toUpperCase()+x.effect.slice(1)}.`));return e}));
+$('what').hidden=!c.what_if||w.dec;if(c.what_if)$('what').textContent=w.what?'Undo: '+c.what_if.label.toLowerCase():'Try this: '+c.what_if.label.toLowerCase();
+$('steps').replaceChildren(...(t.steps.length?t.steps.map(s=>{const e=mk('div','st');e.append(mk('span','',s.name),mk('b','',s.unit==='rs'?inr(s.value):s.unit==='%'?(s.value<=1?Math.round(s.value*100):s.value)+'%':s.value+' months'),mk('small','',rs(s.working)+(s.rule?` (${s.rule})`:'')));return e}):[mk('p','','No amount is worked out while the income is in doubt.')]));
+const show=w.seen||w.dec;$('blind').textContent=c.blind?'This case is in the blind sample. Decide it from the facts; the recommendation appears afterwards.':'';$('reveal').hidden=show||c.blind;$('rec').hidden=!show;
+if(show){const r=$('rec');r.replaceChildren(mk('p','big',OUT[t.outcome]+(t.amount?`: ${inr(t.amount)}`:'')));const li=[...t.reasons.map(x=>`${rule(x.rule)}: ${/^\d{4}-\d\d-\d\d$/.test(x.observed)?day(x.observed):/^\d+\.\d+$/.test(x.observed)?inr(+x.observed):rs(x.observed)}. Policy: ${x.limit}.`),...(t.deviations.length?[`Deviations: ${t.deviations.map(rule).join(', ')}. Approver: ${t.approver.replaceAll('_',' ')}.`]:[]),...t.conditions.map(x=>`Before disbursement: ${x}.`),...t.listed.map(x=>`For information, not counted: ${rs(x)}.`)];const u=mk('ul');li.forEach(x=>u.append(mk('li','',x)));r.append(u);
+if(!w.what&&c.words)r.append(mk('p','',rs(c.words)),mk('p','note','Explanation written by the agent. Code filled in every figure.'));else r.append(mk('p','note',w.what?'The agent would write a new explanation for the changed file. This page does not call it.':"The agent's recorded explanation predates a change in the income rule, so it is not shown."))}
+$('f').hidden=!!w.dec||(!c.blind&&!w.seen);$('done').hidden=!w.dec;$('second').hidden=!(w.dec&&w.dec.kind==='decline'&&!w.rev);
+if(w.dec)$('said').textContent=status(c)+'. '+(w.dec.agrees?'This matches the recommendation.':`This differs from the recommendation: ${D.reasons[w.dec.reason]}. "${w.dec.text}"`);
+$('log').replaceChildren(...(w.log.length?w.log:[[0,'Nothing recorded yet.']]).map(([a,b])=>mk('li','',(a?new Date(a).toLocaleTimeString('en-GB')+' ':'')+b)));
+}
+const clearForm=()=>{$('d-kind').value='sanction';$('d-amount').value='';$('d-reason').value='';$('d-text').value='';$('s-text').value='';$('err').textContent=$('err2').textContent=''};
+$('d-reason').append(Object.assign(mk('option','','None'),{value:''}),...Object.entries(D.reasons).map(([k,v])=>Object.assign(mk('option','',v[0].toUpperCase()+v.slice(1)),{value:k})));
+$('ok').onclick=()=>{const c=C(),w=W(),d=c.docs[S.doc];w.ok.push(d.id);log(`${d.title} confirmed`);const n=c.docs.findIndex(x=>!w.ok.includes(x.id));if(n>=0)S.doc=n;draw()};
+$('what').onclick=()=>{const w=W();w.what=!w.what;w.seen=false;log(w.what?C().what_if.log:'that change undone');draw()};
+$('reveal').onclick=()=>{W().seen=true;log('recommendation shown');draw()};
+const id=/\b[A-Z]{5}\d{4}[A-Z]\b|\b\d{4}\s?\d{4}\s?\d{4}\b/i;
+$('f').onsubmit=e=>{e.preventDefault();const c=C(),w=W(),t=T(),k=$('d-kind').value,raw=$('d-amount').value.replace(/[₹,\s]/g,''),text=$('d-text').value.trim(),reason=$('d-reason').value,no=m=>{$('err').textContent=m};let a=raw?Number(raw):null;
+if(raw&&(!Number.isInteger(a)||a<=0))return no('Write the amount in whole rupees.');if(k==='decline')a=null;else{if(a==null&&k==='sanction'&&!c.blind&&YES.includes(t.outcome))a=t.amount;if(a==null)return no('Give the amount to sanction.');if(t.cap!=null&&a>t.cap)return no(`${inr(a)} is more than the policy allows for this case (${inr(t.cap)}).`)}
+const agrees=k==='decline'?t.outcome==='decline':k==='sanction'&&YES.includes(t.outcome)&&a===t.amount;
+if(!agrees){if(!reason)return no(c.blind?'This differs from the rules’ answer. Choose a reason.':'This differs from the recommendation. Choose a reason.');if(text.length<10)return no('Say why in at least 10 characters.')}
+if(id.test(text))return no('Take out what looks like a PAN or Aadhaar number.');
+w.dec={kind:k,amount:a,agrees,reason:agrees?null:reason,text};log(k==='decline'?'declined; waiting for a second officer':`sanctioned ${inr(a)}${agrees?', as recommended':', differently from the recommendation'}`);clearForm();draw()};
+$('second').onsubmit=e=>{e.preventDefault();const w=W(),x=$('s-text').value.trim();if(x.length<5)return void($('err2').textContent='Write a short note first.');if(e.submitter?.value==='no'){w.dec=null;log(`second officer sent the decline back: ${x}`)}else{w.rev=x;log(`second officer agreed to the decline: ${x}`)}clearForm();draw()};
+$('reset').onclick=()=>{S.c[S.cur]=fresh();S.doc=0;clearForm();draw()};
+$('copy').onclick=async()=>{const c=C(),w=W(),t=T(),b=$('copy'),all=w.ok.length===c.docs.length;let m='Copied';if(!all||!(w.seen||w.dec))m=all?'See the recommendation first':'Confirm the documents first';else{const x=t.note+(w.dec?`\n## Decision\n- ${status(c)}\n`:'')+'\n## Record\n'+w.log.map(([a,s])=>`- ${new Date(a).toLocaleString('en-GB')}: ${s}`).join('\n');try{await navigator.clipboard.writeText(x)}catch{m='Copy was blocked'}}b.textContent=m;setTimeout(()=>b.textContent='Copy the appraisal note',2000)};
+let L=null;try{L=JSON.parse(localStorage.getItem(K))}catch{}
+const F=['d-kind','d-amount','d-reason','d-text','s-text'],start=d=>{boot(d?.S||L);d?.f?.forEach((v,i)=>$(F[i]).value=v)};
+window.claude?.hot?.snapshot?.(()=>({S,f:F.map(i=>$(i).value)}));window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data)}
+</script></body></html>
