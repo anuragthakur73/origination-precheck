@@ -1,0 +1,314 @@
+{
+ "about": "Three made-up business borrowers worked by hand from the DRAFT business-loan policy v0.1 (ADR-025), before any calculator exists. Figures are whole rupees; workings are in Rs lakh. Every case assumes complete, agreeing documents and no hard stop unless a variant says otherwise. The limits are not confirmed by Anurag: change one, and the bands here must be worked again.",
+ "policy": {
+  "product": "business_loan",
+  "version": "0.1.0",
+  "status": "draft"
+ },
+ "worked_by": "Claude, 25 Dec 2026",
+ "checked_by": null,
+ "cases": [
+  {
+   "id": "BC1",
+   "title": "Private company asking for a machine loan: thin liquidity and cover",
+   "borrower": "company",
+   "figures": {
+    "sales": 48000000,
+    "previous_sales": 44000000,
+    "ebitda": 4800000,
+    "depreciation": 800000,
+    "cash_credit_interest": 900000,
+    "term_loan_interest": 500000,
+    "net_profit": 1900000,
+    "drawings": 0,
+    "current_assets": 16500000,
+    "stock": 7000000,
+    "debtors": 8000000,
+    "debtors_within_90_days": 8000000,
+    "current_liabilities": 14000000,
+    "trade_creditors": 4800000,
+    "cash_credit": 7500000,
+    "term_loan_due_12_months": 1000000,
+    "other_borrowings": 0,
+    "long_term_loans": 3000000,
+    "tangible_net_worth": 7000000
+   },
+   "new_term_loan": {
+    "amount": 2500000,
+    "first_year_principal": 500000,
+    "first_year_interest": 275000
+   },
+   "ratios": {
+    "DB-BL-005": {
+     "working": "165 / 140",
+     "value": 1.179,
+     "band": "refer"
+    },
+    "DB-BL-006": {
+     "working": "(19 + 8 + 5) / (10 + 5 + 5 + 2.75)",
+     "value": 1.407,
+     "band": "refer"
+    },
+    "DB-BL-007": {
+     "working": "(48 - 8) / (9 + 5 + 2.75)",
+     "value": 2.388,
+     "band": "meets"
+    },
+    "DB-BL-008": {
+     "working": "(140 + 30 + 25) / 70",
+     "value": 2.786,
+     "band": "meets"
+    },
+    "DB-BL-009": {
+     "working": "(10 + 30 + 25) / 70",
+     "value": 0.929,
+     "band": "meets"
+    },
+    "DB-BL-010": {
+     "working": "(10 + 30 + 75 + 25) / 48",
+     "value": 2.917,
+     "band": "meets"
+    },
+    "DB-BL-011": {
+     "working": "80 / 480 * 365",
+     "value": 60.833,
+     "band": "meets"
+    },
+    "DB-BL-012": {
+     "working": "(480 - 440) / 440 * 100",
+     "value": 9.091,
+     "band": "meets"
+    }
+   },
+   "working_capital": {
+    "turnover_method": {
+     "working": "0.20 * 480",
+     "value": 9600000
+    },
+    "drawing_power": {
+     "working": "0.80 * (70 - 48) + 0.75 * 80",
+     "value": 7760000
+    },
+    "suggested_limit": 7760000
+   },
+   "outcome": "refer",
+   "declines": [],
+   "refers": [
+    "DB-BL-005",
+    "DB-BL-006"
+   ],
+   "note": "The worked example of the sample rulebook."
+  },
+  {
+   "id": "BC2",
+   "title": "Sole proprietor, trader: every ratio met after drawings",
+   "borrower": "sole_proprietor",
+   "figures": {
+    "sales": 30000000,
+    "previous_sales": 27000000,
+    "ebitda": 3300000,
+    "depreciation": 400000,
+    "cash_credit_interest": 400000,
+    "term_loan_interest": 100000,
+    "net_profit": 2400000,
+    "drawings": 900000,
+    "current_assets": 10000000,
+    "stock": 4500000,
+    "debtors": 3500000,
+    "debtors_within_90_days": 3500000,
+    "current_liabilities": 6200000,
+    "trade_creditors": 2200000,
+    "cash_credit": 3500000,
+    "term_loan_due_12_months": 300000,
+    "other_borrowings": 0,
+    "long_term_loans": 600000,
+    "tangible_net_worth": 5000000
+   },
+   "new_term_loan": {
+    "amount": 1000000,
+    "first_year_principal": 200000,
+    "first_year_interest": 110000
+   },
+   "ratios": {
+    "DB-BL-005": {
+     "working": "100 / 62",
+     "value": 1.613,
+     "band": "meets"
+    },
+    "DB-BL-006": {
+     "working": "(24 - 9 + 4 + 1) / (3 + 1 + 2 + 1.1)",
+     "value": 2.817,
+     "band": "meets"
+    },
+    "DB-BL-007": {
+     "working": "(33 - 4) / (4 + 1 + 1.1)",
+     "value": 4.754,
+     "band": "meets"
+    },
+    "DB-BL-008": {
+     "working": "(62 + 6 + 10) / 50",
+     "value": 1.56,
+     "band": "meets"
+    },
+    "DB-BL-009": {
+     "working": "(3 + 6 + 10) / 50",
+     "value": 0.38,
+     "band": "meets"
+    },
+    "DB-BL-010": {
+     "working": "(3 + 6 + 35 + 10) / 33",
+     "value": 1.636,
+     "band": "meets"
+    },
+    "DB-BL-011": {
+     "working": "35 / 300 * 365",
+     "value": 42.583,
+     "band": "meets"
+    },
+    "DB-BL-012": {
+     "working": "(300 - 270) / 270 * 100",
+     "value": 11.111,
+     "band": "meets"
+    }
+   },
+   "working_capital": {
+    "turnover_method": {
+     "working": "0.20 * 300",
+     "value": 6000000
+    },
+    "drawing_power": {
+     "working": "0.80 * (45 - 22) + 0.75 * 35",
+     "value": 4465000
+    },
+    "suggested_limit": 4465000
+   },
+   "outcome": "sanction",
+   "declines": [],
+   "refers": [],
+   "note": "Net profit is before the proprietor's own income tax; the tax is taken to be inside drawings."
+  },
+  {
+   "id": "BC3",
+   "title": "Sole proprietor with falling sales and heavy borrowing",
+   "borrower": "sole_proprietor",
+   "figures": {
+    "sales": 20000000,
+    "previous_sales": 23000000,
+    "ebitda": 1800000,
+    "depreciation": 400000,
+    "cash_credit_interest": 600000,
+    "term_loan_interest": 400000,
+    "net_profit": 400000,
+    "drawings": 600000,
+    "current_assets": 9500000,
+    "stock": 3000000,
+    "debtors": 6000000,
+    "debtors_within_90_days": 4000000,
+    "current_liabilities": 9000000,
+    "trade_creditors": 2500000,
+    "cash_credit": 5000000,
+    "term_loan_due_12_months": 800000,
+    "other_borrowings": 0,
+    "long_term_loans": 2500000,
+    "tangible_net_worth": 3000000
+   },
+   "new_term_loan": {
+    "amount": 2000000,
+    "first_year_principal": 400000,
+    "first_year_interest": 220000
+   },
+   "ratios": {
+    "DB-BL-005": {
+     "working": "95 / 90",
+     "value": 1.056,
+     "band": "refer"
+    },
+    "DB-BL-006": {
+     "working": "(4 - 6 + 4 + 4) / (8 + 4 + 4 + 2.2)",
+     "value": 0.33,
+     "band": "decline"
+    },
+    "DB-BL-007": {
+     "working": "(18 - 4) / (6 + 4 + 2.2)",
+     "value": 1.148,
+     "band": "decline"
+    },
+    "DB-BL-008": {
+     "working": "(90 + 25 + 20) / 30",
+     "value": 4.5,
+     "band": "decline"
+    },
+    "DB-BL-009": {
+     "working": "(8 + 25 + 20) / 30",
+     "value": 1.767,
+     "band": "meets"
+    },
+    "DB-BL-010": {
+     "working": "(8 + 25 + 50 + 20) / 18",
+     "value": 5.722,
+     "band": "refer"
+    },
+    "DB-BL-011": {
+     "working": "60 / 200 * 365",
+     "value": 109.5,
+     "band": "refer"
+    },
+    "DB-BL-012": {
+     "working": "(200 - 230) / 230 * 100",
+     "value": -13.043,
+     "band": "refer"
+    }
+   },
+   "working_capital": {
+    "turnover_method": {
+     "working": "0.20 * 200",
+     "value": 4000000
+    },
+    "drawing_power": {
+     "working": "0.80 * (30 - 25) + 0.75 * 40",
+     "value": 3400000
+    },
+    "suggested_limit": 3400000
+   },
+   "outcome": "decline",
+   "declines": [
+    "DB-BL-006",
+    "DB-BL-007",
+    "DB-BL-008"
+   ],
+   "refers": [
+    "DB-BL-005",
+    "DB-BL-010",
+    "DB-BL-011",
+    "DB-BL-012"
+   ],
+   "note": "Sales fell by more than 10%, so the fall is also flagged. The cash credit in use (Rs 50 lakh) is above the suggested limit."
+  }
+ ],
+ "variants": [
+  {
+   "id": "BC2-A",
+   "case": "BC2",
+   "change": "the bureau report and defaulter-list search are not recorded",
+   "outcome": "refer",
+   "cause": "missing_evidence",
+   "rule": "DB-BL-004"
+  },
+  {
+   "id": "BC1-A",
+   "case": "BC1",
+   "change": "the repayment schedule is missing, so DSCR cannot be worked out",
+   "outcome": "refer",
+   "cause": "missing_evidence",
+   "rule": "DB-BL-006"
+  },
+  {
+   "id": "BC3-A",
+   "case": "BC3",
+   "change": "the bureau report and defaulter-list search are not recorded",
+   "outcome": "decline",
+   "cause": "ratio",
+   "rule": "DB-BL-015"
+  }
+ ]
+}
