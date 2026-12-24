@@ -17,7 +17,7 @@ are not models**, and the **two model readers, the OCR reader and 1A's answer an
 and masking (spaCy NER) models is this project's reading, confirmed by Anurag (18 Dec 2026). The file-completeness agent
 (Week 19, [ADR-020](adr/020-completeness-agent.md)) is a model too: generative AI choosing its own steps. The full list, with tiers, owners, switches and findings:
 [component inventory](governance/inventory.md) (`model_reader`, `itr_reader`, `ocr_reader`, `judgement_checks`, `masking`,
-`bureau`, `precheck_engine`, `options_search`, `completeness_agent`; Project 2C: `valuation_reader`, `legal_reader` and `statement_reader`,
+`bureau`, `precheck_engine`, `options_search`, `completeness_agent`; Project 2C: `valuation_reader`, `legal_reader`, `statement_reader` and `appraisal_agent`,
 models, and `appraisal_rulebook`, fixed rules and not a model, [ADR-024](adr/024-appraisal-copilot.md)).
 
 ## Control by control

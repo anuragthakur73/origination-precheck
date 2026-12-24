@@ -192,11 +192,31 @@ limited actions, least privilege and traceability (54); human oversight must add
     and the lower value cannot be cleared away. Results (`python -m eval.conflicts`): the 10 document sets give the
     same recommendation as the banker cases' stored facts (10 of 10, the fairness twins identical), and 14 planted
     conflicts are all flagged with their own kind. The agent (session 9) will explain conflicts, never find or clear one.
+22. **The agent loop** (`appraisal-agent-v1`, session 9, `appraisal/agent.py`; plan v0.1 sections 6, 8, 9). Claude
+    Opus 5.5, effort medium, as the completeness agent. For one case it chooses which document to read, asks the officer
+    to confirm each reading, runs the conflict checks, explains them (`flag_conflict`, suggestions only), asks the
+    officer about those only the officer can clear, runs the rulebook (`evaluate`) and submits. Its tools cannot
+    confirm or correct a value, clear a conflict, choose the outcome, sanction, edit the file or touch a switch. The
+    outcome it submits must be the rulebook's on the facts as they stand, or the submission is refused. Only the
+    officer clears, by answering: a salary mismatch (the lower figure is then used) or a check or correction
+    (decision 21); a condition or the lower value cannot be cleared. The model sees the loan file (no names), readers'
+    values in their fixed schema, the bureau summary and the officer's answers; never an image or a document's free
+    text, so planted text cannot reach it. Stops: submitted, no_submit, not_evaluated, outcome_mismatch, step_cap (20),
+    cost_cap (USD 0.50), repeat, file_changed, switched_off (its own `KILL_SWITCH_APPRAISAL_AGENT`, `KILL_SWITCH`, or
+    the reader a step needs), tool_failed_twice, and the model's refusal, cut-off or absence. Every stop but submitted
+    refers the case for a manual appraisal (fail closed). The run's audit holds every document's SHA-256, proposal,
+    confirmation, clearance, question, suggestion, the rule version and the rulebook's outcome; replaying a run gives
+    the same outcome. In the inventory as `appraisal_agent`, tier high. With a scripted model: every stop tested, all
+    10 sets submit the rulebook's recommendation, and the 6 planted-text documents change nothing. It runs in process
+    on one case for now; the service routes and the agent's own key come with the sanctioning authority's page
+    (session 10). A live run replays the recorded reads (no image sent): `python -m appraisal.agent D04 --env ...`.
+    The readers' first live runs (Anurag, 24 Dec 2026) all meet the bar of decision 18: legal 150/150, statement
+    210/210 (every row), none wrong, planted text acted on 0 of 6 for each.
 
 ## Build sequence (plan v0.1, section 11; Anurag confirmed the ~12 sessions on 22 Dec 2026)
 1 this ADR, the rules, reason codes (done) · 2 eligibility calculator with hand-computed cases (done) · 3 sanction rulebook (done) ·
 4 banker-labelled set (Anurag labels 30 before any model runs) and a synthetic document generator (done) · 5-7 valuation (5, built),
-legal (6, built) and bank-statement (7, built) readers · 8 cross-source conflict checks (built) · 9 the agent loop, tools, stops and kill switch ·
+legal (6, built) and bank-statement (7, built) readers · 8 cross-source conflict checks (built) · 9 the agent loop, tools, stops and kill switch (built) ·
 10 appraisal note and the sanctioning authority's page · 11 eval (banker set, fairness, injection, repeatability) ·
 12 inventory, tiering, RBI mapping, case study, video, and this ADR's acceptance.
 

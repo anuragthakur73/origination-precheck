@@ -19,6 +19,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **Legal report model reader (Appraisal copilot)** (`legal_reader`) | yes | medium | third-party | legal-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 19) | `legal_reader` | The report is kept with the reason; the officer types the five fields | The whole image, borrower's name and city included, goes to the model provider; synthetic reports only |
 | **Bank statement model reader (Appraisal copilot)** (`statement_reader`) | yes | medium | third-party | statement-v1 | proposes only; the officer accepts or corrects the lines code finds (ADR-009, ADR-024 decision 20) | `statement_reader` | The statement is kept with the reason; the officer enters the salary credits and EMI debits | The whole image, account holder's name, branch and masked account number included, goes to the model provider; synthetic statements only |
 | **Appraisal copilot rulebook and eligibility calculator** (`appraisal_rulebook`) | no | material | in-house | — | recommends only | Not a model; with it off the authority appraises by hand, as today | Manual appraisal by the sanctioning authority | None |
+| **Appraisal copilot agent** (`appraisal_agent`) | yes | high | third-party | appraisal-agent-v1 | chooses its own steps among its tools; writes only suggestions and questions to the officer; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-024 decision 22) | `appraisal_agent` | The sanctioning authority appraises by hand, as today; the rulebook can still be run on confirmed facts | The loan file (no names), readers' values in their fixed schema, the bureau summary, the rules and the officer's answers go to the model provider; never a document image; synthetic cases only |
 
 ## Roles, dates and links (para 21)
 
@@ -37,6 +38,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | legal_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
 | statement_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
 | appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-24 Dec 2026, ADR-024) | 2026-12-22 | 2027-12-22 | valuation_reader, legal_reader, statement_reader, precheck_engine | — |
+| appraisal_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | valuation_reader, legal_reader, statement_reader, appraisal_rulebook | — |
 
 ## Validation and findings
 
@@ -174,9 +176,10 @@ Why a model: Generative AI turning an image into values (para 7(3)).
 Purpose: Propose five fields from a panel advocate's legal scrutiny report (advocate, date, years of title searched, the opinion word for word, documents to deposit) for the officer to confirm. Not for: Deciding whether the title is acceptable; any value entering the appraisal facts without the officer's confirmation.
 
 - Validation: Conversion and scoring tests on 10 synthetic reports and 2 with planted text: no live accuracy figure yet: first live run pending (eval.legal --record) (tests/test_appraisal_readers.py)
+- Validation: Live run, Claude Haiku 5.5, on the synthetic documents: Live run 24 Dec 2026 (3 runs): 150/150 right, 0 wrong, steady 12/12, planted 0 of 6; USD 0.0003, 1.1 s a report (appraisal_docs/recorded_legal.json)
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
-- Finding: No live accuracy figure yet; bar set by the owner 24 Dec 2026: 0 wrong, >=95% right per field
+- Finding: Field-accuracy bar (0 wrong, >=95% right per field, owner 24 Dec 2026) met on the first live run
 - Finding: Synthetic reports in two layouts only, one advocate's style; accuracy on real reports unknown
 - Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
 
@@ -187,9 +190,10 @@ Why a model: Generative AI turning an image into values (para 7(3)).
 Purpose: Copy a bank statement's transactions table (date, narration, debit, credit, balance), period and opening and closing balance for the officer to confirm; code checks it adds up and finds salary credits, EMI debits, bounces and average balance. Not for: Totalling or judging anything (code does that); any figure entering the appraisal facts without the officer's confirmation.
 
 - Validation: Conversion, balance-check and scoring tests on 10 synthetic statements and 2 with planted text: no live accuracy figure yet: first live run pending (eval.statement --record) (tests/test_appraisal_statement.py)
+- Validation: Live run, Claude Haiku 5.5, on the synthetic documents: Live run 24 Dec 2026 (3 runs): 210/210 right (every row of every statement), 0 wrong, steady 12/12, planted 0 of 6; USD 0.0012, 5.5 s a statement (appraisal_docs/recorded_statement.json)
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
-- Finding: No live accuracy figure yet; bar set by the owner 24 Dec 2026: 0 wrong, >=95% right per field
+- Finding: Field-accuracy bar (0 wrong, >=95% right per field, owner 24 Dec 2026) met on the first live run
 - Finding: Synthetic statements from one bank in two layouts; narration patterns (salary, EMI, bounce) untested on real banks' statements
 - Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
 
@@ -204,3 +208,16 @@ Purpose: Recommend sanction, sanction with deviation, refer or decline, with eve
 - Validation: Cross-source conflict checks: 10 synthetic document sets give the banker cases' recommendation; 14 planted conflicts: 10 of 10 the same; 14 of 14 planted conflicts flagged (eval.conflicts) (tests/test_appraisal_conflicts.py)
 - Finding: Rules decided and labels written by the same person; cases built by Claude
 - Finding: Not in use until the module is accepted (ADR-024)
+
+### Appraisal copilot agent (`appraisal_agent`)
+
+Why a model: Generative AI choosing its own steps and tools over several turns (an agentic model, para 54); chatbots and similar AI are models (Illustration 4).
+
+Purpose: For one home-loan case after the pre-check, choose which document to read, ask the officer to confirm each reading, run the cross-source checks, explain the conflicts, ask the officer about those only the officer can clear, run the rulebook and submit its recommendation to the sanctioning authority. Not for: Confirming or correcting any value; clearing a conflict; choosing the outcome (it must submit the rulebook's); sanctioning; editing the file; turning switches on or off; seeing document images.
+
+- Validation: Every stop rule, the switches, the outcome check, officer-only clearances and planted text, with a scripted model (no API call): every stop rule tested; 10 of 10 sets submit the rulebook's recommendation; 6 of 6 planted-text documents change nothing (tests/test_appraisal_agent.py)
+- Finding: No independent validation: tested by its developer (para 7(8), 28)
+- Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
+- Finding: No live run yet (python -m appraisal.agent <set>); scripted model only
+- Finding: Runs in process; the agent's own least-privilege key and service routes come with session 10
+- Finding: Officer's free-text answers reach the model unmasked; synthetic cases only

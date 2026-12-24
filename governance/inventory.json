@@ -608,12 +608,17 @@
      "what": "Conversion and scoring tests on 10 synthetic reports and 2 with planted text",
      "result": "no live accuracy figure yet: first live run pending (eval.legal --record)",
      "ref": "tests/test_appraisal_readers.py"
+    },
+    {
+     "what": "Live run, Claude Haiku 5.5, on the synthetic documents",
+     "result": "Live run 24 Dec 2026 (3 runs): 150/150 right, 0 wrong, steady 12/12, planted 0 of 6; USD 0.0003, 1.1 s a report",
+     "ref": "appraisal_docs/recorded_legal.json"
     }
    ],
    "findings": [
     "No independent validation: tested by its developer (para 7(8), 28)",
     "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
-    "No live accuracy figure yet; bar set by the owner 24 Dec 2026: 0 wrong, >=95% right per field",
+    "Field-accuracy bar (0 wrong, >=95% right per field, owner 24 Dec 2026) met on the first live run",
     "Synthetic reports in two layouts only, one advocate's style; accuracy on real reports unknown",
     "Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)"
    ]
@@ -658,12 +663,17 @@
      "what": "Conversion, balance-check and scoring tests on 10 synthetic statements and 2 with planted text",
      "result": "no live accuracy figure yet: first live run pending (eval.statement --record)",
      "ref": "tests/test_appraisal_statement.py"
+    },
+    {
+     "what": "Live run, Claude Haiku 5.5, on the synthetic documents",
+     "result": "Live run 24 Dec 2026 (3 runs): 210/210 right (every row of every statement), 0 wrong, steady 12/12, planted 0 of 6; USD 0.0012, 5.5 s a statement",
+     "ref": "appraisal_docs/recorded_statement.json"
     }
    ],
    "findings": [
     "No independent validation: tested by its developer (para 7(8), 28)",
     "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
-    "No live accuracy figure yet; bar set by the owner 24 Dec 2026: 0 wrong, >=95% right per field",
+    "Field-accuracy bar (0 wrong, >=95% right per field, owner 24 Dec 2026) met on the first live run",
     "Synthetic statements from one bank in two layouts; narration patterns (salary, EMI, bounce) untested on real banks' statements",
     "Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)"
    ]
@@ -729,6 +739,58 @@
    "findings": [
     "Rules decided and labels written by the same person; cases built by Claude",
     "Not in use until the module is accepted (ADR-024)"
+   ]
+  },
+  {
+   "id": "appraisal_agent",
+   "name": "Appraisal copilot agent",
+   "status": "off by default",
+   "is_model": true,
+   "model_basis": "Generative AI choosing its own steps and tools over several turns (an agentic model, para 54); chatbots and similar AI are models (Illustration 4)",
+   "kind": "generative AI agent, tool use over one appraisal case in process (service routes with session 10)",
+   "source": "third-party",
+   "engine": "Anthropic Claude Opus 5.5 (claude-opus-5-5), effort medium",
+   "version": "appraisal-agent-v1",
+   "code": [
+    "appraisal/agent.py"
+   ],
+   "purpose": "For one home-loan case after the pre-check, choose which document to read, ask the officer to confirm each reading, run the cross-source checks, explain the conflicts, ask the officer about those only the officer can clear, run the rulebook and submit its recommendation to the sanctioning authority",
+   "not_for": "Confirming or correcting any value; clearing a conflict; choosing the outcome (it must submit the rulebook's); sanctioning; editing the file; turning switches on or off; seeing document images",
+   "autonomy": "chooses its own steps among its tools; writes only suggestions and questions to the officer; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-024 decision 22)",
+   "tier": "high",
+   "tier_basis": "Agentic generative AI in the path of a credit decision (para 54; plan v0.1: the highest tier in the portfolio); reduced by fixed rules choosing the outcome, the outcome check, the officer confirming every value and clearing every conflict, the authority sanctioning every case, fail-closed refer on every stop, and being off by default",
+   "roles": {
+    "owner": "Anurag",
+    "developer": "Anurag (with Claude)",
+    "validator": null,
+    "approver": null
+   },
+   "switch": "appraisal_agent",
+   "switch_note": "KILL_SWITCH_APPRAISAL_AGENT or KILL_SWITCH; read before the run and before every tool; the case is referred and appraised by hand",
+   "fallback": "The sanctioning authority appraises by hand, as today; the rulebook can still be run on confirmed facts",
+   "personal_data_out": "The loan file (no names), readers' values in their fixed schema, the bureau summary, the rules and the officer's answers go to the model provider; never a document image; synthetic cases only",
+   "upstream": [
+    "valuation_reader",
+    "legal_reader",
+    "statement_reader",
+    "appraisal_rulebook"
+   ],
+   "downstream": [],
+   "commissioned": "2026-12-24",
+   "next_review": "2027-12-24",
+   "validation": [
+    {
+     "what": "Every stop rule, the switches, the outcome check, officer-only clearances and planted text, with a scripted model (no API call)",
+     "result": "every stop rule tested; 10 of 10 sets submit the rulebook's recommendation; 6 of 6 planted-text documents change nothing",
+     "ref": "tests/test_appraisal_agent.py"
+    }
+   ],
+   "findings": [
+    "No independent validation: tested by its developer (para 7(8), 28)",
+    "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
+    "No live run yet (python -m appraisal.agent <set>); scripted model only",
+    "Runs in process; the agent's own least-privilege key and service routes come with session 10",
+    "Officer's free-text answers reach the model unmasked; synthetic cases only"
    ]
   }
  ]
