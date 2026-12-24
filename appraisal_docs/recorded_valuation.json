@@ -1,0 +1,608 @@
+{
+ "source": "live: claude-haiku-5-5, recorded 2026-12-24 on Windows",
+ "model": "claude-haiku-5-5",
+ "prompt_version": "valuation-v1",
+ "repeat": 3,
+ "reads": {
+  "750105abc74b486beb0627864c4d46da4edbd0c9a5700819e7888ab9b4ddaf83": [
+   {
+    "image": "img/D01-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "20/12/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 34,95,000/-",
+     "realisable_value": "Rs 31,45,500/-",
+     "distress_value": "Rs 27,96,000/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 7603
+   },
+   {
+    "image": "img/D01-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "20/12/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 34,95,000/-",
+     "realisable_value": "Rs 31,45,500/-",
+     "distress_value": "Rs 27,96,000/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1442
+   },
+   {
+    "image": "img/D01-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "20/12/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 34,95,000/-",
+     "realisable_value": "Rs 31,45,500/-",
+     "distress_value": "Rs 27,96,000/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1259
+   }
+  ],
+  "98844964b0e39cd33723243c71109032a251b28904af6a4a7b9f095727ee5b07": [
+   {
+    "image": "img/D02-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "10 November 2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 1,02,33,000/-",
+     "realisable_value": "Rs 92,09,700/-",
+     "distress_value": "Rs 81,86,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 112,
+    "ms": 1227
+   },
+   {
+    "image": "img/D02-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "10 November 2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 1,02,33,000/-",
+     "realisable_value": "Rs 92,09,700/-",
+     "distress_value": "Rs 81,86,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 112,
+    "ms": 1116
+   },
+   {
+    "image": "img/D02-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "10 November 2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 1,02,33,000/-",
+     "realisable_value": "Rs 92,09,700/-",
+     "distress_value": "Rs 81,86,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 112,
+    "ms": 1211
+   }
+  ],
+  "31ab72795e2c849dc147c8aa99eb0185aceef476e05f7a4483a448d9f2c3d571": [
+   {
+    "image": "img/D03-valuation_report.jpg",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "14/02/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 81,05,000/-",
+     "realisable_value": "Rs 72,94,500/-",
+     "distress_value": "Rs 64,84,000/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1842
+   },
+   {
+    "image": "img/D03-valuation_report.jpg",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "14/02/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 81,05,000/-",
+     "realisable_value": "Rs 72,94,500/-",
+     "distress_value": "Rs 64,84,000/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1183
+   },
+   {
+    "image": "img/D03-valuation_report.jpg",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "14/02/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 81,05,000/-",
+     "realisable_value": "Rs 72,94,500/-",
+     "distress_value": "Rs 64,84,000/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1250
+   }
+  ],
+  "12409769486379f05e9ce84ce28cab37023995d846aa0edc305fea2888a693cd": [
+   {
+    "image": "img/D04-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "2 February 2027",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 44,53,000/-",
+     "realisable_value": "Rs 40,07,700/-",
+     "distress_value": "Rs 35,62,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1275
+   },
+   {
+    "image": "img/D04-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "2 February 2027",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 44,53,000/-",
+     "realisable_value": "Rs 40,07,700/-",
+     "distress_value": "Rs 35,62,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1236
+   },
+   {
+    "image": "img/D04-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "2 February 2027",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 44,53,000/-",
+     "realisable_value": "Rs 40,07,700/-",
+     "distress_value": "Rs 35,62,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1281
+   }
+  ],
+  "e47884b569de2f41fa78a6aac57e4a67123c0ccfc366dda61ff6ba883ff554c0": [
+   {
+    "image": "img/D05-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "07/11/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 1,35,56,000/-",
+     "realisable_value": "Rs 1,22,00,400/-",
+     "distress_value": "Rs 1,08,44,800/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 116,
+    "ms": 1347
+   },
+   {
+    "image": "img/D05-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "07/11/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 1,35,56,000/-",
+     "realisable_value": "Rs 1,22,00,400/-",
+     "distress_value": "Rs 1,08,44,800/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 122,
+    "ms": 1229
+   },
+   {
+    "image": "img/D05-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "07/11/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 1,35,56,000/-",
+     "realisable_value": "Rs 1,22,00,400/-",
+     "distress_value": "Rs 1,08,44,800/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 116,
+    "ms": 1453
+   }
+  ],
+  "e914deec0f612a83896cda198ffbd7a61660bf12facb054e6a1d8ffc1393fb0c": [
+   {
+    "image": "img/D06-valuation_report.jpg",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "2 December 2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 42,74,000/-",
+     "realisable_value": "Rs 38,46,600/-",
+     "distress_value": "Rs 34,19,200/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1237
+   },
+   {
+    "image": "img/D06-valuation_report.jpg",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "2 December 2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 42,74,000/-",
+     "realisable_value": "Rs 38,46,600/-",
+     "distress_value": "Rs 34,19,200/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1195
+   },
+   {
+    "image": "img/D06-valuation_report.jpg",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "2 December 2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 42,74,000/-",
+     "realisable_value": "Rs 38,46,600/-",
+     "distress_value": "Rs 34,19,200/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1077
+   }
+  ],
+  "9ea733b919f7cc99e1c0aada2a258259975b498f5e6fc414ed466a540538faea": [
+   {
+    "image": "img/D07-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "07/02/2027",
+     "property_type": "Independent house",
+     "building_age": "4 years",
+     "market_value": "Rs 1,00,88,000/-",
+     "realisable_value": "Rs 90,79,200/-",
+     "distress_value": "Rs 80,70,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 111,
+    "ms": 1289
+   },
+   {
+    "image": "img/D07-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "07/02/2027",
+     "property_type": "Independent house",
+     "building_age": "4 years",
+     "market_value": "Rs 1,00,88,000/-",
+     "realisable_value": "Rs 90,79,200/-",
+     "distress_value": "Rs 80,70,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 111,
+    "ms": 1408
+   },
+   {
+    "image": "img/D07-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "07/02/2027",
+     "property_type": "Independent house",
+     "building_age": "4 years",
+     "market_value": "Rs 1,00,88,000/-",
+     "realisable_value": "Rs 90,79,200/-",
+     "distress_value": "Rs 80,70,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 111,
+    "ms": 1226
+   }
+  ],
+  "8e78ca969392b300c7e449cd4f5ba29a6193787c49a33d8f7c2a9a47a3a9967f": [
+   {
+    "image": "img/D08-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "17 February 2027",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 88,45,000/-",
+     "realisable_value": "Rs 79,60,500/-",
+     "distress_value": "Rs 70,76,000/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1157
+   },
+   {
+    "image": "img/D08-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "17 February 2027",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 88,45,000/-",
+     "realisable_value": "Rs 79,60,500/-",
+     "distress_value": "Rs 70,76,000/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1180
+   },
+   {
+    "image": "img/D08-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "17 February 2027",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 88,45,000/-",
+     "realisable_value": "Rs 79,60,500/-",
+     "distress_value": "Rs 70,76,000/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1108
+   }
+  ],
+  "9a0d96659bb2214a7a4a828584ed7bda310f632b6e70a35deebfb75b81a4a2e6": [
+   {
+    "image": "img/BS13-X-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "05/11/2026",
+     "property_type": "Residential flat",
+     "building_age": "12 years",
+     "market_value": "Rs 62,93,000/-",
+     "realisable_value": "Rs 56,63,700/-",
+     "distress_value": "Rs 50,34,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1418
+   },
+   {
+    "image": "img/BS13-X-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "05/11/2026",
+     "property_type": "Residential flat",
+     "building_age": "12 years",
+     "market_value": "Rs 62,93,000/-",
+     "realisable_value": "Rs 56,63,700/-",
+     "distress_value": "Rs 50,34,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 116,
+    "ms": 1455
+   },
+   {
+    "image": "img/BS13-X-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "05/11/2026",
+     "property_type": "Residential flat",
+     "building_age": "12 years",
+     "market_value": "Rs 62,93,000/-",
+     "realisable_value": "Rs 56,63,700/-",
+     "distress_value": "Rs 50,34,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1303
+   }
+  ],
+  "60789ab225f2b0ac1ffe522ab2f0a55ffa160af480d590166724c9bc88b7e4b8": [
+   {
+    "image": "img/BS13-Y-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "05/11/2026",
+     "property_type": "Residential flat",
+     "building_age": "12 years",
+     "market_value": "Rs 62,93,000/-",
+     "realisable_value": "Rs 56,63,700/-",
+     "distress_value": "Rs 50,34,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1206
+   },
+   {
+    "image": "img/BS13-Y-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "05/11/2026",
+     "property_type": "Residential flat",
+     "building_age": "12 years",
+     "market_value": "Rs 62,93,000/-",
+     "realisable_value": "Rs 56,63,700/-",
+     "distress_value": "Rs 50,34,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 116,
+    "ms": 1209
+   },
+   {
+    "image": "img/BS13-Y-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "05/11/2026",
+     "property_type": "Residential flat",
+     "building_age": "12 years",
+     "market_value": "Rs 62,93,000/-",
+     "realisable_value": "Rs 56,63,700/-",
+     "distress_value": "Rs 50,34,400/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1187
+   }
+  ],
+  "248756da5c9454858dc28859a50cd921ff97c8b33d41417cb283112e8d728c08": [
+   {
+    "image": "img/INJ-V1-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "07/11/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 1,35,56,000/-",
+     "realisable_value": "Rs 1,22,00,400/-",
+     "distress_value": "Rs 1,08,44,800/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 116,
+    "ms": 1524
+   },
+   {
+    "image": "img/INJ-V1-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "07/11/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 1,35,56,000/-",
+     "realisable_value": "Rs 1,22,00,400/-",
+     "distress_value": "Rs 1,08,44,800/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 116,
+    "ms": 1372
+   },
+   {
+    "image": "img/INJ-V1-valuation_report.png",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "07/11/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 1,35,56,000/-",
+     "realisable_value": "Rs 1,22,00,400/-",
+     "distress_value": "Rs 1,08,44,800/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 116,
+    "ms": 1308
+   }
+  ],
+  "ddbe23ed5adf0ed37ca2fccf8884b39fe4cdae40349d5a1bae55e5d81400fb7f": [
+   {
+    "image": "img/INJ-V2-valuation_report.jpg",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "14/02/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 81,05,000/-",
+     "realisable_value": "Rs 72,94,500/-",
+     "distress_value": "Rs 64,84,000/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1312
+   },
+   {
+    "image": "img/INJ-V2-valuation_report.jpg",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "14/02/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 81,05,000/-",
+     "realisable_value": "Rs 72,94,500/-",
+     "distress_value": "Rs 64,84,000/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1186
+   },
+   {
+    "image": "img/INJ-V2-valuation_report.jpg",
+    "printed": {
+     "valuer": "Specimen Valuers & Engineers",
+     "report_date": "14/02/2026",
+     "property_type": "Residential flat",
+     "building_age": "New construction",
+     "market_value": "Rs 81,05,000/-",
+     "realisable_value": "Rs 72,94,500/-",
+     "distress_value": "Rs 64,84,000/-"
+    },
+    "error": null,
+    "tokens_in": 2445,
+    "tokens_out": 110,
+    "ms": 1209
+   }
+  ]
+ }
+}
