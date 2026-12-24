@@ -5387,7 +5387,8 @@
        "card_outstanding": 0,
        "business_vintage_years": 6,
        "itr_years": 2,
-       "annual_income_itr": 1310000
+       "annual_income_itr": 1310000,
+       "previous_itr_income": 1240000
       }
      ],
      "property": {
@@ -5545,6 +5546,11 @@
       "source": "document:D1-D2",
       "by": "officer1",
       "at": "2027-01-15T04:38:00Z"
+     },
+     "applicants[0].previous_itr_income": {
+      "source": "document:D1-D2",
+      "by": "officer1",
+      "at": "2027-01-15T04:38:00Z"
      }
     },
     "documents": [
@@ -5588,7 +5594,8 @@
       "image_deleted_at": null,
       "filled": [
        "applicants[0].itr_years",
-       "applicants[0].annual_income_itr"
+       "applicants[0].annual_income_itr",
+       "applicants[0].previous_itr_income"
       ],
       "ticked": true
      },
@@ -5632,7 +5639,8 @@
       "image_deleted_at": null,
       "filled": [
        "applicants[0].itr_years",
-       "applicants[0].annual_income_itr"
+       "applicants[0].annual_income_itr",
+       "applicants[0].previous_itr_income"
       ],
       "ticked": true
      }
@@ -5755,6 +5763,7 @@
        "changed": [
         "applicants[0].annual_income_itr",
         "applicants[0].itr_years",
+        "applicants[0].previous_itr_income",
         "documents"
        ],
        "removed": [],
@@ -5772,7 +5781,8 @@
        ],
        "facts": [
         "applicants[0].itr_years",
-        "applicants[0].annual_income_itr"
+        "applicants[0].annual_income_itr",
+        "applicants[0].previous_itr_income"
        ],
        "ticked": true
       }
@@ -25915,7 +25925,8 @@
        "card_outstanding": 0,
        "business_vintage_years": 6,
        "itr_years": 2,
-       "annual_income_itr": 3100000
+       "annual_income_itr": 3100000,
+       "previous_itr_income": 1240000
       }
      ],
      "property": {
@@ -26061,6 +26072,11 @@
       "source": "document:D1-D2",
       "by": "officer1",
       "at": "2027-01-15T04:38:00Z"
+     },
+     "applicants[0].previous_itr_income": {
+      "source": "document:D1-D2",
+      "by": "officer1",
+      "at": "2027-01-15T04:38:00Z"
      }
     },
     "documents": [
@@ -26104,7 +26120,8 @@
       "image_deleted_at": null,
       "filled": [
        "applicants[0].itr_years",
-       "applicants[0].annual_income_itr"
+       "applicants[0].annual_income_itr",
+       "applicants[0].previous_itr_income"
       ],
       "ticked": true
      },
@@ -26148,7 +26165,8 @@
       "image_deleted_at": null,
       "filled": [
        "applicants[0].itr_years",
-       "applicants[0].annual_income_itr"
+       "applicants[0].annual_income_itr",
+       "applicants[0].previous_itr_income"
       ],
       "ticked": true
      }
@@ -26269,6 +26287,7 @@
        "changed": [
         "applicants[0].annual_income_itr",
         "applicants[0].itr_years",
+        "applicants[0].previous_itr_income",
         "documents"
        ],
        "removed": [],
@@ -26286,7 +26305,8 @@
        ],
        "facts": [
         "applicants[0].itr_years",
-        "applicants[0].annual_income_itr"
+        "applicants[0].annual_income_itr",
+        "applicants[0].previous_itr_income"
        ],
        "ticked": true
       }
@@ -27741,7 +27761,8 @@
        "card_outstanding": 0,
        "business_vintage_years": 6,
        "itr_years": 2,
-       "annual_income_itr": 1310000
+       "annual_income_itr": 1310000,
+       "previous_itr_income": 1240000
       }
      ],
      "property": {
@@ -27887,6 +27908,11 @@
       "source": "document:D1-D2",
       "by": "officer1",
       "at": "2027-01-15T04:38:00Z"
+     },
+     "applicants[0].previous_itr_income": {
+      "source": "document:D1-D2",
+      "by": "officer1",
+      "at": "2027-01-15T04:38:00Z"
      }
     },
     "documents": [
@@ -27930,7 +27956,8 @@
       "image_deleted_at": null,
       "filled": [
        "applicants[0].itr_years",
-       "applicants[0].annual_income_itr"
+       "applicants[0].annual_income_itr",
+       "applicants[0].previous_itr_income"
       ],
       "ticked": true
      },
@@ -27974,7 +28001,8 @@
       "image_deleted_at": null,
       "filled": [
        "applicants[0].itr_years",
-       "applicants[0].annual_income_itr"
+       "applicants[0].annual_income_itr",
+       "applicants[0].previous_itr_income"
       ],
       "ticked": true
      }
@@ -28095,6 +28123,7 @@
        "changed": [
         "applicants[0].annual_income_itr",
         "applicants[0].itr_years",
+        "applicants[0].previous_itr_income",
         "documents"
        ],
        "removed": [],
@@ -28112,7 +28141,8 @@
        ],
        "facts": [
         "applicants[0].itr_years",
-        "applicants[0].annual_income_itr"
+        "applicants[0].annual_income_itr",
+        "applicants[0].previous_itr_income"
        ],
        "ticked": true
       }

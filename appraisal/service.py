@@ -72,12 +72,14 @@ def _now() -> str:
 def blind(aid: str) -> bool:
     return int(hashlib.sha256(aid.encode()).hexdigest(), 16) % BLIND_ONE_IN == 0
 
-def build(set_id: str, run: dict | None):
+def build(set_id: str, run: dict | None, rules=None):
     """The appraisal's case rebuilt from the synthetic set: with an agent run, its confirmed values, resolutions,
-    clearances and questions; without one, the officer's own confirmed values (no agent)."""
+    clearances and questions; without one, the officer's own confirmed values (no agent). `rules`: another version of
+    the policy than today's, for a run made under it."""
     from appraisal.agent import synthetic_case
     from appraisal.rulebook import recommend
     case = synthetic_case(set_id, readers={})
+    case.rules = rules or case.rules
     if run:
         a = run.get("audit") or {}
         case.confirmed = copy.deepcopy(a.get("confirmed") or {})

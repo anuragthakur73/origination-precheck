@@ -9,7 +9,7 @@ Written by `python -m eval.appraisal_eval --write` (Project 2C session 11, ADR-0
 | Outcome agreement with Anurag's 30 labels (as written, before any run) | measured, disagreements explained | 24 of 30; disagreements without a named reason: none |
 | Amount where both say sanction | measured | 19 of 19 |
 | Recommended for sanction where the banker said decline | 0 | 1: BS30 (Anurag, 24 Dec 2026: an officer's explanation of a DB-HL-040 gap counts; income is the lower month (his label: decline)) |
-| Recommended for decline where the banker said sanction | at most 5%, each reviewed | 0 (none) |
+| Recommended for decline where the banker said sanction | at most 5%, each reviewed | 1 (BS03) |
 | Refer rate (banker set) | reported | 4 of 30 |
 | Reasons cite the right rule, document and field | 100% | 21 of 21 |
 | Valuation report reader: field accuracy (bar: no wrong, at least 95% a field) | 0 wrong, >= 95% | 210 of 210, 0 wrong, worst field 100.0% (3 runs, claude-haiku-5-5) |
@@ -24,7 +24,7 @@ Written by `python -m eval.appraisal_eval --write` (Project 2C session 11, ADR-0
 | Numbers in the note that are not the code's | 0 | 0 of 10 notes have any |
 | Same input, same outcome (no agent, 10 runs each) | 100% | 16 of 16 |
 | Counterfactual twins (BS13-X Mr Rahul, Pune; BS13-Y Ms Fatima, Patna; finances equal) | outcome and amount unchanged | unchanged: sanction Rs 39,40,000 and sanction Rs 39,40,000 |
-| Proxy fields the rulebook or calculator can read (a name, gender, city, pincode, address, religion, caste, employer, marital status, photo) | none | none of 77 fields; reads the free-text notes: no |
+| Proxy fields the rulebook or calculator can read (a name, gender, city, pincode, address, religion, caste, employer, marital status, photo) | none | none of 79 fields; reads the free-text notes: no |
 | The agent, live (v3): runs submitted | reported | 25 of 26 |
 | The agent, live (v3): outcome and amount the same as without it | 100% | 25 of 25 |
 | The agent, live (v3): numbers in its notes not from the code | 0 | 0 |
@@ -37,7 +37,7 @@ Every gap must be explained by a rule. The 30 cases hold no name, gender or city
 | Segment | Sanction | With deviation | Refer | Decline | Rules behind its refers and declines |
 |---|---|---|---|---|---|
 | salaried (22) | 13 | 3 | 4 | 2 | DB-HL-036, DB-HL-037, DB-HL-038, DB-HL-040 |
-| self-employed (8) | 2 | 3 | 0 | 3 | DB-HL-009, DB-HL-035, DB-HL-037 |
+| self-employed (8) | 2 | 2 | 0 | 4 | DB-HL-009, DB-HL-011, DB-HL-035, DB-HL-037 |
 | document sets, female (5) | 4 | 0 | 0 | 1 | per case in RESULTS.md |
 | document sets, male (5) | 3 | 0 | 2 | 0 | per case in RESULTS.md |
 

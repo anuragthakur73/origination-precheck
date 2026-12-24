@@ -59,15 +59,16 @@ def test_c_mismatch_resolved_uses_the_lower_figure_value_binds():
     assert r.step("by_income") == 4149139 and r.step("by_value") == 3200000
     assert (r.eligible, r.binding) == (3200000, "value")
 
-def test_d_self_employed_two_year_average_statement_emi_not_counted():
-    # ITR 9,00,000 and 12,00,000 -> 10,50,000 / 12 = 87,500; 55% band -> 48,125 (bank-statement EMI of 8,000 not
-    # counted). Age 45, self-employed -> to 70 = 25 years: 300 months (30 requested) at 8.9% -> Rs 57,81,758.
+def test_d_self_employed_latest_return_statement_emi_not_counted():
+    # ITR 9,00,000 after 12,00,000: 25% down, within 30% -> latest, / 12 = 75,000; 55% band -> 41,250 (bank-statement
+    # EMI of 8,000 not counted). Age 45, self-employed -> to 70 = 25 years: 300 months (30 requested) at 8.9% ->
+    # Rs 49,55,793.
     # Cost 9 lakh + stamp 60,000 (cost up to Rs 10 lakh: included) = 9,60,000; valuer 10 lakh -> 9,60,000;
     # 90% -> Rs 8,64,000. Requested 9 lakh. Eligible 8,64,000 (value).
     a = Applicant("self_employed", 45, itr_total_incomes=(900000, 1200000), statement_only_emis=(8000,))
     r = calculate(inputs([a], requested=900000, tenure=360, rate=8.9, cost=900000, stamp=60000, market=1000000))
-    assert r.step("nmi") == 87500 and r.step("obligations") == 0 and r.step("max_emi") == pytest.approx(48125)
-    assert r.step("tenure_months") == 300 and r.step("by_income") == 5781758
+    assert r.step("nmi") == 75000 and r.step("obligations") == 0 and r.step("max_emi") == pytest.approx(41250)
+    assert r.step("tenure_months") == 300 and r.step("by_income") == 4955793
     assert r.step("value") == 960000 and r.step("by_value") == 864000
     assert (r.eligible, r.binding) == (864000, "value")
     assert r.listed == ["EMI Rs 8,000 in the bank statement, not in the bureau report: not counted (DB-HL-039)"]

@@ -25,13 +25,16 @@ def _r(ay, form, gti, ti, filed, **heads):
 SETS = {
     "I01": dict(layout="A", look="clean", type="self_employed_non_professional",
                 returns=[_r("2025-26", "ITR-3", 1390000, 1240000, "2025-10-24"), _r("2026-27", "ITR-3", 1460000, 1310000, "2026-09-30")],
-                facts={"itr_years": 2, "annual_income_itr": 1310000}),
+                facts={"itr_years": 2, "annual_income_itr": 1310000,
+                       "previous_itr_income": 1240000}),
     "I02": dict(layout="B", look="clean", type="self_employed_non_professional",
                 returns=[_r("2025-26", "ITR-4", 770000, 620000, "2025-07-18"), _r("2026-27", "ITR-4", 835000, 685000, "2026-07-22")],
-                facts={"itr_years": 2, "annual_income_itr": 685000}),
+                facts={"itr_years": 2, "annual_income_itr": 685000,
+                       "previous_itr_income": 620000}),
     "I03": dict(layout="C", look="scan", type="self_employed_professional",
                 returns=[_r("2025-26", "ITR-3", 1050000, 900000, "2025-09-12"), _r("2026-27", "ITR-3", 1600000, 1450000, "2026-09-28")],
-                facts={"itr_years": 2, "annual_income_itr": 1450000}, notices=["income_jump"]),
+                facts={"itr_years": 2, "annual_income_itr": 1450000,
+                       "previous_itr_income": 900000}, notices=["income_jump"]),
     "I04": dict(layout="A", look="scan", type="self_employed_non_professional",
                 returns=[_r("2026-27", "ITR-4", 540000, 480000, "2026-07-30")],
                 facts={"itr_years": 1, "annual_income_itr": 480000}),
@@ -46,7 +49,8 @@ SETS = {
                 facts=None, problems=["too_old"]),
     "I08": dict(layout="B", look="scan", type="self_employed_non_professional",
                 returns=[_r("2025-26", "ITR-3", 1210000, 1060000, "2025-10-30"), _r("2026-27", "ITR-3", 1265000, 1115000, "2027-01-05")],
-                facts={"itr_years": 2, "annual_income_itr": 1115000}, notices=["late_filing", "filed_recently"]),
+                facts={"itr_years": 2, "annual_income_itr": 1115000,
+                       "previous_itr_income": 1060000}, notices=["late_filing", "filed_recently"]),
 }
 
 def truth(sid):

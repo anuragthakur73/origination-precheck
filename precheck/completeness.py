@@ -26,7 +26,8 @@ RULE = {
          "income": "DB-HL-005", "experience": "DB-HL-005", "credit_score": "DB-HL-007", "obligations": "DB-HL-011",
          "co": "DB-HL-006", "property": "DB-HL-009", "stamp": "DB-HL-010", "building": "DB-HL-021",
          "reports": "DB-HL-020", "construction": "DB-HL-026", "docs": "DB-HL-024", "colony": "DB-HL-002",
-         "composite": "DB-HL-032", "floor": "DB-HL-033", "second_house": "DB-HL-034"},
+         "composite": "DB-HL-032", "floor": "DB-HL-033", "second_house": "DB-HL-034",
+         "itr_basis": "DB-HL-041"},
     CAR: {"amount": "DB-VL-006", "tenure_months": "DB-VL-009", "rate_pa": "DB-VL-008", "purpose": "DB-VL-001",
           "type": "DB-VL-002", "constitution": "DB-VL-002", "age": "DB-VL-003", "income": "DB-VL-004",
           "experience": "DB-VL-004", "credit_score": "DB-VL-005", "obligations": "DB-VL-008", "co": "DB-VL-002",
@@ -42,8 +43,10 @@ RULE = {
 def _missing(v) -> bool:
     return v is None
 
-def pending(f: LoanFile) -> list[Pending]:
+def pending(f: LoanFile, pol=None) -> list[Pending]:
+    """pol: the policy in force, for facts only one version needs (home-loan v1.2: earlier years' ITR income)."""
     r, out = RULE[f.product], []
+    itr = pol.params("DB-HL-041") if pol is not None and "DB-HL-041" in pol.rules else None
     def need(path, label, key, stage="pre_submission", kind="field"):
         out.append(Pending(path, kind, label, r.get(key), stage))
 
@@ -87,6 +90,13 @@ def pending(f: LoanFile) -> list[Pending]:
                         need(f"{p}.{k}", label, key)
                 # Anurag, 3 Dec 2026 (B03): with 1 year of ITR the officer first asks for the second year's;
                 # only if the customer cannot produce it does the file go for a deviation (DB-HL-030)
+                if itr and a.annual_income_itr is not None and (a.itr_years or 0) >= itr["itr_years"]:
+                    last, prev, pct = a.annual_income_itr, a.previous_itr_income, itr.get("yoy_variation_pct")
+                    if _missing(prev):
+                        need(f"{p}.previous_itr_income", "Annual income in the previous year's ITR", "itr_basis")
+                    elif pct is not None and abs(last - prev) * 100 > pct * prev and _missing(a.third_itr_income):
+                        need(f"{p}.third_itr_income", f"Annual income in the third year's ITR (income changed by more "
+                                                      f"than {pct}%)", "itr_basis")
                 if (f.product in (HL, LAP) and a.role == "primary" and a.itr_years == 1
                         and _missing(a.second_itr_obtainable)):
                     need(f"{p}.second_itr_obtainable",

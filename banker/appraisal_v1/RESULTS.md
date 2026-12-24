@@ -9,11 +9,11 @@ Disagreements without a named reason: none.
 |---|---|---|---|---|---|---|---|
 | BS01 | Decline |  | Refer |  | **no** | DB-HL-040: applicant 0: 2027-03: slip net pay Rs 63,000 but salary credit Rs 55,000 (DB-HL-040) | Anurag, 24 Dec 2026: an unresolved DB-HL-040 mismatch stays a refer (his label: decline) |
 | BS02 | Decline |  | Decline |  | yes | DB-HL-038: consumer durable loan: written off or settled 08 Apr 2025 |  |
-| BS03 | Sanction | 3,850,000 | Sanction with deviation | 3,850,000 | **no** | DB-HL-011 deviation | FOIR 67.0% against a 65% cap needs a calculation the labelling sheet did not show (his label: sanction) |
+| BS03 | Sanction | 3,850,000 | Decline |  | **no** | DB-HL-011 fail | Anurag, 25 Dec 2026: DB-HL-041 takes the latest return, not the 2-year average; NMI Rs 1,96,083 puts the case in the 60% FOIR band at 68.6%, beyond the 5-point deviation. Under the average it was 67.0% against 65%, a deviation (his label: sanction) |
 | BS04 | Decline |  | Refer |  | **no** | DB-HL-040: applicant 0: 2027-03: slip net pay Rs 1,85,000 but salary credit Rs 1,77,000 (DB-HL-040) | Anurag, 24 Dec 2026: an unresolved DB-HL-040 mismatch stays a refer (his label: decline) |
 | BS05 | Sanction | 10,300,000 | Sanction | 10,300,000 | yes | none |  |
 | BS06 | Sanction | 4,510,000 | Sanction | 4,510,000 | yes | Title (DB-HL-035): mutation in the seller's name is pending with the municipality; to be met before any disbursement | Anurag, 24 Dec 2026: DB-HL-035 amended to accept clear and marketable subject to conditions met before disbursement (his label agrees after the change) |
-| BS07 | Decline |  | Decline |  | yes | DB-HL-009 fail; DB-HL-011 deviation |  |
+| BS07 | Decline |  | Decline |  | yes | DB-HL-009 fail |  |
 | BS08 | Sanction | 2,900,000 | Sanction | 2,900,000 | yes | none |  |
 | BS09 | Sanction with deviation | 4,260,000 | Refer |  | **no** | DB-HL-036: 2026-02-14 | Anurag, 24 Dec 2026: his label was a slip; DB-HL-036 deviation stops at 12 months, this report is 14 months old (his label: sanction with deviation) |
 | BS10 | Sanction with deviation | 4,920,000 | Sanction with deviation | 4,920,000 | yes | DB-HL-036: 2026-05-15 |  |

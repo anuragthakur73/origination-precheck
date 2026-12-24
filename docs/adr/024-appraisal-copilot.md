@@ -37,7 +37,7 @@ limited actions, least privilege and traceability (54); human oversight must add
    | DB-HL-038 Written-off or settled | none in 36 months, any applicant | none |
    | DB-HL-039 EMIs not in the bureau | **not counted** in FOIR; listed in the note for information | n/a |
    | DB-HL-040 Salary credit cross-check | slip net pay equals the month's salary credit to the rupee, no exceptions; else refer | none |
-   | DB-HL-041 Self-employed NMI | average total income of the last 2 ITRs, divided by 12 | (1-year ITR deviation: that year) |
+   | DB-HL-041 Self-employed NMI | latest ITR's total income, divided by 12; the average of the last 3 when it moved by more than 30% (decision 27; was the average of the last 2) | (1-year ITR deviation: that year) |
 
    DB-HL-030 (deviations) changes with them: a valuation report up to 1 year old is added to the allowed deviations,
    and DB-HL-035, 037 and 038 to the rules on which none is permitted. Every other v1.1 rule is unchanged (tested in 1A).
@@ -261,6 +261,29 @@ limited actions, least privilege and traceability (54); human oversight must add
     prompt says to write counts as "a", "both", "another" or "each". The rule itself is unchanged: no figure in the
     agent's words. The eval page scores each version on its own runs. Anurag chose (24 Dec 2026) to accept this ADR
     after the live agent evaluation; the v3 runs are that evaluation.
+27. **Self-employed income: one rule for both halves** (Anurag, 25 Dec 2026). The pre-check took the latest ITR while
+    the calculator took DB-HL-041's 2-year average, so one case could be judged on two incomes: a rising income could
+    be sanctioned with a deviation although the calculator allowed far less, and a falling one declined although the
+    calculator allowed the full loan. Anurag's rule: "make it three year average if yoy variation in income is more
+    than 30 %,else use income from latest years itr". DB-HL-041 is changed in place in v1.2.0 (in force from 1 Apr
+    2027, as in decision 15), and `precheck.engine.itr_income` is the only place that works it out.
+    - The variation is the latest return against the year before, in either direction; exactly 30% is within. (The
+      session's reading of the rule.)
+    - No cap: after a sharp fall the 3-year average can be above the latest year's income. Raised with Anurag, who kept
+      the rule as written.
+    - A third return that is needed but missing: the pre-check asks for it and the calculator refers. It is never
+      replaced by a 2-year average. (The session's default, open to Anurag.)
+    - DB-HL-005's minimum annual income still reads the latest return, and the 1-year deviation (DB-HL-030) still uses
+      that one year. v1.0 and v1.1 are unchanged.
+    - The pre-check now reads the confirmed returns, not the figure typed in the file, and the rulebook's "the two
+      disagree" referral also covers a file the pre-check passed with a deviation.
+    - Effect on the 30 labelled cases: still 24 agree, but BS03 (Anurag: sanction) moves from sanction with deviation
+      to decline: NMI on the latest return is Rs 1,96,083, below the Rs 2 lakh band, so the FOIR cap is 60% and
+      its 68.6% is beyond the 5-point deviation.
+    - The agent's recorded v2 and v3 runs were made under the 2-year average; the eval checks their notes against that
+      rule. No agent run under the new rule is recorded yet.
+    - 1A must carry the same text and params, or its drift check fails. Until it does, a live 1A's older rule is
+      applied as it reads there.
 
 ## Build sequence (plan v0.1, section 11; Anurag confirmed the ~12 sessions on 22 Dec 2026)
 1 this ADR, the rules, reason codes (done) · 2 eligibility calculator with hand-computed cases (done) · 3 sanction rulebook (done) ·

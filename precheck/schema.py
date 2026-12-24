@@ -81,6 +81,10 @@ class Applicant(_Strict):
     pension_earning: bool | None = Field(None, description="Salaried: will receive a pension (DB-HL-004)")
     net_monthly_income: int | None = Field(None, ge=0, description="Salaried: take-home per month, rupees")
     annual_income_itr: int | None = Field(None, ge=0, description="Self-employed: annual income in the latest ITR")
+    previous_itr_income: int | None = Field(None, ge=0, description="Self-employed: annual income in the ITR of the year "
+                                            "before the latest (DB-HL-041, policy v1.2)")
+    third_itr_income: int | None = Field(None, ge=0, description="Self-employed: annual income in the ITR two years before "
+                                         "the latest, needed when income changed by more than DB-HL-041 allows")
     total_experience_years: float | None = Field(None, ge=0)
     current_employer_months: int | None = Field(None, ge=0)
     business_vintage_years: float | None = Field(None, ge=0)

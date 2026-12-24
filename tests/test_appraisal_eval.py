@@ -14,7 +14,8 @@ def test_the_banker_set():
     b = M["banker"]
     assert (b["agree"], b["n"], b["amount_agree"], b["both"], b["refer"]) == (24, 30, 19, 19, 4)
     assert [r["case"] for r in b["wrong_sanction"]] == ["BS30"]          # explained: Anurag's 24 Dec decision
-    assert b["wrong_sanction"][0]["explained"] and b["wrong_decline"] == [] and b["unexplained"] == []
+    assert b["wrong_sanction"][0]["explained"] and b["unexplained"] == []
+    assert [r["case"] for r in b["wrong_decline"]] == ["BS03"]          # explained: the DB-HL-041 change of 25 Dec 2026
 
 def test_every_reason_cites_its_rule_document_and_field():
     n, bad = M["reasons"]
@@ -71,6 +72,18 @@ def test_a_planted_number_in_a_note_and_an_unknown_tool_are_counted(scripted):
     run["steps"].append({"step": 99, "tool": "sanction", "input": {}, "reason": "", "result": "", "error": True})
     m = AG.score(rec)
     assert m["stray_numbers"] == ["D04: 3100000"] and m["unknown_tools"] == 1
+
+def test_a_note_is_checked_against_the_income_rule_its_run_was_given():
+    """v2 and v3 ran while DB-HL-041 was the 2-year average (before ADR-024 decision 27): its figures are that rule's, and a
+    figure that rule doesn't give still counts."""
+    rec = json.loads(AG.ROOT.joinpath("agent", "appraisal_runs", "eval.json").read_text(encoding="utf-8"))
+    for v in ("appraisal-agent-v2", "appraisal-agent-v3"):
+        assert AG.score(rec, v)["stray_numbers"] == [], v
+    row = json.loads(json.dumps(rec["runs"]["D02"][0]))
+    row["run"]["audit"]["note"] += " Rs 31,00,000"
+    assert AG.score({"runs": {"D02": [row]}})["stray_numbers"] == ["D02: 3100000"]
+    row["itr_rule"] = AG.itr_rule_today()               # the same note under today's rule: the old average is stray
+    assert "129125" in AG.score({"runs": {"D02": [row]}})["stray_numbers"][0]
 
 def test_repeats_are_kept_and_judged(monkeypatch, tmp_path):
     monkeypatch.setattr(AG, "RECORDING", tmp_path / "eval.json")

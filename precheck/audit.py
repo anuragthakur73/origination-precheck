@@ -8,7 +8,8 @@ from precheck import application as A, retention
 
 # Which document fields a filled fact rests on (precheck/documents.py summarise / summarise_itr)
 RESTS_ON = {"net_monthly_income": ("net_pay",), "current_employer_months": ("date_of_joining",),
-            "itr_years": ("assessment_year",), "annual_income_itr": ("total_income",)}
+            "itr_years": ("assessment_year",), "annual_income_itr": ("total_income",),
+            "previous_itr_income": ("total_income",), "third_itr_income": ("total_income",)}
 _LEAF = re.compile(r"^applicants\[(\d+)\]\.(\w+)")          # also existing_loans[0].emi under it
 
 def _value(loan_file: dict, path: str):

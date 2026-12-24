@@ -102,12 +102,25 @@ def _inputs(f: LoanFile, x: Facts) -> E.Inputs:
     return E.Inputs(f.as_on, tuple(apps), L.amount, L.tenure_months, L.rate_pa, pr.cost,
                     pr.stamp_duty_registration or 0, pr.market_value, L.purpose or "")
 
+def _with_confirmed_returns(f: LoanFile, x: Facts) -> LoanFile:
+    """The file with each self-employed applicant's income as the confirmed returns give it, so the pre-check below and
+    the calculator work from the same figures (ADR-024 decision 27)."""
+    apps = []
+    for i, a in enumerate(f.applicants):
+        its = x.itrs[i] if i < len(x.itrs) else ()
+        if a.type != "salaried" and its:
+            y = [int(v) for v in its[:3]] + [None] * 3
+            a = a.model_copy(update={"annual_income_itr": y[0], "previous_itr_income": y[1], "third_itr_income": y[2]})
+        apps.append(a)
+    return f.model_copy(update={"applicants": apps})
+
 def recommend(f: LoanFile, x: Facts, rules=None) -> Recommendation:
     rules = rules or SnapshotRules()
     pol = rules.in_force(f.product, f.as_on)
     if f.product != "home_loan" or pol is None or "DB-HL-035" not in pol.rules:
         raise ValueError(f"the Appraisal copilot covers home loans under policy v1.2 (from 1 Apr 2027); "
                          f"got {f.product} on {f.as_on}")
+    f = _with_confirmed_returns(f, x)
     P, rep = pol.params, engine.run(f, rules)
     rec = Recommendation("sanction", None, report=rep)
     worst = ["sanction"]
@@ -188,13 +201,15 @@ def recommend(f: LoanFile, x: Facts, rules=None) -> Recommendation:
         hit("refer")
     elif el.status == "below_minimum":
         hit("decline")
-    elif rep.status == engine.OK and el.eligible < f.loan.amount:
+    elif el.eligible < f.loan.amount and (rep.status == engine.OK or (          # a deviation was judged on the file's
+            rep.status == engine.DEV and el.step("nmi") < (engine._income(f, engine.itr_rule(pol)) or 0) - 1)):  # income
         rec.refer.append(f"the pre-check passed but the calculator allows {engine._rupees(el.eligible)} "
                          f"({el.binding}): the two disagree")
         hit("refer")
     se = [a for a in f.applicants if (a.role == "primary" or a.income_counted) and a.type != "salaried"]
     if se and el.status != "refer" and all((a.itr_years or 2) >= 2 for a in se):   # the 1-year case is a deviation
-        reason("DB-HL-041", el.step("nmi"), "average of the last 2 returns", "itr", "total_income")
+        reason("DB-HL-041", el.step("nmi"), "latest return; average of the last 3 if income changed by more than 30%",
+               "itr", "total_income")
 
     # 6. Deviations: the pre-check's plus the valuation's, at most DB-HL-030's limit
     g = P("DB-HL-030")

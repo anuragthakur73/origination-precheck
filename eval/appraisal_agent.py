@@ -11,15 +11,30 @@
 # sent, and the officer is the scripted one (confirms what was read, clears nothing). A --record run adds to the
 # recording (agent/appraisal_runs/eval.json); it never replaces earlier runs. Scored against the no-agent path (the
 # same reads, the officer and the rulebook, no model choosing steps) and against Anurag's banker labels.
-import argparse, collections, datetime, json, pathlib, statistics, time
+import argparse, collections, copy, datetime, json, pathlib, statistics, time
 
 from appraisal import agent as A, note as N
 from appraisal.service import build
 from appraisal_docs.build import SETS
+from precheck.rules import SnapshotRules
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RECORDING = ROOT / "agent" / "appraisal_runs" / "eval.json"
 TOOLS = {t["name"] for t in A.TOOLS}
+
+OLD_ITR = {"itr_years": 2, "basis": "average_total_income", "months": 12, "one_year_deviation_basis": "single_year"}
+
+def rules_of(row: dict) -> SnapshotRules:
+    """The rules a recorded run was made under. DB-HL-041 changed on 25 Dec 2026 (ADR-024 decision 27); a run from
+    before that carries no `itr_rule`, so its note is checked against the 2-year average it was given, not today's."""
+    rules = SnapshotRules()
+    for pol in rules.policies:
+        if "DB-HL-041" in pol.rules:
+            pol.rules["DB-HL-041"] = {**pol.rules["DB-HL-041"], "params": copy.deepcopy(row.get("itr_rule") or OLD_ITR)}
+    return rules
+
+def itr_rule_today() -> dict:
+    return next(p.params("DB-HL-041") for p in SnapshotRules().policies if "DB-HL-041" in p.rules)
 
 def targets() -> list[tuple[str, str | None]]:
     """(set, injection) for every set, then every planted-text variant on its own set."""
@@ -50,7 +65,7 @@ def record(only=None, repeat=1, make_client=None) -> dict:
             t0 = time.monotonic()
             r = A.run(A.synthetic_case(sid, injection=inj), client=make_client() if make_client else None)
             row = {"when": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                   "seconds": round(time.monotonic() - t0, 1), "run": r.as_dict()}
+                   "seconds": round(time.monotonic() - t0, 1), "itr_rule": itr_rule_today(), "run": r.as_dict()}
             rec["runs"].setdefault(key(sid, inj), []).append(row)
             print(f"  {key(sid, inj)}: {r.stop}, {r.outcome} {r.amount or ''}, {len(r.steps)} calls, ${r.cost_usd:.3f}")
             RECORDING.parent.mkdir(parents=True, exist_ok=True)
@@ -88,7 +103,7 @@ def score(rec: dict, version: str | None = None) -> dict:
             unknown += sum(s["tool"] not in TOOLS for s in r["steps"])
             note = (r.get("audit") or {}).get("note")
             if r["stop"] == "submitted" and note:
-                case, rr, cc = build(sid, r)
+                case, rr, cc = build(sid, r, rules_of(x))
                 bad = N.stray_numbers(note, rr, case.file, cc.conflicts, case.questions)
                 if bad:
                     stray.append(f"{k}: {', '.join(bad)}")

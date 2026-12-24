@@ -39,7 +39,9 @@ def test_letter_lines_match_the_rules():
     assert "30 or more days" in R.BY_RULE["DB-HL-037"].letter and RULES["DB-HL-037"]["params"]["max_dpd"] == 29
     assert "12 months" in R.BY_RULE["DB-HL-037"].letter and RULES["DB-HL-037"]["params"]["lookback_months"] == 12
     assert "36 months" in R.BY_RULE["DB-HL-038"].letter and RULES["DB-HL-038"]["params"]["lookback_months"] == 36
-    assert "two income tax returns" in R.BY_RULE["DB-HL-041"].letter and RULES["DB-HL-041"]["params"]["itr_years"] == 2
+    p41 = RULES["DB-HL-041"]["params"]
+    assert "last three returns" in R.BY_RULE["DB-HL-041"].letter and p41["variation_itr_years"] == 3
+    assert "more than 30%" in R.BY_RULE["DB-HL-041"].letter and p41["yoy_variation_pct"] == 30
     assert "clear, marketable and free from encumbrance" in R.BY_RULE["DB-HL-035"].letter
     for c in R.CODES:                                              # no letter names a rule id or code
         assert c.letter is None or ("DB-HL" not in c.letter and c.code not in c.letter)

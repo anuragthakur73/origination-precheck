@@ -311,6 +311,7 @@ def summarise_itr(docs: list[Document], product: str, as_on: datetime.date, appl
             stop("filed_date", "the filing date is outside the assessment year or after the file's date: " + ", ".join(bad))
         if not problems:
             facts = {"itr_years": len(rets), "annual_income_itr": rets[-1].total_income}
+            facts |= {k: x.total_income for k, x in zip(("previous_itr_income", "third_itr_income"), rets[-2::-1])}
             if len(rets) > 1 and rets[-1].total_income * 100 > (100 + JUMP_PCT) * rets[-2].total_income:
                 say("income_jump", f"income in {rets[-1].assessment_year} ({_rs(rets[-1].total_income)}) is more than {JUMP_PCT}% "
                     f"above {rets[-2].assessment_year} ({_rs(rets[-2].total_income)}): one-off income?")
@@ -321,8 +322,9 @@ def summarise_itr(docs: list[Document], product: str, as_on: datetime.date, appl
             recent = [x for x in rets if (as_on - x.filed_on).days < 90]
             if recent:
                 say("filed_recently", "filed within 90 days of the file's date: " + ", ".join(x.assessment_year for x in recent))
-            for k, label in (("itr_years", "years of ITR"), ("annual_income_itr", "annual income (ITR)")):
-                if applicant.get(k) not in (None, facts[k]):
+            for k, label in (("itr_years", "years of ITR"), ("annual_income_itr", "annual income (ITR)"),
+                             ("previous_itr_income", "previous year's ITR income"), ("third_itr_income", "third year's ITR income")):
+                if k in facts and applicant.get(k) not in (None, facts[k]):
                     say("replaces", f"replaces the {label} on file: {applicant[k]} becomes {facts[k]}")
     return Summary(documents=[d.id for d in docs], facts=facts, problems=problems, notices=notices, ready=not problems)
 

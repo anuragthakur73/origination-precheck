@@ -34,7 +34,7 @@ def build(rules=None, checkpointer=None, onea=None):
         return {"trace": _t(state, "validate")}
 
     def completeness(state: State):
-        return {**completeness_step(state), "trace": _t(state, "completeness")}
+        return {**completeness_step(state, in_force), "trace": _t(state, "completeness")}
 
     def after_completeness(state: State) -> str:
         return "ask_officer" if askable(state) else "rules"

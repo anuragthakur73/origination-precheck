@@ -74,9 +74,49 @@ def _rupees(x):
     return "Rs " + ",".join(([head] if head else []) + parts + [tail])
 
 # ---------------------------------------------------------------- facts
-def _nmi(a):
+def itr_income(incomes, p, one_year=False) -> tuple[float | None, str]:
+    """DB-HL-041 (Anurag, 25 Dec 2026): the annual income of a self-employed applicant, and how it was taken. `incomes`:
+    total income per return, latest first. The latest year's; the average of the last 3 when the latest is more than
+    30% above or below the year before (exactly 30% is within). (None, what is missing) when it can't be settled. The
+    pre-check and the Appraisal copilot's calculator both use this, so they cannot take different incomes."""
+    n, need, pct = len(incomes), p["itr_years"], p.get("yoy_variation_pct")
+    if n and one_year:
+        return incomes[0], f"one return {_rupees(incomes[0])} (1-year deviation, DB-HL-030)"
+    if n < need:
+        return None, f"{need} income tax return(s) needed, {n} confirmed"
+    if pct is None:                                     # DB-HL-041 as it read before 25 Dec 2026 (a 1A not yet updated)
+        v = sum(incomes[:need]) / need
+        return v, f"average of {need} returns ({', '.join(_rupees(x) for x in incomes[:need])}) = {_rupees(v)}"
+    last, prev = incomes[0], incomes[1]
+    if abs(last - prev) * 100 <= pct * prev:
+        return last, f"latest return {_rupees(last)}, within {pct}% of the year before ({_rupees(prev)})"
+    k = p["variation_itr_years"]
+    if n < k:
+        return None, (f"income changed by more than {pct}% ({_rupees(prev)} to {_rupees(last)}): {k} income tax returns "
+                      f"needed, {n} confirmed")
+    v = sum(incomes[:k]) / k
+    return v, (f"average of {k} returns ({', '.join(_rupees(x) for x in incomes[:k])}) = {_rupees(v)}, as income changed "
+               f"by more than {pct}% in the latest year")
+
+def itr_rule(pol) -> dict | None:
+    """DB-HL-041's params when the policy in force has the rule; None before home-loan v1.2 (latest ITR as typed)."""
+    return pol.params("DB-HL-041") if pol is not None and "DB-HL-041" in pol.rules else None
+
+def itr_basis(a, p) -> tuple[float | None, str]:
+    """itr_income for an applicant of the loan file."""
+    incomes = []
+    for v in (a.annual_income_itr, a.previous_itr_income, a.third_itr_income):
+        if v is None:
+            break
+        incomes.append(v)
+    return itr_income(incomes, p, one_year=a.itr_years == 1)
+
+def _nmi(a, itr=None):
     if a.net_monthly_income is not None:
         return a.net_monthly_income
+    if itr and a.annual_income_itr is not None:
+        v, _ = itr_basis(a, itr)
+        return None if v is None else v / itr["months"]
     return a.annual_income_itr / 12 if a.annual_income_itr is not None else None
 
 def _earners(f):
@@ -124,8 +164,8 @@ def _age_tested(f, p, p_income=None) -> tuple[list, object | None]:
         return [b], b
     return [a], a
 
-def _income(f):
-    v = [_nmi(a) for a in _earners(f)]
+def _income(f, itr=None):
+    v = [_nmi(a, itr) for a in _earners(f)]
     return None if any(x is None for x in v) else sum(v)
 
 def _obligations(f, card_pct):
@@ -406,8 +446,8 @@ def hl_checks(f: LoanFile, pol: Policy) -> dict[str, Check]:
                                         "text": f"Reduce the new loan to {_rupees(new)} (both loans within the LTV "
                                                 f"band on {_rupees(pr.combined_value)}; no deviation on LTV)"}
 
-    p = P("DB-HL-011")                                       # FOIR
-    inc, obl = _income(f), _obligations(f, p["card_outstanding_pct_as_emi"])
+    p, itr = P("DB-HL-011"), itr_rule(pol)                   # FOIR; self-employed income by DB-HL-041
+    inc, obl = _income(f, itr), _obligations(f, p["card_outstanding_pct_as_emi"])
     if None in (inc, obl, L.amount, L.rate_pa, L.tenure_months) or not inc:
         out["DB-HL-011"] = Check("DB-HL-011", "pending")
     else:
@@ -416,7 +456,9 @@ def hl_checks(f: LoanFile, pol: Policy) -> dict[str, Check]:
         st = "pass" if foir <= cap + 1e-9 else "fail"
         out["DB-HL-011"] = Check("DB-HL-011", st, observed=round(foir, 1), limit=cap,
                                  excess=round(foir - cap, 2) if st == "fail" else None, dev_key="foir_pp",
-                                 working=_foir_working(f, emi(L.amount, L.rate_pa, L.tenure_months), obl, inc))
+                                 working=_foir_working(f, emi(L.amount, L.rate_pa, L.tenure_months), obl, inc)
+                                 + "".join(f"; ITR income (DB-HL-041): {itr_basis(x, itr)[1]}" for x in _earners(f)
+                                           if itr and x.net_monthly_income is None))
 
     p = P("DB-HL-012")                                       # tenure
     if years is None:
@@ -805,7 +847,7 @@ def run(f: LoanFile, rules=None, as_on: datetime.date | None = None, _fixing=Tru
     if as_on:
         f = f.model_copy(update={"as_on": as_on})
     pol = rules.in_force(f.product, f.as_on)
-    pend = pending(f)
+    pend = pending(f, pol)
     if pol is None:
         return Report(f.file_id, f.product, f.as_on.isoformat(), None, Q if pend else NE, [p.dict() for p in pend], {},
                       [], None, notices=[f"No {f.product} policy in force on {f.as_on}: checks cannot run"])
