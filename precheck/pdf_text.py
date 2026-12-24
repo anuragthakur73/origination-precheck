@@ -6,7 +6,8 @@
 # deductions is net; gross total income less deductions is total income; every running balance) and don't are all blank.
 #
 # pdf-text-v1 was written on pdf_docs/files and frozen; held-out set 1 was drawn afterwards and scored (0 wrong, 22 of 115
-# blank). pdf-text-v2 learnt from set 1 and was frozen; set 2 was drawn after that. First scores: pdf_docs/RESULTS.md.
+# blank). pdf-text-v2 learnt from set 1 and was frozen before set 2 was drawn; v3 learnt from set 2 and was frozen before
+# set 3. First scores: pdf_docs/RESULTS.md.
 # Change a rule = change RULES_VERSION, and a new set of layouts is needed for a score that counts.
 import re
 from dataclasses import dataclass, field
@@ -15,7 +16,7 @@ from precheck import slip_text as T
 from precheck.pdfs import Page, Word
 from precheck.slip_ocr import DATE as _DATE4, FIRM
 
-RULES_VERSION = "pdf-text-v2"
+RULES_VERSION = "pdf-text-v3"
 PAN = re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b")
 DATE = rf"{_DATE4}|\d{{1,2}}[/.-]\d{{1,2}}[/.-]\d{{2}}(?!\d)|\d{{1,2}}[\s-]{T._NAME}[\s-]\d{{2}}(?!\d)"
 MONEY = re.compile(r"(?:rs\.?|inr|₹)?\s*[-(]?\s*\d[\d,]*(?:\.\d{1,2})?\s*\)?\s*(?:/-)?\s*\(?(?:cr|dr)?\.?\)?", re.I)
@@ -151,8 +152,10 @@ class Found:
 NOT_THIS = re.compile(r"year|ytd|y t d|cumulative|till|to date|fixed|rate|standard|master|entitle|annual|ctc|arrear|previous|budget")
 THIS = re.compile(r"month|current|earned|actual|paid|amount|payable|rs")
 
-def _column(p: Pair, ls: list[list[Cell]]) -> Cell | None:
-    """Of several figures on a line, the one under a heading for this month. None if the headings don't settle it."""
+LAST_YEAR = re.compile(r"previous|prior|last|preceding|earlier")
+
+def _column(p: Pair, ls: list[list[Cell]], other: re.Pattern = NOT_THIS) -> Cell | None:
+    """Of several figures on a line, the one under a heading for this month (or, on a return, this year). None if the headings don't settle it."""
     vals = [v for v in p.values if _is_money(v.text)]
     if len(vals) > 1 and any(len(re.sub(r"\D", "", v.text)) > 2 for v in vals):
         vals = [v for v in vals if not re.fullmatch(r"\d{1,2}", v.text)] or vals        # an item number, not an amount
@@ -164,12 +167,12 @@ def _column(p: Pair, ls: list[list[Cell]]) -> Cell | None:
         for ln in reversed(ls[:p.line]):
             near = [c for c in ln if not _is_money(c.text) and re.search(r"[A-Za-z]", c.text)
                     and (abs(c.x1 - v.x1) < 12 or abs(c.x0 - v.x0) < 12 or abs((c.x0 + c.x1) - (v.x0 + v.x1)) < 16)]
-            if near and (NOT_THIS.search(norm(near[0].text)) or THIS.search(norm(near[0].text))):
+            if near and (other.search(norm(near[0].text)) or THIS.search(norm(near[0].text))):
                 head = norm(near[0].text)
                 break
         if head is None:
             return None
-        if not NOT_THIS.search(head):
+        if not other.search(head):
             keep.append(v)
     return keep[0] if len(keep) == 1 else None
 
@@ -182,11 +185,11 @@ def _pick(cands: list[tuple[str, tuple]], convert) -> Found:
         return Found()
     return Found(*next(iter(got.values())))
 
-def _figure(ps, ls_by_page, label: re.Pattern, convert) -> Found:
+def _figure(ps, ls_by_page, label: re.Pattern, convert, other: re.Pattern = NOT_THIS) -> Found:
     beside, under = [], []
     for page, plist in ps:
         for p in plist:
-            if label.fullmatch(p.label) and (v := _column(p, ls_by_page[page])):
+            if label.fullmatch(p.label) and (v := _column(p, ls_by_page[page], other)):
                 (under if p.below else beside).append((v.text, v.box))
             elif label.fullmatch(p.label) and not p.below and sum(_is_money(v.text) for v in p.values) > 1:
                 return Found()                         # figures there, and no telling which
@@ -203,6 +206,8 @@ def _labelled(ps, label: re.Pattern, convert) -> Found:
 
 def day(s) -> str | None:
     """A date as slip_text.date reads it, or with a two-digit year (20yy), which bank statements commonly print."""
+    if isinstance(s, str):
+        s = re.sub(r"\s+\d{1,2}:\d\d(:\d\d)?(\s*[ap]m)?$", "", s.strip(), flags=re.I)      # a time after the date
     if v := T.date(s):
         return v
     if not isinstance(s, str) or not (m := re.fullmatch(rf"(\d{{1,2}}[/.\s-](?:\d{{1,2}}|{T._NAME})[/.\s-])(\d\d)", s.strip(), re.I)):
@@ -307,7 +312,7 @@ def itr(pages: list[Page]) -> tuple[TextRead, dict]:
     whole = [Cell([w for c in ln for w in c.words], n) for n, lls in ls.items() for ln in lls]
     ay = _pick([_cell_at(c, m) for c in whole for m in AY.finditer(re.sub(r"\s:\s", " ", c.text))], T.assessment_year)
     form = _pick([(m[0], c.box) for c in whole for m in FORM.finditer(c.text)], T.itr_form)
-    gti, ti, ded = (_figure(ps, ls, x, rupees) for x in (GTI, TI, VIA))
+    gti, ti, ded = (_figure(ps, ls, x, rupees, LAST_YEAR) for x in (GTI, TI, VIA))
     g, t, d = (rupees(x.text) for x in (gti, ti, ded))
     if None not in (g, t, d):
         if abs(g - d - t) > 10:                        # section 288A rounds to the nearest ten rupees
@@ -326,7 +331,7 @@ def itr(pages: list[Page]) -> tuple[TextRead, dict]:
         notes.append("years_disagree")
     if any(re.search(r"tax\s+year", c.text, re.I) for c in whole):
         notes.append("tax_year_label")                 # Income-tax Act 2025: a tax year is the year of income itself
-    biz = {k: _figure(ps, ls, x, rupees) for k, x in BUSINESS.items()}
+    biz = {k: _figure(ps, ls, x, rupees, LAST_YEAR) for k, x in BUSINESS.items()}
     business = {"year_ended": f"{next(iter(ends))}-03-31" if len(ends) == 1 else None} | {k: rupees(f.text) for k, f in biz.items()}
     r = _read({"assessment_year": ay, "itr_form": form, "gross_total_income": gti, "total_income": ti, "filed_on": filed}, notes)
     r.where |= {k: f.where for k, f in biz.items() if f.where}
@@ -413,7 +418,10 @@ def _to_columns(ln: list[Cell], cols: list[Column]) -> dict[str, list[Word]]:
     for c in ln:
         for w in c.words:
             near = min(figures, key=lambda k: min(abs(k.x1 - w.x1), abs(k.x0 - w.x0), abs((k.x0 + k.x1) - (w.x0 + w.x1)) / 2))
-            if re.fullmatch(r"[-(]?\d[\d,]*(\.\d{1,2})?\)?(\(?(cr|dr)\)?)?", w.text, re.I) and w.x1 > first_fig - 25:
+            aside = [k for k in left if re.fullmatch(r"\d+", w.text) and (abs(k.x0 - w.x0) < 4 or k.x0 <= w.x0 and w.x1 <= k.x1 + 4)]
+            if aside:                                  # a cheque or serial number, standing under its own heading
+                out.setdefault(aside[0].kind, []).append(w)
+            elif re.fullmatch(r"[-(+]?\d[\d,]*(\.\d{1,2})?\)?(\(?(cr|dr)\)?)?", w.text, re.I) and w.x1 > first_fig - 25:
                 out.setdefault(near.kind, []).append(w)
             elif re.fullmatch(r"\(?(cr|dr|c|d)\)?\.?", w.text, re.I) and w.x0 > first_fig - 5:
                 side = next((k for k in cols if k.kind == "side"), None)
@@ -463,7 +471,8 @@ def table(page: Page, ls: list[list[Cell]], cols: list[Column] | None) -> Table:
         dr, cr = _t(got.get("debit")), _t(got.get("credit"))
         if amount:
             side = side or (m[1].lower() if (m := re.search(r"\(?(cr|dr)\)?\.?$", amount, re.I)) else "")
-            bare = re.sub(r"\s*\(?(cr|dr)\)?\.?$", "", amount, flags=re.I)
+            side = side or ("d" if amount[0] == "-" else "c")     # a signed amount; the running balance proves it or refuses it
+            bare = re.sub(r"^[-+]|\s*\(?(cr|dr)\)?\.?$", "", amount, flags=re.I)
             dr, cr = (bare if side[:1] == "d" else ""), (bare if side[:1] == "c" else "")
             if not dr and not cr:
                 dr = cr = amount                       # no telling which side: the row fails its conversion

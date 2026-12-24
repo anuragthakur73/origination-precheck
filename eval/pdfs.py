@@ -13,7 +13,7 @@ from precheck import documents as D, pdf_read as R, pdf_text as X
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "pdf_docs"
 RECORDED, RESULTS, FIRST = DIR / "recorded_model.json", DIR / "RESULTS.md", DIR / "first_results.json"
-SETS = {"expected": "the layouts the rules were written on", "held_out": "held-out set 1", "held_out_2": "held-out set 2"}
+SETS = {"expected": "the layouts the rules were written on", "held_out": "held-out set 1", "held_out_2": "held-out set 2", "held_out_3": "held-out set 3"}
 KIND = {"salary_slip": "salary slip", "itr": "income tax return", "bank_statement": "bank statement"}
 
 def files(name: str) -> dict:
