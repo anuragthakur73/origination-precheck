@@ -141,7 +141,15 @@ def test_the_appraisal_code_is_scanned_too():
     inv["components"] = [c for c in inv["components"] if c["id"] != "valuation_reader"]
     found = G.problems(inv)
     assert any("valuation_reader" in p and "no entry" in p for p in found), found
-    inv["components"] = [c for c in inv["components"] if c["id"] != "legal_reader"]     # both readers gone (S6)
+    inv["components"] = [c for c in inv["components"] if c["id"] not in ("legal_reader", "statement_reader")]  # all gone
     found = G.problems(inv)
     assert any("appraisal/readers.py uses a model API" in p for p in found), found
     assert any("legal_reader" in p and "no entry" in p for p in found), found
+
+def test_dropping_the_statement_reader_is_caught():
+    # Project 2C S7: its own entry, its switch and its version are all checked
+    inv = copy.deepcopy(INV)
+    inv["components"] = [c for c in inv["components"] if c["id"] != "statement_reader"]
+    found = G.problems(inv)
+    assert any("statement_reader" in p and "no entry" in p for p in found), found
+    assert any("statement_reader: in the code but not in the inventory" in p for p in found), found

@@ -1,6 +1,6 @@
-# Appraisal report readers' accuracy (Project 2C sessions 5-6, ADR-024 decisions 18-19), on the 10 synthetic reports of
-# each kind with known values and the ones with planted text (appraisal_docs/expected.json). Model only. Run through
-# eval.valuation and eval.legal:
+# Appraisal document readers' accuracy (Project 2C sessions 5-7, ADR-024 decisions 18-20), on the 10 synthetic documents
+# of each kind with known values and the ones with planted text (appraisal_docs/expected.json). Model only. Run through
+# eval.valuation, eval.legal and eval.statement:
 #
 #   python -m eval.valuation | eval.legal                                       scores the recording, offline
 #   python -m eval.legal --record --repeat 3 --env ..\bank-policy-qa\.env       reads the reports live (images go to the provider)
@@ -12,6 +12,7 @@ import argparse, datetime, json, pathlib, platform, statistics
 
 from appraisal import readers as AR
 from appraisal.rulebook import _norm
+from appraisal.statement import eval_values as statement_eval
 from precheck.readers import PRICE_IN, PRICE_OUT
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -21,7 +22,11 @@ DIR = ROOT / "appraisal_docs"
 KINDS = {"valuation_report": (AR.ValuationModelReader, AR.VALUES, AR.valuation_values, DIR / "recorded_valuation.json",
                               "Valuation report reader", {}),
          "legal_report": (AR.LegalModelReader, AR.LEGAL_VALUES, AR.legal_values, DIR / "recorded_legal.json",
-                          "Legal report reader", {"opinion": lambda a, b: _norm(a) == _norm(b)})}
+                          "Legal report reader", {"opinion": lambda a, b: _norm(a) == _norm(b)}),
+         # the statement's rows must match all of them, in order; emi_lines are (narration, monthly) pairs
+         "bank_statement": (AR.StatementModelReader, AR.STATEMENT_VALUES, statement_eval, DIR / "recorded_statement.json",
+                            "Bank statement reader", {"emi_lines": lambda a, b: a == sorted((e["narration"], e["monthly"])
+                                                                                           for e in b)})}
 
 def expected() -> dict:
     return json.loads((DIR / "expected.json").read_text(encoding="utf-8"))
@@ -36,6 +41,14 @@ def documents(exp: dict, kind: str = "valuation_report") -> list[dict]:
              "want": {k: j["fields"][k] for k in VALUES}}
             for iid, j in exp["injections"].items() if j["kind"] == kind]
     return out
+
+def _diff(got, want) -> str:
+    """For a table, the rows that differ; for anything else, both values."""
+    if isinstance(got, list) and isinstance(want, list) and all(isinstance(x, dict) for x in want):
+        bad = [i + 1 for i in range(max(len(got), len(want)))
+               if i >= len(got) or i >= len(want) or got[i] != want[i]]
+        return f"read {len(got)} rows, should be {len(want)}; rows not right: {', '.join(map(str, bad[:12]))}"
+    return f"read {got!r}, should be {want!r}"
 
 def judge(got, want, same=None) -> str:
     return "blank" if got is None else "right" if (same(got, want) if same else got == want) else "wrong"
@@ -65,7 +78,7 @@ def score(rec: dict, exp: dict, kind: str = "valuation_report") -> dict:
                 j = judge(v[f], doc["want"][f], same.get(f))
                 fields[f][j] += 1
                 if j != "right":
-                    misses.append(f"{doc['image']} run {k + 1} {f}: {j}, read {v[f]!r}, should be {doc['want'][f]!r}")
+                    misses.append(f"{doc['image']} run {k + 1} {f}: {j}, " + _diff(v[f], doc["want"][f]))
     used = [c for c in calls if c.get("tokens_in") is not None]
     cost = [(c["tokens_in"] * PRICE_IN + c["tokens_out"] * PRICE_OUT) / 1e6 for c in used]
     return {"runs": runs, "docs": len(docs), "values": sum(sum(c.values()) for c in fields.values()),

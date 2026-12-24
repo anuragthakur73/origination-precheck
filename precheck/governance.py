@@ -106,7 +106,8 @@ def version_problems(inv: dict) -> list[str]:
     want = {"model_reader": (R.ModelReader.version, R.MODEL), "itr_reader": (R.ItrModelReader.version, R.MODEL),
             "ocr_reader": (O.RULES_VERSION, None), "completeness_agent": (L.VERSION, L.MODEL),
             "valuation_reader": (AR.ValuationModelReader.version, AR.ValuationModelReader.model),
-            "legal_reader": (AR.LegalModelReader.version, AR.LegalModelReader.model)}
+            "legal_reader": (AR.LegalModelReader.version, AR.LegalModelReader.model),
+            "statement_reader": (AR.StatementModelReader.version, AR.StatementModelReader.model)}
     by = {c["id"]: c for c in inv["components"]}
     out = []
     for cid, (version, model) in want.items():

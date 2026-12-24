@@ -17,6 +17,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **File-completeness agent** (`completeness_agent`) | yes | medium | third-party | agent-v5 | chooses its own steps among its tools; writes only readings kept apart (as an upload's), suggestions the officer accepts or ignores, and the end of its run (ADR-020) | `completeness_agent` | The officer works the file as before: the checklist in agent/README.md and the officer page | The loan file without the officer's notes, the five fields of each document, and the rules in force go to the model provider; policy questions go to 1A masked; synthetic applications only |
 | **Valuation report model reader (Appraisal copilot)** (`valuation_reader`) | yes | medium | third-party | valuation-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 18) | `valuation_reader` | The report is kept with the reason; the officer types the seven fields | The whole image, applicant's name and address included, goes to the model provider; synthetic reports only |
 | **Legal report model reader (Appraisal copilot)** (`legal_reader`) | yes | medium | third-party | legal-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 19) | `legal_reader` | The report is kept with the reason; the officer types the five fields | The whole image, borrower's name and city included, goes to the model provider; synthetic reports only |
+| **Bank statement model reader (Appraisal copilot)** (`statement_reader`) | yes | medium | third-party | statement-v1 | proposes only; the officer accepts or corrects the lines code finds (ADR-009, ADR-024 decision 20) | `statement_reader` | The statement is kept with the reason; the officer enters the salary credits and EMI debits | The whole image, account holder's name, branch and masked account number included, goes to the model provider; synthetic statements only |
 | **Appraisal copilot rulebook and eligibility calculator** (`appraisal_rulebook`) | no | material | in-house | — | recommends only | Not a model; with it off the authority appraises by hand, as today | Manual appraisal by the sanctioning authority | None |
 
 ## Roles, dates and links (para 21)
@@ -34,7 +35,8 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | completeness_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-20 | 2027-12-20 | model_reader, itr_reader, ocr_reader, bureau, precheck_engine, masking | — |
 | valuation_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
 | legal_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
-| appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-24 Dec 2026, ADR-024) | 2026-12-22 | 2027-12-22 | valuation_reader, legal_reader, precheck_engine | — |
+| statement_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
+| appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-24 Dec 2026, ADR-024) | 2026-12-22 | 2027-12-22 | valuation_reader, legal_reader, statement_reader, precheck_engine | — |
 
 ## Validation and findings
 
@@ -160,7 +162,7 @@ Purpose: Propose seven fields from a valuer's report (valuer, date, property typ
 - Validation: Conversion and scoring tests: pass (tests/test_appraisal_readers.py)
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
-- Finding: Field-accuracy bar not yet set by the owner (plan v0.1, section 9); first live run 210/210
+- Finding: Field-accuracy bar set by the owner 24 Dec 2026 (0 wrong, >=95% right per field); first live run 210/210 meets it
 - Finding: Synthetic reports in two layouts only; accuracy on real reports unknown
 - Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
 - Finding: No held-out layouts yet: the 10 reports are in the generator's two layouts (para 49(4))
@@ -174,8 +176,21 @@ Purpose: Propose five fields from a panel advocate's legal scrutiny report (advo
 - Validation: Conversion and scoring tests on 10 synthetic reports and 2 with planted text: no live accuracy figure yet: first live run pending (eval.legal --record) (tests/test_appraisal_readers.py)
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
-- Finding: No live accuracy figure yet; field-accuracy bar to be set after the first run (plan v0.1, section 9)
+- Finding: No live accuracy figure yet; bar set by the owner 24 Dec 2026: 0 wrong, >=95% right per field
 - Finding: Synthetic reports in two layouts only, one advocate's style; accuracy on real reports unknown
+- Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
+
+### Bank statement model reader (Appraisal copilot) (`statement_reader`)
+
+Why a model: Generative AI turning an image into values (para 7(3)).
+
+Purpose: Copy a bank statement's transactions table (date, narration, debit, credit, balance), period and opening and closing balance for the officer to confirm; code checks it adds up and finds salary credits, EMI debits, bounces and average balance. Not for: Totalling or judging anything (code does that); any figure entering the appraisal facts without the officer's confirmation.
+
+- Validation: Conversion, balance-check and scoring tests on 10 synthetic statements and 2 with planted text: no live accuracy figure yet: first live run pending (eval.statement --record) (tests/test_appraisal_statement.py)
+- Finding: No independent validation: tested by its developer (para 7(8), 28)
+- Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
+- Finding: No live accuracy figure yet; bar set by the owner 24 Dec 2026: 0 wrong, >=95% right per field
+- Finding: Synthetic statements from one bank in two layouts; narration patterns (salary, EMI, bounce) untested on real banks' statements
 - Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
 
 ### Appraisal copilot rulebook and eligibility calculator (`appraisal_rulebook`)
