@@ -264,7 +264,8 @@ def _docs_with(app: Application, *changed: D.Document) -> list[dict]:
     return [new.get(d.id, d).model_dump(mode="json") for d in app.documents]
 
 def add_document(app: Application, applicant: int, sha256: str, media_type: str, size: int,
-                 readings: dict | None = None, by: Actor = "officer", at=None, kind: str = "salary_slip") -> Application:
+                 readings: dict | None = None, by: Actor = "officer", at=None, kind: str = "salary_slip",
+                 pdf: D.FromPdf | None = None) -> Application:
     """A salary slip or ITR for one applicant, with what the readers made of it. Nothing reaches the loan file here."""
     at = at or _now()
     _editable(app)
@@ -272,6 +273,8 @@ def add_document(app: Application, applicant: int, sha256: str, media_type: str,
         raise ApplicationError(f"no applicant {applicant} on this application")
     if any(d.sha256 == sha256 for d in app.documents):
         raise Refused("this image is already on the application")
+    if pdf and any(d.pdf and d.pdf.sha256 == pdf.sha256 and set(d.pdf.pages) & set(pdf.pages) for d in app.documents):
+        raise Refused("these pages of this PDF are already on the application")
     if kind not in D.KINDS:
         raise ApplicationError(f"unknown document kind {kind!r}")
     most = D.KINDS[kind][4]
@@ -279,10 +282,11 @@ def add_document(app: Application, applicant: int, sha256: str, media_type: str,
         raise Refused(f"applicant {applicant} already has {most} documents of kind {kind}; discard one first")
     n = 1 + sum(e.kind == "document_added" for e in app.events)                     # a number is never used twice
     doc = D.Document(id=f"D{n}", type=kind, applicant=applicant, added_at=at, sha256=sha256, media_type=media_type, size=size,
-                     readings=readings or {})
+                     readings=readings or {}, pdf=pdf)
     return _with(app, by, at, "document_added", {"document": doc.id, "type": doc.type, "applicant": applicant,
                                                  "readers": {k: r.error or "read" for k, r in sorted(doc.readings.items())},
-                                                 "switched_off": sorted(k for k, r in doc.readings.items() if r.error == "switched off")},
+                                                 "switched_off": sorted(k for k, r in doc.readings.items() if r.error == "switched off")}
+                 | ({"pdf_pages": pdf.pages, "pdf_locked": pdf.locked, "pdf_signature": pdf.signature} if pdf else {}),
                  documents=[d.model_dump(mode="json") for d in app.documents] + [doc.model_dump(mode="json")],
                  paused_run=None)
 

@@ -94,6 +94,8 @@ function signOut() {
   $("#app").classList.add("hidden");
   $("#signin").classList.remove("hidden");
   $("#report").srcdoc = "";
+  $("#pdf-out").replaceChildren();
+  $("#pdf-password").value = "";
 }
 
 function fillExamples(sel, product, withEmpty) {
@@ -451,6 +453,70 @@ function setButtons() {
   $("#submit").disabled = APP.state !== "checked";
   $("#close").disabled = APP.state === "closed";
 }
+// ------------------------------------------------------------------ a PDF (ADR-029): read and shown, never kept
+const DOC = { salary_slip: "Salary slip", itr: "Income tax return", bank_statement: "Bank statement" };
+const READER = { text: "Read by rules", model: "Read by the model" };
+const AGREE = { same: "both agree", differ: "they differ: check", one: "one reading", none: "not read: type it" };
+const NOTE = { hidden_text: "The page holds text that can't be seen on it, so its text was not read.",
+  overlapping_text: "Words are printed over each other, so its text was not read.", kind_not_known: "Kind of document not known.",
+  pay_does_not_tie: "Gross less deductions is not the net pay, so neither was taken.", pay_not_checked: "No total of deductions was found to check the pay against.",
+  income_does_not_tie: "The return's income figures don't tie, so neither was taken.", income_not_checked: "No total of deductions was found to check the income against.",
+  years_disagree: "The years printed on the return don't agree.", tax_year_label: "The return uses \"tax year\": check which year it is.",
+  page_break_does_not_tie: "The balance carried between two pages doesn't match: is a page missing?", no_table: "No transactions table was found." };
+const words = (s) => s.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
+const rupees = (v) => typeof v === "number" ? v.toLocaleString("en-IN") : v === null || v === undefined ? "—" : String(v);
+function line(box, text, cls = "quietline") { const p = document.createElement("p"); p.className = cls; p.textContent = text; box.append(p); }
+
+function drawPdf(r) {
+  const box = $("#pdf-out");
+  box.replaceChildren();
+  line(box, `${r.pages.length} page(s)${r.locked ? ", opened with its password" : ""}; ${r.pages.filter((p) => p.kind === "scanned").length} scanned.`);
+  for (const c of r.checks) line(box, `${c.ok ? "Agrees" : "Look at this"}: ${c.text}.`, c.ok ? "msg ok" : "msg err");
+  for (const d of r.documents) {
+    const h = document.createElement("h2");
+    h.textContent = `${DOC[d.kind] || "Not sorted"}, page ${d.pages.join(", ")}${d.person ? ` (person ${d.person})` : ""}`;
+    box.append(h);
+    for (const n of d.notes) line(box, NOTE[n] || words(n));
+    const names = Object.keys(d.reads);
+    for (const n of names) if (d.reads[n].error) line(box, `${READER[n] || n}: ${d.reads[n].error}.`);
+    if (!names.length) continue;
+    const t = document.createElement("table"), head = t.createTHead().insertRow(), body = t.createTBody();
+    for (const x of ["Field", ...names.map((n) => READER[n] || n), "Agreement"]) { const th = document.createElement("th"); th.textContent = x; head.append(th); }
+    for (const [f, how] of Object.entries(d.agree)) {
+      const tr = body.insertRow();
+      tr.insertCell().textContent = words(f);
+      for (const n of names) tr.insertCell().textContent = rupees(d.reads[n].values[f === "transactions" ? "rows_read" : f]);
+      tr.insertCell().textContent = AGREE[how];
+    }
+    const extra = d.figures ? (d.figures.ready ? Object.entries(d.figures) : [["problems", d.figures.problems.join("; ")]]) : Object.entries(d.business || {});
+    for (const [k, v] of extra) {
+      if (["ready", "from", "transactions"].includes(k) || (Array.isArray(v) && !v.length)) continue;
+      const tr = body.insertRow();
+      tr.insertCell().textContent = words(k);
+      const td = tr.insertCell(); td.colSpan = names.length + 1;
+      td.textContent = k === "emi_debits" ? v.map((e) => `${e.narration}: ${rupees(e.monthly)} in ${e.months.length} month(s)`).join("; ")
+        : k === "bounces" ? v.map((e) => `${e.date} ${e.narration} ${rupees(e.amount)}`).join("; ")
+        : Array.isArray(v) ? v.join(", ") : v && typeof v === "object" ? Object.entries(v).map(([a, b]) => `${a}: ${rupees(b)}`).join(", ") || "none" : rupees(v);
+    }
+    box.append(t);
+  }
+}
+async function readPdf() {
+  const f = $("#pdf-file").files[0];
+  if (!f) { show("Choose a PDF file first."); return; }
+  const headers = { "X-API-Key": KEY, "Content-Type": "application/pdf" };
+  if ($("#pdf-password").value) headers["X-PDF-Password"] = encodeURIComponent($("#pdf-password").value);
+  $("#pdf-password").value = "";
+  $("#pdf-out").replaceChildren();
+  const kind = $("#pdf-assume").value;
+  const r = await fetch("/pdf/read" + (kind ? `?assume=${kind}` : ""), { method: "POST", headers, body: f, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
+  let out = null;
+  try { out = await r.json(); } catch { out = null; }
+  if (r.status === 401) { signOut(); throw new Error("Your key was not accepted. Sign in again."); }
+  if (!r.ok) throw new Error(detail(out, r.status));
+  drawPdf(out);
+}
+on("#pdf-read", readPdf);
 on("#signin-btn", signIn);
 $("#key").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#signin-btn").click(); });
 on("#signout", async () => signOut());

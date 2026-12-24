@@ -101,10 +101,10 @@ def code_problems(inv: dict, root: pathlib.Path = ROOT) -> list[str]:
 
 def version_problems(inv: dict) -> list[str]:
     """The reader versions the code runs are the ones the inventory records (a new prompt or rule set is a new entry version)."""
-    from precheck import agent_loop as L, readers as R, slip_ocr as O
+    from precheck import agent_loop as L, readers as R, slip_ocr as O, pdf_text as X
     from appraisal import agent as AA, readers as AR
     want = {"model_reader": (R.ModelReader.version, R.MODEL), "itr_reader": (R.ItrModelReader.version, R.MODEL),
-            "ocr_reader": (O.RULES_VERSION, None), "completeness_agent": (L.VERSION, L.MODEL),
+            "ocr_reader": (O.RULES_VERSION, None), "pdf_text_reader": (X.RULES_VERSION, None), "completeness_agent": (L.VERSION, L.MODEL),
             "valuation_reader": (AR.ValuationModelReader.version, AR.ValuationModelReader.model),
             "legal_reader": (AR.LegalModelReader.version, AR.LegalModelReader.model),
             "statement_reader": (AR.StatementModelReader.version, AR.StatementModelReader.model),

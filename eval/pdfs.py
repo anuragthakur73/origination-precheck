@@ -1,4 +1,4 @@
-# How well PDFs are read (ADR-027), end to end: the file is opened, sorted and read as the service does it.
+# How well PDFs are read (ADR-029), end to end: the file is opened, sorted and read as the service does it.
 #
 #   python -m eval.pdfs                      scores the text rules, offline; and the model's recording if there is one
 #   python -m eval.pdfs --write              the same, into pdf_docs/RESULTS.md
@@ -118,7 +118,7 @@ def _table(fields: dict) -> list[str]:
     return out
 
 def page() -> str:
-    out = ["# Reading PDFs: results", "", "Written by `python -m eval.pdfs --write`; do not edit. Synthetic documents only (ADR-027).",
+    out = ["# Reading PDFs: results", "", "Written by `python -m eval.pdfs --write`; do not edit. Synthetic documents only (ADR-029).",
            "The bar: no wrong figure, and at least 95% right for every field, on layouts the rules were not written on.", ""]
     if FIRST.exists():
         out += ["## First scores of each rules version on layouts new to it", "", "Kept as they were, whatever the rules do now.", "",

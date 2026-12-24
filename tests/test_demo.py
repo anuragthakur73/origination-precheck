@@ -138,7 +138,7 @@ def test_demo_figures_for_two_existing_loans(demo_out):
 
 def test_pinned_wheels_match_requirements():
     """The browser runs the same pydantic as CI: web/pins.json wheels carry the versions in requirements.txt."""
-    req = dict(l.strip().lower().replace("_", "-").split("==") for l in (ROOT / "requirements.txt").read_text().splitlines()
+    req = dict(l.split(";")[0].strip().lower().replace("_", "-").split("==") for l in (ROOT / "requirements.txt").read_text().splitlines()
                if "==" in l)
     pins = json.loads((ROOT / "web" / "pins.json").read_text(encoding="utf-8"))
     assert len(pins["wheels"]) == 5

@@ -1,4 +1,4 @@
-# Held-out PDFs, set 3 (ADR-027): six more layouts, drawn AFTER pdf-text-v3 was frozen; see the commit order.
+# Held-out PDFs, set 3 (ADR-029): six more layouts, drawn AFTER pdf-text-v3 was frozen; see the commit order.
 #
 # run: python -m pdf_docs.held_out_3    writes pdf_docs/held_out_3.json and pdf_docs/held_out_3/*.pdf
 #

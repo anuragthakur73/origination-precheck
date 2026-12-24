@@ -1,4 +1,4 @@
-# A bank statement from a PDF: many pages, amounts with paise (ADR-027). The rows come as printed, from the text rules
+# A bank statement from a PDF: many pages, amounts with paise (ADR-029). The rows come as printed, from the text rules
 # (precheck/pdf_text.py) or from the model reader page by page; this code makes values in PAISE, because a running balance
 # only adds up with them, and hands them to appraisal/statement.py, whose checks and rules are unchanged. The figures come
 # back in whole rupees, paise dropped, as the salary slip's net pay is read.

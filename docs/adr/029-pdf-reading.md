@@ -1,0 +1,71 @@
+# ADR-029: Reading PDFs: salary slips, returns and bank statements
+
+Date: 25 Dec 2026 · Status: **proposed** (Anurag asked for PDF reading on 25 Dec 2026; choices marked "Claude's default" are
+not confirmed) · Builds on ADR-009 (the officer confirms), ADR-010 and ADR-013 (model readers), ADR-011 (OCR), ADR-024
+decision 20 (bank statements) · Phase 1 of the multi-agent plan
+
+## Context
+Uploads took one PNG or JPEG of one page. Customers send PDFs: several pages, several documents in one file, often locked,
+sometimes digitally signed. A digital PDF also carries its own text, which code can read without a model and without
+sending anything out.
+
+## Decision
+1. **The file is parsed in a separate process** (`precheck/pdf_worker.py`), one per call, with a 60 second limit and, on Linux, a
+   memory limit. A PDF is untrusted input to a C++ library (PDFium); a file that crashes it ends that process, not the
+   service. At most 20 MB and 100 pages (Claude's defaults).
+2. **The password is used once.** It comes in a header, never in a URL, and is never stored, logged or put on a command line.
+   What is kept is an unlocked copy of each document's own pages; the record keeps the SHA-256 of the file as received.
+3. **The digital signature is checked before anything else is done**: unchanged, changed after signing, added to after
+   signing, or not checkable. *Who* signed is not checked: that needs the root certificates of India's Controller of Certifying
+   Authorities, which this service does not hold. The result is shown; it stops nothing by itself.
+4. **Each page is digital or a scan.** A page more than half covered by one picture is a scan, whatever text it carries: that
+   text is somebody else's OCR.
+5. **The page's text must be what the page shows.** Text that is invisible, white on white or painted over, or two words printed over
+   each other, stops the text rules for that document. An edited PDF often looks like this.
+6. **Pages are sorted into documents** by fixed rules: kind, person, account, year or month, page number. PAN, name and
+   account number are compared in memory and never kept; people come out as "person 1", "person 2". Scans are sorted with
+   Tesseract on this machine; no figure is taken from it. A page the rules can't place is left for the officer.
+7. **Two independent readings.** Fixed rules read the page's text (`precheck/pdf_text.py`). The existing model readers, prompts
+   unchanged, read a picture of the same page. For each field the record says whether they agree, differ, or only one read it.
+8. **Name, PAN and account number are blacked out before a digital page goes to the model.** If no name is found to black
+   out, the page is not sent. **A scanned page is sent whole**, as images always were: synthetic documents only. Names inside
+   a statement's narrations are not hidden. **The covering can miss**: on 3 of the 20 layouts, where labels stand above their
+   values, it first covered the next label and left the name showing, until a test caught it. An unseen layout could do the
+   same, so this lowers what leaves the service and does not make real documents safe to send.
+9. **Figures that must tie, or none.** Gross less deductions is net pay; gross total income less deductions is total income; every running
+   balance of a statement, with paise, over all its pages. If they don't tie, the figures are left blank. A figure printed
+   twice with two values is blank.
+10. **Nothing enters the file unconfirmed**, exactly as before (ADR-009). ADR-030 says how that is to change later.
+11. **Where each value was read** (page and box) is on the record, so a screen can point at it.
+12. **A bank statement is read and checked but not kept.** The application has no place for one until the case manager (phase 4).
+13. **Own switch.** `KILL_SWITCH_PDF_TEXT_READER` stops the rules and the sorting; the officer says what the file is and types the values.
+
+## Libraries
+pypdfium2 (BSD-3-Clause or Apache-2.0) to open, draw and split; pyHanko (MIT) for signatures; ReportLab (BSD) draws the synthetic
+files. PyMuPDF was not used: it is AGPL or a paid licence.
+
+## Results (synthetic, offline, 25 Dec 2026)
+Three rounds. Each time the rules were frozen in a commit, new layouts were drawn, and the first score was kept
+(`pdf_docs/RESULTS.md`):
+
+| Rules | New layouts | Right | Wrong | Blank |
+|---|---|---|---|---|
+| v1 | set 1 | 93 of 115 (81%) | 0 | 22 |
+| v2 | set 2 | 87 of 95 (92%) | 2 | 6 |
+| v3 | set 3 | 62 of 95 (65%) | 6 | 27 |
+
+- **The bar (0 wrong, at least 95% of every field, on layouts not seen before) is not met by the rules alone.** They do not carry over
+  to new layouts by themselves. v4 has learnt from all three sets, so its high score on them proves nothing about a fourth.
+- The two wrong in set 2 were statement tables with some amounts missing; the running balance refused both, so no figure came
+  out. The six in set 3 were the label "Company Name" read as the employer. No pay, income or balance figure was read wrong.
+- In set 3 one statement layout prints the end of a long narration over the amount beside it. That was a drawing accident; the
+  overprint check refused the statement, as decision 5 says it should, and it was left in.
+- **The model on PDF pages is not measured.** It needs a live run: `python -m eval.pdfs --record --repeat 3 --env ..\bank-policy-qa\.env`.
+  Phase 1 is not finished until that run shows what the two readings do together.
+
+## Limits
+- All layouts are Claude's own and tidier than real ones, and one author wrote the rules and drew the tests.
+- A narration that starts above its transaction's date line is joined to the row before; the amounts are not affected.
+- "Tax year" (Income-tax Act 2025) is flagged, not converted: the assessment year is left for the officer.
+- The turnover, profit, depreciation and interest of a return are shown, not stored. Balance sheets are phase 2.
+- An unlocked copy loses the digital signature; the original file is not kept unless it was one unlocked document.

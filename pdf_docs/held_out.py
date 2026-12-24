@@ -1,4 +1,4 @@
-# Held-out PDFs (ADR-027): eight layouts drawn AFTER the text rules (pdf-text-v1) were frozen; see the commit order. The rules
+# Held-out PDFs (ADR-029): eight layouts drawn AFTER the text rules (pdf-text-v1) were frozen; see the commit order. The rules
 # must not be changed to suit them; if they are changed, draw new layouts and score those.
 #
 # run: python -m pdf_docs.held_out      writes pdf_docs/held_out.json and pdf_docs/held_out/*.pdf

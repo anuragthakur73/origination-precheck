@@ -1,4 +1,4 @@
-# The part of the PDF reader that touches the file itself (ADR-027). It runs as a separate process, one per call, started
+# The part of the PDF reader that touches the file itself (ADR-029). It runs as a separate process, one per call, started
 # by precheck/pdfs.py: a PDF is untrusted input parsed by a C++ library (PDFium), so a file that crashes or hangs the
 # parser ends this process and not the service.
 #

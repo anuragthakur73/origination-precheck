@@ -99,7 +99,7 @@ def available() -> bool:
     return not killswitch.off("ocr_reader") and command() is not None
 
 def page_words(image: bytes, width: float) -> list:
-    """The words of a scanned PDF page with their places, to sort pages by (ADR-027); [] if the read failed. In points."""
+    """The words of a scanned PDF page with their places, to sort pages by (ADR-029); [] if the read failed. In points."""
     from precheck.pdfs import Word
     import io
     from PIL import Image

@@ -1,4 +1,4 @@
-# From a PDF to proposals (ADR-027): open it, sort its pages into documents, read each document twice where it can be read twice, check what
+# From a PDF to proposals (ADR-029): open it, sort its pages into documents, read each document twice where it can be read twice, check what
 # must tie, and say what agrees. Nothing here enters a loan file: every value is a proposal for the officer.
 #
 #   text    fixed rules on a digital page's own text (precheck/pdf_text.py). Nothing leaves this service.
@@ -49,11 +49,14 @@ class Result:
     checks: list[dict]
 
     def view(self) -> dict:
-        """For the API: no statement rows beyond what the figures need, and nothing that identifies the person."""
+        """For the API: a statement's rows are counted, not listed, and its balances are in rupees like every other figure."""
         out = asdict(self)
         for d in out["documents"]:
             for r in d["reads"].values():
-                r.pop("printed")
+                r.pop("printed"); r["where"].pop("rows", None)
+                for k in ("opening_balance", "closing_balance"):
+                    if r["values"].get(k) is not None:
+                        r["values"][k] = r["values"][k] / 100
                 if rows := r["values"].pop("rows", None):
                     r["values"]["rows_read"] = len(rows)
             if "rows" in d["agree"]:
@@ -168,6 +171,14 @@ def cross(docs: list[Doc]) -> list[dict]:
                     say("turnover", f"year ended March {y}: bank credits are {100 * c // t}% of the return's turnover", 100 * c >= 80 * t)
     return out
 
+SIGNATURE = {"intact": (True, "the digital signature covers the whole file and nothing changed after it; who signed was not checked"),
+             "changed": (False, "the file was changed after it was digitally signed"),
+             "added_to": (False, "something was added to the file after its digital signature"),
+             "unreadable": (False, "the file has a digital signature that could not be checked")}
+
+def _signed(s: str) -> list[dict]:
+    return [] if s == "none" else [{"code": "signature", "ok": SIGNATURE[s][0], "text": SIGNATURE[s][1]}]
+
 def _about(pdf: P.Pdf, assume: str | None) -> list[X.About]:
     out = []
     scans = [p.n for p in pdf.pages if p.kind == "scanned"]
@@ -211,4 +222,4 @@ def read(data: bytes, password: str | None = None, readers: dict | None = None, 
         d.agree = _agree(d)
         if d.kind == "bank_statement":
             d.figures = _figures(d)
-    return Result(pdf.locked, pdf.signature, [{"n": p.n, "kind": p.kind, "notes": p.notes} for p in pdf.pages], docs, cross(docs))
+    return Result(pdf.locked, pdf.signature, [{"n": p.n, "kind": p.kind, "notes": p.notes} for p in pdf.pages], docs, _signed(pdf.signature) + cross(docs))

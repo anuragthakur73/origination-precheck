@@ -11,7 +11,10 @@
 #   POST /applications/{id}/precheck/answers {version, run, answers}           -> report, or more questions
 #   POST   /applications/{id}/documents?version=&applicant=&kind=   the image as the body (PNG or JPEG) -> the record;
 #          kind salary_slip (default) or itr (Week 15 S5: a self-employed applicant's return)
-#   GET    /applications/{id}/documents/{doc}/image           the image, for the officer to read against
+#   POST   /applications/{id}/documents/pdf?version=&applicant=&assume=&person=   a PDF as the body, its password (if any) in
+#          X-PDF-Password -> {application, read}: each salary slip and return in it becomes a document (ADR-029)
+#   POST   /pdf/read?assume=                                   the same reading, kept nowhere: for a look, and for bank statements
+#   GET    /applications/{id}/documents/{doc}/image?page=     the image, for the officer to read against (a PDF's page as PNG)
 #   POST   /applications/{id}/documents/{doc}/confirm {version, fields}  -> the record; the officer's five values
 #   POST   /applications/{id}/documents/{doc}/count {version, reason}    -> the record; count a month well above the rest
 #   DELETE /applications/{id}/documents/{doc}?version=        -> the record; facts it had filled leave the file too
@@ -68,7 +71,7 @@ from typing import Any, Literal
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field
-from precheck import agent_tools as T, application as A, audit, auth, bureau as B, consistency as C, documents as D, governance, graph as G, incidents, killswitch, officer_ui, readers as R
+from precheck import agent_tools as T, application as A, audit, auth, bureau as B, consistency as C, documents as D, governance, graph as G, incidents, killswitch, officer_ui, pdf_read, pdfs, readers as R
 from precheck.flow import Rejected, _set
 from precheck.onea import HttpOneA, MaskUnavailable
 from precheck.rules import SnapshotRules
@@ -236,7 +239,7 @@ async def _incidents_hourly(store, every: float = 3600, sleep=asyncio.sleep):
 
 def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer=None,
                images: Images | None = None, readers: dict | None = None, bureau=None,
-               itr_readers: dict | None = None, users: dict | None = None) -> FastAPI:
+               itr_readers: dict | None = None, users: dict | None = None, statement_readers: dict | None = None) -> FastAPI:
     gate = auth.Gate(auth.load_users() if users is None else users)     # refuses to start if required and none are set
     if store is None:
         LOGS.mkdir(exist_ok=True)
@@ -257,6 +260,11 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
     images = images or Images()
     readers = R.from_env() if readers is None else readers
     itr_readers = R.itr_from_env() if itr_readers is None else itr_readers
+    if statement_readers is None:
+        from appraisal.readers import statement_from_env
+        statement_readers = statement_from_env()
+    # image readers for a PDF's pages: OCR is not among them (its rules want a photo of one slip), the PDF has text rules instead
+    pdf_readers = {"salary_slip": {k: r for k, r in readers.items() if k != "ocr"}, "itr": itr_readers, "bank_statement": statement_readers}
     bureau = bureau or B.MockBureau()
     rules = rules or SnapshotRules()
     graph = G.build(rules, checkpointer, onea)
@@ -435,8 +443,77 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         images.put(aid, sha, data)                     # after the save: a refused upload leaves no image behind
         return new
 
+    Kind = Literal["salary_slip", "itr", "bank_statement"]
+
+    async def _pdf_body(request: Request) -> bytes:
+        data = bytearray()
+        async for chunk in request.stream():
+            data += chunk
+            if len(data) > pdfs.MAX_BYTES:
+                raise HTTPException(413, pdfs.WHY["too_big"])
+        return bytes(data)
+
+    def _password(request: Request) -> str | None:
+        """Percent-encoded in a header, so it is in no URL and no access log; used for this one request."""
+        return urllib.parse.unquote(request.headers.get("x-pdf-password") or "") or None
+
+    def _read_pdf(data: bytes, password: str | None, assume: str | None) -> pdf_read.Result:
+        try:
+            return pdf_read.read(data, password, pdf_readers, assume)
+        except pdfs.Refused as e:
+            raise HTTPException({"too_big": 413, "not_pdf": 415}.get(e.code, 422), str(e), headers={"X-PDF-Refused": e.code}) from None
+
+    @api.post("/pdf/read")
+    async def read_pdf(request: Request, assume: Kind | None = Query(None, description="The kind, for pages the rules can't tell")):
+        """What is in this PDF, read and checked. Nothing is kept: not the file, not its password, not the values."""
+        _not_agent()
+        data = await _pdf_body(request)
+        return (await run_in_threadpool(_read_pdf, data, _password(request), assume)).view()
+
+    def _reading(kind: str, r: pdf_read.Read, pages: list[int]):
+        """A PDF reading in the record's shape; a place is given by the page of the kept copy."""
+        cost = {k: getattr(r, k) for k in ("ms", "tokens_in", "tokens_out", "cost_usd")}
+        if r.error:
+            return D.failed(r.error, kind, by=r.by, **cost)
+        names = D.KINDS[kind][0]
+        return D.KINDS[kind][1](at=D._now(), by=r.by, **{f: r.values[f] for f in names}, **cost,
+                                where={f: (pages.index(w[0]) + 1, *w[1:]) for f, w in r.where.items() if f in names})
+
+    @api.post("/applications/{aid}/documents/pdf", status_code=201)
+    async def add_pdf(aid: str, request: Request, version: int = Query(ge=1), applicant: int = Query(0, ge=0),
+                      assume: Kind | None = Query(None), person: int | None = Query(None, ge=1, description="Whose documents to add, "
+                      "when the file holds several people's; numbered as /pdf/read numbers them")):
+        """Each salary slip and return in the PDF becomes a document of this applicant, all of them or none. A bank statement
+        is read and checked in the answer but not kept: the application has no place for one yet."""
+        _not_agent()
+        cur = _get(aid)
+        _applicant(cur, applicant)
+        _allowed(lambda: A._editable(cur), cur, version)     # refuse first: a file that can't be kept is never sent to a model
+        data, pw = await _pdf_body(request), _password(request)
+        got = await run_in_threadpool(_read_pdf, data, pw, assume)
+        people = {d.person for d in got.documents if d.person}
+        if len(people) > 1 and person is None:
+            raise HTTPException(409, f"this file holds documents of {len(people)} people; say whose to add with person=")
+        docs = [d for d in got.documents if d.kind in D.KINDS and (person is None or d.person == person)]
+        if not docs:
+            raise HTTPException(422, "no salary slip or return was found in this PDF; if it holds one, say so with assume=")
+        whole = len(got.documents) == 1 and len(docs[0].pages) == len(got.pages) and not got.locked
+        files = [data] if whole else await run_in_threadpool(pdfs.split, pdfs.Pdf(data, [], got.locked, got.signature, pw), [d.pages for d in docs])
+        sha = hashlib.sha256(data).hexdigest()
+        def add():
+            new = cur
+            for d, b in zip(docs, files):
+                src = D.FromPdf(sha256=sha, pages=d.pages, locked=got.locked, signature=got.signature, notes=d.notes, agree=d.agree)
+                new = A.add_document(new, applicant, hashlib.sha256(b).hexdigest(), "application/pdf", len(b),
+                                     {k: _reading(d.kind, r, d.pages) for k, r in d.reads.items()}, kind=d.kind, by=auth.by(), pdf=src)
+            return new
+        new = _save(add, cur, version)
+        for b in files:                                # after the save: a refused upload leaves no file behind
+            images.put(aid, hashlib.sha256(b).hexdigest(), b)
+        return {"application": new.model_dump(mode="json"), "read": got.view()}
+
     @api.get("/applications/{aid}/documents/{doc}/image")
-    def image(aid: str, doc: str):
+    def image(aid: str, doc: str, page: int = Query(1, ge=1)):
         _not_agent()
         d = _document(_get(aid), doc)
         if d.image_deleted_at:                         # retention (ADR-016): gone on purpose, not lost
@@ -445,7 +522,12 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         data = images.get(aid, d.sha256)
         if data is None:
             raise HTTPException(404, f"the image of {doc} is no longer stored")
-        return Response(data, media_type=d.media_type, headers={"X-Content-Type-Options": "nosniff",
+        media = d.media_type
+        if d.pdf:
+            if page > len(d.pdf.pages):
+                raise HTTPException(404, f"{doc} has {len(d.pdf.pages)} page(s)")
+            data, media = pdfs.picture_of(data, page), "image/png"
+        return Response(data, media_type=media, headers={"X-Content-Type-Options": "nosniff",
                                                                 "Cache-Control": "no-store"})
 
     @api.post("/applications/{aid}/documents/{doc}/confirm", response_model=A.Application)
@@ -737,7 +819,15 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         return T.preview(cur, rules)
 
     READER_COMPONENT = {("salary_slip", "model"): "model_reader", ("salary_slip", "ocr"): "ocr_reader",
-                        ("itr", "model"): "itr_reader"}
+                        ("itr", "model"): "itr_reader", ("salary_slip", "text"): "pdf_text_reader", ("itr", "text"): "pdf_text_reader"}
+
+    def _again(d: D.Document, data: bytes) -> dict:
+        """A kept PDF, read again as the document it is."""
+        got = _read_pdf(data, None, d.type)
+        same = [x for x in got.documents if x.kind == d.type]
+        if len(same) != 1 or len(same[0].pages) != len(d.pdf.pages):
+            return {"text": D.failed("the pages do not read as one document", d.type)}
+        return {k: _reading(d.type, r, same[0].pages) for k, r in same[0].reads.items()}
 
     @api.post("/agent/applications/{aid}/documents/{doc}/read", dependencies=[Depends(agent_on)])
     def agent_read(aid: str, doc: str, body: PrecheckRun):
@@ -746,12 +836,12 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         d = _document(cur, doc)
         use = readers if d.type == "salary_slip" else itr_readers
         _allowed(lambda: A.readable(cur, doc), cur, body.version)
-        if not use:
+        if not use and not d.pdf:
             raise HTTPException(409, f"no {d.type.replace('_', ' ')} reader is on in this service; the officer types the fields")
         data = images.get(aid, d.sha256)
         if data is None:
             raise HTTPException(409, f"the image of {doc} is no longer stored")
-        readings = {name: r.read(data, d.media_type) for name, r in use.items()}
+        readings = _again(d, data) if d.pdf else {name: r.read(data, d.media_type) for name, r in use.items()}
         if all(r.error == "switched off" for r in readings.values()):     # ADR-015: the refusal is an event, then 503
             comps = ", ".join(READER_COMPONENT.get((d.type, n), n) for n in sorted(readings))
             _save(lambda: A.record_switched_off(cur, comps, f"read {doc}", by=auth.by()), cur, body.version)

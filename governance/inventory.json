@@ -1,6 +1,6 @@
 {
  "about": "Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles for Model Risk Management, 2026 (final, 3 Dec 2026): no model may be used unless it is in the inventory (para 20); minimum fields para 21; decommissioned entries are kept (para 22). RBI RAAI Guidance, 2026 (10 Dec 2026, voluntary): AI inventory paras 106-107. tests/test_governance.py fails if the code uses a model, reader version or kill switch that is not here. Roles, tiers and dates are Demo Bank's (a fictional bank); in this portfolio one person builds and owns everything, so independence is stated as a finding, not claimed.",
- "as_of": "2026-12-24",
+ "as_of": "2026-12-25",
  "components": [
   {
    "id": "model_reader",
@@ -30,8 +30,10 @@
    "switch": "model_reader",
    "switch_note": "KILL_SWITCH_MODEL_READER or KILL_SWITCH; stops the slip reader only (since Week 16 S2)",
    "fallback": "The slip is kept with the reason; the officer types the five fields",
-   "personal_data_out": "The whole image, name and PAN included, goes to the model provider; synthetic slips only",
-   "upstream": [],
+   "personal_data_out": "The whole image, name and PAN included, goes to the model provider; synthetic slips only. On a digital PDF page the name, PAN and account number are blacked out first; a scanned page goes whole (ADR-029)",
+   "upstream": [
+    "pdf_text_reader"
+   ],
    "downstream": [
     "precheck_engine"
    ],
@@ -53,7 +55,8 @@
     "No independent validation: tested by its developer (para 7(8), 28)",
     "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
     "Synthetic slips only; accuracy on real slips unknown",
-    "Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)"
+    "Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)",
+    "On PDF pages: not measured yet; needs a live run (python -m eval.pdfs --record) (ADR-029)"
    ]
   },
   {
@@ -84,8 +87,10 @@
    "switch": "itr_reader",
    "switch_note": "KILL_SWITCH_ITR_READER or KILL_SWITCH; independent of the slip reader's",
    "fallback": "The return is kept with the reason; the officer types the five fields",
-   "personal_data_out": "The whole image, name and PAN included, goes to the model provider; synthetic returns only",
-   "upstream": [],
+   "personal_data_out": "The whole image, name and PAN included, goes to the model provider; synthetic returns only. On a digital PDF page the name, PAN and account number are blacked out first; a scanned page goes whole (ADR-029)",
+   "upstream": [
+    "pdf_text_reader"
+   ],
    "downstream": [
     "precheck_engine"
    ],
@@ -102,7 +107,8 @@
     "No independent validation: tested by its developer (para 7(8), 28)",
     "No approver: generative AI is approved by the MRMC (para 12)",
     "No held-out layouts yet, unlike the slip reader (para 49(4))",
-    "Personal data in the image reaches a third party; no redaction before the model"
+    "Personal data in the image reaches a third party; no redaction before the model",
+    "On PDF pages: not measured yet; needs a live run (python -m eval.pdfs --record) (ADR-029)"
    ]
   },
   {
@@ -119,7 +125,7 @@
     "precheck/slip_ocr.py",
     "precheck/slip_text.py"
    ],
-   "purpose": "Propose the same five slip fields without sending the image outside the bank",
+   "purpose": "Propose the same five slip fields without sending the image outside the bank; and give the words of a scanned PDF page so it can be sorted by kind and person, no figure taken (ADR-029)",
    "not_for": "ITRs (design decision, 10 Dec); any value entering the file unconfirmed",
    "autonomy": "proposes only; the officer accepts or corrects every field",
    "tier": "low",
@@ -156,6 +162,62 @@
     "No independent validation: the same author drew the held-out slips and wrote the rules",
     "Generalises poorly to new layouts (42.2% on held-out, para 49(4)); safe only because unsure means blank",
     "No approver: medium- and low-risk approvals are delegated by the MRMC (para 12); none named for Demo Bank"
+   ]
+  },
+  {
+   "id": "pdf_text_reader",
+   "name": "PDF opening, sorting and text rules",
+   "status": "active",
+   "is_model": false,
+   "model_basis": "Fixed rules a person wrote: open the file, sort its pages, copy what is printed beside known words, check that totals tie (para 7(3) excludes a deterministic rule-based process)",
+   "kind": "fixed rules on a PDF's own text",
+   "source": "in-house, on open-source PDF libraries",
+   "engine": "None (PDFium through pypdfium2 opens the file; pyHanko checks signatures)",
+   "version": "pdf-text-v4",
+   "code": [
+    "precheck/pdfs.py",
+    "precheck/pdf_worker.py",
+    "precheck/pdf_text.py",
+    "precheck/pdf_read.py",
+    "appraisal/statement_pdf.py"
+   ],
+   "purpose": "Open a PDF safely, sort its pages into salary slips, returns and bank statements, read their fields from the page's own text, and compare them with the model's reading",
+   "not_for": "Any value entering the file unconfirmed; reading a scan; saying who signed a document",
+   "autonomy": "proposes only; the officer accepts or corrects every field (ADR-009, ADR-029)",
+   "tier": null,
+   "materiality": "material",
+   "tier_basis": "Feeds income; the officer confirms every field; totals that don't tie leave the figures blank",
+   "roles": {
+    "owner": "Anurag",
+    "developer": "Anurag (with Claude)",
+    "validator": null,
+    "approver": null
+   },
+   "switch": "pdf_text_reader",
+   "switch_note": "KILL_SWITCH_PDF_TEXT_READER or KILL_SWITCH; stops the rules and the sorting",
+   "fallback": "The officer says what the file is and types the fields",
+   "personal_data_out": "None: runs on the machine. It blacks out name, PAN and account number on digital pages before a model reader sees them",
+   "upstream": [],
+   "downstream": [
+    "precheck_engine",
+    "model_reader",
+    "itr_reader",
+    "statement_reader"
+   ],
+   "commissioned": "2026-12-25",
+   "next_review": "2027-12-24",
+   "validation": [
+    {
+     "what": "First score on layouts new to the rules, three rounds (v1, v2, v3)",
+     "result": "93/115, 87/95 and 62/95 fields right; wrong 0, 2 and 6 (none a pay, income or balance figure that reached a result); the rest blank",
+     "ref": "pdf_docs/RESULTS.md"
+    }
+   ],
+   "findings": [
+    "Does not meet the bar on new layouts by itself: 65% right in the last round",
+    "The current version (v4) has no score on layouts new to it",
+    "No independent validation: the same author wrote the rules and drew the tests",
+    "Who signed a document is not checked: no root certificates of the Controller of Certifying Authorities are held"
    ]
   },
   {
@@ -651,8 +713,10 @@
    "switch": "statement_reader",
    "switch_note": "KILL_SWITCH_STATEMENT_READER or KILL_SWITCH; stops this reader only",
    "fallback": "The statement is kept with the reason; the officer enters the salary credits and EMI debits",
-   "personal_data_out": "The whole image, account holder's name, branch and masked account number included, goes to the model provider; synthetic statements only",
-   "upstream": [],
+   "personal_data_out": "The whole image, account holder's name, branch and masked account number included, goes to the model provider; synthetic statements only. On a digital PDF page the name, PAN and account number are blacked out first; a scanned page goes whole (ADR-029)",
+   "upstream": [
+    "pdf_text_reader"
+   ],
    "downstream": [
     "appraisal_rulebook"
    ],
@@ -675,7 +739,8 @@
     "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
     "Field-accuracy bar (0 wrong, >=95% right per field, owner 24 Dec 2026) met on the first live run",
     "Synthetic statements from one bank in two layouts; narration patterns (salary, EMI, bounce) untested on real banks' statements",
-    "Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)"
+    "Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)",
+    "On PDF pages: not measured yet; needs a live run (python -m eval.pdfs --record) (ADR-029)"
    ]
   },
   {

@@ -1,7 +1,7 @@
-# Opening a PDF safely (ADR-027): size and page limits, a password used once and never kept, the digital signature check, and
+# Opening a PDF safely (ADR-029): size and page limits, a password used once and never kept, the digital signature check, and
 # which pages are digital (their own text can be read by code) and which are scans (pictures). The file is parsed in a
 # separate process (precheck/pdf_worker.py). What the pages say is precheck/pdf_text.py's work.
-import base64, json, pathlib, subprocess, sys
+import base64, json, pathlib, subprocess, sys, threading
 from dataclasses import dataclass, field
 
 MAX_BYTES = 20 * 1024 * 1024
@@ -9,6 +9,7 @@ MAX_PAGES = 100                                        # a year of a busy accoun
 TIMEOUT = 60                                           # seconds for one call to the worker
 DPI = 130                                              # about the 1,000-pixel width the image readers were measured at
 SCAN_SHARE = 0.5                                       # one picture over this much of the page: a scan, whatever text it carries
+_ONE = threading.Lock()                               # one file is parsed at a time: the hosted machine is small
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 WHY = {"not_pdf": "send a PDF file", "too_big": f"the PDF is over {MAX_BYTES // 1024 // 1024} MB or needs too much memory",
@@ -52,8 +53,9 @@ class Pdf:
 def _worker(data: bytes, password: str | None, **head) -> dict:
     line = json.dumps(head | {"password": password, "max_pages": MAX_PAGES}).encode() + b"\n"
     try:
-        r = subprocess.run([sys.executable, "-m", "precheck.pdf_worker"], input=line + data, capture_output=True,
-                           timeout=TIMEOUT, cwd=ROOT)
+        with _ONE:
+            r = subprocess.run([sys.executable, "-m", "precheck.pdf_worker"], input=line + data, capture_output=True,
+                               timeout=TIMEOUT, cwd=ROOT)
     except subprocess.TimeoutExpired:
         raise Refused("too_slow") from None
     try:

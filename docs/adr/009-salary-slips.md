@@ -50,5 +50,5 @@ committed and checked by SHA-256. What each set should fill is written by hand, 
   average, or one paid in every month, is not seen: the officer has to spot it on the slip.
 - After unpaid leave, the normal months can stand more than 10% above the average and be left out: the income is then
   understated until the officer records the reason.
-- PNG and JPEG only; no PDF yet. The layouts are invented and tidier than real slips, so reader accuracy measured on
+- PNG and JPEG only; PDFs came later ([ADR-029](029-pdf-reading.md)). The layouts are invented and tidier than real slips, so reader accuracy measured on
   them is accuracy on synthetic slips.

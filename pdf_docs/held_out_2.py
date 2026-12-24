@@ -1,4 +1,4 @@
-# Held-out PDFs, set 2 (ADR-027): six more layouts, drawn AFTER pdf-text-v2 was frozen; see the commit order. Set 1 taught v2, so
+# Held-out PDFs, set 2 (ADR-029): six more layouts, drawn AFTER pdf-text-v2 was frozen; see the commit order. Set 1 taught v2, so
 # it no longer counts; these do. Several are drawn to tempt a wrong reading, not only a blank one.
 #
 # run: python -m pdf_docs.held_out_2    writes pdf_docs/held_out_2.json and pdf_docs/held_out_2/*.pdf

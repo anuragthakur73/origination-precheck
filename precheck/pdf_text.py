@@ -1,4 +1,4 @@
-# Reading a digital PDF page by fixed rules, no model (ADR-027): what kind of page it is, whose it is, and the fields of a salary
+# Reading a digital PDF page by fixed rules, no model (ADR-029): what kind of page it is, whose it is, and the fields of a salary
 # slip, a return or a bank statement, each as printed and with the place on the page it was read from.
 #
 # Same manners as the other readers: this module gives the text as printed, the converters make values, and anything not
@@ -596,7 +596,7 @@ def about(page: Page) -> About:
     if kind != "bank_statement" and kind is None and score["itr"] == max(score.values()) and re.search(r"business\s+or\s+profession|return\s+of\s+income", text, re.I):
         kind = "itr"
     pans = set(PAN.findall(text))
-    names = {" ".join(p.values[0].text.upper().split()) for p in pairs(ls) if not p.below and NAME.fullmatch(p.label) and _nameish(p.values[0].text)}
+    names = {" ".join(c.text.upper().split()) for c in _names(pairs(ls))}
     acc = {re.sub(r"\s", "", m[1]) for m in ACCOUNT.finditer(text)} if kind == "bank_statement" else set()
     num = re.search(r"\bpage\s*(?:no)?\s*\.?\s*:?\s*(\d{1,3})\b", text, re.I)
     year = None
@@ -610,7 +610,15 @@ def about(page: Page) -> About:
 
 def _nameish(s: str) -> bool:
     s = re.sub(r"\(\s*\)", "", PAN.sub("", s))
-    return bool(re.fullmatch(r"[A-Za-z][A-Za-z .']{2,60}", s.strip()))
+    return bool(re.fullmatch(r"[A-Za-z][A-Za-z .']{2,60}", s.strip())) and not _LABEL.search(s)
+
+# words of a form, not of a name: where labels stand above their values, the next label is not the person
+_LABEL = re.compile(r"\b(pan|doj|dob|date|designation|department|code|id|no|number|address|period|status|type|form|year|month|branch|location|account|bank|currency|email|mobile)\b", re.I)
+
+def _names(ps: list[Pair]) -> list[Cell]:
+    """The cells that hold a person's name: beside a name label, or under it where a label is all that is beside it."""
+    beside = [p.values[0] for p in ps if not p.below and NAME.fullmatch(p.label) and _nameish(p.values[0].text)]
+    return beside or [p.values[0] for p in ps if p.below and NAME.fullmatch(p.label) and _nameish(p.values[0].text)]
 
 @dataclass
 class Group:
@@ -663,12 +671,12 @@ def private(pages: list[Page], kind: str) -> dict[int, list[tuple]] | None:
     if starts and starts[pages[0].n] is None:
         return None
     for n, ls in ls_all.items():
-        for p in pairs(ls[:starts.get(n)]):            # inside a statement's table a "label" is only a narration
-            if MASKED.fullmatch(p.label) and not p.below:
-                out[n].append(p.values[0].box[1:])
-                if NAME.fullmatch(p.label) and _nameish(p.values[0].text):
-                    named = True
-                    hide.add(tuple(w.text.upper().strip(",.") for w in p.values[0].words if not PAN.search(w.text)))
+        ps = pairs(ls[:starts.get(n)])                 # inside a statement's table a "label" is only a narration
+        out[n] += [p.values[0].box[1:] for p in ps if MASKED.fullmatch(p.label)]
+        for c in _names(ps):
+            named = True
+            out[n].append(c.box[1:])
+            hide.add(tuple(w.text.upper().strip(",.") for w in c.words if not PAN.search(w.text)))
     for page in pages:
         for w in page.words:
             if PAN.search(w.text.upper()) or "@" in w.text or kind != "bank_statement" and re.fullmatch(r"\d{12}|[X*]{4,}\d{3,}", w.text.upper()):

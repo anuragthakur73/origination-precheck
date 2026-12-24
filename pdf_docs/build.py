@@ -1,4 +1,4 @@
-# Synthetic PDFs with known contents (phase 1 of the multi-agent plan; ADR-027): salary slips, income tax returns and bank
+# Synthetic PDFs with known contents (phase 1 of the multi-agent plan; ADR-029): salary slips, income tax returns and bank
 # statements, alone and mixed in one file.
 #
 # run: python -m pdf_docs.build         writes pdf_docs/expected.json and pdf_docs/files/*.pdf

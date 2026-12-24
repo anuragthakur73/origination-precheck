@@ -10,6 +10,9 @@
 #
 # ITRs (Week 15 S5, ADR-013): the same steps for a self-employed applicant. Five fields per return; the confirmed returns
 # fill years of ITR and the latest year's income. Read by the model only (design decision, 10 Dec).
+#
+# PDFs (ADR-029): a document may be some pages of a PDF. It is then read by fixed rules too ("text"), each value with the
+# place it was read from; the officer confirms as before.
 import datetime, re, time
 from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -74,6 +77,7 @@ class _Read(_Strict):
     tokens_in: int | None = None
     tokens_out: int | None = None
     cost_usd: float | None = None
+    where: dict[str, tuple[int, float, float, float, float]] = Field({}, exclude_if=lambda v: not v)     # field -> page, x0, top, x1, bottom (PDF text rules only)
 
 class Reading(_Read):
     """One reader's values for a salary slip, as read: a field it could not read is None. Never used to fill the file."""
@@ -104,15 +108,25 @@ def failed(why: str, kind: str = "salary_slip", at: datetime.datetime | None = N
     """A read that gave nothing, and why: the document is kept and the officer types the fields."""
     return KINDS[kind][1](at=at or _now(), error=why, **kw)
 
+class FromPdf(_Strict):
+    """The PDF a document came in. What is kept is an unlocked copy of its own pages; the password never is."""
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")     # of the file as received
+    pages: list[int] = Field(min_length=1, max_length=100)            # its pages in that file, from 1
+    locked: bool = False
+    signature: Literal["none", "intact", "changed", "added_to", "unreadable"] = "none"
+    notes: list[str] = []                              # codes: what the rules want looked at (precheck/pdf_text.py)
+    agree: dict[str, Literal["same", "differ", "one", "none"]] = {}   # field -> do the readings agree
+
 class Document(_Strict):
     id: str = Field(pattern=r"^D\d{1,4}$")
     type: Literal["salary_slip", "itr"] = "salary_slip"
     applicant: int = Field(ge=0, le=3)
     added_at: datetime.datetime
     sha256: str = Field(pattern=r"^[0-9a-f]{64}$")     # of the image; the image itself is kept outside the record
-    media_type: Literal["image/png", "image/jpeg"]
+    media_type: Literal["image/png", "image/jpeg", "application/pdf"]
     size: int = Field(gt=0)
-    readings: dict[Literal["model", "ocr"], Reading | ItrReading] = {}
+    readings: dict[Literal["model", "ocr", "text"], Reading | ItrReading] = {}
+    pdf: FromPdf | None = Field(None, exclude_if=lambda v: v is None)   # left out of the record of an image
     confirmed: SlipFields | ItrFields | None = None
     confirmed_by: str | None = None
     confirmed_at: datetime.datetime | None = None
@@ -141,6 +155,8 @@ class Document(_Strict):
         _, reading, fields, *_ = KINDS[self.type]
         if any(not isinstance(r, reading) for r in self.readings.values()) or not isinstance(self.confirmed, (fields, type(None))):
             raise ValueError(f"a {self.type} document holds another kind's values")
+        if (self.pdf is None) != (self.media_type != "application/pdf"):
+            raise ValueError("a PDF document records the file it came in, and only a PDF document does")
         if self.count_reason and self.type != "salary_slip":
             raise ValueError("only a salary slip month can be counted with a reason")
         if isinstance(self.confirmed, SlipFields) and (self.confirmed.employer == DELETED) != (self.image_deleted_at is not None):

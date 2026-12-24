@@ -113,7 +113,7 @@ class Window:
 def costly(request: Request) -> bool:
     """Requests that may call a model (or the bureau): uploads, pre-checks, answers, bureau pulls."""
     p, m = request.url.path, request.method
-    return m == "POST" and (p.endswith("/documents") or p.endswith("/precheck") or p.endswith("/precheck/answers")
+    return m == "POST" and (p.endswith("/documents") or p.endswith("/documents/pdf") or p == "/pdf/read" or p.endswith("/precheck") or p.endswith("/precheck/answers")
                             or p.startswith("/agent/") and (p.endswith("/read") or p.endswith("/preview") or p.endswith("/policy/ask"))
                             or "/bureau/" in p and p.count("/") == 4)
 

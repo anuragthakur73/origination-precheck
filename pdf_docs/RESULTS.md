@@ -1,6 +1,6 @@
 # Reading PDFs: results
 
-Written by `python -m eval.pdfs --write`; do not edit. Synthetic documents only (ADR-027).
+Written by `python -m eval.pdfs --write`; do not edit. Synthetic documents only (ADR-029).
 The bar: no wrong figure, and at least 95% right for every field, on layouts the rules were not written on.
 
 ## First scores of each rules version on layouts new to it
