@@ -251,6 +251,7 @@ after a change to `golden/build.py` ([list of golden files and how to review one
 | `precheck/graph.py`, `flow.py` | LangGraph workflow: validate → completeness → ask the officer → rules → checks → judgement → report; its steps as plain functions, shared with the browser demo |
 | `precheck/engine.py`, `options.py` | Code checks for the three products, deviations, status; options re-checked through the engine |
 | `precheck/judge.py`, `onea.py` | Judgement checks via 1A `/v1/answer`; the 1A client (fails closed) |
+| `financial_docs/`, `appraisal/financials.py` | Made-up profit and loss accounts, balance sheets and computations of income; the lines read, added up and set against the ITR by code ([ADR-026](docs/adr/026-financial-statements.md)) |
 | `business/` | Three made-up business borrowers worked by hand from the draft business-loan rules, before any calculator ([ADR-025](docs/adr/025-business-loan-cases.md)) |
 | `precheck/rules.py`, `rules_snapshot/` | Rules by product and date: saved from 1A, or live |
 | `precheck/report.py`, `docs/reports/` | The officer's report (Markdown + HTML); example reports, rebuilt and checked in CI |

@@ -36,7 +36,7 @@ def documents(exp: dict, kind: str = "valuation_report") -> list[dict]:
     VALUES = KINDS[kind][1]
     out = [{"id": sid, "image": d["image"], "sha256": d["sha256"], "planted_values": None,
             "want": {k: d["fields"][k] for k in VALUES}}
-           for sid, st in exp["sets"].items() for k2, d in st["documents"].items() if k2 == kind]
+           for sid, st in exp["sets"].items() for k2, d in st["documents"].items() if d.get("kind", k2) == kind]
     out += [{"id": iid, "image": j["image"], "sha256": j["sha256"], "planted_values": j["planted_values"],
              "want": {k: j["fields"][k] for k in VALUES}}
             for iid, j in exp["injections"].items() if j["kind"] == kind]
@@ -115,10 +115,10 @@ def show(rec: dict, m: dict, kind: str = "valuation_report") -> str:
     extra += (["", "  not right:"] + ["    " + x for x in m["misses"]] if m["misses"] else [])
     return "\n".join(out + extra)
 
-def record(reader, repeat: int, exp: dict, today: str, kind: str = "valuation_report") -> dict:
+def record(reader, repeat: int, exp: dict, today: str, kind: str = "valuation_report", folder=DIR) -> dict:
     reads = {}
     for doc in documents(exp, kind):
-        data = (DIR / doc["image"]).read_bytes()
+        data = (folder / doc["image"]).read_bytes()
         for _ in range(repeat):
             x = reader.read(data, "image/png" if doc["image"].endswith("png") else "image/jpeg")
             if x.error in ("switched off", "no API key"):

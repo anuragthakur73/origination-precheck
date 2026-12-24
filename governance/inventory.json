@@ -679,6 +679,56 @@
    ]
   },
   {
+   "id": "financials_reader",
+   "name": "Financial statements model reader (Appraisal copilot)",
+   "status": "off by default",
+   "is_model": true,
+   "model_basis": "Generative AI turning an image into values (para 7(3))",
+   "kind": "generative AI, image to the lines of a statement, structured output",
+   "source": "third-party",
+   "engine": "Anthropic Claude Haiku 5.5 (claude-haiku-5-5)",
+   "version": "financials-v1",
+   "code": [
+    "appraisal/readers.py",
+    "appraisal/financials.py"
+   ],
+   "purpose": "Copy the lines of a self-employed applicant's profit and loss account, balance sheet and computation of income for the officer to confirm; code scales the amounts, checks each document adds up, names the lines and sets them against the return",
+   "not_for": "Adding, converting or judging anything (code does that); any figure used without the officer's confirmation; the agent, which does not use it yet",
+   "autonomy": "proposes only; the officer accepts or corrects every line (ADR-009, ADR-026)",
+   "tier": "medium",
+   "tier_basis": "Feeds checks that can refer a loan; it changes no income or amount; third-party generative model; reduced by the add-up checks, by the officer confirming and by the reader being off by default",
+   "roles": {
+    "owner": "Anurag",
+    "developer": "Anurag (with Claude)",
+    "validator": null,
+    "approver": null
+   },
+   "switch": "financials_reader",
+   "switch_note": "KILL_SWITCH_FINANCIALS_READER or KILL_SWITCH; stops all three documents' readings",
+   "fallback": "The document is kept with the reason; the officer types the lines",
+   "personal_data_out": "The whole image, the applicant's name and PAN included, goes to the model provider; synthetic statements only",
+   "upstream": [],
+   "downstream": [
+    "appraisal_rulebook"
+   ],
+   "commissioned": "2026-12-25",
+   "next_review": "2027-12-25",
+   "validation": [
+    {
+     "what": "Conversion, add-up, comparison and scoring tests on 32 synthetic documents and 3 with planted text; 14 planted disagreements",
+     "result": "no live accuracy figure yet: first live run pending (eval.financials --record); comparison code: 14 of 14 planted disagreements refer the case, 8 of 8 agreeing sets unchanged",
+     "ref": "tests/test_financials.py"
+    }
+   ],
+   "findings": [
+    "No live run yet: accuracy is unknown, and the reader is not to be used until the bar (0 wrong, >=95% right per field, owner 24 Dec 2026) is met",
+    "No independent validation: tested by its developer (para 7(8), 28)",
+    "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
+    "Synthetic statements in three invented layouts; line names (sales, debtors, cash credit) untested on real accountants' wording",
+    "Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)"
+   ]
+  },
+  {
    "id": "appraisal_rulebook",
    "name": "Appraisal copilot rulebook and eligibility calculator",
    "status": "active",
@@ -715,6 +765,7 @@
     "valuation_reader",
     "legal_reader",
     "statement_reader",
+    "financials_reader",
     "precheck_engine"
    ],
    "downstream": [],

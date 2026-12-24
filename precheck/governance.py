@@ -108,6 +108,7 @@ def version_problems(inv: dict) -> list[str]:
             "valuation_reader": (AR.ValuationModelReader.version, AR.ValuationModelReader.model),
             "legal_reader": (AR.LegalModelReader.version, AR.LegalModelReader.model),
             "statement_reader": (AR.StatementModelReader.version, AR.StatementModelReader.model),
+            "financials_reader": (AR.FinancialsModelReader.version, AR.FinancialsModelReader.model),
             "appraisal_agent": (AA.VERSION, AA.MODEL)}
     by = {c["id"]: c for c in inv["components"]}
     out = []

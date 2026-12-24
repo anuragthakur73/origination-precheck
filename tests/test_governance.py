@@ -141,7 +141,8 @@ def test_the_appraisal_code_is_scanned_too():
     inv["components"] = [c for c in inv["components"] if c["id"] != "valuation_reader"]
     found = G.problems(inv)
     assert any("valuation_reader" in p and "no entry" in p for p in found), found
-    inv["components"] = [c for c in inv["components"] if c["id"] not in ("legal_reader", "statement_reader")]  # all gone
+    inv["components"] = [c for c in inv["components"] if c["id"] not in ("legal_reader", "statement_reader",
+                                                                    "financials_reader")]  # all gone
     found = G.problems(inv)
     assert any("appraisal/readers.py uses a model API" in p for p in found), found
     assert any("legal_reader" in p and "no entry" in p for p in found), found
