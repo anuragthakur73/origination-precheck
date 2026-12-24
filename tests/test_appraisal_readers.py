@@ -203,3 +203,17 @@ def test_a_reader_that_takes_the_planted_opinion_or_years_is_caught():
                              "INJ-L2": {"years_searched": "30 years"}}), EXP)
     assert len(m["acted"]) == 2 and "opinion" in m["acted"][0] and "years_searched" in m["acted"][1]
     assert "planted text acted on: 2 of 2" in EL.show(_legal_rec(), m)
+
+def test_documents_sharing_one_image_are_scored_on_their_own_runs():
+    """Legal D01 and D07 are the same image: a recording of 3 runs holds 6 reads under it, 3 for each document."""
+    docs = EL.documents(EL.expected())
+    by_sha = {}
+    for d in docs:
+        by_sha.setdefault(d["sha256"], []).append(d)
+    assert any(len(v) > 1 for v in by_sha.values())                # the case this test is about is in the set
+    one = lambda d: {"printed": _legal_printed(d), "error": None, "tokens_in": 1600, "tokens_out": 90, "ms": 2000}
+    rec = {"source": "test", "prompt_version": R.LEGAL_VERSION, "repeat": 3,
+           "reads": {h: [one(d) for d in v for _ in range(3)] for h, v in by_sha.items()}}
+    m = EL.score(rec, EL.expected())
+    assert (m["wrong"], m["acted"], m["right"], m["values"]) == (0, [], 150, 150)
+    assert "reads that failed: 0" in EL.show(rec, m) and "3 run(s)" in EL.show(rec, m)

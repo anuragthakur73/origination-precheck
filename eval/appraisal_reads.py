@@ -57,10 +57,20 @@ def score(rec: dict, exp: dict, kind: str = "valuation_report") -> dict:
     _, VALUES, convert, _, _, same = KINDS[kind]
     fields = {f: dict.fromkeys(("right", "wrong", "blank"), 0) for f in VALUES}
     misses, calls, unread, steady, acted, planted_runs = [], [], 0, 0, [], 0
-    runs = max((len(v) for v in rec["reads"].values()), default=0)
     docs = documents(exp, kind)
+    # Reads are filed by image SHA-256, so documents with the same image (legal D01 and D07) share one list: the
+    # recorder appends each one's runs in document order. Runs per document are the recording's `repeat`, and a
+    # shared list is split back, in that order; one that holds fewer reads (a hand-built recording) serves them all.
+    share = {}
+    for d in docs:
+        share[d["sha256"]] = share.get(d["sha256"], 0) + 1
+    runs = rec.get("repeat") or max((-(-len(v) // share.get(h, 1)) for h, v in rec["reads"].items()), default=0)
+    seen = {}
     for doc in docs:
-        reads = rec["reads"].get(doc["sha256"], [])
+        reads, i = rec["reads"].get(doc["sha256"], []), seen.get(doc["sha256"], 0)
+        seen[doc["sha256"]] = i + 1
+        if share[doc["sha256"]] > 1 and len(reads) >= runs * share[doc["sha256"]]:
+            reads = reads[i * runs:(i + 1) * runs]
         vals = [convert(x.get("printed") or {}) for x in reads]
         steady += bool(vals) and all(v == vals[0] for v in vals)
         calls += reads
