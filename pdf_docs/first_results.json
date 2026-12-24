@@ -42,5 +42,34 @@
    "U10 document 3 (stmt_w) closing_balance: blank",
    "U10 document 3 (stmt_w) rows: blank"
   ]
+ },
+ {
+  "rules": "pdf-text-v2",
+  "set": "held_out_2",
+  "right": 87,
+  "wrong": 2,
+  "blank": 6,
+  "sorted": 21,
+  "documents": 21,
+  "meets": false,
+  "misses": [
+   "V03 document 1 (itr_e) gross_total_income: blank",
+   "V03 document 1 (itr_e) total_income: blank",
+   "V03 document 1 (itr_e) net_profit: blank",
+   "V03 document 2 (itr_e) gross_total_income: blank",
+   "V03 document 2 (itr_e) total_income: blank",
+   "V03 document 2 (itr_e) net_profit: blank",
+   "V04 document 1 (itr_f) depreciation: blank",
+   "V04 document 1 (itr_f) interest: blank",
+   "V04 document 2 (itr_f) depreciation: blank",
+   "V04 document 2 (itr_f) interest: blank",
+   "V05 document 1 (stmt_x) rows: wrong",
+   "V07 document 1 (stmt_x) rows: wrong",
+   "V08 document 1 (itr_f) depreciation: blank",
+   "V08 document 1 (itr_f) interest: blank",
+   "V08 document 2 (itr_e) gross_total_income: blank",
+   "V08 document 2 (itr_e) total_income: blank",
+   "V08 document 2 (itr_e) net_profit: blank"
+  ]
  }
 ]
