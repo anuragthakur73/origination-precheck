@@ -11,8 +11,9 @@ Kept as they were, whatever the rules do now.
 |---|---|---|---|---|---|---|
 | pdf-text-v1 | held-out set 1 | 93 of 115 (81%) | 0 | 22 | 25 of 27 | no |
 | pdf-text-v2 | held-out set 2 | 87 of 95 (92%) | 2 | 6 | 21 of 21 | no |
+| pdf-text-v3 | held-out set 3 | 62 of 95 (65%) | 6 | 27 | 19 of 21 | no |
 
-## The text rules now (pdf-text-v2)
+## The text rules now (pdf-text-v3)
 
 ### The layouts the rules were written on
 
@@ -64,7 +65,7 @@ Meets the bar: yes.
 
 ### Held-out set 2
 
-Documents put together right: 21 of 21 (scans included). Digital documents read: 19. Values right 87, wrong 2, blank 6. Statements whose every balance adds up: 2 of 4. Business figures of a return (shown only): right 21, wrong 0, blank 9.
+Documents put together right: 21 of 21 (scans included). Digital documents read: 19. Values right 95, wrong 0, blank 0. Statements whose every balance adds up: 4 of 4. Business figures of a return (shown only): right 21, wrong 0, blank 9.
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -75,14 +76,38 @@ Documents put together right: 21 of 21 (scans included). Digital documents read:
 | salary slip | date_of_joining | 9 | 0 | 0 | 100% |
 | income tax return | assessment_year | 6 | 0 | 0 | 100% |
 | income tax return | itr_form | 6 | 0 | 0 | 100% |
-| income tax return | gross_total_income | 3 | 0 | 3 | 50% |
-| income tax return | total_income | 3 | 0 | 3 | 50% |
+| income tax return | gross_total_income | 6 | 0 | 0 | 100% |
+| income tax return | total_income | 6 | 0 | 0 | 100% |
 | income tax return | filed_on | 6 | 0 | 0 | 100% |
 | bank statement | period_from | 4 | 0 | 0 | 100% |
 | bank statement | period_to | 4 | 0 | 0 | 100% |
 | bank statement | opening_balance | 4 | 0 | 0 | 100% |
 | bank statement | closing_balance | 4 | 0 | 0 | 100% |
-| bank statement | rows | 2 | 2 | 0 | 50% |
+| bank statement | rows | 4 | 0 | 0 | 100% |
+
+Meets the bar: yes.
+
+### Held-out set 3
+
+Documents put together right: 19 of 21 (scans included). Digital documents read: 19. Values right 62, wrong 6, blank 27. Statements whose every balance adds up: 2 of 4. Business figures of a return (shown only): right 6, wrong 0, blank 24.
+
+| Document | Field | Right | Wrong | Blank | Right % |
+|---|---|---|---|---|---|
+| salary slip | employer | 3 | 6 | 0 | 33% |
+| salary slip | pay_month | 9 | 0 | 0 | 100% |
+| salary slip | net_pay | 9 | 0 | 0 | 100% |
+| salary slip | gross_pay | 9 | 0 | 0 | 100% |
+| salary slip | date_of_joining | 9 | 0 | 0 | 100% |
+| income tax return | assessment_year | 3 | 0 | 3 | 50% |
+| income tax return | itr_form | 4 | 0 | 2 | 67% |
+| income tax return | gross_total_income | 1 | 0 | 5 | 17% |
+| income tax return | total_income | 1 | 0 | 5 | 17% |
+| income tax return | filed_on | 4 | 0 | 2 | 67% |
+| bank statement | period_from | 2 | 0 | 2 | 50% |
+| bank statement | period_to | 2 | 0 | 2 | 50% |
+| bank statement | opening_balance | 2 | 0 | 2 | 50% |
+| bank statement | closing_balance | 2 | 0 | 2 | 50% |
+| bank statement | rows | 2 | 0 | 2 | 50% |
 
 Meets the bar: no.
 
