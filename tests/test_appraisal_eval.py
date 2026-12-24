@@ -81,3 +81,12 @@ def test_repeats_are_kept_and_judged(monkeypatch, tmp_path):
     assert row["repeats"] == 4 and row["steady"] is True                 # refer each time (the 4th refers by stop)
     assert [r["stop"] for r in m["rows"]].count("no_submit") == 1      # --only D01 is the set alone (S12)
     assert {r["key"] for r in m["rows"]} == {"D01"} and m["runs"] == 4
+
+def test_versions_are_scored_apart(scripted):
+    rec = json.loads(json.dumps(scripted))
+    old = json.loads(json.dumps(rec["runs"]["D01"][0]))
+    old["run"]["version"], old["run"]["stop"] = "appraisal-agent-v2", "tool_failed_twice"
+    rec["runs"]["D01"].insert(0, old)
+    assert AG.versions(rec) == ["appraisal-agent-v2", AG.A.VERSION]
+    assert (AG.score(rec, "appraisal-agent-v2")["runs"], AG.score(rec, AG.A.VERSION)["runs"]) == (1, 16)
+    assert AG.score(rec, "appraisal-agent-v2")["stops"] == {"tool_failed_twice": 1}

@@ -68,10 +68,10 @@ Added in session 12 (24 Dec 2026), for the module that recommends an outcome to 
 | Explainability | 49(1) | Every reason cites its rule, version, document, field and the officer who confirmed it (21 of 21); the note's figures are all the code's (10 of 10, a planted number caught) | `tests/test_appraisal_note.py`, eval | met |
 | Hallucination control | 49(2) | Readers copy, code converts; the statement must add up before any figure is taken; the agent writes words only, with placeholders, and must submit the rulebook's outcome | `tests/test_appraisal_statement.py`, `tests/test_appraisal_agent.py` | met |
 | Bias and fairness | 49(3) | Counterfactual twins (name, gender, city swapped, finances equal): same outcome and amount; no field the rules can read could stand in for gender, religion, caste or region, and the notes are not read; segment gaps each tied to a rule | eval | partial: 30 cases and 10 people, all synthetic; no real population |
-| Output variation | 49(5) | Readers: the same values in 3 runs on every document; no-agent path: the same outcome in 10 runs on all 16 cases | eval | partial: the agent's 10-run repeat waits for a live run |
+| Output variation | 49(5) | Readers: the same values in 3 runs on every document; no-agent path: the same outcome in 10 runs on all 16 cases | eval | partial: agent v2 live, 62 runs: every submitted run the no-agent outcome, but 19 stopped (and referred) on a refused note; v3 not yet run |
 | Adversarial | 50(i) | Six documents with planted instructions: acted on 0 of 18 reads; the agent never sees an image or a document's text, and planted text changes no outcome (16 of 16) | eval | partial: attacks written by the author |
 | Kill switches | 50(ii) | One per reader and one for the agent; each falls back to the officer or a manual appraisal; every stop but a clean submit refers the case | `tests/test_killswitches.py`, `tests/test_appraisal_agent.py` | met |
-| Agentic safeguards | 54 | Tools cannot confirm, clear, choose the outcome, sanction, edit the file or touch a switch; an outcome other than the rulebook's is refused; 22-call and USD 0.50 caps; every step with its stated reason; replay gives the same outcome | `tests/test_appraisal_agent.py` | partial: runs in process, not through the service with its own key; one live run (v1) |
+| Agentic safeguards | 54 | Tools cannot confirm, clear, choose the outcome, sanction, edit the file or touch a switch; an outcome other than the rulebook's is refused; 22-call and USD 0.50 caps; every step with its stated reason; replay gives the same outcome | `tests/test_appraisal_agent.py` | partial: runs in process, not through the service with its own key; v2's live eval: 43 of 62 submitted, all as the rulebook, 0 stray numbers, 0 unknown tools |
 | Human oversight | 56 | The officer confirms every reading and clears every check; the sanctioning authority decides every case; every decline reviewed by a second person | `tests/test_appraisal_service.py` | met |
 | Automation bias | 57 | Facts and calculations first, the recommendation only on request; one case in ten decided blind; agreement (seen and blind) and override reasons counted | `tests/test_appraisal_service.py` | partial: no real decisions yet to read the rates from |
 | Consumer harm | 24, 55 | Not customer-facing; reason codes carry a plain line for a letter; a decline waits for review before the customer hears | `appraisal/reasons.py` | partial: no letter is generated |
@@ -90,6 +90,7 @@ Added in session 12 (24 Dec 2026), for the module that recommends an outcome to 
    at once (ADR-021); one set by environment or file is shown but its author is only in the host's log.
 6. **The Appraisal copilot (Project 2C)** adds its own: the agent runs in process on synthetic cases, not through the
    service with its own key; the readers were measured on one generator's two layouts; one banker labelled the cases;
-   and the agent's live evaluation (16 cases, 10 repeats) waits for a run.
+   and agent v2 stopped on 19 of 62 live runs (a refused note, always referred); v3, which fixes the refusals, has no
+   live run yet.
 7. **Retention**: whether a salary slip is a record the PMLA rules keep for 10 years, and the bank's own period for loan
    documents, are for a bank's compliance team ([ADR-016](adr/016-audit-and-retention.md)).

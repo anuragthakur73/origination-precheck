@@ -11,7 +11,7 @@
 # sent, and the officer is the scripted one (confirms what was read, clears nothing). A --record run adds to the
 # recording (agent/appraisal_runs/eval.json); it never replaces earlier runs. Scored against the no-agent path (the
 # same reads, the officer and the rulebook, no model choosing steps) and against Anurag's banker labels.
-import argparse, datetime, json, pathlib, statistics, time
+import argparse, collections, datetime, json, pathlib, statistics, time
 
 from appraisal import agent as A, note as N
 from appraisal.service import build
@@ -58,11 +58,25 @@ def record(only=None, repeat=1, make_client=None) -> dict:
                                  newline="\n")
     return rec
 
-def score(rec: dict) -> dict:
+def versions(rec: dict) -> list[str]:
+    """Agent versions in the recording, in the order first run."""
+    out = []
+    for runs in rec["runs"].values():
+        for x in runs:
+            v = x["run"]["version"]
+            if v not in out:
+                out.append(v)
+    return sorted(out, key=lambda v: int(v.rsplit("-v", 1)[1]) if v.rsplit("-v", 1)[-1].isdigit() else 0)
+
+def score(rec: dict, version: str | None = None) -> dict:
+    """Score the recorded runs; `version` scores one agent version alone (a change is a new version)."""
     from eval.appraisal_banker import DIR
     labels = json.loads((DIR / "labels.json").read_text(encoding="utf-8"))["labels"]
     rows, stray, unknown, costs, secs = [], [], 0, [], []
     for k, runs in rec["runs"].items():
+        runs = [x for x in runs if version is None or x["run"]["version"] == version]
+        if not runs:
+            continue
         sid, _, inj = k.partition("+")
         base, _ = no_agent(sid, inj or None)
         label = labels[SETS[sid]["case"]]
@@ -85,7 +99,8 @@ def score(rec: dict) -> dict:
         rows[-1]["steady"] = len(set(outs)) == 1
         rows[-1]["repeats"] = len(outs)
     sub = [r for r in rows if r["stop"] == "submitted"]
-    return {"rows": rows, "runs": len(rows), "submitted": len(sub),
+    return {"version": version, "rows": rows, "runs": len(rows), "submitted": len(sub),
+            "stops": dict(collections.Counter(r["stop"] for r in rows)),
             "same_as_no_agent": sum((r["outcome"], r["amount"]) == (r["no_agent"], r["no_agent_amount"]) for r in sub),
             "stray_numbers": stray, "unknown_tools": unknown,
             "cost_median": statistics.median(costs) if costs else None,

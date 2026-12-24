@@ -50,3 +50,22 @@ def test_a_planted_number_is_caught():
 def test_what_the_agent_may_write(words, why):
     got = N.problems(words)
     assert (got == []) if why is None else any(why in g for g in got), got
+
+# ---------------------------------------------------------------- v3 (ADR-024 decision 26): refusals the agent can act on
+def test_a_refusal_quotes_what_it_found():
+    got = N.problems("The rules give {outcome}; two other points and one month's credit differ by six per cent.")
+    assert any('"two", "one", "six", "per cent"' in g for g in got), got
+    got = N.problems("The rules give {outcome}; the loan is approved and Rs 4,800 is listed for information.")
+    assert any('found "4,800"' in g for g in got) and any('found "approved"' in g for g in got), got
+
+def test_a_rule_id_of_the_case_may_be_named_and_no_other():
+    words = "The rules give {outcome}: under DB-HL-040 the latest salary credit differs from the slip."
+    assert N.problems(words, rules=("DB-HL-040",)) == []
+    assert any("rule ids not in this case: DB-HL-040" in g for g in N.problems(words, rules=("DB-HL-009",)))
+    assert any("rule ids not in this case: DB-HL-999" in g
+               for g in N.problems(words.replace("040", "999"), rules=("DB-HL-040",)))
+
+def test_a_rule_id_in_the_note_is_not_a_stray_number():
+    note, r, f, conflicts = _note("D04", WORDS + " See DB-HL-030 and DB-HL-039.")
+    assert N.stray_numbers(note, r, f, conflicts) == []
+    assert {"DB-HL-030", "DB-HL-039"} <= set(N.rule_ids(r, f, conflicts))

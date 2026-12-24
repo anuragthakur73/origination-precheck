@@ -42,7 +42,7 @@ from appraisal import note as N
 from appraisal.rulebook import Facts, recommend
 
 MODEL = "claude-opus-5-5"
-VERSION = "appraisal-agent-v2"           # the prompt and tools below; a change is a new inventory version
+VERSION = "appraisal-agent-v3"           # the prompt and tools below; a change is a new inventory version
 # v2 (session 10, ADR-024 decision 23): draft_appraisal_note, the plain-words explanation with code's figures; submit
 # needs a note drafted on the facts as they stand. v1 ran live once (D04, 24 Dec 2026).
 EFFORT = "medium"
@@ -71,8 +71,10 @@ How to work:
   number and a clear question: only the officer can clear it, by answering.
 - Then evaluate (the rulebook), and draft_appraisal_note: a plain-words explanation for the sanctioning authority of
   why the rules give this outcome, the conflicts and what the officer cleared, and what is left (conditions,
-  deviations). Write no digit at all: for a figure, write its placeholder, e.g. {amount} or {foir_pct}, and code fills
-  it from the rulebook's output. If the note is refused, fix what it says and draft again.
+  deviations). Write no digit except in a rule id such as DB-HL-040: for a figure, write its placeholder, e.g.
+  {amount} or {foir_pct}, and code fills it from the rulebook's output. Write no number in words either, not even a
+  count such as one, two or six ("first" and "latest" are fine): say "a", "both", "another" or "each". If the note is
+  refused, the refusal quotes the words it found: replace those and draft again.
 - Submit with submit_recommendation: the outcome exactly as evaluate gave it, and a short summary. If you confirm,
   clear or change anything after evaluate, evaluate and draft the note again before you submit.
 - Every tool takes `reason`: one sentence on why this step, now. Calling a tool twice with the same input ends the run,
@@ -280,10 +282,10 @@ class Case:
         if self.last_eval is None or self.last_eval[0] != self.state:
             raise ToolError("evaluate first, on the facts as they stand")
         n = str(args.get("narrative", ""))
-        bad = N.problems(n)
+        r, conflicts = self.last_eval[1], self.cross_check().conflicts
+        bad = N.problems(n, rules=N.rule_ids(r, self.file, conflicts, self.questions))
         if bad:
             raise ToolError("note refused: " + "; ".join(bad))
-        r, conflicts = self.last_eval[1], self.cross_check().conflicts
         note = N.render(r, self.file, conflicts, n, self.questions)
         stray = N.stray_numbers(note, r, self.file, conflicts, self.questions)
         if stray:                                # cannot happen with no digits in the narrative; checked anyway

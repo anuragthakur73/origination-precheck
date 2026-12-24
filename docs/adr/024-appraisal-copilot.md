@@ -251,6 +251,16 @@ limited actions, least privilege and traceability (54); human oversight must add
     case study has its section 12, and a demo script is in `docs/demo/appraisal-copilot-demo-script.md`. Still open
     at acceptance: the agent's live evaluation (16 cases, 10 repeats) and the agent through the service with its own
     key; both stay stated limits, and every reader and the agent stay off by default.
+26. **Agent v3: refusals the agent can act on** (24 Dec 2026, after Anurag's live evaluation of v2). v2's live runs
+    (62: all 16 cases twice, D01 and D01+INJ-S1 repeated; USD 9.41): 43 submitted, every one the no-agent outcome and
+    amount, 0 stray numbers, 0 unknown tools; 19 stopped on `tool_failed_twice` because the note was refused twice
+    (counting words such as "two" 85 times, "one" 34, "per cent" 15, "six" 13; rule ids such as DB-HL-040; "approve"
+    3 times), and referred. The refusal said what kind of word was wrong but not which, so the agent rewrote the
+    wrong sentences. v3 (`appraisal-agent-v3`): every refusal quotes what it found; a rule id the case's own sections
+    name (or an appraisal rule) may be written, any other id is refused; rule ids are not counted as figures; the
+    prompt says to write counts as "a", "both", "another" or "each". The rule itself is unchanged: no figure in the
+    agent's words. The eval page scores each version on its own runs. Anurag chose (24 Dec 2026) to accept this ADR
+    after the live agent evaluation; the v3 runs are that evaluation.
 
 ## Build sequence (plan v0.1, section 11; Anurag confirmed the ~12 sessions on 22 Dec 2026)
 1 this ADR, the rules, reason codes (done) · 2 eligibility calculator with hand-computed cases (done) · 3 sanction rulebook (done) ·

@@ -300,6 +300,13 @@ the field. And an agent bounded by rules is easy to make safe and hard to make u
 explanation, which this evaluation does not score.
 
 **Limits:** synthetic documents from one generator in two layouts; one banker's labels; a scripted officer; tested by
-its developer; the agent runs in process, not through the service with its own key; its live evaluation (16 cases,
-10 repeats) waits for a run.
+its developer; the agent runs in process, not through the service with its own key.
+
+**Then the live evaluation** (agent v2, 62 runs on 24 Dec 2026, USD 9.41): every one of the 43 runs that submitted gave
+the rulebook's outcome and amount, no note carried a number not from the code, and no run called a tool it does not
+have. But 19 runs stopped before submitting, and so referred the case: the note checker refused the agent's
+explanation twice. Reading the refusals showed why: the agent wrote counts such as "two other points" and rule ids
+such as DB-HL-040, the checker refuses any number word or digit, and its message did not say which word it found, so
+the agent rewrote the wrong sentences. v3 quotes the words found and allows the case's own rule ids; it has not been
+run live yet. Lesson: a guardrail whose refusal doesn't say what it caught turns a safe stop into a useless one.
 

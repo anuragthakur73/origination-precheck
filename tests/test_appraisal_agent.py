@@ -260,3 +260,12 @@ def test_a_note_with_digits_is_refused_and_can_be_redrafted_once():
 def test_a_note_before_evaluate_is_refused():
     r = A.run(A.synthetic_case("D04"), client=Script(READ_ALL + [NOTE]))
     assert r.steps[8].error and "evaluate first" in r.steps[8].result
+
+def test_v3_a_note_naming_the_rule_is_taken_and_a_count_is_refused_with_the_word():
+    words = "The rules give {outcome} under DB-HL-039: the statement-only EMI is listed for information only."
+    r = A.run(A.synthetic_case("D04"), client=Script(READ_ALL + [("evaluate", {}),
+              ("draft_appraisal_note", {"narrative": words.replace("the statement-only", "two statement-only")}),
+              ("draft_appraisal_note", {"narrative": words}),
+              ("submit_recommendation", {"outcome": "sanction", "summary": "x" * 20})]))
+    assert r.steps[9].error and 'found "two"' in r.steps[9].result
+    assert r.stop == "submitted" and "DB-HL-039" in r.audit["note"]

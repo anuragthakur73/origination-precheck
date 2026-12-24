@@ -37,23 +37,40 @@ def values(r, file) -> dict[str, str]:
             "approver": r.approver or "none", "deviations": ", ".join(r.deviations) or "none",
             "policy_version": r.report.policy_version if r.report else "not known"}
 
-def problems(narrative: str, allowed=None) -> list[str]:
-    """Why the agent's explanation cannot go in the note; [] if it can."""
+RULE_ID = re.compile(r"\bDB-[A-Z]{2,4}-\d{3}\b")
+
+def _found(rx, text) -> str:
+    seen = []
+    for m in rx.finditer(text):
+        w = m.group(0)
+        if w.lower() not in (s.lower() for s in seen):
+            seen.append(w)
+    return ", ".join(f'"{w}"' for w in seen[:8])
+
+def problems(narrative: str, allowed=None, rules=()) -> list[str]:
+    """Why the agent's explanation cannot go in the note; [] if it can. Each refusal names what it found, so the
+    agent can fix it (v3, ADR-024 decision 26). `rules`: the rule ids of this case, the only digits allowed."""
     out, n = [], narrative or ""
     if not 40 <= len(n) <= MAX_NARRATIVE:
         out.append(f"the explanation must be 40 to {MAX_NARRATIVE} characters")
     bare = PLACEHOLDER.sub("", n)
+    ids = set(RULE_ID.findall(bare))
+    if ids - set(rules):
+        out.append(f"rule ids not in this case: {', '.join(sorted(ids - set(rules)))}; name only {', '.join(rules) or 'none'}")
+    bare = RULE_ID.sub("", bare)
     if re.search(r"\d", bare):
-        out.append("no digits: name a figure by its placeholder, e.g. {amount}; code fills it")
+        out.append(f"no digits (found {_found(re.compile(r'[^\s]*\d[^\s]*'), bare)}): name a figure by its placeholder, "
+                   "e.g. {amount}; code fills it; a rule is named by its id, e.g. DB-HL-040")
     unknown = sorted({p for p in PLACEHOLDER.findall(n)} - set(allowed or PLACEHOLDERS))
     if unknown:
         out.append(f"unknown placeholders: {', '.join(unknown)}; use only {', '.join(PLACEHOLDERS)}")
     if "{" in bare or "}" in bare:
         out.append("a brace that is not a placeholder")
     if NUMBER_WORDS.search(bare):
-        out.append("no figures in words either (one, lakh, per cent ...): use a placeholder")
+        out.append(f"no numbers in words (found {_found(NUMBER_WORDS, bare)}): use a placeholder for a figure, and "
+                   "for a count write 'a', 'both', 'another', 'each' or 'the latest'")
     if APPROVAL.search(bare):
-        out.append("never say a loan is approved or sanctioned: the authority decides")
+        out.append(f"never say a loan is approved or sanctioned (found {_found(APPROVAL, bare)}): the authority decides")
     return out
 
 PLACEHOLDERS = ("outcome", "amount", "requested", "tenure_months", "rate_pa", "emi", "foir_pct", "nmi", "obligations",
@@ -100,13 +117,19 @@ def render(r, file, conflicts, narrative: str | None, questions=()) -> str:
     return "\n".join(out) + "\n"
 
 def _nums(text: str) -> set[str]:
-    return {m.group(0).replace(",", "").rstrip(".") for m in NUMBER.finditer(text)}
+    return {m.group(0).replace(",", "").rstrip(".") for m in NUMBER.finditer(RULE_ID.sub("", text))}   # ids aren't figures
 
 def code_numbers(r, file, conflicts, questions=()) -> set[str]:
     """Every number the code's own output holds: the only numbers a note may carry."""
     text = "\n".join(facts_section(r, file, conflicts, questions) + recommendation_section(r))
     text += " " + " ".join(values(r, file).values()) + " " + file.model_dump_json()
     return _nums(text)
+
+def rule_ids(r, file, conflicts, questions=()) -> tuple[str, ...]:
+    """The rule ids the code's own sections name for this case, with the appraisal rules: the only ids a note may name."""
+    from appraisal.agent import APPRAISAL_RULES
+    text = "\n".join(facts_section(r, file, conflicts, questions) + recommendation_section(r))
+    return tuple(sorted(set(RULE_ID.findall(text)) | set(APPRAISAL_RULES)))
 
 def stray_numbers(note: str, r, file, conflicts, questions=()) -> list[str]:
     """Numbers in the note that no code output holds ([] = every number matches the code)."""

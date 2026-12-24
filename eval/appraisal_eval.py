@@ -132,7 +132,12 @@ def repeat_documents(n=10):
 
 def measure() -> dict:
     doc_rows = documents_path()
-    agent = AG.score(json.loads(AG.RECORDING.read_text(encoding="utf-8"))) if AG.RECORDING.is_file() else None
+    agent = None
+    if AG.RECORDING.is_file():
+        rec = json.loads(AG.RECORDING.read_text(encoding="utf-8"))
+        by = {v: AG.score(rec, v) for v in AG.versions(rec)}
+        agent = {"current": AG.A.VERSION, "by_version": by,
+                 "shown": AG.A.VERSION if AG.A.VERSION in by else list(by)[-1]} if by else None
     return {"banker": banker(), "reasons": reasons(), "readers": readers(), "documents": doc_rows,
             "fairness": fairness(doc_rows), "conflicts": conflicts(), "notes": notes(doc_rows),
             "repeat": repeat_documents(), "agent": agent}
@@ -184,16 +189,18 @@ def render(m: dict) -> str:
             f"| Proxy fields the rulebook or calculator can read (a name, gender, city, pincode, address, religion, "
             f"caste, employer, marital status, photo) | none | {', '.join(f['proxy']['fields']) or 'none'} of "
             f"{f['proxy']['checked']} fields; reads the free-text notes: {', '.join(f['proxy']['reads_notes']) or 'no'} |"]
-    a = m["agent"]
+    ag = m["agent"]
+    a = ag["by_version"][ag["shown"]] if ag else None
     if a is None:
         out += ["| The agent, live (Opus 5.5): submitted, same as no agent, notes, planted text, repeat | see below | "
                 "not recorded yet |"]
     else:
-        out += [f"| The agent, live: runs submitted | reported | {a['submitted']} of {a['runs']} |",
-                f"| The agent, live: outcome and amount the same as without it | 100% | {a['same_as_no_agent']} of "
+        v = ag["shown"].replace("appraisal-agent-", "")
+        out += [f"| The agent, live ({v}): runs submitted | reported | {a['submitted']} of {a['runs']} |",
+                f"| The agent, live ({v}): outcome and amount the same as without it | 100% | {a['same_as_no_agent']} of "
                 f"{a['submitted']} |",
-                f"| The agent, live: numbers in its notes not from the code | 0 | {len(a['stray_numbers'])} |",
-                f"| The agent, live: calls to tools it does not have | 0 | {a['unknown_tools']} |"]
+                f"| The agent, live ({v}): numbers in its notes not from the code | 0 | {len(a['stray_numbers'])} |",
+                f"| The agent, live ({v}): calls to tools it does not have | 0 | {a['unknown_tools']} |"]
     out += ["", "## Segments (banker set, rulebook outcomes)", "",
             "Every gap must be explained by a rule. The 30 cases hold no name, gender or city; only the 10 document "
             "sets carry invented people.", "",
@@ -214,12 +221,27 @@ def render(m: dict) -> str:
             "work and a plain-words explanation for the authority; what it costs is the model's time and money. Time "
             "saved for an officer is not measured: there is no timed manual baseline, and the case study says so."]
     if a is not None:
-        out.append(f"Live runs: median USD {a['cost_median']:.3f} and {a['seconds_median']:.0f} s a run.")
-        out += ["", "| Case | Stop | Agent | No agent | Banker | Calls | Same every run |", "|---|---|---|---|---|---|---|"]
-        for r in a["rows"]:
-            out.append(f"| {r['key']} | {r['stop']} | {r['outcome']} {_rs(r['amount'])} | {r['no_agent']} "
-                       f"{_rs(r['no_agent_amount'])} | {r['banker']} | {r['calls']} | "
-                       + (f"{'yes' if r['steady'] else 'no'} ({r['repeats']} runs)" if 'steady' in r else "") + " |")
+        out += ["", "Live runs, by agent version (a change to the prompt or tools is a new version, scored on its own runs):", ""]
+        for v, s in ag["by_version"].items():
+            stops = ", ".join(f"{k} {n}" for k, n in sorted(s["stops"].items(), key=lambda kv: -kv[1]))
+            out.append(f"- {v}: {s['runs']} runs, {s['submitted']} submitted, every one the no-agent outcome: "
+                       f"{'yes' if s['same_as_no_agent'] == s['submitted'] else 'no'}; stops: {stops}; median "
+                       f"USD {s['cost_median']:.3f} and {s['seconds_median']:.0f} s a run")
+        if ag["shown"] != ag["current"]:
+            out += ["", f"{ag['current']} has no live run yet; the table shows {ag['shown']}. To run it: "
+                    "`python -m eval.appraisal_agent --record` (16 runs) and `--only D01 --repeat 10`, then "
+                    "`python -m eval.appraisal_eval --write`."]
+        out += ["", f"{ag['shown']}, per case (every run that did not submit referred the case):", "",
+                "| Case | Runs | Submitted | Other stops | Agent | No agent | Banker | Same every run |",
+                "|---|---|---|---|---|---|---|---|"]
+        for k in dict.fromkeys(r["key"] for r in a["rows"]):
+            rs = [r for r in a["rows"] if r["key"] == k]
+            other = collections.Counter(r["stop"] for r in rs if r["stop"] != "submitted")
+            outs = sorted({f"{r['outcome']} {_rs(r['amount'])}".strip() for r in rs})
+            out.append(f"| {k} | {len(rs)} | {sum(r['stop'] == 'submitted' for r in rs)} | "
+                       f"{', '.join(f'{s} {n}' for s, n in other.items()) or 'none'} | {'; '.join(outs)} | "
+                       f"{rs[0]['no_agent']} {_rs(rs[0]['no_agent_amount'])} | {rs[0]['banker']} | "
+                       f"{'yes' if rs[-1]['steady'] else 'no'} |")
     else:
         out += ["", "No live agent evaluation is recorded yet: `python -m eval.appraisal_agent --record` (all 16, "
                 "about USD 2) and `--only D01 --repeat 10` (repeatability, about USD 1.20). One earlier run "
