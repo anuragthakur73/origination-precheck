@@ -9,7 +9,7 @@
 import json, pathlib, sys, urllib.parse, urllib.request
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "rules_snapshot"
-PRODUCTS = ("home_loan", "vehicle_loan", "lap")
+PRODUCTS = ("home_loan", "vehicle_loan", "lap", "business_loan")     # business_loan: a draft (ADR-025)
 META = ("status", "effective_from", "effective_to", "api", "contract")
 FIRST = ("content_hash", "params")                     # reported first: text and limits
 
