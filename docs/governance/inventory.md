@@ -37,7 +37,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | valuation_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
 | legal_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
 | statement_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
-| appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-24 Dec 2026, ADR-024) | 2026-12-22 | 2027-12-22 | valuation_reader, legal_reader, statement_reader, precheck_engine | — |
+| appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-25 Dec 2026; ADR-024 accepted 25 Dec 2026) | 2026-12-22 | 2027-12-22 | valuation_reader, legal_reader, statement_reader, precheck_engine | — |
 | appraisal_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | valuation_reader, legal_reader, statement_reader, appraisal_rulebook | — |
 
 ## Validation and findings
@@ -210,7 +210,7 @@ Purpose: Recommend sanction, sanction with deviation, refer or decline, with eve
 - Validation: Plan section 10 evaluation: banker set, reasons, documents to outcome, fairness twins, proxy fields, repeatability: 24/30 agree, none unexplained; 21/21 reasons; 16/16 cases; twins equal; no proxy field; 16/16 repeat (docs/appraisal-eval.md)
 - Validation: Appraisals and decisions kept in the applications database (session 12): survive a restart, numbering carries on (tests/test_appraisal_service.py)
 - Finding: Rules decided and labels written by the same person; cases built by Claude
-- Finding: Not in use until the module is accepted (ADR-024)
+- Finding: ADR-024 accepted as the project's decision (25 Dec 2026), not a bank's approval; synthetic cases only
 
 ### Appraisal copilot agent (`appraisal_agent`)
 
@@ -222,9 +222,10 @@ Purpose: For one home-loan case after the pre-check, choose which document to re
 - Validation: Live run v1 on D04 (Anurag, 24 Dec 2026): submitted sanction Rs 29,90,000, his banker label; 14 tool calls, USD 0.12, 41 s (agent/appraisal_runs/D04-2026-12-24.json)
 - Validation: Appraisal note: every number against the code's output, 10 sets: 10 of 10 notes, every number from code; a planted number caught (tests/test_appraisal_note.py)
 - Validation: Live evaluation of v2 (Anurag, 24 Dec 2026): 16 cases, D01 and D01+INJ-S1 repeated: 62 runs; 43 submitted, each the no-agent outcome and amount; 19 stopped on a note refused twice (counting words such as 'two', and rule ids) and referred; 0 stray numbers, 0 unknown tools; median USD 0.149, 43 s (docs/appraisal-eval.md)
-- Validation: Plan section 10 evaluation, offline (scripted agent; live runs pending): see docs/appraisal-eval.md (eval/appraisal_eval.py)
+- Validation: Live evaluation of v3 (Anurag, 25 Dec 2026): 16 cases, D01 repeated ten times: 26 runs; 25 submitted, each the no-agent outcome and amount; 1 stopped model_unavailable and referred; 0 stray numbers, 0 unknown tools; median USD 0.150, 40 s (docs/appraisal-eval.md)
+- Validation: Plan section 10 evaluation, offline (scripted agent): see docs/appraisal-eval.md (eval/appraisal_eval.py)
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 - Finding: Officer's free-text answers reach the model unmasked; synthetic cases only
-- Finding: v3 (refusals name the words found; rule ids allowed) has no live run yet; v2 stopped on 19 of 62 runs because the note was refused twice
+- Finding: v3's live runs were made before DB-HL-041 changed (ADR-024 decision 27); no agent run under the new income rule yet
 - Finding: Runs in process on a synthetic case, not through the service with its own key; its records are loaded by an officer and replayed

@@ -284,8 +284,8 @@ rules decide, a person sanctions** ([ADR-024](adr/024-appraisal-copilot.md)).
 | 12 | Appraisals kept in the database; RBI mapping ([governance](governance.md)); this section | |
 
 **Results:** 24 of 30 banker decisions agree and amounts 19 of 19; the one sanction where the banker wrote decline
-(BS30) follows his own later decision that an officer's explanation of a salary gap counts, and there is no decline
-where he wrote sanction. Every reason cites its rule, document and field (21 of 21). All 16 document cases, planted
+(BS30) follows his own later decision that an officer's explanation of a salary gap counts, and the one decline where
+he wrote sanction (BS03) follows his later income rule for the self-employed. Every reason cites its rule, document and field (21 of 21). All 16 document cases, planted
 instructions included, go from the readers' live reads through the officer and the rulebook to the banker case's own
 outcome, the same in 10 runs. The fairness twins (a man in Pune, a woman in Patna, equal finances) get the same
 outcome and amount.
@@ -307,6 +307,9 @@ the rulebook's outcome and amount, no note carried a number not from the code, a
 have. But 19 runs stopped before submitting, and so referred the case: the note checker refused the agent's
 explanation twice. Reading the refusals showed why: the agent wrote counts such as "two other points" and rule ids
 such as DB-HL-040, the checker refuses any number word or digit, and its message did not say which word it found, so
-the agent rewrote the wrong sentences. v3 quotes the words found and allows the case's own rule ids; it has not been
-run live yet. Lesson: a guardrail whose refusal doesn't say what it caught turns a safe stop into a useless one.
+the agent rewrote the wrong sentences. v3 quotes the words found and allows the case's own rule ids. Its live run
+(26 runs, 25 Dec 2026) submitted 25, all with the rulebook's outcome: three drafts were refused, and
+every such run then wrote one that passed. One run stopped because the model was unavailable. Lesson: a guardrail whose refusal doesn't say what it caught turns a safe stop into a useless one.
 
+
+ADR-024 accepted by the banker on 25 Dec 2026 as the project's decision; the readers and the agent stay off by default.

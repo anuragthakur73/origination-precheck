@@ -705,7 +705,7 @@
     "owner": "Anurag",
     "developer": "Anurag (with Claude)",
     "validator": null,
-    "approver": "Anurag (rules decided 22-24 Dec 2026, ADR-024)"
+    "approver": "Anurag (rules decided 22-25 Dec 2026; ADR-024 accepted 25 Dec 2026)"
    },
    "switch": null,
    "switch_note": "Not a model; with it off the authority appraises by hand, as today",
@@ -754,7 +754,7 @@
    ],
    "findings": [
     "Rules decided and labels written by the same person; cases built by Claude",
-    "Not in use until the module is accepted (ADR-024)"
+    "ADR-024 accepted as the project's decision (25 Dec 2026), not a bank's approval; synthetic cases only"
    ]
   },
   {
@@ -817,7 +817,12 @@
      "ref": "docs/appraisal-eval.md"
     },
     {
-     "what": "Plan section 10 evaluation, offline (scripted agent; live runs pending)",
+     "what": "Live evaluation of v3 (Anurag, 25 Dec 2026): 16 cases, D01 repeated ten times",
+     "result": "26 runs; 25 submitted, each the no-agent outcome and amount; 1 stopped model_unavailable and referred; 0 stray numbers, 0 unknown tools; median USD 0.150, 40 s",
+     "ref": "docs/appraisal-eval.md"
+    },
+    {
+     "what": "Plan section 10 evaluation, offline (scripted agent)",
      "result": "see docs/appraisal-eval.md",
      "ref": "eval/appraisal_eval.py"
     }
@@ -826,7 +831,7 @@
     "No independent validation: tested by its developer (para 7(8), 28)",
     "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
     "Officer's free-text answers reach the model unmasked; synthetic cases only",
-    "v3 (refusals name the words found; rule ids allowed) has no live run yet; v2 stopped on 19 of 62 runs because the note was refused twice",
+    "v3's live runs were made before DB-HL-041 changed (ADR-024 decision 27); no agent run under the new income rule yet",
     "Runs in process on a synthetic case, not through the service with its own key; its records are loaded by an officer and replayed"
    ]
   }

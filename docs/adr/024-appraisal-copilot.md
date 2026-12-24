@@ -1,7 +1,7 @@
 # ADR-024: The Appraisal copilot, Project 2C: rules, scope and reason codes (session 1)
 
-Date: 22 Dec 2026 · Status: **proposed** (the rules are Anurag's decisions of 22 Dec 2026; the ADR as a whole waits for
-his acceptance at the end of the build, as ADR-020 did) · Builds on ADR-008 (application record), ADR-009 (officer
+Date: 22 Dec 2026 · Status: **accepted** by Anurag, 25 Dec 2026, as the project's decision (see Acceptance, at the end);
+the readers and the agent stay off by default · Builds on ADR-008 (application record), ADR-009 (officer
 confirms every field), ADR-020 (completeness agent), 1A ADR-010 (policy versions) and 1A ADR-024 (snapshot drift)
 
 ## Context
@@ -290,12 +290,30 @@ limited actions, least privilege and traceability (54); human oversight must add
 4 banker-labelled set (Anurag labels 30 before any model runs) and a synthetic document generator (done) · 5-7 valuation (5, built),
 legal (6, built) and bank-statement (7, built) readers · 8 cross-source conflict checks (built) · 9 the agent loop, tools, stops and kill switch (built) ·
 10 appraisal note and the sanctioning authority's page (built) · 11 eval (banker set, fairness, injection, repeatability) (built) ·
-12 inventory, tiering, RBI mapping, case study, video script (built), and this ADR's acceptance.
+12 inventory, tiering, RBI mapping, case study, video script (built), and this ADR's acceptance (done, 25 Dec 2026).
 
 ## Consequences
 - 1A serves three home-loan versions; `rules_snapshot/` has five files, and the 1A drift check passes on both sides.
   Deployed 1A must be redeployed (and its policy re-indexed) before the hosted service's snapshot check matches.
-- README and the case study name the module as built and awaiting acceptance; the pre-check itself still never makes
+- README and the case study name the module as built and accepted; the pre-check itself still never makes
   or predicts the credit decision, and the readers and the agent stay off by default.
 - The rules are a fictional bank's, set by one banker. No bank's policy or RBI requirement is claimed for them
   (`bank_discretion: true`, `vs_rbi: not_applicable`).
+
+## Acceptance
+**Decision: accepted** (Anurag, 25 Dec 2026: "accept ADR-024"), after the live evaluation he had set as the condition
+(decision 26) and the income rule (decision 27).
+
+- **Agent v3, live:** 26 runs, 25 submitted, each with the no-agent outcome and amount; 0 stray numbers, 0 unknown
+  tools; median USD 0.150, 40 s a run. Three note drafts were refused for number words, and every such run then wrote
+  one that passed. One D01 run stopped `model_unavailable` before its first turn, so the case was referred.
+- **Rulebook:** 24 of 30 decisions and 19 of 19 amounts agree with his labels, every difference explained. BS03 now
+  goes to decline where he wrote sanction; he accepted that on 25 Dec 2026.
+
+**Nothing is switched on by this.** The three readers and the agent stay off by default, and the sanctioning authority
+decides every case. Turning any of them on is a separate decision.
+
+**Not settled by accepting**, and said in the inventory: no independent validation (para 7(8), 28); no committee
+approval, which a bank needs for generative AI (para 12): this is the project's decision, not a bank's; the agent runs
+in process, not through the service with its own key; synthetic cases, a scripted officer and one banker's labels; and
+no agent run yet under decision 27's income rule. A new agent version is evaluated live before it replaces v3.
