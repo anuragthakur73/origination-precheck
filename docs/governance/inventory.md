@@ -18,6 +18,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **Valuation report model reader (Appraisal copilot)** (`valuation_reader`) | yes | medium | third-party | valuation-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 18) | `valuation_reader` | The report is kept with the reason; the officer types the seven fields | The whole image, applicant's name and address included, goes to the model provider; synthetic reports only |
 | **Legal report model reader (Appraisal copilot)** (`legal_reader`) | yes | medium | third-party | legal-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 19) | `legal_reader` | The report is kept with the reason; the officer types the five fields | The whole image, borrower's name and city included, goes to the model provider; synthetic reports only |
 | **Bank statement model reader (Appraisal copilot)** (`statement_reader`) | yes | medium | third-party | statement-v1 | proposes only; the officer accepts or corrects the lines code finds (ADR-009, ADR-024 decision 20) | `statement_reader` | The statement is kept with the reason; the officer enters the salary credits and EMI debits | The whole image, account holder's name, branch and masked account number included, goes to the model provider; synthetic statements only |
+| **Financial statements model reader (Appraisal copilot)** (`financials_reader`) | yes | medium | third-party | financials-v1 | proposes only; the officer accepts or corrects every line (ADR-009, ADR-026) | `financials_reader` | The document is kept with the reason; the officer types the lines | The whole image, the applicant's name and PAN included, goes to the model provider; synthetic statements only |
 | **Appraisal copilot rulebook and eligibility calculator** (`appraisal_rulebook`) | no | material | in-house | — | recommends only | Not a model; with it off the authority appraises by hand, as today | Manual appraisal by the sanctioning authority | None |
 | **Appraisal copilot agent** (`appraisal_agent`) | yes | high | third-party | appraisal-agent-v3 | chooses its own steps among its tools; writes only suggestions and questions to the officer; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-024 decision 22) | `appraisal_agent` | The sanctioning authority appraises by hand, as today; the rulebook can still be run on confirmed facts | The loan file (no names), readers' values in their fixed schema, the bureau summary, the rules and the officer's answers go to the model provider; never a document image; synthetic cases only |
 
@@ -37,7 +38,8 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | valuation_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
 | legal_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
 | statement_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
-| appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-25 Dec 2026; ADR-024 accepted 25 Dec 2026) | 2026-12-22 | 2027-12-22 | valuation_reader, legal_reader, statement_reader, precheck_engine | — |
+| financials_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-25 | 2027-12-25 | — | appraisal_rulebook |
+| appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-25 Dec 2026; ADR-024 accepted 25 Dec 2026) | 2026-12-22 | 2027-12-22 | valuation_reader, legal_reader, statement_reader, financials_reader, precheck_engine | — |
 | appraisal_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | valuation_reader, legal_reader, statement_reader, appraisal_rulebook | — |
 
 ## Validation and findings
@@ -195,6 +197,19 @@ Purpose: Copy a bank statement's transactions table (date, narration, debit, cre
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 - Finding: Field-accuracy bar (0 wrong, >=95% right per field, owner 24 Dec 2026) met on the first live run
 - Finding: Synthetic statements from one bank in two layouts; narration patterns (salary, EMI, bounce) untested on real banks' statements
+- Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
+
+### Financial statements model reader (Appraisal copilot) (`financials_reader`)
+
+Why a model: Generative AI turning an image into values (para 7(3)).
+
+Purpose: Copy the lines of a self-employed applicant's profit and loss account, balance sheet and computation of income for the officer to confirm; code scales the amounts, checks each document adds up, names the lines and sets them against the return. Not for: Adding, converting or judging anything (code does that); any figure used without the officer's confirmation; the agent, which does not use it yet.
+
+- Validation: Conversion, add-up, comparison and scoring tests on 32 synthetic documents and 3 with planted text; 14 planted disagreements: no live accuracy figure yet: first live run pending (eval.financials --record); comparison code: 14 of 14 planted disagreements refer the case, 8 of 8 agreeing sets unchanged (tests/test_financials.py)
+- Finding: No live run yet: accuracy is unknown, and the reader is not to be used until the bar (0 wrong, >=95% right per field, owner 24 Dec 2026) is met
+- Finding: No independent validation: tested by its developer (para 7(8), 28)
+- Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
+- Finding: Synthetic statements in three invented layouts; line names (sales, debtors, cash credit) untested on real accountants' wording
 - Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
 
 ### Appraisal copilot rulebook and eligibility calculator (`appraisal_rulebook`)

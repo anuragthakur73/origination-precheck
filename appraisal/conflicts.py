@@ -7,6 +7,8 @@
 #   - the valuer's market value against the property cost (DB-HL-009: the LTV is on the lower) and against the value,
 #     property type and building age entered in the file
 #   - the legal report's conditions (DB-HL-035: met before any disbursement)
+#   - a self-employed applicant's profit and loss account, balance sheet and computation of income against each other and
+#     against the returns (appraisal/financials.py, combined plan step 3, ADR-026), when they are given
 #   - anything that stops the statement being used at all (it does not add up) and bounced payments
 # Each conflict names both sources, both values, the rule and what follows. It also hands the rulebook the facts the
 # documents give (salary credits per slip month, statement-only EMIs, the legal report, the valuation date), so the
@@ -22,10 +24,15 @@ from appraisal.eligibility import SlipMonth
 from precheck.engine import _rupees as _rs
 from appraisal.rulebook import _SUBJECT_TO, LegalReport
 from appraisal.statement import summarise
+from appraisal import financials as FN
 
 REFER, LOWER, LISTED, CONDITION, CORRECT, CHECK = (
     "refer", "the lower value is used", "listed in the note, not counted", "a condition before any disbursement",
     "the officer corrects the file or the reading", "the officer checks it")
+
+# kinds that stop a document being used at all: only a usable document, not a clearance, ends them
+UNUSABLE = ("statement_missing", "statement_does_not_add_up", "financials_missing", "financials_do_not_add_up",
+            "computation_missing", "computation_does_not_add_up", "return_missing")
 
 @dataclass(frozen=True)
 class Conflict:
@@ -51,7 +58,7 @@ class CrossCheck:
         open. A salary mismatch refers through DB-HL-040 itself, and a missing legal or valuation report through the
         rulebook's own checks, so they are not repeated here."""
         return tuple(c.note for c in self.conflicts
-                     if c.kind in ("statement_missing", "statement_does_not_add_up")
+                     if c.kind in UNUSABLE
                      or (c.effect in (CHECK, CORRECT) and c.cleared_by is None))
 
     def kinds(self) -> list[str]:
@@ -65,13 +72,25 @@ def _bureau_lines(lines: list[dict], bureau: int) -> list[dict] | None:
                 return list(combo)
     return None
 
+def check_financials(docs: dict, returns: list[dict], cleared: dict[str, str] | None = None) -> CrossCheck:
+    """The financial statements against each other and the confirmed returns, on their own."""
+    out = CrossCheck()
+    for c in FN.compare(docs, returns, Conflict, refer=REFER, check=CHECK):
+        if c.effect == CHECK and c.note in (cleared or {}):
+            c = Conflict(c.kind, c.rule, c.a, c.b, c.note, c.effect, cleared[c.note])
+        out.conflicts.append(c)
+    return out
+
 def check(f: LoanFile, *, valuation: dict | None, legal: dict | None, statement: dict | None,
           slips: list[tuple[str, int]] = (), resolved: dict[str, str] | None = None,
-          cleared: dict[str, str] | None = None) -> CrossCheck:
+          cleared: dict[str, str] | None = None, financials: dict | None = None,
+          returns: list[dict] = ()) -> CrossCheck:
     """valuation, legal, statement: the readers' values as the officer confirmed them (appraisal/readers.py,
     appraisal/statement.py statement_values); slips: the primary applicant's confirmed (month, net pay); resolved:
     month -> the officer who resolved that month's salary mismatch; cleared: a check's or correction's note -> the
-    officer who looked into it and cleared it. Until then each one refers the case."""
+    officer who looked into it and cleared it. Until then each one refers the case. financials, returns: the
+    self-employed primary applicant's statements and returns as confirmed (check_financials); None = not checked, and
+    nothing here says so: the caller decides whether they are due."""
     out, resolved, cleared = CrossCheck(), resolved or {}, cleared or {}
     def add(c: Conflict):
         if c.effect in (CHECK, CORRECT) and c.note in cleared:
@@ -173,4 +192,8 @@ def check(f: LoanFile, *, valuation: dict | None, legal: dict | None, statement:
         if m:
             add(Conflict("title_subject_to", "DB-HL-035", ("legal_report", legal["opinion"]), ("file", None),
                          f"the opinion is conditional: {m.group(1).strip().rstrip('.')}", CONDITION))
+
+    # a self-employed applicant's statements against the returns (ADR-026)
+    if financials is not None:
+        out.conflicts += check_financials(financials, list(returns), cleared).conflicts
     return out
