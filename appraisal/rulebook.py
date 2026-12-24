@@ -5,6 +5,7 @@
 #   decline  > refer  > sanction_with_deviation  > sanction      (the strongest finding wins; all are listed)
 # with every reason tied to a rule. It recommends only: the sanctioning authority decides (ADR-024 decision 2).
 import datetime
+import re
 from dataclasses import dataclass, field
 
 from precheck import engine
@@ -15,6 +16,8 @@ from appraisal.reasons import BY_RULE, Reason
 
 ORDER = ("sanction", "sanction_with_deviation", "refer", "decline")
 OPINIONS = {"clear_marketable_free_from_encumbrance": "clear, marketable and free from encumbrance"}
+CONDITIONAL = {"clear_and_marketable_subject_to_conditions": "clear and marketable"}   # Anurag, 24 Dec 2026
+_SUBJECT_TO = re.compile(r"\s*clear\s+and\s+marketable\s*(?:[,;]?\s*subject\s+to\s+|;\s*)(.+)$", re.I | re.S)
 
 def _norm(s: str) -> str:
     return " ".join(s.lower().split()).rstrip(".")
@@ -24,6 +27,22 @@ class LegalReport:
     opinion: str                        # the advocate's conclusion, as confirmed by the officer
     years_searched: int
     conditions: tuple[str, ...] = ()    # documents to deposit and other conditions: pre-disbursement conditions
+    subject_to: tuple[str, ...] = ()    # what the opinion is subject to ("clear and marketable, subject to ..."); if
+                                        # empty, read from the opinion's own words (see _title)
+
+def _title(legal: LegalReport, p: dict) -> list[str] | None:
+    """DB-HL-035's opinion test. [] = the required words; [conditions] = clear and marketable subject to conditions,
+    each met before disbursement (v1.2 as amended 24 Dec 2026); None = anything else (decline)."""
+    o = _norm(legal.opinion)
+    if o == OPINIONS[p["required_opinion"]]:
+        return []
+    base = CONDITIONAL.get(p.get("conditional_opinion") or "")
+    if not base or not p.get("conditions_before_disbursement") or not o.startswith(base):
+        return None
+    if legal.subject_to:
+        return list(legal.subject_to) if o == base else None
+    m = _SUBJECT_TO.match(legal.opinion)
+    return [m.group(1).strip().rstrip(".").strip()] if m and m.group(1).strip(" ,;:.") else None
 
 @dataclass(frozen=True)
 class Account:
@@ -114,11 +133,14 @@ def recommend(f: LoanFile, x: Facts, rules=None) -> Recommendation:
     if x.legal is None:
         rec.refer.append("no confirmed legal scrutiny report"); hit("refer")
     else:
-        ok_op = _norm(x.legal.opinion) == OPINIONS[p["required_opinion"]]
-        if not ok_op or x.legal.years_searched < p["min_title_search_years"]:
+        subject = _title(x.legal, p)
+        if subject is None or x.legal.years_searched < p["min_title_search_years"]:
             reason("DB-HL-035", f"{x.legal.opinion}; {x.legal.years_searched} years searched",
-                   f"clear, marketable and free from encumbrance; {p['min_title_search_years']} years",
-                   "legal_report", "opinion"); hit("decline")
+                   f"clear, marketable and free from encumbrance (or clear and marketable subject to conditions met "
+                   f"before disbursement); {p['min_title_search_years']} years", "legal_report", "opinion")
+            hit("decline")
+        else:
+            rec.conditions += [f"Title (DB-HL-035): {c}; to be met before any disbursement" for c in subject]
         rec.conditions += list(x.legal.conditions)
 
     # 3. Valuation report age (DB-HL-036)

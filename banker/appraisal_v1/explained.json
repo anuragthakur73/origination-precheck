@@ -1,0 +1,18 @@
+{
+ "note": "Named reasons for a disagreement, decided after the first comparison (24 Dec 2026). Never folded into labels.json.",
+ "first_result": {
+  "date": "2026-12-24",
+  "rulebook": "S3 (f81bad0)",
+  "decision_agreement": "22 of 30"
+ },
+ "cases": {
+  "BS01": "Anurag, 24 Dec 2026: an unresolved DB-HL-040 mismatch stays a refer (his label: decline)",
+  "BS04": "Anurag, 24 Dec 2026: an unresolved DB-HL-040 mismatch stays a refer (his label: decline)",
+  "BS30": "Anurag, 24 Dec 2026: an officer's explanation of a DB-HL-040 gap counts; income is the lower month (his label: decline)",
+  "BS06": "Anurag, 24 Dec 2026: DB-HL-035 amended to accept clear and marketable subject to conditions met before disbursement (his label agrees after the change)",
+  "BS16": "Anurag, 24 Dec 2026: same DB-HL-035 amendment (his label agrees after the change)",
+  "BS09": "Anurag, 24 Dec 2026: his label was a slip; DB-HL-036 deviation stops at 12 months, this report is 14 months old (his label: sanction with deviation)",
+  "BS15": "Anurag, 24 Dec 2026: same slip, report 14 months old (his label: sanction with deviation)",
+  "BS03": "FOIR 67.0% against a 65% cap needs a calculation the labelling sheet did not show (his label: sanction)"
+ }
+}

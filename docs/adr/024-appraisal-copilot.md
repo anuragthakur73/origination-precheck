@@ -84,7 +84,9 @@ limited actions, least privilege and traceability (54); human oversight must add
     slips and credits, returns) and returns one outcome, the amount when it recommends sanction (the amount asked),
     the reasons (code, rule, version, observed, limit, source, the confirming officer), the pre-check's own findings
     and fixes, deviations with the approver, pre-disbursement conditions from the legal report, and the DB-HL-039 list.
-12. **How the outcome is chosen** (Claude's design from Anurag's rules; for him to confirm):
+12. **How the outcome is chosen** (Claude's design from Anurag's rules; Anurag confirmed on 24 Dec 2026 that the strongest
+    finding wins, that a calculator below the amount asked refers, and that the valuation's deviation counts towards
+    the two; the pre-check mapping and the edges below still await his word):
     - The strongest finding wins: decline, then refer, then sanction with deviation, then sanction. Every finding is
       listed, whichever wins.
     - The pre-check's Not Eligible means decline, with its fix (for example F03: reduce the loan to Rs 64 lakh). Its
@@ -99,19 +101,37 @@ limited actions, least privilege and traceability (54); human oversight must add
       than asked). Refer never sanctions on the higher figure.
     - Edges, as coded: a valuation exactly 6 months old is within; exactly 1 year old is a deviation; a write-off
       exactly 36 months before the bureau report is outside. The advocate's opinion is compared as words (case and
-      spacing ignored): any other wording declines, so the officer confirms the opinion as written.
+      spacing ignored): any other wording declines, so the officer confirms the opinion as written. (Amended by
+      decision 15.)
 13. **Golden outcomes** (`tests/test_appraisal_rulebook.py`, 34 tests): golden files F01, F03, F04, F07, F12 (at 30
     years), F30 and F37, re-dated to 15 Apr 2027 (their pre-check result is unchanged under v1.2, tested), with the
     facts varied around each rule and its edges. Expected outcomes were written by hand from the rules. Twelve planted
     faults (wrong limits for title years, valuation age, DPD, write-off look-back and deviations; Query not
     referred; refer and decline swapped; conditions dropped; the valuation deviation dropped; Not Eligible ignored;
     the 12-month window dropped; the disagreement check dropped) were each caught.
-14. **Not yet:** the agent that gathers these facts (session 9), the readers for valuation, legal and bank statement
-    (5-7), and the banker-labelled set that tests these outcomes against Anurag's own judgement (4).
+14. **Not yet:** the agent that gathers these facts (session 9) and the readers for valuation, legal and bank
+    statement (5-7).
+15. **DB-HL-035 amended (Anurag, 24 Dec 2026, from banker cases BS06 and BS16).** A legal report that says the title is
+    "clear and marketable" subject to conditions met before disbursement (release of the seller's existing mortgage,
+    mutation in the seller's name) is accepted: each condition becomes a pre-disbursement condition and nothing is
+    disbursed until it is met. "Clear, marketable and free from encumbrance" still passes as before; any other
+    conclusion, or fewer than 15 years searched, still declines, and there is still no deviation. Policy v1.2.0 was
+    changed in place (1A `home_loan_v1_2.yaml`, `conditional_opinion`, `conditions_before_disbursement`) because it is
+    not in force until 1 Apr 2027 and nothing has been decided under it; the snapshot was refreshed. The conditions
+    come from the officer-confirmed `subject_to`, or from the opinion's own words after "clear and marketable, subject
+    to" or "clear and marketable;". The officer confirms that each condition can be met before disbursement: the
+    rulebook cannot tell a curable condition from a defect written in the same form (for example "clear and
+    marketable; suit pending"), which is why the confirmation rests with the officer (ADR-009).
+16. **Banker-labelled set v1** (`banker/appraisal_v1/`, `python -m eval.appraisal_banker`): 30 synthetic cases labelled
+    by Anurag before any run. First result (S3): 22 of 30 decisions. After his 24 Dec decisions (040 mismatch stays
+    refer; an officer's explanation of a 040 gap counts; 035 as in decision 15; his BS09 and BS15 labels were slips,
+    036 stays at 12 months): 24 of 30, every remaining disagreement with a named reason, amounts agree on all 19 cases
+    both sanction. Labels are never changed to match; not a CI gate. One labeller and Claude-built cases: this is
+    agreement with his reading of the policy, not evidence about real credit practice.
 
 ## Build sequence (plan v0.1, section 11; Anurag confirmed the ~12 sessions on 22 Dec 2026)
 1 this ADR, the rules, reason codes (done) · 2 eligibility calculator with hand-computed cases (done) · 3 sanction rulebook (done) ·
-4 banker-labelled set (Anurag labels 30 before any model runs) and a synthetic document generator · 5-7 valuation,
+4 banker-labelled set (Anurag labels 30 before any model runs; done) and a synthetic document generator · 5-7 valuation,
 legal and bank-statement readers · 8 cross-source conflict checks · 9 the agent loop, tools, stops and kill switch ·
 10 appraisal note and the sanctioning authority's page · 11 eval (banker set, fairness, injection, repeatability) ·
 12 inventory, tiering, RBI mapping, case study, video, and this ADR's acceptance.

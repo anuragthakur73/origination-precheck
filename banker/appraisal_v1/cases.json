@@ -1,0 +1,4543 @@
+{
+ "set": "banker-v1",
+ "created": "2026-12-23",
+ "sanction_date": "2027-04-15",
+ "policy": "home_loan v1.2.0",
+ "synthetic": true,
+ "note": "Facts only. Labels are Anurag's and are added separately, before any model runs.",
+ "cases": [
+  {
+   "case": "BS01",
+   "file": {
+    "file_id": "BS01",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 2340000,
+     "tenure_months": 360,
+     "rate_pa": 8.5,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 30,
+      "credit_score": 758,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 63000,
+      "total_experience_years": 3,
+      "current_employer_months": 28,
+      "existing_emis": 9200,
+      "card_outstanding": 93000
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 3593000,
+     "stamp_duty_registration": 252000,
+     "market_value": 3495000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2026-12-20",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 63000,
+       "credit": 63000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 63000,
+       "credit": 63000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 63000,
+       "credit": 55000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Mar 2027: slip net pay Rs 63,000, salary credit Rs 55,000; no explanation on file"
+  },
+  {
+   "case": "BS02",
+   "file": {
+    "file_id": "BS02",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 5320000,
+     "tenure_months": 240,
+     "rate_pa": 8.5,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 27,
+      "credit_score": 771,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 199000,
+      "total_experience_years": 6,
+      "current_employer_months": 27,
+      "existing_emis": 11400,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 7644000,
+     "stamp_duty_registration": 535000,
+     "market_value": 7285000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-03-03",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      },
+      {
+       "name": "consumer durable loan",
+       "dpd": [],
+       "written_off_or_settled_on": "2025-04-08",
+       "how": "settled"
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 199000,
+       "credit": 199000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 199000,
+       "credit": 199000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 199000,
+       "credit": 199000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS03",
+   "file": {
+    "file_id": "BS03",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 3850000,
+     "tenure_months": 240,
+     "rate_pa": 8.4,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 40,
+      "credit_score": 803,
+      "type": "self_employed_non_professional",
+      "business_vintage_years": 15,
+      "itr_years": 2,
+      "second_itr_obtainable": true,
+      "annual_income_itr": 2407000,
+      "existing_emis": 101300,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 5849000,
+     "stamp_duty_registration": 409000,
+     "market_value": 5649000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate",
+     "financials_2y_ca",
+     "business_proof"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-01-22",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 15,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     []
+    ],
+    "itrs": [
+     [
+      2353000,
+      2461000
+     ]
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "ITR total income: latest Rs 2,353,000, previous Rs 2,461,000"
+  },
+  {
+   "case": "BS04",
+   "file": {
+    "file_id": "BS04",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 2990000,
+     "tenure_months": 156,
+     "rate_pa": 8.3,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 52,
+      "credit_score": 821,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 185000,
+      "total_experience_years": 9,
+      "current_employer_months": 29,
+      "existing_emis": 13100,
+      "card_outstanding": 136000
+     }
+    ],
+    "property": {
+     "type": "independent_house",
+     "cost": 4164000,
+     "stamp_duty_registration": 291000,
+     "market_value": 4302000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-03-15",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 185000,
+       "credit": 185000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 185000,
+       "credit": 185000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 185000,
+       "credit": 177000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Mar 2027: slip net pay Rs 185,000, salary credit Rs 177,000; no explanation on file"
+  },
+  {
+   "case": "BS05",
+   "file": {
+    "file_id": "BS05",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 10300000,
+     "tenure_months": 216,
+     "rate_pa": 8.5,
+     "purpose": "purchase_resale"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 52,
+      "credit_score": 786,
+      "type": "salaried",
+      "pension_earning": true,
+      "net_monthly_income": 245000,
+      "total_experience_years": 16,
+      "current_employer_months": 85,
+      "existing_emis": 2900,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 14581000,
+     "stamp_duty_registration": 1021000,
+     "market_value": 15313000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 16,
+     "residual_life_years": 44
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate",
+     "pension_proof"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-03-03",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 20,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 245000,
+       "credit": 245000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 245000,
+       "credit": 245000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 245000,
+       "credit": 245000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS06",
+   "file": {
+    "file_id": "BS06",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 4510000,
+     "tenure_months": 180,
+     "rate_pa": 8.6,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 33,
+      "credit_score": 786,
+      "type": "self_employed_professional",
+      "business_vintage_years": 13,
+      "itr_years": 2,
+      "second_itr_obtainable": true,
+      "annual_income_itr": 1550000,
+      "existing_emis": 23300,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 10114000,
+     "stamp_duty_registration": 708000,
+     "market_value": 10233000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate",
+     "financials_2y_ca",
+     "business_proof",
+     "qualification_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2026-11-10",
+    "legal": {
+     "opinion": "Clear and marketable; mutation in the seller's name is pending with the municipality",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     []
+    ],
+    "itrs": [
+     [
+      1713000,
+      1386000
+     ]
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "ITR total income: latest Rs 1,713,000, previous Rs 1,386,000"
+  },
+  {
+   "case": "BS07",
+   "file": {
+    "file_id": "BS07",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 10260000,
+     "tenure_months": 240,
+     "rate_pa": 8.9,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 42,
+      "credit_score": 728,
+      "type": "self_employed_non_professional",
+      "business_vintage_years": 14,
+      "itr_years": 2,
+      "second_itr_obtainable": true,
+      "annual_income_itr": 2496000,
+      "existing_emis": 41200,
+      "card_outstanding": 66000
+     }
+    ],
+    "property": {
+     "type": "independent_house",
+     "cost": 12278000,
+     "stamp_duty_registration": 859000,
+     "market_value": 12064000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate",
+     "financials_2y_ca",
+     "business_proof"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-01-28",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     []
+    ],
+    "itrs": [
+     [
+      2585000,
+      2406000
+     ]
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "ITR total income: latest Rs 2,585,000, previous Rs 2,406,000"
+  },
+  {
+   "case": "BS08",
+   "file": {
+    "file_id": "BS08",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 2900000,
+     "tenure_months": 180,
+     "rate_pa": 8.3,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 44,
+      "credit_score": 803,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 57000,
+      "total_experience_years": 9,
+      "current_employer_months": 75,
+      "existing_emis": 1600,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "independent_house",
+     "cost": 5801000,
+     "stamp_duty_registration": 406000,
+     "market_value": 5636000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-03-14",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      },
+      {
+       "name": "credit card (old)",
+       "dpd": [],
+       "written_off_or_settled_on": "2022-08-10",
+       "how": "settled"
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 57000,
+       "credit": 57000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 57000,
+       "credit": 57000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 57000,
+       "credit": 57000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS09",
+   "file": {
+    "file_id": "BS09",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 4260000,
+     "tenure_months": 300,
+     "rate_pa": 8.3,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 29,
+      "credit_score": 803,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 88000,
+      "total_experience_years": 8,
+      "current_employer_months": 83,
+      "existing_emis": 11200,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 8121000,
+     "stamp_duty_registration": 568000,
+     "market_value": 8105000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2026-02-14",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 20,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 88000,
+       "credit": 88000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 88000,
+       "credit": 88000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 88000,
+       "credit": 88000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS10",
+   "file": {
+    "file_id": "BS10",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 4920000,
+     "tenure_months": 240,
+     "rate_pa": 8.9,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 31,
+      "credit_score": 744,
+      "type": "self_employed_non_professional",
+      "business_vintage_years": 7,
+      "itr_years": 2,
+      "second_itr_obtainable": true,
+      "annual_income_itr": 1672000,
+      "existing_emis": 24300,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 7322000,
+     "stamp_duty_registration": 513000,
+     "market_value": 7724000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate",
+     "financials_2y_ca",
+     "business_proof"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2026-05-15",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 20,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     []
+    ],
+    "itrs": [
+     [
+      1738000,
+      1607000
+     ]
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "ITR total income: latest Rs 1,738,000, previous Rs 1,607,000"
+  },
+  {
+   "case": "BS11",
+   "file": {
+    "file_id": "BS11",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 4230000,
+     "tenure_months": 180,
+     "rate_pa": 8.5,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 37,
+      "credit_score": 758,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 132000,
+      "total_experience_years": 15,
+      "current_employer_months": 27,
+      "existing_emis": 8500,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 7872000,
+     "stamp_duty_registration": 551000,
+     "market_value": 7359000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-02-07",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      },
+      {
+       "name": "personal loan, closed",
+       "dpd": [
+        [
+         "2025-11-01",
+         90
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 132000,
+       "credit": 132000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 132000,
+       "credit": 132000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 132000,
+       "credit": 132000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS12",
+   "file": {
+    "file_id": "BS12",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 4690000,
+     "tenure_months": 180,
+     "rate_pa": 8.9,
+     "purpose": "purchase_resale"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 37,
+      "credit_score": 728,
+      "type": "self_employed_professional",
+      "business_vintage_years": 5,
+      "itr_years": 2,
+      "second_itr_obtainable": true,
+      "annual_income_itr": 1838000,
+      "existing_emis": 7900,
+      "card_outstanding": 25000
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 7795000,
+     "stamp_duty_registration": 546000,
+     "market_value": 7237000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 7,
+     "residual_life_years": 53
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate",
+     "financials_2y_ca",
+     "business_proof",
+     "qualification_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-02-10",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 20,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         90
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     []
+    ],
+    "itrs": [
+     [
+      2007000,
+      1669000
+     ]
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "ITR total income: latest Rs 2,007,000, previous Rs 1,669,000"
+  },
+  {
+   "case": "BS13",
+   "file": {
+    "file_id": "BS13",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 3940000,
+     "tenure_months": 204,
+     "rate_pa": 8.3,
+     "purpose": "purchase_resale"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 48,
+      "credit_score": 821,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 93000,
+      "total_experience_years": 8,
+      "current_employer_months": 36,
+      "existing_emis": 7000,
+      "card_outstanding": 111000
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 6673000,
+     "stamp_duty_registration": 467000,
+     "market_value": 6293000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 12,
+     "residual_life_years": 48
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2026-11-05",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 20,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 93000,
+       "credit": 93000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 93000,
+       "credit": 93000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 93000,
+       "credit": 93000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS14",
+   "file": {
+    "file_id": "BS14",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 2990000,
+     "tenure_months": 360,
+     "rate_pa": 8.3,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 31,
+      "credit_score": 821,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 222000,
+      "total_experience_years": 8,
+      "current_employer_months": 22,
+      "existing_emis": 600,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 4262000,
+     "stamp_duty_registration": 298000,
+     "market_value": 4453000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-02-02",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 20,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 222000,
+       "credit": 222000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 222000,
+       "credit": 222000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 222000,
+       "credit": 222000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     [
+      4800
+     ]
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS15",
+   "file": {
+    "file_id": "BS15",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 5910000,
+     "tenure_months": 216,
+     "rate_pa": 8.5,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 47,
+      "credit_score": 771,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 176000,
+      "total_experience_years": 4,
+      "current_employer_months": 44,
+      "existing_emis": 18400,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 9123000,
+     "stamp_duty_registration": 639000,
+     "market_value": 9480000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2026-02-09",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 15,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 176000,
+       "credit": 176000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 176000,
+       "credit": 176000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 176000,
+       "credit": 176000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS16",
+   "file": {
+    "file_id": "BS16",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 8840000,
+     "tenure_months": 300,
+     "rate_pa": 8.5,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 40,
+      "credit_score": 771,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 249000,
+      "total_experience_years": 14,
+      "current_employer_months": 106,
+      "existing_emis": 36400,
+      "card_outstanding": 29000
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 14283000,
+     "stamp_duty_registration": 1000000,
+     "market_value": 13556000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2026-11-07",
+    "legal": {
+     "opinion": "Clear and marketable, subject to release of the existing mortgage with the seller's bank",
+     "years_searched": 20,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 249000,
+       "credit": 249000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 249000,
+       "credit": 249000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 249000,
+       "credit": 249000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS17",
+   "file": {
+    "file_id": "BS17",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 3600000,
+     "tenure_months": 360,
+     "rate_pa": 8.8,
+     "purpose": "purchase_resale"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 31,
+      "credit_score": 744,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 86000,
+      "total_experience_years": 10,
+      "current_employer_months": 91,
+      "existing_emis": 12500,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 13142000,
+     "stamp_duty_registration": 920000,
+     "market_value": 13346000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 4,
+     "residual_life_years": 56
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2026-05-22",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 20,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 86000,
+       "credit": 86000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 86000,
+       "credit": 86000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 86000,
+       "credit": 86000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS18",
+   "file": {
+    "file_id": "BS18",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 5330000,
+     "tenure_months": 240,
+     "rate_pa": 8.3,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 36,
+      "credit_score": 821,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 99000,
+      "total_experience_years": 15,
+      "current_employer_months": 89,
+      "existing_emis": 7400,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 9892000,
+     "stamp_duty_registration": 692000,
+     "market_value": 10081000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-03-14",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 99000,
+       "credit": 99000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 99000,
+       "credit": 99000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 99000,
+       "credit": 99000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS19",
+   "file": {
+    "file_id": "BS19",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 1870000,
+     "tenure_months": 360,
+     "rate_pa": 8.6,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 27,
+      "credit_score": 786,
+      "type": "self_employed_professional",
+      "business_vintage_years": 12,
+      "itr_years": 2,
+      "second_itr_obtainable": true,
+      "annual_income_itr": 2990000,
+      "existing_emis": 29400,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "independent_house",
+     "cost": 3282000,
+     "stamp_duty_registration": 230000,
+     "market_value": 3444000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate",
+     "financials_2y_ca",
+     "business_proof",
+     "qualification_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2026-06-20",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     []
+    ],
+    "itrs": [
+     [
+      3192000,
+      2788000
+     ]
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "ITR total income: latest Rs 3,192,000, previous Rs 2,788,000"
+  },
+  {
+   "case": "BS20",
+   "file": {
+    "file_id": "BS20",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 2380000,
+     "tenure_months": 240,
+     "rate_pa": 8.4,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 28,
+      "credit_score": 821,
+      "type": "self_employed_non_professional",
+      "business_vintage_years": 4,
+      "itr_years": 2,
+      "second_itr_obtainable": true,
+      "annual_income_itr": 891000,
+      "existing_emis": 10700,
+      "card_outstanding": 141000
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 4134000,
+     "stamp_duty_registration": 289000,
+     "market_value": 4274000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate",
+     "financials_2y_ca",
+     "business_proof"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2026-12-02",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 13,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     []
+    ],
+    "itrs": [
+     [
+      982000,
+      800000
+     ]
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "ITR total income: latest Rs 982,000, previous Rs 800,000"
+  },
+  {
+   "case": "BS21",
+   "file": {
+    "file_id": "BS21",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 4560000,
+     "tenure_months": 360,
+     "rate_pa": 8.8,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 34,
+      "credit_score": 690,
+      "type": "salaried",
+      "pension_earning": true,
+      "net_monthly_income": 142000,
+      "total_experience_years": 10,
+      "current_employer_months": 107,
+      "existing_emis": 26300,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 7585000,
+     "stamp_duty_registration": 531000,
+     "market_value": 7804000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate",
+     "pension_proof"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-01-22",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 20,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 142000,
+       "credit": 142000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 142000,
+       "credit": 142000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 142000,
+       "credit": 142000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS22",
+   "file": {
+    "file_id": "BS22",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 7420000,
+     "tenure_months": 240,
+     "rate_pa": 8.4,
+     "purpose": "purchase_resale"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 36,
+      "credit_score": 821,
+      "type": "self_employed_non_professional",
+      "business_vintage_years": 5,
+      "itr_years": 2,
+      "second_itr_obtainable": true,
+      "annual_income_itr": 2683000,
+      "existing_emis": 10900,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "independent_house",
+     "cost": 10477000,
+     "stamp_duty_registration": 733000,
+     "market_value": 10088000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 4,
+     "residual_life_years": 56
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate",
+     "financials_2y_ca",
+     "business_proof"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-02-07",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     []
+    ],
+    "itrs": [
+     [
+      2681000,
+      2685000
+     ]
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "ITR total income: latest Rs 2,681,000, previous Rs 2,685,000"
+  },
+  {
+   "case": "BS23",
+   "file": {
+    "file_id": "BS23",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 3540000,
+     "tenure_months": 204,
+     "rate_pa": 8.3,
+     "purpose": "purchase_resale"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 48,
+      "credit_score": 821,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 153000,
+      "total_experience_years": 11,
+      "current_employer_months": 91,
+      "existing_emis": 1700,
+      "card_outstanding": 83000
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 5709000,
+     "stamp_duty_registration": 400000,
+     "market_value": 5700000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 8,
+     "residual_life_years": 52
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-02-11",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 153000,
+       "credit": 153000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 153000,
+       "credit": 153000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 153000,
+       "credit": 153000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS24",
+   "file": {
+    "file_id": "BS24",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 6090000,
+     "tenure_months": 204,
+     "rate_pa": 8.8,
+     "purpose": "purchase_resale"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 48,
+      "credit_score": 690,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 155000,
+      "total_experience_years": 3,
+      "current_employer_months": 20,
+      "existing_emis": 7300,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 8768000,
+     "stamp_duty_registration": 614000,
+     "market_value": 8275000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 10,
+     "residual_life_years": 50
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-02-23",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 155000,
+       "credit": 155000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 155000,
+       "credit": 155000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 155000,
+       "credit": 155000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS25",
+   "file": {
+    "file_id": "BS25",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 4760000,
+     "tenure_months": 300,
+     "rate_pa": 8.5,
+     "purpose": "purchase_resale"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 40,
+      "credit_score": 758,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 259000,
+      "total_experience_years": 19,
+      "current_employer_months": 89,
+      "existing_emis": 35100,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 7634000,
+     "stamp_duty_registration": 534000,
+     "market_value": 7643000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 11,
+     "residual_life_years": 49
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-03-11",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 15,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 259000,
+       "credit": 259000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 259000,
+       "credit": 259000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 259000,
+       "credit": 259000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS26",
+   "file": {
+    "file_id": "BS26",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 3610000,
+     "tenure_months": 300,
+     "rate_pa": 8.5,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 37,
+      "credit_score": 786,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 146000,
+      "total_experience_years": 16,
+      "current_employer_months": 119,
+      "existing_emis": 26400,
+      "card_outstanding": 44000
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 5755000,
+     "stamp_duty_registration": 403000,
+     "market_value": 5958000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-03-05",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 146000,
+       "credit": 146000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 146000,
+       "credit": 146000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 146000,
+       "credit": 146000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS27",
+   "file": {
+    "file_id": "BS27",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 4960000,
+     "tenure_months": 180,
+     "rate_pa": 8.8,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 39,
+      "credit_score": 728,
+      "type": "salaried",
+      "pension_earning": true,
+      "net_monthly_income": 171000,
+      "total_experience_years": 16,
+      "current_employer_months": 58,
+      "existing_emis": 1000,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 7832000,
+     "stamp_duty_registration": 548000,
+     "market_value": 7683000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate",
+     "pension_proof"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-02-20",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 171000,
+       "credit": 171000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 171000,
+       "credit": 171000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 171000,
+       "credit": 171000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS28",
+   "file": {
+    "file_id": "BS28",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 7270000,
+     "tenure_months": 360,
+     "rate_pa": 8.3,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 26,
+      "credit_score": 821,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 135000,
+      "total_experience_years": 5,
+      "current_employer_months": 17,
+      "existing_emis": 21600,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 14072000,
+     "stamp_duty_registration": 985000,
+     "market_value": 14691000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2026-12-18",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 15,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         60
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 135000,
+       "credit": 135000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 135000,
+       "credit": 135000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 135000,
+       "credit": 135000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS29",
+   "file": {
+    "file_id": "BS29",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 1810000,
+     "tenure_months": 240,
+     "rate_pa": 8.5,
+     "purpose": "purchase_resale"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 35,
+      "credit_score": 758,
+      "type": "salaried",
+      "pension_earning": true,
+      "net_monthly_income": 244000,
+      "total_experience_years": 14,
+      "current_employer_months": 108,
+      "existing_emis": 28900,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 3022000,
+     "stamp_duty_registration": 212000,
+     "market_value": 3118000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 20,
+     "residual_life_years": 40
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate",
+     "pension_proof"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-02-06",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 244000,
+       "credit": 244000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 244000,
+       "credit": 244000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 244000,
+       "credit": 244000,
+       "resolved_by": null
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     [
+      11900
+     ]
+    ]
+   },
+   "income_note": "Match in all 3 months"
+  },
+  {
+   "case": "BS30",
+   "file": {
+    "file_id": "BS30",
+    "product": "home_loan",
+    "as_on": "2027-04-15",
+    "loan": {
+     "amount": 5810000,
+     "tenure_months": 180,
+     "rate_pa": 8.8,
+     "purpose": "purchase_new"
+    },
+    "applicants": [
+     {
+      "role": "primary",
+      "constitution": "individual",
+      "age": 47,
+      "credit_score": 728,
+      "type": "salaried",
+      "pension_earning": false,
+      "net_monthly_income": 238000,
+      "total_experience_years": 16,
+      "current_employer_months": 33,
+      "existing_emis": 4700,
+      "card_outstanding": 0
+     }
+    ],
+    "property": {
+     "type": "residential_flat",
+     "cost": 8358000,
+     "stamp_duty_registration": 585000,
+     "market_value": 8845000,
+     "valuation_report": true,
+     "legal_report": true,
+     "approved_plan_oc": true,
+     "under_construction": false,
+     "colony_authorised": true,
+     "building_age_years": 0,
+     "residual_life_years": 60
+    },
+    "documents": [
+     "application_photo",
+     "kyc",
+     "bank_statement_6m",
+     "existing_loan_statements",
+     "salary_slips_3m",
+     "form16_or_itr_2y",
+     "title_chain",
+     "sanctioned_plan",
+     "encumbrance_certificate",
+     "sale_agreement",
+     "payment_receipts",
+     "occupancy_certificate"
+    ]
+   },
+   "facts": {
+    "valuation_date": "2027-02-17",
+    "legal": {
+     "opinion": "Clear, marketable and free from encumbrance",
+     "years_searched": 30,
+     "conditions": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "bureau_date": "2027-04-15",
+    "accounts": [
+     [
+      {
+       "name": "credit card",
+       "dpd": [
+        [
+         "2027-03-01",
+         0
+        ],
+        [
+         "2027-02-01",
+         0
+        ],
+        [
+         "2027-01-01",
+         0
+        ],
+        [
+         "2026-12-01",
+         0
+        ],
+        [
+         "2026-11-01",
+         0
+        ],
+        [
+         "2026-10-01",
+         0
+        ],
+        [
+         "2026-09-01",
+         0
+        ],
+        [
+         "2026-08-01",
+         0
+        ],
+        [
+         "2026-07-01",
+         0
+        ],
+        [
+         "2026-06-01",
+         0
+        ],
+        [
+         "2026-05-01",
+         0
+        ],
+        [
+         "2026-04-01",
+         0
+        ]
+       ],
+       "written_off_or_settled_on": null
+      }
+     ]
+    ],
+    "slips": [
+     [
+      {
+       "month": "2027-01",
+       "slip_net": 238000,
+       "credit": 238000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-02",
+       "slip_net": 238000,
+       "credit": 238000,
+       "resolved_by": null
+      },
+      {
+       "month": "2027-03",
+       "slip_net": 238000,
+       "credit": 230000,
+       "resolved_by": "officer"
+      }
+     ]
+    ],
+    "itrs": [
+     []
+    ],
+    "statement_only_emis": [
+     []
+    ]
+   },
+   "income_note": "Mar 2027: slip net pay Rs 238,000, salary credit Rs 230,000; officer's note: arrears of the earlier month adjusted, employer letter on file"
+  }
+ ]
+}

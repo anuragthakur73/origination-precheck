@@ -75,11 +75,37 @@ def test_s05_a_third_deviation_declines():
     assert (r.outcome, r.amount, r.deviations) == ("decline", None, ["DB-HL-007", "DB-HL-011", "DB-HL-036"])
     assert any(p["rule_id"] == "DB-HL-030" and p["status"] == "fail" for p in r.precheck)
 
-@pytest.mark.parametrize("legal", [LegalReport("Clear and marketable, subject to mutation in the seller's name", 30),
-                                   LegalReport("Clear, marketable and free from encumbrance", 12)])
+@pytest.mark.parametrize("legal", [LegalReport("Clear, marketable and free from encumbrance", 12),
+                                   LegalReport("Clear and marketable, subject to mutation in the seller's name", 14),
+                                   LegalReport("Clear and marketable", 30),
+                                   LegalReport("Clear and marketable, subject to", 30),
+                                   LegalReport("Marketable, subject to release of the seller's mortgage", 30),
+                                   LegalReport("Not clear; title disputed", 30)])
 def test_s07_title_not_as_required_declines(legal):
     f = file("F01"); r = recommend(f, facts(f, legal=legal))
     assert (r.outcome, codes(r)) == ("decline", ["TITLE_NOT_CLEAR"])
+
+@pytest.mark.parametrize("opinion,condition", [
+    # Anurag, 24 Dec 2026 (banker-labelled set BS16, BS06): accepted, the condition met before disbursement
+    ("Clear and marketable, subject to release of the existing mortgage with the seller's bank",
+     "release of the existing mortgage with the seller's bank"),
+    ("Clear and marketable; mutation in the seller's name is pending with the municipality",
+     "mutation in the seller's name is pending with the municipality"),
+    ("clear  and MARKETABLE subject to mutation in the seller's name.", "mutation in the seller's name")])
+def test_s07b_clear_and_marketable_subject_to_conditions_sanctions_with_a_pre_disbursement_condition(opinion, condition):
+    f = file("F01"); r = recommend(f, facts(f, legal=LegalReport(opinion, 15, ("Deposit the original sale deed",))))
+    assert (r.outcome, r.amount, codes(r), r.deviations) == ("sanction", f.loan.amount, [], [])
+    assert r.conditions == [f"Title (DB-HL-035): {condition}; to be met before any disbursement",
+                            "Deposit the original sale deed"]
+
+def test_s07c_subject_to_given_separately():
+    f = file("F01")
+    r = recommend(f, facts(f, legal=LegalReport("Clear and marketable.", 20, subject_to=("release of mortgage",))))
+    assert r.outcome == "sanction" and r.conditions[0].startswith("Title (DB-HL-035): release of mortgage")
+    r = recommend(f, facts(f, legal=LegalReport("Clear, marketable and free", 20, subject_to=("release",))))
+    assert r.outcome == "decline" and codes(r) == ["TITLE_NOT_CLEAR"]
+    r = recommend(f, facts(f, legal=LegalReport("Clear and marketable, but title disputed", 20, subject_to=("release",))))
+    assert r.outcome == "decline" and codes(r) == ["TITLE_NOT_CLEAR"]
 
 def test_s08_no_legal_report_refers():
     f = file("F01"); r = recommend(f, facts(f, legal=None))

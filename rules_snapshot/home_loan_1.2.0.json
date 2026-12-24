@@ -990,9 +990,11 @@
    "effective_to": null,
    "section": "appraisal",
    "title": "Title of the property",
-   "text": "The panel advocate's legal scrutiny report must cover at least 15 years of the property's title and must state that the title is clear, marketable and free from encumbrance. Any other conclusion, or a conclusion with conditions that are not met, means the loan is declined. Documents the report lists for deposit, and any other conditions it sets, become pre-disbursement conditions. No deviation is permitted.",
+   "text": "The panel advocate's legal scrutiny report must cover at least 15 years of the property's title and must state that the title is clear, marketable and free from encumbrance. A report that states the title is clear and marketable subject to conditions to be met before disbursement (for example, release of the seller's existing mortgage, or mutation in the seller's name) is also accepted: each such condition becomes a pre-disbursement condition, and nothing is disbursed until it is met. Any other conclusion means the loan is declined. Documents the report lists for deposit, and any other conditions it sets, are also pre-disbursement conditions. No deviation is permitted.",
    "params": {
     "required_opinion": "clear_marketable_free_from_encumbrance",
+    "conditional_opinion": "clear_and_marketable_subject_to_conditions",
+    "conditions_before_disbursement": true,
     "min_title_search_years": 15,
     "deviable": false
    },
@@ -1002,7 +1004,7 @@
    "review": "ok",
    "synthetic": true,
    "link": "policy/demo_bank/home_loan_v1_2.yaml#DB-HL-035",
-   "content_hash": "2164d878ffe6dc96b48b000dc20c7bf25491599bfbb733701e58e0e58dfd89e2"
+   "content_hash": "88c9912df3e7b650e4c99f838d92799c702bd5704d9fe6a1abbd5cd47261fe1a"
   },
   {
    "id": "DEMO-BANK-HOME-LOAN-POLICY:DB-HL-036@1.2.0",

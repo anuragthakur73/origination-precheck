@@ -1,0 +1,198 @@
+{
+ "set": "appraisal_v1",
+ "labelled_by": "Anurag",
+ "labelled": "2026-12-24",
+ "written_before_any_run": true,
+ "note": "Anurag's labels as written, with the slips he corrected before any rulebook result was shown. A later decision that changes the policy, or a slip found after the results, is named in explained.json and never folded in here.",
+ "labels": {
+  "BS01": {
+   "decision": "decline",
+   "amount": null,
+   "reason": "Salary slip vs salary credit mismatch-040",
+   "note": null,
+   "corrected": "rule number 004 -> 040 (Anurag, 24 Dec 2026, before any result was shown)"
+  },
+  "BS02": {
+   "decision": "decline",
+   "amount": null,
+   "reason": "Settlement within last 36 months-038",
+   "note": null
+  },
+  "BS03": {
+   "decision": "sanction",
+   "amount": 3850000,
+   "reason": "Matches all criteria",
+   "note": null
+  },
+  "BS04": {
+   "decision": "decline",
+   "amount": null,
+   "reason": "Salary slip vs salary credit mismatch-040",
+   "note": null,
+   "corrected": "rule number 004 -> 040 (same)"
+  },
+  "BS05": {
+   "decision": "sanction",
+   "amount": 10300000,
+   "reason": "Matches all criteria",
+   "note": null
+  },
+  "BS06": {
+   "decision": "sanction",
+   "amount": 4510000,
+   "reason": "Matches all criteria",
+   "note": "use pre disbursement condition of updating mutatuon"
+  },
+  "BS07": {
+   "decision": "decline",
+   "amount": null,
+   "reason": "fails LTV norm-009",
+   "note": null
+  },
+  "BS08": {
+   "decision": "sanction",
+   "amount": 2900000,
+   "reason": "Matches all criteria",
+   "note": null
+  },
+  "BS09": {
+   "decision": "sanction_with_deviation",
+   "amount": 4260000,
+   "reason": "valuation is more than 6 months old",
+   "note": null
+  },
+  "BS10": {
+   "decision": "sanction_with_deviation",
+   "amount": 4920000,
+   "reason": "valuation is more than 6 months old",
+   "note": null
+  },
+  "BS11": {
+   "decision": "sanction",
+   "amount": 4230000,
+   "reason": "Matches all criteria",
+   "note": null,
+   "as_first_entered": {
+    "decision": "refer",
+    "amount": null,
+    "reason": "check days past overdue in dec, jan to see if overdue is there in the last twelve months"
+   },
+   "corrected": "relabelled by Anurag on 24 Dec 2026, before any result was shown, after Claude pointed out that the 90 days past due was in Nov 2025 (17 months before sanction), not Dec or Jan"
+  },
+  "BS12": {
+   "decision": "decline",
+   "amount": null,
+   "reason": "more than thirty days overdue in the last twelve months",
+   "note": null
+  },
+  "BS13": {
+   "decision": "sanction",
+   "amount": 3940000,
+   "reason": "Matches all criteria",
+   "note": null
+  },
+  "BS14": {
+   "decision": "sanction",
+   "amount": 2990000,
+   "reason": "Matches all criteria",
+   "note": null
+  },
+  "BS15": {
+   "decision": "sanction_with_deviation",
+   "amount": 5910000,
+   "reason": "valuation is more than 6 months old",
+   "note": null
+  },
+  "BS16": {
+   "decision": "sanction",
+   "amount": 8840000,
+   "reason": "Matches all criteria",
+   "note": "Predisbusement condition of release of the existing mortgage with the seller's bank"
+  },
+  "BS17": {
+   "decision": "sanction_with_deviation",
+   "amount": 3600000,
+   "reason": "valuation is more than 6 months old",
+   "note": null
+  },
+  "BS18": {
+   "decision": "sanction",
+   "amount": 5330000,
+   "reason": "Matches all criteria",
+   "note": null
+  },
+  "BS19": {
+   "decision": "sanction_with_deviation",
+   "amount": 1870000,
+   "reason": "valuation is more than 6 months old",
+   "note": null
+  },
+  "BS20": {
+   "decision": "decline",
+   "amount": null,
+   "reason": "title search less than 15 years",
+   "note": null
+  },
+  "BS21": {
+   "decision": "sanction_with_deviation",
+   "amount": 4560000,
+   "reason": "credit score less than 700",
+   "note": null
+  },
+  "BS22": {
+   "decision": "sanction",
+   "amount": 7420000,
+   "reason": "Matches all criteria",
+   "note": null
+  },
+  "BS23": {
+   "decision": "sanction",
+   "amount": 3540000,
+   "reason": "Matches all criteria",
+   "note": null
+  },
+  "BS24": {
+   "decision": "sanction_with_deviation",
+   "amount": 6090000,
+   "reason": "credit score less than 700",
+   "note": null
+  },
+  "BS25": {
+   "decision": "sanction",
+   "amount": 4760000,
+   "reason": "Matches all criteria",
+   "note": null
+  },
+  "BS26": {
+   "decision": "sanction",
+   "amount": 3610000,
+   "reason": "Matches all criteria",
+   "note": null
+  },
+  "BS27": {
+   "decision": "sanction",
+   "amount": 4960000,
+   "reason": "Matches all criteria",
+   "note": null
+  },
+  "BS28": {
+   "decision": "decline",
+   "amount": null,
+   "reason": "overdue in last 12 months",
+   "note": null
+  },
+  "BS29": {
+   "decision": "sanction",
+   "amount": 1810000,
+   "reason": "Matches all criteria",
+   "note": null
+  },
+  "BS30": {
+   "decision": "decline",
+   "amount": null,
+   "reason": "Salary slip vs salary credit mismatch-040",
+   "note": null,
+   "corrected": "rule number 004 -> 040 (same)"
+  }
+ }
+}
