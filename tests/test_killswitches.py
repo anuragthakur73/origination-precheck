@@ -49,8 +49,13 @@ def _valuation_model():
     from tests.test_appraisal_readers import Fake, GOOD
     return ValuationModelReader(Fake(GOOD))
 
+def _legal_model():
+    from appraisal.readers import LegalModelReader
+    from tests.test_appraisal_readers import Fake, LEGAL_GOOD
+    return LegalModelReader(Fake(LEGAL_GOOD))
+
 READERS = {"model_reader": _slip_model, "itr_reader": _itr_model, "ocr_reader": lambda: OcrReader(run=lambda img: ""),
-           "valuation_reader": _valuation_model}
+           "valuation_reader": _valuation_model, "legal_reader": _legal_model}
 
 def _run(gid: str, onea, as_on=None) -> dict:
     g = GOLD[gid]
@@ -66,8 +71,8 @@ def _run(gid: str, onea, as_on=None) -> dict:
 def test_every_model_in_the_inventory_has_its_own_switch():
     comps = governance.load()["components"]
     assert all(c["switch"] for c in comps if c["is_model"])
-    assert len(SWITCHED) == len(set(SWITCHED)) == 8        # no two share a switch (7th: the agent, Week 19 S3; 8th: the
-                                                           # valuation reader, Project 2C S5)
+    assert len(SWITCHED) == len(set(SWITCHED)) == 9        # no two share a switch (7th: the agent, Week 19 S3; 8th and
+                                                           # 9th: the valuation and legal readers, Project 2C S5-6)
 
 # ---------------------------------------------------------------- readers: one switch stops one reader
 @pytest.mark.parametrize("switch", list(READERS))

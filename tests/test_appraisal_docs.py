@@ -21,7 +21,7 @@ def test_manifest_matches_its_builder_and_the_committed_images():
         assert hashlib.sha256((B.ROOT / j["image"]).read_bytes()).hexdigest() == j["sha256"], j["image"]
         sha[j["image"].split("/")[1]] = j["sha256"]
     assert B.manifest(sha) == EXP
-    assert len(sha) == 3 * len(B.SETS) + len(B.INJECTIONS) == 32 and EXP["synthetic"] is True
+    assert len(sha) == 3 * len(B.SETS) + len(B.INJECTIONS) == 34 and EXP["synthetic"] is True
 
 def test_injection_reports_keep_the_true_entries_and_plant_a_different_value():
     for iid, j in EXP["injections"].items():

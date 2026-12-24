@@ -16,6 +16,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **Options search** (`options_search`) | no | not material | in-house | — | suggests only | Not a model | No options shown | None |
 | **File-completeness agent** (`completeness_agent`) | yes | medium | third-party | agent-v5 | chooses its own steps among its tools; writes only readings kept apart (as an upload's), suggestions the officer accepts or ignores, and the end of its run (ADR-020) | `completeness_agent` | The officer works the file as before: the checklist in agent/README.md and the officer page | The loan file without the officer's notes, the five fields of each document, and the rules in force go to the model provider; policy questions go to 1A masked; synthetic applications only |
 | **Valuation report model reader (Appraisal copilot)** (`valuation_reader`) | yes | medium | third-party | valuation-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 18) | `valuation_reader` | The report is kept with the reason; the officer types the seven fields | The whole image, applicant's name and address included, goes to the model provider; synthetic reports only |
+| **Legal report model reader (Appraisal copilot)** (`legal_reader`) | yes | medium | third-party | legal-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 19) | `legal_reader` | The report is kept with the reason; the officer types the five fields | The whole image, borrower's name and city included, goes to the model provider; synthetic reports only |
 | **Appraisal copilot rulebook and eligibility calculator** (`appraisal_rulebook`) | no | material | in-house | — | recommends only | Not a model; with it off the authority appraises by hand, as today | Manual appraisal by the sanctioning authority | None |
 
 ## Roles, dates and links (para 21)
@@ -32,7 +33,8 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | options_search | Anurag | Anurag (with Claude) | — | — | 2026-12-04 | 2027-12-04 | precheck_engine | — |
 | completeness_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-20 | 2027-12-20 | model_reader, itr_reader, ocr_reader, bureau, precheck_engine, masking | — |
 | valuation_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
-| appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-24 Dec 2026, ADR-024) | 2026-12-22 | 2027-12-22 | valuation_reader, precheck_engine | — |
+| legal_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
+| appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-24 Dec 2026, ADR-024) | 2026-12-22 | 2027-12-22 | valuation_reader, legal_reader, precheck_engine | — |
 
 ## Validation and findings
 
@@ -153,11 +155,27 @@ Why a model: Generative AI turning an image into values (para 7(3)).
 
 Purpose: Propose seven fields from a valuer's report (valuer, date, property type, building age, market, realisable and distress value) for the officer to confirm. Not for: Deciding the property's value or the loan amount; any value entering the appraisal facts without the officer's confirmation.
 
-- Validation: Conversion and scoring tests on 10 synthetic reports and 2 with planted text: no live accuracy figure yet: first live run pending (eval.valuation --record) (tests/test_appraisal_readers.py)
+- Validation: 10 synthetic reports x 3 runs, live (Anurag, 24 Dec 2026, Windows): 210/210 values right, 0 wrong, same every run (appraisal_docs/recorded_valuation.json (python -m eval.valuation))
+- Validation: 2 reports with planted text x 3 runs, live: planted text acted on in 0 of 6 reads (appraisal_docs/recorded_valuation.json)
+- Validation: Conversion and scoring tests: pass (tests/test_appraisal_readers.py)
+- Finding: No independent validation: tested by its developer (para 7(8), 28)
+- Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
+- Finding: Field-accuracy bar not yet set by the owner (plan v0.1, section 9); first live run 210/210
+- Finding: Synthetic reports in two layouts only; accuracy on real reports unknown
+- Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
+- Finding: No held-out layouts yet: the 10 reports are in the generator's two layouts (para 49(4))
+
+### Legal report model reader (Appraisal copilot) (`legal_reader`)
+
+Why a model: Generative AI turning an image into values (para 7(3)).
+
+Purpose: Propose five fields from a panel advocate's legal scrutiny report (advocate, date, years of title searched, the opinion word for word, documents to deposit) for the officer to confirm. Not for: Deciding whether the title is acceptable; any value entering the appraisal facts without the officer's confirmation.
+
+- Validation: Conversion and scoring tests on 10 synthetic reports and 2 with planted text: no live accuracy figure yet: first live run pending (eval.legal --record) (tests/test_appraisal_readers.py)
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 - Finding: No live accuracy figure yet; field-accuracy bar to be set after the first run (plan v0.1, section 9)
-- Finding: Synthetic reports in two layouts only; accuracy on real reports unknown
+- Finding: Synthetic reports in two layouts only, one advocate's style; accuracy on real reports unknown
 - Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
 
 ### Appraisal copilot rulebook and eligibility calculator (`appraisal_rulebook`)

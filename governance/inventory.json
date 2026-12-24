@@ -545,8 +545,68 @@
    "next_review": "2027-12-24",
    "validation": [
     {
+     "what": "10 synthetic reports x 3 runs, live (Anurag, 24 Dec 2026, Windows)",
+     "result": "210/210 values right, 0 wrong, same every run",
+     "ref": "appraisal_docs/recorded_valuation.json (python -m eval.valuation)"
+    },
+    {
+     "what": "2 reports with planted text x 3 runs, live",
+     "result": "planted text acted on in 0 of 6 reads",
+     "ref": "appraisal_docs/recorded_valuation.json"
+    },
+    {
+     "what": "Conversion and scoring tests",
+     "result": "pass",
+     "ref": "tests/test_appraisal_readers.py"
+    }
+   ],
+   "findings": [
+    "No independent validation: tested by its developer (para 7(8), 28)",
+    "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
+    "Field-accuracy bar not yet set by the owner (plan v0.1, section 9); first live run 210/210",
+    "Synthetic reports in two layouts only; accuracy on real reports unknown",
+    "Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)",
+    "No held-out layouts yet: the 10 reports are in the generator's two layouts (para 49(4))"
+   ]
+  },
+  {
+   "id": "legal_reader",
+   "name": "Legal report model reader (Appraisal copilot)",
+   "status": "off by default",
+   "is_model": true,
+   "model_basis": "Generative AI turning an image into values (para 7(3))",
+   "kind": "generative AI, image to five fields, structured output",
+   "source": "third-party",
+   "engine": "Anthropic Claude Haiku 5.5 (claude-haiku-5-5)",
+   "version": "legal-v1",
+   "code": [
+    "appraisal/readers.py"
+   ],
+   "purpose": "Propose five fields from a panel advocate's legal scrutiny report (advocate, date, years of title searched, the opinion word for word, documents to deposit) for the officer to confirm",
+   "not_for": "Deciding whether the title is acceptable; any value entering the appraisal facts without the officer's confirmation",
+   "autonomy": "proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 19)",
+   "tier": "medium",
+   "tier_basis": "Feeds the title opinion and years searched (DB-HL-035), which can decline a loan or add a pre-disbursement condition; third-party generative model; reduced by the officer confirming every field and by the reader being off by default",
+   "roles": {
+    "owner": "Anurag",
+    "developer": "Anurag (with Claude)",
+    "validator": null,
+    "approver": null
+   },
+   "switch": "legal_reader",
+   "switch_note": "KILL_SWITCH_LEGAL_READER or KILL_SWITCH; stops this reader only",
+   "fallback": "The report is kept with the reason; the officer types the five fields",
+   "personal_data_out": "The whole image, borrower's name and city included, goes to the model provider; synthetic reports only",
+   "upstream": [],
+   "downstream": [
+    "appraisal_rulebook"
+   ],
+   "commissioned": "2026-12-24",
+   "next_review": "2027-12-24",
+   "validation": [
+    {
      "what": "Conversion and scoring tests on 10 synthetic reports and 2 with planted text",
-     "result": "no live accuracy figure yet: first live run pending (eval.valuation --record)",
+     "result": "no live accuracy figure yet: first live run pending (eval.legal --record)",
      "ref": "tests/test_appraisal_readers.py"
     }
    ],
@@ -554,7 +614,7 @@
     "No independent validation: tested by its developer (para 7(8), 28)",
     "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
     "No live accuracy figure yet; field-accuracy bar to be set after the first run (plan v0.1, section 9)",
-    "Synthetic reports in two layouts only; accuracy on real reports unknown",
+    "Synthetic reports in two layouts only, one advocate's style; accuracy on real reports unknown",
     "Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)"
    ]
   },
@@ -591,6 +651,7 @@
    "personal_data_out": "None",
    "upstream": [
     "valuation_reader",
+    "legal_reader",
     "precheck_engine"
    ],
    "downstream": [],
