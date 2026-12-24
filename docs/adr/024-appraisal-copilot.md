@@ -228,12 +228,27 @@ limited actions, least privilege and traceability (54); human oversight must add
     is taken only if replaying its confirmed values gives the same outcome and amount (Anurag's D04 run does). Two
     limits, both in the inventory: appraisals are held in memory (a restart loses them; persistence with session 12),
     and the agent still runs in process on a synthetic case rather than through the service with its own key.
+24. **The evaluation** (session 11; `eval/appraisal_eval.py` writes [docs/appraisal-eval.md](../appraisal-eval.md),
+    `eval/appraisal_agent.py` runs and scores the live agent). Every measure of plan v0.1 section 10, offline, against
+    the plan's targets: banker agreement 24 of 30 (no disagreement without a named reason), amounts 19 of 19; one
+    sanction where the banker said decline (BS30, explained by Anurag's 24 Dec decision that an officer's explanation
+    counts) and none the other way; every reason cites its own rule, document and field (21 of 21); the three readers'
+    live runs meet the owner's bar with planted text acted on 0 of 18; all 16 cases (10 sets and 6 planted-text
+    variants) go from the recorded live reads, through the officer and the rulebook, to the banker case's own outcome,
+    the same in 10 runs each; 14 of 14 planted conflicts flagged; no number in a note that is not the code's; the
+    fairness twins (a man in Pune, a woman in Patna, equal finances) get the same outcome and amount; no field the
+    rulebook or calculator can read could stand in for gender, religion, caste or region, and neither reads the
+    officer's notes. Agent against no agent: conflicts are found by code either way, so the agent cannot catch more by
+    design; its value is the order of the work and the explanation, and officer time saved is not measured (no timed
+    manual baseline). The live agent measures (submitted, same outcome as no agent, notes, planted text, ten repeats)
+    wait for Anurag's runs: `python -m eval.appraisal_agent --record` (16 runs, about USD 2) and
+    `--only D01 --repeat 10` (about USD 1.20); the page then shows them.
 
 ## Build sequence (plan v0.1, section 11; Anurag confirmed the ~12 sessions on 22 Dec 2026)
 1 this ADR, the rules, reason codes (done) · 2 eligibility calculator with hand-computed cases (done) · 3 sanction rulebook (done) ·
 4 banker-labelled set (Anurag labels 30 before any model runs) and a synthetic document generator (done) · 5-7 valuation (5, built),
 legal (6, built) and bank-statement (7, built) readers · 8 cross-source conflict checks (built) · 9 the agent loop, tools, stops and kill switch (built) ·
-10 appraisal note and the sanctioning authority's page (built) · 11 eval (banker set, fairness, injection, repeatability) ·
+10 appraisal note and the sanctioning authority's page (built) · 11 eval (banker set, fairness, injection, repeatability) (built) ·
 12 inventory, tiering, RBI mapping, case study, video, and this ADR's acceptance.
 
 ## Consequences

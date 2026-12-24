@@ -740,6 +740,11 @@
      "what": "Sanctioning authority's routes: facts first, blind sample, overrides, cap, decline review, roles, replay",
      "result": "all tested",
      "ref": "tests/test_appraisal_service.py"
+    },
+    {
+     "what": "Plan section 10 evaluation: banker set, reasons, documents to outcome, fairness twins, proxy fields, repeatability",
+     "result": "24/30 agree, none unexplained; 21/21 reasons; 16/16 cases; twins equal; no proxy field; 16/16 repeat",
+     "ref": "docs/appraisal-eval.md"
     }
    ],
    "findings": [
@@ -801,6 +806,11 @@
      "what": "Appraisal note: every number against the code's output, 10 sets",
      "result": "10 of 10 notes, every number from code; a planted number caught",
      "ref": "tests/test_appraisal_note.py"
+    },
+    {
+     "what": "Plan section 10 evaluation, offline (scripted agent; live runs pending)",
+     "result": "see docs/appraisal-eval.md",
+     "ref": "eval/appraisal_eval.py"
     }
    ],
    "findings": [

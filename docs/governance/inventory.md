@@ -207,6 +207,7 @@ Purpose: Recommend sanction, sanction with deviation, refer or decline, with eve
 - Validation: Banker-labelled set v1 (30 cases, Anurag): 24 of 30 decisions; first result 22 of 30 (banker/appraisal_v1/RESULTS.md)
 - Validation: Cross-source conflict checks: 10 synthetic document sets give the banker cases' recommendation; 14 planted conflicts: 10 of 10 the same; 14 of 14 planted conflicts flagged (eval.conflicts) (tests/test_appraisal_conflicts.py)
 - Validation: Sanctioning authority's routes: facts first, blind sample, overrides, cap, decline review, roles, replay: all tested (tests/test_appraisal_service.py)
+- Validation: Plan section 10 evaluation: banker set, reasons, documents to outcome, fairness twins, proxy fields, repeatability: 24/30 agree, none unexplained; 21/21 reasons; 16/16 cases; twins equal; no proxy field; 16/16 repeat (docs/appraisal-eval.md)
 - Finding: Rules decided and labels written by the same person; cases built by Claude
 - Finding: Not in use until the module is accepted (ADR-024)
 - Finding: Appraisals and decisions are held in memory: a restart loses them (persistence owed, session 12)
@@ -220,6 +221,7 @@ Purpose: For one home-loan case after the pre-check, choose which document to re
 - Validation: Every stop rule, the switches, the outcome check, officer-only clearances and planted text, with a scripted model (no API call): every stop rule tested; 10 of 10 sets submit the rulebook's recommendation; 6 of 6 planted-text documents change nothing (tests/test_appraisal_agent.py)
 - Validation: Live run v1 on D04 (Anurag, 24 Dec 2026): submitted sanction Rs 29,90,000, his banker label; 14 tool calls, USD 0.12, 41 s (agent/appraisal_runs/D04-2026-12-24.json)
 - Validation: Appraisal note: every number against the code's output, 10 sets: 10 of 10 notes, every number from code; a planted number caught (tests/test_appraisal_note.py)
+- Validation: Plan section 10 evaluation, offline (scripted agent; live runs pending): see docs/appraisal-eval.md (eval/appraisal_eval.py)
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 - Finding: Officer's free-text answers reach the model unmasked; synthetic cases only
