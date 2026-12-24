@@ -4,7 +4,8 @@
 #   python -m eval.appraisal_agent --record --env ..\bank-policy-qa\.env
 #                    every set and every planted-text variant once (16 runs, about USD 2 at the D04 run's cost)
 #   python -m eval.appraisal_agent --record --only D01 --repeat 10 --env ..\bank-policy-qa\.env
-#                    one set ten times: the plan's repeatability measure (about USD 1.20)
+#                    one set ten times, the set alone (fixed in session 12: before, --only D01 also ran D01+INJ-S1,
+#                    20 runs): the plan's repeatability measure (about USD 1.20)
 #
 # Live means the agent model (Claude Opus 5.5) is called; the readers replay their recorded live reads, so no image is
 # sent, and the officer is the scripted one (confirms what was read, clears nothing). A --record run adds to the
@@ -43,7 +44,7 @@ def record(only=None, repeat=1, make_client=None) -> dict:
     """make_client() gives each run its model client (None: the real API)."""
     rec = json.loads(RECORDING.read_text(encoding="utf-8")) if RECORDING.is_file() else {"runs": {}}
     for sid, inj in targets():
-        if only and sid not in only and (inj or "") not in only:
+        if only and key(sid, inj) not in only:     # exact: D01 is the set alone, D01+INJ-S1 its planted variant
             continue
         for _ in range(repeat):
             t0 = time.monotonic()
@@ -105,7 +106,7 @@ def show(m: dict) -> str:
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--record", action="store_true", help="call the agent model (Claude Opus 5.5); costs money")
-    ap.add_argument("--only", nargs="*", help="sets or injections, e.g. D01 INJ-S2")
+    ap.add_argument("--only", nargs="*", help="exact cases, e.g. D01 (the set alone) or D04+INJ-S2 (a planted variant)")
     ap.add_argument("--repeat", type=int, default=1, choices=range(1, 11))
     ap.add_argument("--env", type=pathlib.Path)
     a = ap.parse_args(argv)

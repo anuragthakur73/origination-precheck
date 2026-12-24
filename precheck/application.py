@@ -799,7 +799,39 @@ class Store:
                          "escalated_at TEXT, closed_by TEXT, closed_at TEXT, cause TEXT, root_cause TEXT, action TEXT)")
         self._db.execute("CREATE TABLE IF NOT EXISTS incident_log (n INTEGER PRIMARY KEY AUTOINCREMENT, incident INTEGER "
                          "NOT NULL, at TEXT NOT NULL, what TEXT NOT NULL, by TEXT NOT NULL, note TEXT)")
+        # appraisals for the sanctioning authority (Project 2C S12, ADR-024 decision 25): one JSON document each, every
+        # decision and review inside it with who and when; kept like the applications, never deleted by the service
+        self._db.execute("CREATE TABLE IF NOT EXISTS appraisals (id TEXT PRIMARY KEY, n INTEGER NOT NULL UNIQUE, "
+                         "updated_at TEXT NOT NULL, doc TEXT NOT NULL)")
         self._db.commit()
+
+    # ---- appraisals (Project 2C S12)
+    def appraisal_new(self, make) -> dict:
+        """Number and store a new appraisal: make(id) -> its document."""
+        with self._lock:
+            n = (self._db.execute("SELECT MAX(n) FROM appraisals").fetchone()[0] or 0) + 1
+            doc = make(f"AP-{n:04d}")
+            self._db.execute("INSERT INTO appraisals (id, n, updated_at, doc) VALUES (?, ?, ?, ?)",
+                             (doc["id"], n, _now().isoformat(), json.dumps(doc, ensure_ascii=False)))
+            self._db.commit()
+        return doc
+
+    def appraisal_get(self, aid: str) -> dict | None:
+        with self._lock:
+            row = self._db.execute("SELECT doc FROM appraisals WHERE id = ?", (aid,)).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def appraisal_put(self, doc: dict) -> None:
+        with self._lock:
+            cur = self._db.execute("UPDATE appraisals SET updated_at = ?, doc = ? WHERE id = ?",
+                                   (_now().isoformat(), json.dumps(doc, ensure_ascii=False), doc["id"]))
+            if cur.rowcount != 1:
+                raise KeyError(doc["id"])
+            self._db.commit()
+
+    def appraisal_all(self) -> list[dict]:
+        with self._lock:
+            return [json.loads(r[0]) for r in self._db.execute("SELECT doc FROM appraisals ORDER BY n").fetchall()]
 
     # ---- kill switches turned on or off through the service (Week 17 S2, ADR-018): append-only; latest row per name wins
     _SWITCH_COLS = ("n", "at", "name", "turned_on", "by", "role", "reason")

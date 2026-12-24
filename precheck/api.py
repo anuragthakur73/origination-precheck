@@ -831,5 +831,5 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
 
     officer_ui.add(api, rules=rules, get_application=_get)     # the officer page (Week 18 S1, ADR-019)
     from appraisal import service as appraisal_service
-    appraisal_service.add(api, gate=gate)     # the sanctioning authority's routes and page (Project 2C S10, ADR-024)
+    appraisal_service.add(api, gate=gate, db=store)   # the sanctioning authority's routes and page (Project 2C S10-12)
     return api

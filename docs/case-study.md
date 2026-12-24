@@ -263,3 +263,43 @@ time, the same two never, U08 only once, no false alarm in any run. **By the bar
 the agent reliably adds is narrow: a fact that contradicts another fact about the same applicant, at about $0.05 a file;
 and those five, now named, could be five more fixed rules. Lessons: before measuring whether an agent beats a baseline,
 read whether its instructions let it; and a pass at the bar's edge is a reason to run again, not to stop.
+
+## 12. Project 2C: the Appraisal copilot, from documents to a recommendation
+
+The question: after the pre-check, can the appraisal itself (eligibility, the sanction rules, three documents read
+and set against each other) be prepared for the sanctioning authority without the model deciding anything? The
+design answer, from RBI's final model-risk guidance (3 Dec 2026, para 7, Illustration 3): keep the decision in fixed
+rules, which are not a model, and use models only to read documents and to explain. **The agent investigates, the
+rules decide, a person sanctions** ([ADR-024](adr/024-appraisal-copilot.md)).
+
+| Sessions | Built | What showed it works |
+|---|---|---|
+| 1–3 | Seven new rules (DB-HL-035 to 041, the banker's decisions), the eligibility calculator, the rulebook | 19 hand-computed cases; 34 golden cases |
+| 4 | 30 banker cases, labelled by the banker **before any run**; a generator of synthetic valuation, legal and statement documents | first comparison 22 of 30; after his policy decisions 24 of 30, every disagreement named |
+| 5–7 | Three document readers (Claude Haiku 5.5): copy what is printed, code converts; the statement must add up before any figure is taken | live: 210/210, 150/150 and 210/210 values right, none wrong, planted text acted on 0 of 18 |
+| 8 | Cross-source conflict checks in code (slip against salary credit, bureau against statement EMIs, valuer against cost and file, title conditions) | 14 of 14 planted conflicts flagged |
+| 9 | The agent (Claude Opus 5.5): reads, asks the officer to confirm, explains conflicts, runs the rulebook, submits its outcome or nothing | every stop rule tested; one live run on D04: sanction Rs 29,90,000, the banker's label, USD 0.12 |
+| 10 | The appraisal note (code writes every figure; the agent's words carry placeholders only) and the authority's page | every number in every note is the code's; facts first, the recommendation on request, one case in ten blind, every decline reviewed by a second person |
+| 11 | The evaluation against the plan's targets ([docs/appraisal-eval.md](appraisal-eval.md)) | below |
+| 12 | Appraisals kept in the database; RBI mapping ([governance](governance.md)); this section | |
+
+**Results:** 24 of 30 banker decisions agree and amounts 19 of 19; the one sanction where the banker wrote decline
+(BS30) follows his own later decision that an officer's explanation of a salary gap counts, and there is no decline
+where he wrote sanction. Every reason cites its rule, document and field (21 of 21). All 16 document cases, planted
+instructions included, go from the readers' live reads through the officer and the rulebook to the banker case's own
+outcome, the same in 10 runs. The fairness twins (a man in Pune, a woman in Patna, equal finances) get the same
+outcome and amount.
+
+**What the agent adds, honestly:** the conflicts are found by code either way, so by design it cannot catch more of
+them. It adds the order of the work and a plain-words explanation for the authority, at about USD 0.12 a case. Whether
+that saves an officer time is not measured: there is no timed manual baseline.
+
+**Lessons.** Labelling the cases before any run turned the first comparison (22 of 30) into policy questions the
+banker answered, not into tuning. A reader that copies and code that converts made the readers' errors measurable to
+the field. And an agent bounded by rules is easy to make safe and hard to make useful: the case for it rests on the
+explanation, which this evaluation does not score.
+
+**Limits:** synthetic documents from one generator in two layouts; one banker's labels; a scripted officer; tested by
+its developer; the agent runs in process, not through the service with its own key; its live evaluation (16 cases,
+10 repeats) waits for a run.
+

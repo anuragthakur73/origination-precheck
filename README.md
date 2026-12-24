@@ -7,9 +7,11 @@ car-loan or loan-against-property (LAP) file to credit, it lists what is still p
 need deviation approval, and what change to the loan would fix it. Every result names the bank rule, its version, the
 date it came into force and the RBI paragraph behind it.
 
-It does **not** approve loans or predict the credit decision, and it stops before sanction and
-disbursement. Demo Bank is a fictional bank and every loan file is
-synthetic; no real customer data is used anywhere.
+The pre-check does **not** approve loans or predict the credit decision. A separate module, the **Appraisal copilot**
+(Project 2C, [ADR-024](docs/adr/024-appraisal-copilot.md), [evaluation](docs/appraisal-eval.md); built, awaiting acceptance,
+off by default), recommends sanction,
+decline or refer to the sanctioning authority from fixed rules, and a person decides every loan. Nothing here
+disburses. Demo Bank is a fictional bank and every loan file is synthetic; no real customer data is used anywhere.
 
 **[Try it in your browser](https://anuragthakur73.github.io/origination-precheck/demo/)** — pick an example file, change the
 loan amount, income or score, and re-check it. It runs in the browser itself: no install, no key, nothing sent anywhere.

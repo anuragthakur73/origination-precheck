@@ -208,9 +208,9 @@ Purpose: Recommend sanction, sanction with deviation, refer or decline, with eve
 - Validation: Cross-source conflict checks: 10 synthetic document sets give the banker cases' recommendation; 14 planted conflicts: 10 of 10 the same; 14 of 14 planted conflicts flagged (eval.conflicts) (tests/test_appraisal_conflicts.py)
 - Validation: Sanctioning authority's routes: facts first, blind sample, overrides, cap, decline review, roles, replay: all tested (tests/test_appraisal_service.py)
 - Validation: Plan section 10 evaluation: banker set, reasons, documents to outcome, fairness twins, proxy fields, repeatability: 24/30 agree, none unexplained; 21/21 reasons; 16/16 cases; twins equal; no proxy field; 16/16 repeat (docs/appraisal-eval.md)
+- Validation: Appraisals and decisions kept in the applications database (session 12): survive a restart, numbering carries on (tests/test_appraisal_service.py)
 - Finding: Rules decided and labels written by the same person; cases built by Claude
 - Finding: Not in use until the module is accepted (ADR-024)
-- Finding: Appraisals and decisions are held in memory: a restart loses them (persistence owed, session 12)
 
 ### Appraisal copilot agent (`appraisal_agent`)
 

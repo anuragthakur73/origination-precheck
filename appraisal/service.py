@@ -17,9 +17,10 @@
 #   POST /appraisals/{id}/review           a second person confirms a decline (authority, admin)
 #   GET  /appraisal/ui, /appraisal/ui/app.js   the page (open: it holds no data, as the officer page)
 #
-# Appraisals are kept in this process's memory (a restart clears them; persistence is session 12's). The agent's key
-# reaches none of these routes: they are not among its tools (precheck/auth.py, AGENT_ROUTES).
-import copy, datetime, hashlib, threading
+# Appraisals are kept in the applications database (precheck/application.py, table appraisals; session 12), one JSON
+# document each with every decision, review and event. The agent's key reaches none of these routes: they are not
+# among its tools (precheck/auth.py, AGENT_ROUTES).
+import copy, datetime, hashlib
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
@@ -87,10 +88,8 @@ def build(set_id: str, run: dict | None):
     facts, cc = case.facts()
     return case, recommend(case.file, facts, case.rules), cc
 
-def add(api: FastAPI, *, gate) -> None:
-    store: dict[str, dict] = {}
-    api.state.appraisals = store
-    lock = threading.Lock()
+def add(api: FastAPI, *, gate, db) -> None:
+    api.state.appraisals = db
 
     def role(request: Request, allowed: set[str], what: str):
         r = getattr(request.state, "role", None)
@@ -98,9 +97,10 @@ def add(api: FastAPI, *, gate) -> None:
             raise HTTPException(403, f"{what}: only {' or '.join(sorted(allowed))}; you are {r}")
 
     def get(aid: str) -> dict:
-        if aid not in store:
+        ap = db.appraisal_get(aid)
+        if ap is None:
             raise HTTPException(404, f"no appraisal {aid}")
-        return store[aid]
+        return ap
 
     def event(ap: dict, what: str, **kw):
         ap["events"].append({"at": _now(), "by": auth.by(), "what": what, **kw})
@@ -124,39 +124,41 @@ def add(api: FastAPI, *, gate) -> None:
         stray = N.stray_numbers(note, r, case.file, cc.conflicts, case.questions)
         if stray:
             raise HTTPException(409, f"the note holds numbers no code output gives: {', '.join(stray)}")
-        with lock:
-            aid = f"AP-{len(store) + 1:04d}"
-            store[aid] = {"id": aid, "set": body.set, "case": case.case_id, "status": "awaiting_sanction",
-                          "blind": blind(aid), "source": (f"agent run ({run.get('version')}, {run.get('model')})" if run
-                                                          else "officer, no agent"),
-                          "facts": N.facts_section(r, case.file, cc.conflicts, case.questions),
-                          "recommendation": {"outcome": r.outcome, "amount": r.amount, "eligible":
-                                             r.eligibility.eligible if r.eligibility else None,
-                                             "deviations": r.deviations, "approver": r.approver,
-                                             "conditions": r.conditions,
-                                             "lines": N.recommendation_section(r)},
-                          "note": note, "events": [], "decision": None, "review": None}
-            event(store[aid], "created", source=store[aid]["source"])
-        return {"id": aid, "status": "awaiting_sanction", "blind": store[aid]["blind"]}
+        source = f"agent run ({run.get('version')}, {run.get('model')})" if run else "officer, no agent"
+        def make(aid):
+            ap = {"id": aid, "set": body.set, "case": case.case_id, "status": "awaiting_sanction",
+                  "blind": blind(aid), "source": source,
+                  "facts": N.facts_section(r, case.file, cc.conflicts, case.questions),
+                  "recommendation": {"outcome": r.outcome, "amount": r.amount, "eligible":
+                                     r.eligibility.eligible if r.eligibility else None,
+                                     "deviations": r.deviations, "approver": r.approver,
+                                     "conditions": r.conditions,
+                                     "lines": N.recommendation_section(r)},
+                  "note": note, "events": [], "decision": None, "review": None}
+            event(ap, "created", source=source)
+            return ap
+        ap = db.appraisal_new(make)
+        return {"id": ap["id"], "status": "awaiting_sanction", "blind": ap["blind"]}
 
     @api.get("/appraisals")
     def listing():
-        return {"appraisals": [{k: ap[k] for k in ("id", "set", "status", "blind", "source")} for ap in store.values()]}
+        return {"appraisals": [{k: ap[k] for k in ("id", "set", "status", "blind", "source")} for ap in db.appraisal_all()]}
 
     @api.get("/appraisals/stats")
     def stats():
-        done = [ap for ap in store.values() if ap["decision"]]
+        every = db.appraisal_all()
+        done = [ap for ap in every if ap["decision"]]
         def rate(xs):
             return round(100 * sum(x["decision"]["agrees"] for x in xs) / len(xs), 1) if xs else None
         codes: dict[str, int] = {}
         for ap in done:
             if not ap["decision"]["agrees"]:
                 codes[ap["decision"]["reason_code"]] = codes.get(ap["decision"]["reason_code"], 0) + 1
-        return {"appraisals": len(store), "decided": len(done),
+        return {"appraisals": len(every), "decided": len(done),
                 "agreement_pct_seen": rate([x for x in done if not x["blind"]]),
                 "agreement_pct_blind": rate([x for x in done if x["blind"]]),
                 "overrides": sum(not x["decision"]["agrees"] for x in done), "override_reasons": codes,
-                "declines_awaiting_review": sum(x["status"] == "decline_awaiting_review" for x in store.values())}
+                "declines_awaiting_review": sum(x["status"] == "decline_awaiting_review" for x in every)}
 
     @api.get("/appraisals/{aid}")
     def one(aid: str):
@@ -173,6 +175,7 @@ def add(api: FastAPI, *, gate) -> None:
         if ap["blind"] and not ap["decision"]:
             raise HTTPException(409, "this case is in the blind sample: decide it first, then see the recommendation")
         event(ap, "revealed")
+        db.appraisal_put(ap)
         return {"recommendation": ap["recommendation"], "note": ap["note"]}
 
     @api.post("/appraisals/{aid}/decision")
@@ -218,6 +221,7 @@ def add(api: FastAPI, *, gate) -> None:
         ap["status"] = "decline_awaiting_review" if body.decision == "decline" else (
             "sanctioned" if body.decision == "sanction" else "sanctioned_modified")
         event(ap, "decided", decision=body.decision, amount=amount, agrees=agrees)
+        db.appraisal_put(ap)
         return {"status": ap["status"], "agrees": agrees,
                 "recommendation": rec if ap["blind"] else None}
 
@@ -234,6 +238,7 @@ def add(api: FastAPI, *, gate) -> None:
         if not body.agree:
             ap["decision"] = None                # back to the authority, with the review on record
         event(ap, "decline reviewed", agree=body.agree)
+        db.appraisal_put(ap)
         return {"status": ap["status"]}
 
     @api.get("/appraisal/ui", include_in_schema=False)

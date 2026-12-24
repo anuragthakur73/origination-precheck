@@ -79,4 +79,5 @@ def test_repeats_are_kept_and_judged(monkeypatch, tmp_path):
     m = AG.score(rec)
     row = [r for r in m["rows"] if r["key"] == "D01"][-1]
     assert row["repeats"] == 4 and row["steady"] is True                 # refer each time (the 4th refers by stop)
-    assert [r["stop"] for r in m["rows"]].count("no_submit") == 2      # --only D01 takes its planted variant too
+    assert [r["stop"] for r in m["rows"]].count("no_submit") == 1      # --only D01 is the set alone (S12)
+    assert {r["key"] for r in m["rows"]} == {"D01"} and m["runs"] == 4

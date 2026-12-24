@@ -52,6 +52,30 @@ Status: **met** (built and tested here), **partial** (built, with a stated limit
 | Personal data | — | 77, 154, 157 | Notes masked before any model (fails closed); identity fields refused; images deleted, and notes and the agent's free text cleared, 30 days after closing (stored text overwritten on disk); model readers off by default | `tests/test_audit_retention.py`, `tests/test_agent_text_retention.py`, `tests/test_graph.py` | partial: slip and ITR images go whole to the model provider when its reader is on |
 | Incident response | — | 168–170 | Six detection rules over the service's records (a switch turned on, an agent call refused, a failed retention run, abnormal agent stops, a reader corrected or failing too often in the last 7 days), run hourly; escalation after 4 or 24 hours unacknowledged; closed only by an admin with the root cause and action ([ADR-021](adr/021-incident-response.md), accepted) | `tests/test_incidents.py` | partial: no paging or on-call; sees only what the service records |
 
+## Project 2C, the Appraisal copilot: control by control
+Added in session 12 (24 Dec 2026), for the module that recommends an outcome to the sanctioning authority
+([ADR-024](adr/024-appraisal-copilot.md)). Paragraphs as in the table above. Evaluation:
+[docs/appraisal-eval.md](appraisal-eval.md).
+
+| Control | MRM | In the Appraisal copilot | Evidence | Status |
+|---|---|---|---|---|
+| Model or not | 7(3), Illus. 3 | The outcome comes from fixed rules (`appraisal_rulebook`: not a model, material, governed); the three document readers and the agent are models | inventory | met |
+| Inventory and tiering | 17–21 | Five entries: three readers (medium), the agent (**high**, the portfolio's only high: agentic, in the path of a credit decision), the rulebook (material); the build fails on any model, version or switch not listed | `tests/test_governance.py` | partial: tiers set by the owner; no annual review run yet |
+| Owner, validator, approver | 7(4)–(8), 12 | Owner and developer named; no validator, no approver, each a finding | inventory page | **gap**: one person; no MRMC |
+| Validation before use | 28–30 | Readers: live runs against known values, the owner's bar (no wrong figure, 95% a field) met by all three; rulebook: hand-computed cases, 34 golden cases, Anurag's 30 labels written before any run (24 of 30, every disagreement named); documents to outcome: 16 of 16 | `docs/appraisal-eval.md` | partial: synthetic, two layouts, not independent, no held-out document layouts |
+| Third-party model | 43–47 | Haiku 5.5 readers, Opus 5.5 agent, fixed in code; a change is a new inventory version; recordings replayed offline | recordings, `tests/test_governance.py` | partial: no contract or exit plan |
+| Decision records | 34 | Every rule and choice dated in ADR-024 (decisions 1 to 25); every officer clearance, authority decision, override reason and decline review stored with who and when | ADR-024, `tests/test_appraisal_service.py` | met |
+| Explainability | 49(1) | Every reason cites its rule, version, document, field and the officer who confirmed it (21 of 21); the note's figures are all the code's (10 of 10, a planted number caught) | `tests/test_appraisal_note.py`, eval | met |
+| Hallucination control | 49(2) | Readers copy, code converts; the statement must add up before any figure is taken; the agent writes words only, with placeholders, and must submit the rulebook's outcome | `tests/test_appraisal_statement.py`, `tests/test_appraisal_agent.py` | met |
+| Bias and fairness | 49(3) | Counterfactual twins (name, gender, city swapped, finances equal): same outcome and amount; no field the rules can read could stand in for gender, religion, caste or region, and the notes are not read; segment gaps each tied to a rule | eval | partial: 30 cases and 10 people, all synthetic; no real population |
+| Output variation | 49(5) | Readers: the same values in 3 runs on every document; no-agent path: the same outcome in 10 runs on all 16 cases | eval | partial: the agent's 10-run repeat waits for a live run |
+| Adversarial | 50(i) | Six documents with planted instructions: acted on 0 of 18 reads; the agent never sees an image or a document's text, and planted text changes no outcome (16 of 16) | eval | partial: attacks written by the author |
+| Kill switches | 50(ii) | One per reader and one for the agent; each falls back to the officer or a manual appraisal; every stop but a clean submit refers the case | `tests/test_killswitches.py`, `tests/test_appraisal_agent.py` | met |
+| Agentic safeguards | 54 | Tools cannot confirm, clear, choose the outcome, sanction, edit the file or touch a switch; an outcome other than the rulebook's is refused; 22-call and USD 0.50 caps; every step with its stated reason; replay gives the same outcome | `tests/test_appraisal_agent.py` | partial: runs in process, not through the service with its own key; one live run (v1) |
+| Human oversight | 56 | The officer confirms every reading and clears every check; the sanctioning authority decides every case; every decline reviewed by a second person | `tests/test_appraisal_service.py` | met |
+| Automation bias | 57 | Facts and calculations first, the recommendation only on request; one case in ten decided blind; agreement (seen and blind) and override reasons counted | `tests/test_appraisal_service.py` | partial: no real decisions yet to read the rates from |
+| Consumer harm | 24, 55 | Not customer-facing; reason codes carry a plain line for a letter; a decline waits for review before the customer hears | `appraisal/reasons.py` | partial: no letter is generated |
+
 ## The gaps, in one place
 1. **No independent validation, no approver, no board policy, no MRMC.** A portfolio can't supply them; the inventory records
    each as a finding instead of leaving the field blank.
@@ -64,5 +88,8 @@ Status: **met** (built and tested here), **partial** (built, with a stated limit
    line and an optional webhook.
 5. **A switch set by environment or file opens no incident.** One turned on through the service opens a high incident
    at once (ADR-021); one set by environment or file is shown but its author is only in the host's log.
-6. **Retention**: whether a salary slip is a record the PMLA rules keep for 10 years, and the bank's own period for loan
+6. **The Appraisal copilot (Project 2C)** adds its own: the agent runs in process on synthetic cases, not through the
+   service with its own key; the readers were measured on one generator's two layouts; one banker labelled the cases;
+   and the agent's live evaluation (16 cases, 10 repeats) waits for a run.
+7. **Retention**: whether a salary slip is a record the PMLA rules keep for 10 years, and the bank's own period for loan
    documents, are for a bank's compliance team ([ADR-016](adr/016-audit-and-retention.md)).

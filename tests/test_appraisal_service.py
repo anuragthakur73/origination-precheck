@@ -124,8 +124,11 @@ def test_deviations_need_the_approver_named(api):
     # none of the 10 synthetic sets has a deviation; the stored recommendation is given one (DB-HL-036, a valuation
     # 7 to 12 months old) to test the check
     aid = _first_seen(api)
-    rec = api.app.state.appraisals[aid]["recommendation"]
+    db = api.app.state.appraisals
+    ap = db.appraisal_get(aid)
+    rec = ap["recommendation"]
     rec["outcome"], rec["deviations"], rec["approver"] = "sanction_with_deviation", ["DB-HL-036"], "Regional Credit Head"
+    db.appraisal_put(ap)
     api.post(f"/appraisals/{aid}/reveal", headers=H["rca"])
     url = f"/appraisals/{aid}/decision"
     r = api.post(url, json={"decision": "sanction"}, headers=H["rca"])
@@ -167,3 +170,20 @@ def test_the_page_holds_no_data_and_allows_nothing_from_elsewhere(api):
         assert r.headers["cache-control"] == "no-store"
     js = api.get("/appraisal/ui/app.js").text
     assert "innerHTML" not in js and "localStorage" not in js and "sessionStorage" not in js
+
+def test_appraisals_and_decisions_outlive_a_restart(tmp_path):
+    # Project 2C S12: kept in the applications database, not in memory
+    path = str(tmp_path / "apps.db")
+    s1 = A.Store(path)
+    c1 = TestClient(create_app(s1, images=Images(), users=USERS, readers={}, itr_readers={}, onea=None))
+    aid = _first_seen(c1)
+    c1.post(f"/appraisals/{aid}/reveal", headers=H["rca"])
+    c1.post(f"/appraisals/{aid}/decision", json={"decision": "sanction"}, headers=H["rca"])
+    s1.close()
+    s2 = A.Store(path)
+    c2 = TestClient(create_app(s2, images=Images(), users=USERS, readers={}, itr_readers={}, onea=None))
+    a = c2.get(f"/appraisals/{aid}", headers=H["rca"]).json()
+    assert a["status"] == "sanctioned" and a["decision"]["by"] == "rca"
+    assert [e["what"] for e in a["events"]] == ["created", "revealed", "decided"]
+    assert _new(c2) == f"AP-{int(aid[3:]) + 1:04d}"                      # numbering carries on
+    s2.close()

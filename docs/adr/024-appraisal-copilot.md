@@ -243,18 +243,26 @@ limited actions, least privilege and traceability (54); human oversight must add
     manual baseline). The live agent measures (submitted, same outcome as no agent, notes, planted text, ten repeats)
     wait for Anurag's runs: `python -m eval.appraisal_agent --record` (16 runs, about USD 2) and
     `--only D01 --repeat 10` (about USD 1.20); the page then shows them.
+25. **Kept, and ready for acceptance** (session 12). Appraisals, their reveals, decisions and decline reviews are kept
+    in the applications database (`appraisals` table, one JSON document per appraisal, numbered in order), so a
+    restart loses nothing; the session-10 limit is closed and the inventory finding removed. `--only` in the live agent
+    eval now matches whole keys, so `--only D01` runs D01 alone (it also ran D01+INJ-S1 before: 20 runs, not 10). The
+    Appraisal copilot's RBI mapping is in [governance](../governance.md) (16 controls: 6 met, 9 partial, 1 gap), the
+    case study has its section 12, and a demo script is in `docs/demo/appraisal-copilot-demo-script.md`. Still open
+    at acceptance: the agent's live evaluation (16 cases, 10 repeats) and the agent through the service with its own
+    key; both stay stated limits, and every reader and the agent stay off by default.
 
 ## Build sequence (plan v0.1, section 11; Anurag confirmed the ~12 sessions on 22 Dec 2026)
 1 this ADR, the rules, reason codes (done) · 2 eligibility calculator with hand-computed cases (done) · 3 sanction rulebook (done) ·
 4 banker-labelled set (Anurag labels 30 before any model runs) and a synthetic document generator (done) · 5-7 valuation (5, built),
 legal (6, built) and bank-statement (7, built) readers · 8 cross-source conflict checks (built) · 9 the agent loop, tools, stops and kill switch (built) ·
 10 appraisal note and the sanctioning authority's page (built) · 11 eval (banker set, fairness, injection, repeatability) (built) ·
-12 inventory, tiering, RBI mapping, case study, video, and this ADR's acceptance.
+12 inventory, tiering, RBI mapping, case study, video script (built), and this ADR's acceptance.
 
 ## Consequences
 - 1A serves three home-loan versions; `rules_snapshot/` has five files, and the 1A drift check passes on both sides.
   Deployed 1A must be redeployed (and its policy re-indexed) before the hosted service's snapshot check matches.
-- README and the case study still say the service stops before sanction, which stays true until the module is built
-  and accepted.
+- README and the case study name the module as built and awaiting acceptance; the pre-check itself still never makes
+  or predicts the credit decision, and the readers and the agent stay off by default.
 - The rules are a fictional bank's, set by one banker. No bank's policy or RBI requirement is claimed for them
   (`bank_discretion: true`, `vs_rbi: not_applicable`).

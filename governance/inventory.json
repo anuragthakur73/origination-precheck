@@ -745,12 +745,16 @@
      "what": "Plan section 10 evaluation: banker set, reasons, documents to outcome, fairness twins, proxy fields, repeatability",
      "result": "24/30 agree, none unexplained; 21/21 reasons; 16/16 cases; twins equal; no proxy field; 16/16 repeat",
      "ref": "docs/appraisal-eval.md"
+    },
+    {
+     "what": "Appraisals and decisions kept in the applications database (session 12)",
+     "result": "survive a restart, numbering carries on",
+     "ref": "tests/test_appraisal_service.py"
     }
    ],
    "findings": [
     "Rules decided and labels written by the same person; cases built by Claude",
-    "Not in use until the module is accepted (ADR-024)",
-    "Appraisals and decisions are held in memory: a restart loses them (persistence owed, session 12)"
+    "Not in use until the module is accepted (ADR-024)"
    ]
   },
   {
