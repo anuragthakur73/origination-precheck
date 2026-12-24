@@ -7,7 +7,8 @@
 #
 # pdf-text-v1 was written on pdf_docs/files and frozen; held-out set 1 was drawn afterwards and scored (0 wrong, 22 of 115
 # blank). pdf-text-v2 learnt from set 1 and was frozen before set 2 was drawn; v3 learnt from set 2 and was frozen before
-# set 3. First scores: pdf_docs/RESULTS.md.
+# set 3, where a third of the fields were blank: fixed rules do not carry over to new layouts by themselves. v4 learnt from
+# set 3 and has no score on layouts new to it. First scores: pdf_docs/RESULTS.md.
 # Change a rule = change RULES_VERSION, and a new set of layouts is needed for a score that counts.
 import re
 from dataclasses import dataclass, field
@@ -16,7 +17,7 @@ from precheck import slip_text as T
 from precheck.pdfs import Page, Word
 from precheck.slip_ocr import DATE as _DATE4, FIRM
 
-RULES_VERSION = "pdf-text-v3"
+RULES_VERSION = "pdf-text-v4"
 PAN = re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b")
 DATE = rf"{_DATE4}|\d{{1,2}}[/.-]\d{{1,2}}[/.-]\d{{2}}(?!\d)|\d{{1,2}}[\s-]{T._NAME}[\s-]\d{{2}}(?!\d)"
 MONEY = re.compile(r"(?:rs\.?|inr|₹)?\s*[-(]?\s*\d[\d,]*(?:\.\d{1,2})?\s*\)?\s*(?:/-)?\s*\(?(?:cr|dr)?\.?\)?", re.I)
@@ -112,6 +113,10 @@ def _strip(c: Cell) -> Cell | None:
         ws[0] = Word(ws[0].text[1:], *(getattr(ws[0], k) for k in ("x0", "top", "x1", "bottom")))
     return Cell(ws, c.page) if ws else None
 
+def _unnumbered(c: Cell) -> Cell:
+    """'7. Gross Total Income' without its number."""
+    return Cell(c.words[1:], c.page) if len(c.words) > 1 and re.fullmatch(r"\(?\d{1,2}[.)]", c.words[0].text) else c
+
 def pairs(ls: list[list[Cell]], skip: set[int] = frozenset()) -> list[Pair]:
     """Every label with what is printed beside it, or, where nothing is beside it, directly under it."""
     out = []
@@ -121,6 +126,7 @@ def pairs(ls: list[list[Cell]], skip: set[int] = frozenset()) -> list[Pair]:
         for k, c in enumerate(ln):
             if not re.search(r"[A-Za-z]{2}", c.text) or _is_money(c.text):
                 continue
+            c = _unnumbered(c)
             label, rest = _split(c, k + 1 < len(ln) and _is_money(ln[k + 1].text))
             rest = _strip(rest) if rest else None
             vals = [rest] if rest else []
@@ -258,6 +264,8 @@ def _month_in(s: str) -> str | None:
     m = re.search(rf"\b{T._NAME}[\s.,'’-]*(?:20\d\d|\d\d)\b|(?<![\d/.-])\d{{1,2}}\s?[/-]\s?20\d\d\b|\b20\d\d-\d\d\b", s, re.I)
     return m[0] if m else None
 
+EMPLOYER = re.compile(r"(name of )?(the )?(employer|company|organisation)( s)?( name)?")
+
 def _largest(top: list[Cell]) -> Cell | None:
     """A firm without 'Ltd' or the like: the first thing on the page, if it is printed clearly larger than the rest."""
     if not top:
@@ -282,9 +290,10 @@ def slip(pages: list[Page]) -> TextRead:
     months += [(m, p.values[0].box) for _, plist in ps for p in plist if not p.below and SLIP_MONTH.fullmatch(p.label)
                and (m := _month_in(p.values[0].text)) and not re.search(DATE, p.values[0].text, re.I)]
     top = [c for p in pages[:1] for ln in ls[p.n] for c in ln if c.top < p.height * .25]
-    firm = next((c for c in top if re.search(FIRM, c.text, re.I) and not SLIP_TITLE.search(c.text) and ":" not in c.text
+    firm = next((c for c in top if re.search(FIRM, c.text, re.I) and not SLIP_TITLE.search(c.text) and ":" not in c.text and not EMPLOYER.fullmatch(norm(c.text))
                  and T.employer(c.text)), None) or _largest(top)
-    found = {"employer": Found(firm.text, firm.box) if firm else _labelled(ps, re.compile(r"(name of )?(the )?(employer|company|organisation)( name)?"), T.employer),
+    named = _labelled(ps, EMPLOYER, T.employer)
+    found = {"employer": named if named.text else Found(firm.text, firm.box) if firm else Found(),
              "pay_month": _pick(months, T.month), "net_pay": net, "gross_pay": gross, "date_of_joining": _labelled(ps, JOINED, T.date)}
     return _read(found, notes)
 
@@ -311,6 +320,8 @@ def itr(pages: list[Page]) -> tuple[TextRead, dict]:
     notes = []
     whole = [Cell([w for c in ln for w in c.words], n) for n, lls in ls.items() for ln in lls]
     ay = _pick([_cell_at(c, m) for c in whole for m in AY.finditer(re.sub(r"\s:\s", " ", c.text))], T.assessment_year)
+    if ay.text is None:
+        ay = _labelled(ps, re.compile(r"assessment year|a y"), T.assessment_year)
     form = _pick([(m[0], c.box) for c in whole for m in FORM.finditer(c.text)], T.itr_form)
     gti, ti, ded = (_figure(ps, ls, x, rupees, LAST_YEAR) for x in (GTI, TI, VIA))
     g, t, d = (rupees(x.text) for x in (gti, ti, ded))
@@ -418,6 +429,8 @@ def _to_columns(ln: list[Cell], cols: list[Column]) -> dict[str, list[Word]]:
     for c in ln:
         for w in c.words:
             near = min(figures, key=lambda k: min(abs(k.x1 - w.x1), abs(k.x0 - w.x0), abs((k.x0 + k.x1) - (w.x0 + w.x1)) / 2))
+            if re.fullmatch(r"[-–—]+|nil", w.text, re.I) and w.x1 > first_fig - 25:
+                continue                               # an empty column, printed as a dash
             aside = [k for k in left if re.fullmatch(r"\d+", w.text) and (abs(k.x0 - w.x0) < 4 or k.x0 <= w.x0 and w.x1 <= k.x1 + 4)]
             if aside:                                  # a cheque or serial number, standing under its own heading
                 out.setdefault(aside[0].kind, []).append(w)
@@ -587,8 +600,8 @@ def about(page: Page) -> About:
     acc = {re.sub(r"\s", "", m[1]) for m in ACCOUNT.finditer(text)} if kind == "bank_statement" else set()
     num = re.search(r"\bpage\s*(?:no)?\s*\.?\s*:?\s*(\d{1,3})\b", text, re.I)
     year = None
-    if kind == "itr" and (m := {T.assessment_year(x) for x in AY.findall(text)}) and len(m) == 1:
-        year = m.pop()
+    if kind == "itr":
+        year = T.assessment_year(itr([page])[0].printed["assessment_year"])
     if kind == "salary_slip":
         year = T.month(slip([page]).printed["pay_month"])
     only = lambda s: next(iter(s)) if len(s) == 1 else None

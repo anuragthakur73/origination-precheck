@@ -13,7 +13,7 @@ Kept as they were, whatever the rules do now.
 | pdf-text-v2 | held-out set 2 | 87 of 95 (92%) | 2 | 6 | 21 of 21 | no |
 | pdf-text-v3 | held-out set 3 | 62 of 95 (65%) | 6 | 27 | 19 of 21 | no |
 
-## The text rules now (pdf-text-v3)
+## The text rules now (pdf-text-v4)
 
 ### The layouts the rules were written on
 
@@ -89,20 +89,20 @@ Meets the bar: yes.
 
 ### Held-out set 3
 
-Documents put together right: 19 of 21 (scans included). Digital documents read: 19. Values right 62, wrong 6, blank 27. Statements whose every balance adds up: 2 of 4. Business figures of a return (shown only): right 6, wrong 0, blank 24.
+Documents put together right: 21 of 21 (scans included). Digital documents read: 19. Values right 85, wrong 0, blank 10. Statements whose every balance adds up: 2 of 4. Business figures of a return (shown only): right 27, wrong 0, blank 3.
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
-| salary slip | employer | 3 | 6 | 0 | 33% |
+| salary slip | employer | 9 | 0 | 0 | 100% |
 | salary slip | pay_month | 9 | 0 | 0 | 100% |
 | salary slip | net_pay | 9 | 0 | 0 | 100% |
 | salary slip | gross_pay | 9 | 0 | 0 | 100% |
 | salary slip | date_of_joining | 9 | 0 | 0 | 100% |
-| income tax return | assessment_year | 3 | 0 | 3 | 50% |
-| income tax return | itr_form | 4 | 0 | 2 | 67% |
-| income tax return | gross_total_income | 1 | 0 | 5 | 17% |
-| income tax return | total_income | 1 | 0 | 5 | 17% |
-| income tax return | filed_on | 4 | 0 | 2 | 67% |
+| income tax return | assessment_year | 6 | 0 | 0 | 100% |
+| income tax return | itr_form | 6 | 0 | 0 | 100% |
+| income tax return | gross_total_income | 6 | 0 | 0 | 100% |
+| income tax return | total_income | 6 | 0 | 0 | 100% |
+| income tax return | filed_on | 6 | 0 | 0 | 100% |
 | bank statement | period_from | 2 | 0 | 2 | 50% |
 | bank statement | period_to | 2 | 0 | 2 | 50% |
 | bank statement | opening_balance | 2 | 0 | 2 | 50% |

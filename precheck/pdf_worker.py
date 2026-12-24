@@ -91,6 +91,8 @@ def _hidden(page, words: list[list]) -> list[int]:
     im = _render(page, 110).convert("L")
     s, out = im.width / page.get_size()[0], []
     for i, (t, x0, y0, x1, y1) in enumerate(words):
+        if not any(ch.isalnum() for ch in t):          # a lone dash is too thin to judge, and says nothing
+            continue
         box = (max(0, int(x0 * s)), max(0, int(y0 * s)), min(im.width, int(x1 * s) + 1), min(im.height, int(y1 * s) + 1))
         if box[2] <= box[0] or box[3] <= box[1]:       # outside the page
             out.append(i)
