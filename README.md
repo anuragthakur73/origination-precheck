@@ -8,8 +8,8 @@ need deviation approval, and what change to the loan would fix it. Every result 
 date it came into force and the RBI paragraph behind it.
 
 The pre-check does **not** approve loans or predict the credit decision. A separate module, the **Appraisal copilot**
-(Project 2C, [ADR-024](docs/adr/024-appraisal-copilot.md), [evaluation](docs/appraisal-eval.md); built, awaiting acceptance,
-off by default), recommends sanction,
+(Project 2C, [ADR-024](docs/adr/024-appraisal-copilot.md), [evaluation](docs/appraisal-eval.md); built and accepted as
+the project's decision, its AI parts off by default), recommends sanction,
 decline or refer to the sanctioning authority from fixed rules, and a person decides every loan. Nothing here
 disburses. Demo Bank is a fictional bank and every loan file is synthetic; no real customer data is used anywhere.
 
