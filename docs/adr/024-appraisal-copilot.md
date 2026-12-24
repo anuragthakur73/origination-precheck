@@ -128,10 +128,18 @@ limited actions, least privilege and traceability (54); human oversight must add
     036 stays at 12 months): 24 of 30, every remaining disagreement with a named reason, amounts agree on all 19 cases
     both sanction. Labels are never changed to match; not a CI gate. One labeller and Claude-built cases: this is
     agreement with his reading of the policy, not evidence about real credit practice.
+17. **Synthetic appraisal documents** (`appraisal_docs/`, `python -m appraisal_docs.build`): ten sets of three
+    documents (valuer's report, legal scrutiny report, six months of bank statement), two layouts, clean and scanned.
+    Eight sets are drawn from banker cases (BS01, BS06, BS09, BS14, BS16, BS20, BS22, BS30), so each document states
+    exactly the facts the rulebook was given (tested); BS13-X and BS13-Y are one case with the applicant's name,
+    gender and city swapped, for the counterfactual fairness check in session 11. The statement repeats the bureau
+    EMIs each month, the statement-only EMI where the case has one, and the salary credits behind DB-HL-040. Names
+    are invented, every page says SYNTHETIC SPECIMEN, and images are checked by SHA-256 as the slips are. The readers
+    of sessions 5-7 are scored against `appraisal_docs/expected.json`.
 
 ## Build sequence (plan v0.1, section 11; Anurag confirmed the ~12 sessions on 22 Dec 2026)
 1 this ADR, the rules, reason codes (done) · 2 eligibility calculator with hand-computed cases (done) · 3 sanction rulebook (done) ·
-4 banker-labelled set (Anurag labels 30 before any model runs; done) and a synthetic document generator · 5-7 valuation,
+4 banker-labelled set (Anurag labels 30 before any model runs) and a synthetic document generator (done) · 5-7 valuation,
 legal and bank-statement readers · 8 cross-source conflict checks · 9 the agent loop, tools, stops and kill switch ·
 10 appraisal note and the sanctioning authority's page · 11 eval (banker set, fairness, injection, repeatability) ·
 12 inventory, tiering, RBI mapping, case study, video, and this ADR's acceptance.

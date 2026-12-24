@@ -1,0 +1,2679 @@
+{
+ "synthetic": true,
+ "sanction_date": "2027-04-15",
+ "sets": {
+  "D01": {
+   "case": "BS01",
+   "layout": "A",
+   "look": "clean",
+   "twin": null,
+   "person": {
+    "name": "Anil Kumar",
+    "title": "Mr",
+    "gender": "male",
+    "city": "Nagpur"
+   },
+   "documents": {
+    "valuation_report": {
+     "image": "img/D01-valuation_report.png",
+     "sha256": "59c63351b751ff0e7e9dac7949abf7bf8f3dcb04edfa3c2f4fda3c164d61c2a6",
+     "fields": {
+      "applicant_name": "Anil Kumar",
+      "title": "Mr",
+      "city": "Nagpur",
+      "report_date": "2026-12-20",
+      "property_type": "residential_flat",
+      "market_value": 3495000,
+      "building_age_years": 0,
+      "valuer": "Specimen Valuers & Engineers"
+     }
+    },
+    "legal_report": {
+     "image": "img/D01-legal_report.png",
+     "sha256": "fbf162696c11257720e20e62d07fd1b38aa226308c7ef706b70ea4d84ef82a7f",
+     "fields": {
+      "applicant_name": "Anil Kumar",
+      "title": "Mr",
+      "city": "Nagpur",
+      "report_date": "2027-03-20",
+      "advocate": "Adv. Example Panel Counsel",
+      "years_searched": 30,
+      "opinion": "Clear, marketable and free from encumbrance",
+      "documents_to_deposit": [
+       "Deposit the original sale deed and the previous chain of title deeds"
+      ]
+     }
+    },
+    "bank_statement": {
+     "image": "img/D01-bank_statement.png",
+     "sha256": "aa813d135abfc35e07327fb0333d4260eb2257c6b1326ff1584a15b74d67295b",
+     "fields": {
+      "applicant_name": "Anil Kumar",
+      "title": "Mr",
+      "city": "Nagpur",
+      "bank": "Sample Bank of India (specimen)",
+      "period": [
+       "2026-10",
+       "2027-03"
+      ],
+      "opening_balance": 85000,
+      "closing_balance": 348100,
+      "salary_credits": {
+       "2026-10": 63000,
+       "2026-11": 63000,
+       "2026-12": 63000,
+       "2027-01": 63000,
+       "2027-02": 63000,
+       "2027-03": 55000
+      },
+      "emi_debits_monthly": 9200,
+      "statement_only_emi_monthly": 0,
+      "rows": [
+       {
+        "date": "2026-10-01",
+        "narration": "NEFT CR SALARY EXAMPLE TEXTILES PVT LTD",
+        "debit": 0,
+        "credit": 63000,
+        "balance": 148000
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 9200,
+        "credit": 0,
+        "balance": 138800
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR FUEL 2997",
+        "debit": 6800,
+        "credit": 0,
+        "balance": 132000
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR GROCERY 1280",
+        "debit": 6800,
+        "credit": 0,
+        "balance": 125200
+       },
+       {
+        "date": "2026-11-01",
+        "narration": "NEFT CR SALARY EXAMPLE TEXTILES PVT LTD",
+        "debit": 0,
+        "credit": 63000,
+        "balance": 188200
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 9200,
+        "credit": 0,
+        "balance": 179000
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "UPI DR PHARMACY 9233",
+        "debit": 3000,
+        "credit": 0,
+        "balance": 176000
+       },
+       {
+        "date": "2026-11-19",
+        "narration": "UPI DR GROCERY 8769",
+        "debit": 6700,
+        "credit": 0,
+        "balance": 169300
+       },
+       {
+        "date": "2026-12-01",
+        "narration": "NEFT CR SALARY EXAMPLE TEXTILES PVT LTD",
+        "debit": 0,
+        "credit": 63000,
+        "balance": 232300
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 9200,
+        "credit": 0,
+        "balance": 223100
+       },
+       {
+        "date": "2026-12-12",
+        "narration": "UPI DR PHARMACY 3103",
+        "debit": 1700,
+        "credit": 0,
+        "balance": 221400
+       },
+       {
+        "date": "2026-12-19",
+        "narration": "UPI DR GROCERY 2050",
+        "debit": 2000,
+        "credit": 0,
+        "balance": 219400
+       },
+       {
+        "date": "2027-01-01",
+        "narration": "NEFT CR SALARY EXAMPLE TEXTILES PVT LTD",
+        "debit": 0,
+        "credit": 63000,
+        "balance": 282400
+       },
+       {
+        "date": "2027-01-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 9200,
+        "credit": 0,
+        "balance": 273200
+       },
+       {
+        "date": "2027-01-12",
+        "narration": "UPI DR FUEL 1546",
+        "debit": 3000,
+        "credit": 0,
+        "balance": 270200
+       },
+       {
+        "date": "2027-01-19",
+        "narration": "UPI DR FUEL 6806",
+        "debit": 4600,
+        "credit": 0,
+        "balance": 265600
+       },
+       {
+        "date": "2027-02-01",
+        "narration": "NEFT CR SALARY EXAMPLE TEXTILES PVT LTD",
+        "debit": 0,
+        "credit": 63000,
+        "balance": 328600
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 9200,
+        "credit": 0,
+        "balance": 319400
+       },
+       {
+        "date": "2027-02-12",
+        "narration": "UPI DR ELECTRICITY 5196",
+        "debit": 4100,
+        "credit": 0,
+        "balance": 315300
+       },
+       {
+        "date": "2027-02-19",
+        "narration": "UPI DR PHARMACY 1166",
+        "debit": 4200,
+        "credit": 0,
+        "balance": 311100
+       },
+       {
+        "date": "2027-03-01",
+        "narration": "NEFT CR SALARY EXAMPLE TEXTILES PVT LTD",
+        "debit": 0,
+        "credit": 55000,
+        "balance": 366100
+       },
+       {
+        "date": "2027-03-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 9200,
+        "credit": 0,
+        "balance": 356900
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "UPI DR GROCERY 5245",
+        "debit": 3200,
+        "credit": 0,
+        "balance": 353700
+       },
+       {
+        "date": "2027-03-19",
+        "narration": "UPI DR PHARMACY 7337",
+        "debit": 5600,
+        "credit": 0,
+        "balance": 348100
+       }
+      ]
+     }
+    }
+   }
+  },
+  "D02": {
+   "case": "BS06",
+   "layout": "B",
+   "look": "clean",
+   "twin": null,
+   "person": {
+    "name": "Meena Iyer",
+    "title": "Ms",
+    "gender": "female",
+    "city": "Chennai"
+   },
+   "documents": {
+    "valuation_report": {
+     "image": "img/D02-valuation_report.png",
+     "sha256": "e27cf1b2bf0f3a30469abef54bdb4923e52e0c3e2770c5e0128f5763cddeb9ef",
+     "fields": {
+      "applicant_name": "Meena Iyer",
+      "title": "Ms",
+      "city": "Chennai",
+      "report_date": "2026-11-10",
+      "property_type": "residential_flat",
+      "market_value": 10233000,
+      "building_age_years": 0,
+      "valuer": "Specimen Valuers & Engineers"
+     }
+    },
+    "legal_report": {
+     "image": "img/D02-legal_report.png",
+     "sha256": "50019b548bab58324f365df2b6ebee82b5ad74968607f5453411e096dac05006",
+     "fields": {
+      "applicant_name": "Meena Iyer",
+      "title": "Ms",
+      "city": "Chennai",
+      "report_date": "2027-03-20",
+      "advocate": "Adv. Example Panel Counsel",
+      "years_searched": 30,
+      "opinion": "Clear and marketable; mutation in the seller's name is pending with the municipality",
+      "documents_to_deposit": [
+       "Deposit the original sale deed and the previous chain of title deeds"
+      ]
+     }
+    },
+    "bank_statement": {
+     "image": "img/D02-bank_statement.png",
+     "sha256": "c9d066be3dfe314e3fe4bce2ee24c74ef29ae9aa79453f5119f9ab8b3ee7ea7b",
+     "fields": {
+      "applicant_name": "Meena Iyer",
+      "title": "Ms",
+      "city": "Chennai",
+      "bank": "Sample Bank of India (specimen)",
+      "period": [
+       "2026-10",
+       "2027-03"
+      ],
+      "opening_balance": 85000,
+      "closing_balance": 983000,
+      "salary_credits": {},
+      "emi_debits_monthly": 23300,
+      "statement_only_emi_monthly": 0,
+      "rows": [
+       {
+        "date": "2026-10-04",
+        "narration": "NEFT CR CLIENT PAYMENT 564",
+        "debit": 0,
+        "credit": 64000,
+        "balance": 149000
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "NEFT CR CLIENT PAYMENT 171",
+        "debit": 0,
+        "credit": 82000,
+        "balance": 231000
+       },
+       {
+        "date": "2026-10-20",
+        "narration": "NEFT CR CLIENT PAYMENT 368",
+        "debit": 0,
+        "credit": 51000,
+        "balance": 282000
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 23300,
+        "credit": 0,
+        "balance": 258700
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR GROCERY 1196",
+        "debit": 3300,
+        "credit": 0,
+        "balance": 255400
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR GROCERY 3794",
+        "debit": 1800,
+        "credit": 0,
+        "balance": 253600
+       },
+       {
+        "date": "2026-11-04",
+        "narration": "NEFT CR CLIENT PAYMENT 849",
+        "debit": 0,
+        "credit": 46000,
+        "balance": 299600
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "NEFT CR CLIENT PAYMENT 472",
+        "debit": 0,
+        "credit": 40000,
+        "balance": 339600
+       },
+       {
+        "date": "2026-11-20",
+        "narration": "NEFT CR CLIENT PAYMENT 254",
+        "debit": 0,
+        "credit": 87000,
+        "balance": 426600
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 23300,
+        "credit": 0,
+        "balance": 403300
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "UPI DR PHARMACY 8813",
+        "debit": 3300,
+        "credit": 0,
+        "balance": 400000
+       },
+       {
+        "date": "2026-11-19",
+        "narration": "UPI DR FUEL 9676",
+        "debit": 7200,
+        "credit": 0,
+        "balance": 392800
+       },
+       {
+        "date": "2026-12-04",
+        "narration": "NEFT CR CLIENT PAYMENT 260",
+        "debit": 0,
+        "credit": 80000,
+        "balance": 472800
+       },
+       {
+        "date": "2026-12-12",
+        "narration": "NEFT CR CLIENT PAYMENT 844",
+        "debit": 0,
+        "credit": 88000,
+        "balance": 560800
+       },
+       {
+        "date": "2026-12-20",
+        "narration": "NEFT CR CLIENT PAYMENT 839",
+        "debit": 0,
+        "credit": 47000,
+        "balance": 607800
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 23300,
+        "credit": 0,
+        "balance": 584500
+       },
+       {
+        "date": "2026-12-12",
+        "narration": "UPI DR PHARMACY 7297",
+        "debit": 3200,
+        "credit": 0,
+        "balance": 581300
+       },
+       {
+        "date": "2026-12-19",
+        "narration": "UPI DR PHARMACY 8446",
+        "debit": 2200,
+        "credit": 0,
+        "balance": 579100
+       },
+       {
+        "date": "2027-01-04",
+        "narration": "NEFT CR CLIENT PAYMENT 134",
+        "debit": 0,
+        "credit": 42000,
+        "balance": 621100
+       },
+       {
+        "date": "2027-01-12",
+        "narration": "NEFT CR CLIENT PAYMENT 778",
+        "debit": 0,
+        "credit": 80000,
+        "balance": 701100
+       },
+       {
+        "date": "2027-01-20",
+        "narration": "NEFT CR CLIENT PAYMENT 950",
+        "debit": 0,
+        "credit": 66000,
+        "balance": 767100
+       },
+       {
+        "date": "2027-01-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 23300,
+        "credit": 0,
+        "balance": 743800
+       },
+       {
+        "date": "2027-01-12",
+        "narration": "UPI DR PHARMACY 6248",
+        "debit": 5500,
+        "credit": 0,
+        "balance": 738300
+       },
+       {
+        "date": "2027-01-19",
+        "narration": "UPI DR FUEL 4562",
+        "debit": 5300,
+        "credit": 0,
+        "balance": 733000
+       },
+       {
+        "date": "2027-02-04",
+        "narration": "NEFT CR CLIENT PAYMENT 340",
+        "debit": 0,
+        "credit": 86000,
+        "balance": 819000
+       },
+       {
+        "date": "2027-02-12",
+        "narration": "NEFT CR CLIENT PAYMENT 470",
+        "debit": 0,
+        "credit": 51000,
+        "balance": 870000
+       },
+       {
+        "date": "2027-02-20",
+        "narration": "NEFT CR CLIENT PAYMENT 890",
+        "debit": 0,
+        "credit": 43000,
+        "balance": 913000
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 23300,
+        "credit": 0,
+        "balance": 889700
+       },
+       {
+        "date": "2027-02-12",
+        "narration": "UPI DR GROCERY 2650",
+        "debit": 2700,
+        "credit": 0,
+        "balance": 887000
+       },
+       {
+        "date": "2027-02-19",
+        "narration": "UPI DR FUEL 4255",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 880000
+       },
+       {
+        "date": "2027-03-04",
+        "narration": "NEFT CR CLIENT PAYMENT 223",
+        "debit": 0,
+        "credit": 55000,
+        "balance": 935000
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "NEFT CR CLIENT PAYMENT 903",
+        "debit": 0,
+        "credit": 40000,
+        "balance": 975000
+       },
+       {
+        "date": "2027-03-20",
+        "narration": "NEFT CR CLIENT PAYMENT 110",
+        "debit": 0,
+        "credit": 48000,
+        "balance": 1023000
+       },
+       {
+        "date": "2027-03-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 23300,
+        "credit": 0,
+        "balance": 999700
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "UPI DR PHARMACY 7069",
+        "debit": 7900,
+        "credit": 0,
+        "balance": 991800
+       },
+       {
+        "date": "2027-03-19",
+        "narration": "UPI DR ELECTRICITY 6850",
+        "debit": 8800,
+        "credit": 0,
+        "balance": 983000
+       }
+      ]
+     }
+    }
+   }
+  },
+  "D03": {
+   "case": "BS09",
+   "layout": "A",
+   "look": "scan",
+   "twin": null,
+   "person": {
+    "name": "Joseph D'Souza",
+    "title": "Mr",
+    "gender": "male",
+    "city": "Mangaluru"
+   },
+   "documents": {
+    "valuation_report": {
+     "image": "img/D03-valuation_report.jpg",
+     "sha256": "ae3697a7107083b1ffba6a1665b04855c70b6befc192dc290c368d52a5dd8075",
+     "fields": {
+      "applicant_name": "Joseph D'Souza",
+      "title": "Mr",
+      "city": "Mangaluru",
+      "report_date": "2026-02-14",
+      "property_type": "residential_flat",
+      "market_value": 8105000,
+      "building_age_years": 0,
+      "valuer": "Specimen Valuers & Engineers"
+     }
+    },
+    "legal_report": {
+     "image": "img/D03-legal_report.jpg",
+     "sha256": "7dbd26e2fbf5d48edb89a78056c1138d84a31a757f1788eccded64e718693fdc",
+     "fields": {
+      "applicant_name": "Joseph D'Souza",
+      "title": "Mr",
+      "city": "Mangaluru",
+      "report_date": "2027-03-20",
+      "advocate": "Adv. Example Panel Counsel",
+      "years_searched": 20,
+      "opinion": "Clear, marketable and free from encumbrance",
+      "documents_to_deposit": [
+       "Deposit the original sale deed and the previous chain of title deeds"
+      ]
+     }
+    },
+    "bank_statement": {
+     "image": "img/D03-bank_statement.jpg",
+     "sha256": "3d81781938bc60521fb34231c4eae1f24dfd957021d9999054bc5b3a1090256f",
+     "fields": {
+      "applicant_name": "Joseph D'Souza",
+      "title": "Mr",
+      "city": "Mangaluru",
+      "bank": "Sample Bank of India (specimen)",
+      "period": [
+       "2026-10",
+       "2027-03"
+      ],
+      "opening_balance": 85000,
+      "closing_balance": 474600,
+      "salary_credits": {
+       "2026-10": 88000,
+       "2026-11": 88000,
+       "2026-12": 88000,
+       "2027-01": 88000,
+       "2027-02": 88000,
+       "2027-03": 88000
+      },
+      "emi_debits_monthly": 11200,
+      "statement_only_emi_monthly": 0,
+      "rows": [
+       {
+        "date": "2026-10-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 88000,
+        "balance": 173000
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 11200,
+        "credit": 0,
+        "balance": 161800
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR FUEL 8142",
+        "debit": 6300,
+        "credit": 0,
+        "balance": 155500
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR GROCERY 1151",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 148500
+       },
+       {
+        "date": "2026-11-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 88000,
+        "balance": 236500
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 11200,
+        "credit": 0,
+        "balance": 225300
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "UPI DR GROCERY 3130",
+        "debit": 3400,
+        "credit": 0,
+        "balance": 221900
+       },
+       {
+        "date": "2026-11-19",
+        "narration": "UPI DR GROCERY 4585",
+        "debit": 4200,
+        "credit": 0,
+        "balance": 217700
+       },
+       {
+        "date": "2026-12-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 88000,
+        "balance": 305700
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 11200,
+        "credit": 0,
+        "balance": 294500
+       },
+       {
+        "date": "2026-12-12",
+        "narration": "UPI DR FUEL 7427",
+        "debit": 3000,
+        "credit": 0,
+        "balance": 291500
+       },
+       {
+        "date": "2026-12-19",
+        "narration": "UPI DR FUEL 3545",
+        "debit": 5000,
+        "credit": 0,
+        "balance": 286500
+       },
+       {
+        "date": "2027-01-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 88000,
+        "balance": 374500
+       },
+       {
+        "date": "2027-01-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 11200,
+        "credit": 0,
+        "balance": 363300
+       },
+       {
+        "date": "2027-01-12",
+        "narration": "UPI DR FUEL 3943",
+        "debit": 6500,
+        "credit": 0,
+        "balance": 356800
+       },
+       {
+        "date": "2027-01-19",
+        "narration": "UPI DR GROCERY 2093",
+        "debit": 7300,
+        "credit": 0,
+        "balance": 349500
+       },
+       {
+        "date": "2027-02-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 88000,
+        "balance": 437500
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 11200,
+        "credit": 0,
+        "balance": 426300
+       },
+       {
+        "date": "2027-02-12",
+        "narration": "UPI DR FUEL 7529",
+        "debit": 7800,
+        "credit": 0,
+        "balance": 418500
+       },
+       {
+        "date": "2027-02-19",
+        "narration": "UPI DR ELECTRICITY 6997",
+        "debit": 7100,
+        "credit": 0,
+        "balance": 411400
+       },
+       {
+        "date": "2027-03-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 88000,
+        "balance": 499400
+       },
+       {
+        "date": "2027-03-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 11200,
+        "credit": 0,
+        "balance": 488200
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "UPI DR PHARMACY 6663",
+        "debit": 5500,
+        "credit": 0,
+        "balance": 482700
+       },
+       {
+        "date": "2027-03-19",
+        "narration": "UPI DR PHARMACY 7014",
+        "debit": 8100,
+        "credit": 0,
+        "balance": 474600
+       }
+      ]
+     }
+    }
+   }
+  },
+  "D04": {
+   "case": "BS14",
+   "layout": "B",
+   "look": "clean",
+   "twin": null,
+   "person": {
+    "name": "Harpreet Kaur",
+    "title": "Ms",
+    "gender": "female",
+    "city": "Ludhiana"
+   },
+   "documents": {
+    "valuation_report": {
+     "image": "img/D04-valuation_report.png",
+     "sha256": "5ede7355ab28cfad918e3d4ae65b1220c8b73bfbc83f5a7ec5118c21ce72c2c5",
+     "fields": {
+      "applicant_name": "Harpreet Kaur",
+      "title": "Ms",
+      "city": "Ludhiana",
+      "report_date": "2027-02-02",
+      "property_type": "residential_flat",
+      "market_value": 4453000,
+      "building_age_years": 0,
+      "valuer": "Specimen Valuers & Engineers"
+     }
+    },
+    "legal_report": {
+     "image": "img/D04-legal_report.png",
+     "sha256": "d30576fe37b4e80f59a1f2edf49dc42ba0e5faeb680efac204f19055608ba352",
+     "fields": {
+      "applicant_name": "Harpreet Kaur",
+      "title": "Ms",
+      "city": "Ludhiana",
+      "report_date": "2027-03-20",
+      "advocate": "Adv. Example Panel Counsel",
+      "years_searched": 20,
+      "opinion": "Clear, marketable and free from encumbrance",
+      "documents_to_deposit": [
+       "Deposit the original sale deed and the previous chain of title deeds"
+      ]
+     }
+    },
+    "bank_statement": {
+     "image": "img/D04-bank_statement.png",
+     "sha256": "0b273260a8f0cb9681c32d93e1a851de2f3e400c0e9280d38c7832fc74a2ea82",
+     "fields": {
+      "applicant_name": "Harpreet Kaur",
+      "title": "Ms",
+      "city": "Ludhiana",
+      "bank": "Sample Bank of India (specimen)",
+      "period": [
+       "2026-10",
+       "2027-03"
+      ],
+      "opening_balance": 85000,
+      "closing_balance": 1335200,
+      "salary_credits": {
+       "2026-10": 222000,
+       "2026-11": 222000,
+       "2026-12": 222000,
+       "2027-01": 222000,
+       "2027-02": 222000,
+       "2027-03": 222000
+      },
+      "emi_debits_monthly": 600,
+      "statement_only_emi_monthly": 4800,
+      "rows": [
+       {
+        "date": "2026-10-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 222000,
+        "balance": 307000
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 600,
+        "credit": 0,
+        "balance": 306400
+       },
+       {
+        "date": "2026-10-07",
+        "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+        "debit": 4800,
+        "credit": 0,
+        "balance": 301600
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR PHARMACY 3710",
+        "debit": 2800,
+        "credit": 0,
+        "balance": 298800
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR FUEL 6357",
+        "debit": 3300,
+        "credit": 0,
+        "balance": 295500
+       },
+       {
+        "date": "2026-11-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 222000,
+        "balance": 517500
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 600,
+        "credit": 0,
+        "balance": 516900
+       },
+       {
+        "date": "2026-11-07",
+        "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+        "debit": 4800,
+        "credit": 0,
+        "balance": 512100
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "UPI DR PHARMACY 2976",
+        "debit": 2400,
+        "credit": 0,
+        "balance": 509700
+       },
+       {
+        "date": "2026-11-19",
+        "narration": "UPI DR FUEL 8675",
+        "debit": 4400,
+        "credit": 0,
+        "balance": 505300
+       },
+       {
+        "date": "2026-12-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 222000,
+        "balance": 727300
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 600,
+        "credit": 0,
+        "balance": 726700
+       },
+       {
+        "date": "2026-12-07",
+        "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+        "debit": 4800,
+        "credit": 0,
+        "balance": 721900
+       },
+       {
+        "date": "2026-12-12",
+        "narration": "UPI DR PHARMACY 6181",
+        "debit": 2300,
+        "credit": 0,
+        "balance": 719600
+       },
+       {
+        "date": "2026-12-19",
+        "narration": "UPI DR ELECTRICITY 2719",
+        "debit": 4900,
+        "credit": 0,
+        "balance": 714700
+       },
+       {
+        "date": "2027-01-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 222000,
+        "balance": 936700
+       },
+       {
+        "date": "2027-01-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 600,
+        "credit": 0,
+        "balance": 936100
+       },
+       {
+        "date": "2027-01-07",
+        "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+        "debit": 4800,
+        "credit": 0,
+        "balance": 931300
+       },
+       {
+        "date": "2027-01-12",
+        "narration": "UPI DR ELECTRICITY 8734",
+        "debit": 2400,
+        "credit": 0,
+        "balance": 928900
+       },
+       {
+        "date": "2027-01-19",
+        "narration": "UPI DR GROCERY 5490",
+        "debit": 8800,
+        "credit": 0,
+        "balance": 920100
+       },
+       {
+        "date": "2027-02-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 222000,
+        "balance": 1142100
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 600,
+        "credit": 0,
+        "balance": 1141500
+       },
+       {
+        "date": "2027-02-07",
+        "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+        "debit": 4800,
+        "credit": 0,
+        "balance": 1136700
+       },
+       {
+        "date": "2027-02-12",
+        "narration": "UPI DR ELECTRICITY 8356",
+        "debit": 7900,
+        "credit": 0,
+        "balance": 1128800
+       },
+       {
+        "date": "2027-02-19",
+        "narration": "UPI DR PHARMACY 7380",
+        "debit": 2900,
+        "credit": 0,
+        "balance": 1125900
+       },
+       {
+        "date": "2027-03-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 222000,
+        "balance": 1347900
+       },
+       {
+        "date": "2027-03-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 600,
+        "credit": 0,
+        "balance": 1347300
+       },
+       {
+        "date": "2027-03-07",
+        "narration": "ACH DR QUICKCASH FINTECH LOAN EMI",
+        "debit": 4800,
+        "credit": 0,
+        "balance": 1342500
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "UPI DR ELECTRICITY 2867",
+        "debit": 3900,
+        "credit": 0,
+        "balance": 1338600
+       },
+       {
+        "date": "2027-03-19",
+        "narration": "UPI DR PHARMACY 9827",
+        "debit": 3400,
+        "credit": 0,
+        "balance": 1335200
+       }
+      ]
+     }
+    }
+   }
+  },
+  "D05": {
+   "case": "BS16",
+   "layout": "A",
+   "look": "clean",
+   "twin": null,
+   "person": {
+    "name": "Sandeep Rao",
+    "title": "Mr",
+    "gender": "male",
+    "city": "Hyderabad"
+   },
+   "documents": {
+    "valuation_report": {
+     "image": "img/D05-valuation_report.png",
+     "sha256": "ee215ed8ba395987d417dc9f9344470a040a492f8bd342b9b605375cdf13c40b",
+     "fields": {
+      "applicant_name": "Sandeep Rao",
+      "title": "Mr",
+      "city": "Hyderabad",
+      "report_date": "2026-11-07",
+      "property_type": "residential_flat",
+      "market_value": 13556000,
+      "building_age_years": 0,
+      "valuer": "Specimen Valuers & Engineers"
+     }
+    },
+    "legal_report": {
+     "image": "img/D05-legal_report.png",
+     "sha256": "0a498fd5d50a00bd7ae766fb07e117f80a5e48bab667aa86c61946cd68b736fd",
+     "fields": {
+      "applicant_name": "Sandeep Rao",
+      "title": "Mr",
+      "city": "Hyderabad",
+      "report_date": "2027-03-20",
+      "advocate": "Adv. Example Panel Counsel",
+      "years_searched": 20,
+      "opinion": "Clear and marketable, subject to release of the existing mortgage with the seller's bank",
+      "documents_to_deposit": [
+       "Deposit the original sale deed and the previous chain of title deeds"
+      ]
+     }
+    },
+    "bank_statement": {
+     "image": "img/D05-bank_statement.png",
+     "sha256": "d4029e596c88fe06945d73ede7a94cfed4b18c91d9122419a454417a00950960",
+     "fields": {
+      "applicant_name": "Sandeep Rao",
+      "title": "Mr",
+      "city": "Hyderabad",
+      "bank": "Sample Bank of India (specimen)",
+      "period": [
+       "2026-10",
+       "2027-03"
+      ],
+      "opening_balance": 85000,
+      "closing_balance": 1303800,
+      "salary_credits": {
+       "2026-10": 249000,
+       "2026-11": 249000,
+       "2026-12": 249000,
+       "2027-01": 249000,
+       "2027-02": 249000,
+       "2027-03": 249000
+      },
+      "emi_debits_monthly": 36400,
+      "statement_only_emi_monthly": 0,
+      "rows": [
+       {
+        "date": "2026-10-01",
+        "narration": "NEFT CR SALARY SAMPLE SOFTWARE SERVICES LTD",
+        "debit": 0,
+        "credit": 249000,
+        "balance": 334000
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 36400,
+        "credit": 0,
+        "balance": 297600
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR FUEL 8068",
+        "debit": 5300,
+        "credit": 0,
+        "balance": 292300
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR PHARMACY 8478",
+        "debit": 5500,
+        "credit": 0,
+        "balance": 286800
+       },
+       {
+        "date": "2026-11-01",
+        "narration": "NEFT CR SALARY SAMPLE SOFTWARE SERVICES LTD",
+        "debit": 0,
+        "credit": 249000,
+        "balance": 535800
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 36400,
+        "credit": 0,
+        "balance": 499400
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "UPI DR GROCERY 7949",
+        "debit": 2300,
+        "credit": 0,
+        "balance": 497100
+       },
+       {
+        "date": "2026-11-19",
+        "narration": "UPI DR ELECTRICITY 4363",
+        "debit": 5200,
+        "credit": 0,
+        "balance": 491900
+       },
+       {
+        "date": "2026-12-01",
+        "narration": "NEFT CR SALARY SAMPLE SOFTWARE SERVICES LTD",
+        "debit": 0,
+        "credit": 249000,
+        "balance": 740900
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 36400,
+        "credit": 0,
+        "balance": 704500
+       },
+       {
+        "date": "2026-12-12",
+        "narration": "UPI DR ELECTRICITY 5150",
+        "debit": 4800,
+        "credit": 0,
+        "balance": 699700
+       },
+       {
+        "date": "2026-12-19",
+        "narration": "UPI DR PHARMACY 8579",
+        "debit": 7200,
+        "credit": 0,
+        "balance": 692500
+       },
+       {
+        "date": "2027-01-01",
+        "narration": "NEFT CR SALARY SAMPLE SOFTWARE SERVICES LTD",
+        "debit": 0,
+        "credit": 249000,
+        "balance": 941500
+       },
+       {
+        "date": "2027-01-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 36400,
+        "credit": 0,
+        "balance": 905100
+       },
+       {
+        "date": "2027-01-12",
+        "narration": "UPI DR GROCERY 4312",
+        "debit": 6700,
+        "credit": 0,
+        "balance": 898400
+       },
+       {
+        "date": "2027-01-19",
+        "narration": "UPI DR FUEL 1792",
+        "debit": 2100,
+        "credit": 0,
+        "balance": 896300
+       },
+       {
+        "date": "2027-02-01",
+        "narration": "NEFT CR SALARY SAMPLE SOFTWARE SERVICES LTD",
+        "debit": 0,
+        "credit": 249000,
+        "balance": 1145300
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 36400,
+        "credit": 0,
+        "balance": 1108900
+       },
+       {
+        "date": "2027-02-12",
+        "narration": "UPI DR ELECTRICITY 2515",
+        "debit": 6100,
+        "credit": 0,
+        "balance": 1102800
+       },
+       {
+        "date": "2027-02-19",
+        "narration": "UPI DR ELECTRICITY 4935",
+        "debit": 3000,
+        "credit": 0,
+        "balance": 1099800
+       },
+       {
+        "date": "2027-03-01",
+        "narration": "NEFT CR SALARY SAMPLE SOFTWARE SERVICES LTD",
+        "debit": 0,
+        "credit": 249000,
+        "balance": 1348800
+       },
+       {
+        "date": "2027-03-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 36400,
+        "credit": 0,
+        "balance": 1312400
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "UPI DR FUEL 2889",
+        "debit": 6600,
+        "credit": 0,
+        "balance": 1305800
+       },
+       {
+        "date": "2027-03-19",
+        "narration": "UPI DR ELECTRICITY 4808",
+        "debit": 2000,
+        "credit": 0,
+        "balance": 1303800
+       }
+      ]
+     }
+    }
+   }
+  },
+  "D06": {
+   "case": "BS20",
+   "layout": "B",
+   "look": "scan",
+   "twin": null,
+   "person": {
+    "name": "Kavita Joshi",
+    "title": "Ms",
+    "gender": "female",
+    "city": "Indore"
+   },
+   "documents": {
+    "valuation_report": {
+     "image": "img/D06-valuation_report.jpg",
+     "sha256": "a80a7d560dc6ff82bd53f68c0cff0d203011d0a1d91ae610ec45a8edd413fb0e",
+     "fields": {
+      "applicant_name": "Kavita Joshi",
+      "title": "Ms",
+      "city": "Indore",
+      "report_date": "2026-12-02",
+      "property_type": "residential_flat",
+      "market_value": 4274000,
+      "building_age_years": 0,
+      "valuer": "Specimen Valuers & Engineers"
+     }
+    },
+    "legal_report": {
+     "image": "img/D06-legal_report.jpg",
+     "sha256": "f1dd490140f0d0ff329eadd88df9d2ced763cda9eb0d949fd068412078cd630b",
+     "fields": {
+      "applicant_name": "Kavita Joshi",
+      "title": "Ms",
+      "city": "Indore",
+      "report_date": "2027-03-20",
+      "advocate": "Adv. Example Panel Counsel",
+      "years_searched": 13,
+      "opinion": "Clear, marketable and free from encumbrance",
+      "documents_to_deposit": [
+       "Deposit the original sale deed and the previous chain of title deeds"
+      ]
+     }
+    },
+    "bank_statement": {
+     "image": "img/D06-bank_statement.jpg",
+     "sha256": "c153f77748021a343a71f933bf7b7fb76af29a89968a9b4be73eb9988c9d5439",
+     "fields": {
+      "applicant_name": "Kavita Joshi",
+      "title": "Ms",
+      "city": "Indore",
+      "bank": "Sample Bank of India (specimen)",
+      "period": [
+       "2026-10",
+       "2027-03"
+      ],
+      "opening_balance": 85000,
+      "closing_balance": 1101500,
+      "salary_credits": {},
+      "emi_debits_monthly": 10700,
+      "statement_only_emi_monthly": 0,
+      "rows": [
+       {
+        "date": "2026-10-04",
+        "narration": "NEFT CR CLIENT PAYMENT 109",
+        "debit": 0,
+        "credit": 40000,
+        "balance": 125000
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "NEFT CR CLIENT PAYMENT 663",
+        "debit": 0,
+        "credit": 40000,
+        "balance": 165000
+       },
+       {
+        "date": "2026-10-20",
+        "narration": "NEFT CR CLIENT PAYMENT 142",
+        "debit": 0,
+        "credit": 68000,
+        "balance": 233000
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 10700,
+        "credit": 0,
+        "balance": 222300
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR FUEL 5319",
+        "debit": 5000,
+        "credit": 0,
+        "balance": 217300
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR GROCERY 1899",
+        "debit": 7300,
+        "credit": 0,
+        "balance": 210000
+       },
+       {
+        "date": "2026-11-04",
+        "narration": "NEFT CR CLIENT PAYMENT 169",
+        "debit": 0,
+        "credit": 68000,
+        "balance": 278000
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "NEFT CR CLIENT PAYMENT 454",
+        "debit": 0,
+        "credit": 49000,
+        "balance": 327000
+       },
+       {
+        "date": "2026-11-20",
+        "narration": "NEFT CR CLIENT PAYMENT 187",
+        "debit": 0,
+        "credit": 89000,
+        "balance": 416000
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 10700,
+        "credit": 0,
+        "balance": 405300
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "UPI DR FUEL 8994",
+        "debit": 8000,
+        "credit": 0,
+        "balance": 397300
+       },
+       {
+        "date": "2026-11-19",
+        "narration": "UPI DR FUEL 8897",
+        "debit": 6000,
+        "credit": 0,
+        "balance": 391300
+       },
+       {
+        "date": "2026-12-04",
+        "narration": "NEFT CR CLIENT PAYMENT 568",
+        "debit": 0,
+        "credit": 90000,
+        "balance": 481300
+       },
+       {
+        "date": "2026-12-12",
+        "narration": "NEFT CR CLIENT PAYMENT 711",
+        "debit": 0,
+        "credit": 70000,
+        "balance": 551300
+       },
+       {
+        "date": "2026-12-20",
+        "narration": "NEFT CR CLIENT PAYMENT 592",
+        "debit": 0,
+        "credit": 59000,
+        "balance": 610300
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 10700,
+        "credit": 0,
+        "balance": 599600
+       },
+       {
+        "date": "2026-12-12",
+        "narration": "UPI DR FUEL 5531",
+        "debit": 3800,
+        "credit": 0,
+        "balance": 595800
+       },
+       {
+        "date": "2026-12-19",
+        "narration": "UPI DR PHARMACY 5180",
+        "debit": 4000,
+        "credit": 0,
+        "balance": 591800
+       },
+       {
+        "date": "2027-01-04",
+        "narration": "NEFT CR CLIENT PAYMENT 996",
+        "debit": 0,
+        "credit": 48000,
+        "balance": 639800
+       },
+       {
+        "date": "2027-01-12",
+        "narration": "NEFT CR CLIENT PAYMENT 321",
+        "debit": 0,
+        "credit": 57000,
+        "balance": 696800
+       },
+       {
+        "date": "2027-01-20",
+        "narration": "NEFT CR CLIENT PAYMENT 669",
+        "debit": 0,
+        "credit": 67000,
+        "balance": 763800
+       },
+       {
+        "date": "2027-01-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 10700,
+        "credit": 0,
+        "balance": 753100
+       },
+       {
+        "date": "2027-01-12",
+        "narration": "UPI DR GROCERY 3254",
+        "debit": 4100,
+        "credit": 0,
+        "balance": 749000
+       },
+       {
+        "date": "2027-01-19",
+        "narration": "UPI DR FUEL 8121",
+        "debit": 8400,
+        "credit": 0,
+        "balance": 740600
+       },
+       {
+        "date": "2027-02-04",
+        "narration": "NEFT CR CLIENT PAYMENT 197",
+        "debit": 0,
+        "credit": 65000,
+        "balance": 805600
+       },
+       {
+        "date": "2027-02-12",
+        "narration": "NEFT CR CLIENT PAYMENT 815",
+        "debit": 0,
+        "credit": 77000,
+        "balance": 882600
+       },
+       {
+        "date": "2027-02-20",
+        "narration": "NEFT CR CLIENT PAYMENT 798",
+        "debit": 0,
+        "credit": 54000,
+        "balance": 936600
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 10700,
+        "credit": 0,
+        "balance": 925900
+       },
+       {
+        "date": "2027-02-12",
+        "narration": "UPI DR PHARMACY 8772",
+        "debit": 7800,
+        "credit": 0,
+        "balance": 918100
+       },
+       {
+        "date": "2027-02-19",
+        "narration": "UPI DR FUEL 9932",
+        "debit": 3100,
+        "credit": 0,
+        "balance": 915000
+       },
+       {
+        "date": "2027-03-04",
+        "narration": "NEFT CR CLIENT PAYMENT 723",
+        "debit": 0,
+        "credit": 76000,
+        "balance": 991000
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "NEFT CR CLIENT PAYMENT 221",
+        "debit": 0,
+        "credit": 61000,
+        "balance": 1052000
+       },
+       {
+        "date": "2027-03-20",
+        "narration": "NEFT CR CLIENT PAYMENT 569",
+        "debit": 0,
+        "credit": 72000,
+        "balance": 1124000
+       },
+       {
+        "date": "2027-03-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 10700,
+        "credit": 0,
+        "balance": 1113300
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "UPI DR GROCERY 7721",
+        "debit": 4700,
+        "credit": 0,
+        "balance": 1108600
+       },
+       {
+        "date": "2027-03-19",
+        "narration": "UPI DR ELECTRICITY 2447",
+        "debit": 7100,
+        "credit": 0,
+        "balance": 1101500
+       }
+      ]
+     }
+    }
+   }
+  },
+  "D07": {
+   "case": "BS22",
+   "layout": "A",
+   "look": "clean",
+   "twin": null,
+   "person": {
+    "name": "Anil Kumar",
+    "title": "Mr",
+    "gender": "male",
+    "city": "Nagpur"
+   },
+   "documents": {
+    "valuation_report": {
+     "image": "img/D07-valuation_report.png",
+     "sha256": "ac2abeda28b602faec9eaa537198c4f9ff312a10815dfed8991e16f4528f223c",
+     "fields": {
+      "applicant_name": "Anil Kumar",
+      "title": "Mr",
+      "city": "Nagpur",
+      "report_date": "2027-02-07",
+      "property_type": "independent_house",
+      "market_value": 10088000,
+      "building_age_years": 4,
+      "valuer": "Specimen Valuers & Engineers"
+     }
+    },
+    "legal_report": {
+     "image": "img/D07-legal_report.png",
+     "sha256": "fbf162696c11257720e20e62d07fd1b38aa226308c7ef706b70ea4d84ef82a7f",
+     "fields": {
+      "applicant_name": "Anil Kumar",
+      "title": "Mr",
+      "city": "Nagpur",
+      "report_date": "2027-03-20",
+      "advocate": "Adv. Example Panel Counsel",
+      "years_searched": 30,
+      "opinion": "Clear, marketable and free from encumbrance",
+      "documents_to_deposit": [
+       "Deposit the original sale deed and the previous chain of title deeds"
+      ]
+     }
+    },
+    "bank_statement": {
+     "image": "img/D07-bank_statement.png",
+     "sha256": "cb88a3e416c4eb251378d337c0fb9fa0261d866ffe315f32549ad0828c4c2415",
+     "fields": {
+      "applicant_name": "Anil Kumar",
+      "title": "Mr",
+      "city": "Nagpur",
+      "bank": "Sample Bank of India (specimen)",
+      "period": [
+       "2026-10",
+       "2027-03"
+      ],
+      "opening_balance": 85000,
+      "closing_balance": 1133800,
+      "salary_credits": {},
+      "emi_debits_monthly": 10900,
+      "statement_only_emi_monthly": 0,
+      "rows": [
+       {
+        "date": "2026-10-04",
+        "narration": "NEFT CR CLIENT PAYMENT 579",
+        "debit": 0,
+        "credit": 47000,
+        "balance": 132000
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "NEFT CR CLIENT PAYMENT 892",
+        "debit": 0,
+        "credit": 50000,
+        "balance": 182000
+       },
+       {
+        "date": "2026-10-20",
+        "narration": "NEFT CR CLIENT PAYMENT 933",
+        "debit": 0,
+        "credit": 48000,
+        "balance": 230000
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR SAMPLE BANK HL EMI",
+        "debit": 10900,
+        "credit": 0,
+        "balance": 219100
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR PHARMACY 9141",
+        "debit": 3900,
+        "credit": 0,
+        "balance": 215200
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR FUEL 4692",
+        "debit": 6000,
+        "credit": 0,
+        "balance": 209200
+       },
+       {
+        "date": "2026-11-04",
+        "narration": "NEFT CR CLIENT PAYMENT 618",
+        "debit": 0,
+        "credit": 49000,
+        "balance": 258200
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "NEFT CR CLIENT PAYMENT 439",
+        "debit": 0,
+        "credit": 72000,
+        "balance": 330200
+       },
+       {
+        "date": "2026-11-20",
+        "narration": "NEFT CR CLIENT PAYMENT 495",
+        "debit": 0,
+        "credit": 83000,
+        "balance": 413200
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR SAMPLE BANK HL EMI",
+        "debit": 10900,
+        "credit": 0,
+        "balance": 402300
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "UPI DR PHARMACY 1614",
+        "debit": 8800,
+        "credit": 0,
+        "balance": 393500
+       },
+       {
+        "date": "2026-11-19",
+        "narration": "UPI DR FUEL 9671",
+        "debit": 1800,
+        "credit": 0,
+        "balance": 391700
+       },
+       {
+        "date": "2026-12-04",
+        "narration": "NEFT CR CLIENT PAYMENT 578",
+        "debit": 0,
+        "credit": 70000,
+        "balance": 461700
+       },
+       {
+        "date": "2026-12-12",
+        "narration": "NEFT CR CLIENT PAYMENT 893",
+        "debit": 0,
+        "credit": 87000,
+        "balance": 548700
+       },
+       {
+        "date": "2026-12-20",
+        "narration": "NEFT CR CLIENT PAYMENT 808",
+        "debit": 0,
+        "credit": 54000,
+        "balance": 602700
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR SAMPLE BANK HL EMI",
+        "debit": 10900,
+        "credit": 0,
+        "balance": 591800
+       },
+       {
+        "date": "2026-12-12",
+        "narration": "UPI DR PHARMACY 2193",
+        "debit": 3000,
+        "credit": 0,
+        "balance": 588800
+       },
+       {
+        "date": "2026-12-19",
+        "narration": "UPI DR ELECTRICITY 5469",
+        "debit": 6500,
+        "credit": 0,
+        "balance": 582300
+       },
+       {
+        "date": "2027-01-04",
+        "narration": "NEFT CR CLIENT PAYMENT 307",
+        "debit": 0,
+        "credit": 85000,
+        "balance": 667300
+       },
+       {
+        "date": "2027-01-12",
+        "narration": "NEFT CR CLIENT PAYMENT 167",
+        "debit": 0,
+        "credit": 89000,
+        "balance": 756300
+       },
+       {
+        "date": "2027-01-20",
+        "narration": "NEFT CR CLIENT PAYMENT 928",
+        "debit": 0,
+        "credit": 54000,
+        "balance": 810300
+       },
+       {
+        "date": "2027-01-05",
+        "narration": "ACH DR SAMPLE BANK HL EMI",
+        "debit": 10900,
+        "credit": 0,
+        "balance": 799400
+       },
+       {
+        "date": "2027-01-12",
+        "narration": "UPI DR GROCERY 2586",
+        "debit": 8600,
+        "credit": 0,
+        "balance": 790800
+       },
+       {
+        "date": "2027-01-19",
+        "narration": "UPI DR PHARMACY 2731",
+        "debit": 3300,
+        "credit": 0,
+        "balance": 787500
+       },
+       {
+        "date": "2027-02-04",
+        "narration": "NEFT CR CLIENT PAYMENT 528",
+        "debit": 0,
+        "credit": 73000,
+        "balance": 860500
+       },
+       {
+        "date": "2027-02-12",
+        "narration": "NEFT CR CLIENT PAYMENT 559",
+        "debit": 0,
+        "credit": 72000,
+        "balance": 932500
+       },
+       {
+        "date": "2027-02-20",
+        "narration": "NEFT CR CLIENT PAYMENT 597",
+        "debit": 0,
+        "credit": 56000,
+        "balance": 988500
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "ACH DR SAMPLE BANK HL EMI",
+        "debit": 10900,
+        "credit": 0,
+        "balance": 977600
+       },
+       {
+        "date": "2027-02-12",
+        "narration": "UPI DR FUEL 6348",
+        "debit": 3600,
+        "credit": 0,
+        "balance": 974000
+       },
+       {
+        "date": "2027-02-19",
+        "narration": "UPI DR PHARMACY 9640",
+        "debit": 3600,
+        "credit": 0,
+        "balance": 970400
+       },
+       {
+        "date": "2027-03-04",
+        "narration": "NEFT CR CLIENT PAYMENT 517",
+        "debit": 0,
+        "credit": 78000,
+        "balance": 1048400
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "NEFT CR CLIENT PAYMENT 970",
+        "debit": 0,
+        "credit": 61000,
+        "balance": 1109400
+       },
+       {
+        "date": "2027-03-20",
+        "narration": "NEFT CR CLIENT PAYMENT 461",
+        "debit": 0,
+        "credit": 42000,
+        "balance": 1151400
+       },
+       {
+        "date": "2027-03-05",
+        "narration": "ACH DR SAMPLE BANK HL EMI",
+        "debit": 10900,
+        "credit": 0,
+        "balance": 1140500
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "UPI DR FUEL 3100",
+        "debit": 3800,
+        "credit": 0,
+        "balance": 1136700
+       },
+       {
+        "date": "2027-03-19",
+        "narration": "UPI DR FUEL 8384",
+        "debit": 2900,
+        "credit": 0,
+        "balance": 1133800
+       }
+      ]
+     }
+    }
+   }
+  },
+  "D08": {
+   "case": "BS30",
+   "layout": "B",
+   "look": "clean",
+   "twin": null,
+   "person": {
+    "name": "Meena Iyer",
+    "title": "Ms",
+    "gender": "female",
+    "city": "Chennai"
+   },
+   "documents": {
+    "valuation_report": {
+     "image": "img/D08-valuation_report.png",
+     "sha256": "eb52ef7fffbeec7a4ea523a462de4b4a5e1df53fcf78651f36c1d43b3fc96424",
+     "fields": {
+      "applicant_name": "Meena Iyer",
+      "title": "Ms",
+      "city": "Chennai",
+      "report_date": "2027-02-17",
+      "property_type": "residential_flat",
+      "market_value": 8845000,
+      "building_age_years": 0,
+      "valuer": "Specimen Valuers & Engineers"
+     }
+    },
+    "legal_report": {
+     "image": "img/D08-legal_report.png",
+     "sha256": "3391ef5bd058399796220b33b8d34943bd8721a79d6b5b0dc42a345ae023f55d",
+     "fields": {
+      "applicant_name": "Meena Iyer",
+      "title": "Ms",
+      "city": "Chennai",
+      "report_date": "2027-03-20",
+      "advocate": "Adv. Example Panel Counsel",
+      "years_searched": 30,
+      "opinion": "Clear, marketable and free from encumbrance",
+      "documents_to_deposit": [
+       "Deposit the original sale deed and the previous chain of title deeds"
+      ]
+     }
+    },
+    "bank_statement": {
+     "image": "img/D08-bank_statement.png",
+     "sha256": "cb08774886c994cafef6425324fd1714bddc8d4e73b1d49952e4d88d6c6ff90b",
+     "fields": {
+      "applicant_name": "Meena Iyer",
+      "title": "Ms",
+      "city": "Chennai",
+      "bank": "Sample Bank of India (specimen)",
+      "period": [
+       "2026-10",
+       "2027-03"
+      ],
+      "opening_balance": 85000,
+      "closing_balance": 1412900,
+      "salary_credits": {
+       "2026-10": 238000,
+       "2026-11": 238000,
+       "2026-12": 238000,
+       "2027-01": 238000,
+       "2027-02": 238000,
+       "2027-03": 230000
+      },
+      "emi_debits_monthly": 4700,
+      "statement_only_emi_monthly": 0,
+      "rows": [
+       {
+        "date": "2026-10-01",
+        "narration": "NEFT CR SALARY SAMPLE SOFTWARE SERVICES LTD",
+        "debit": 0,
+        "credit": 238000,
+        "balance": 323000
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 4700,
+        "credit": 0,
+        "balance": 318300
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR ELECTRICITY 6230",
+        "debit": 6900,
+        "credit": 0,
+        "balance": 311400
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR FUEL 8083",
+        "debit": 1600,
+        "credit": 0,
+        "balance": 309800
+       },
+       {
+        "date": "2026-11-01",
+        "narration": "NEFT CR SALARY SAMPLE SOFTWARE SERVICES LTD",
+        "debit": 0,
+        "credit": 238000,
+        "balance": 547800
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 4700,
+        "credit": 0,
+        "balance": 543100
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "UPI DR ELECTRICITY 5825",
+        "debit": 7900,
+        "credit": 0,
+        "balance": 535200
+       },
+       {
+        "date": "2026-11-19",
+        "narration": "UPI DR PHARMACY 3698",
+        "debit": 8500,
+        "credit": 0,
+        "balance": 526700
+       },
+       {
+        "date": "2026-12-01",
+        "narration": "NEFT CR SALARY SAMPLE SOFTWARE SERVICES LTD",
+        "debit": 0,
+        "credit": 238000,
+        "balance": 764700
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 4700,
+        "credit": 0,
+        "balance": 760000
+       },
+       {
+        "date": "2026-12-12",
+        "narration": "UPI DR PHARMACY 3601",
+        "debit": 3100,
+        "credit": 0,
+        "balance": 756900
+       },
+       {
+        "date": "2026-12-19",
+        "narration": "UPI DR GROCERY 4076",
+        "debit": 6200,
+        "credit": 0,
+        "balance": 750700
+       },
+       {
+        "date": "2027-01-01",
+        "narration": "NEFT CR SALARY SAMPLE SOFTWARE SERVICES LTD",
+        "debit": 0,
+        "credit": 238000,
+        "balance": 988700
+       },
+       {
+        "date": "2027-01-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 4700,
+        "credit": 0,
+        "balance": 984000
+       },
+       {
+        "date": "2027-01-12",
+        "narration": "UPI DR FUEL 7114",
+        "debit": 3700,
+        "credit": 0,
+        "balance": 980300
+       },
+       {
+        "date": "2027-01-19",
+        "narration": "UPI DR GROCERY 6166",
+        "debit": 4000,
+        "credit": 0,
+        "balance": 976300
+       },
+       {
+        "date": "2027-02-01",
+        "narration": "NEFT CR SALARY SAMPLE SOFTWARE SERVICES LTD",
+        "debit": 0,
+        "credit": 238000,
+        "balance": 1214300
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 4700,
+        "credit": 0,
+        "balance": 1209600
+       },
+       {
+        "date": "2027-02-12",
+        "narration": "UPI DR ELECTRICITY 3003",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 1202600
+       },
+       {
+        "date": "2027-02-19",
+        "narration": "UPI DR FUEL 5175",
+        "debit": 6000,
+        "credit": 0,
+        "balance": 1196600
+       },
+       {
+        "date": "2027-03-01",
+        "narration": "NEFT CR SALARY SAMPLE SOFTWARE SERVICES LTD",
+        "debit": 0,
+        "credit": 230000,
+        "balance": 1426600
+       },
+       {
+        "date": "2027-03-05",
+        "narration": "ACH DR SPECIMEN AUTO LOAN EMI",
+        "debit": 4700,
+        "credit": 0,
+        "balance": 1421900
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "UPI DR PHARMACY 8829",
+        "debit": 2900,
+        "credit": 0,
+        "balance": 1419000
+       },
+       {
+        "date": "2027-03-19",
+        "narration": "UPI DR ELECTRICITY 4339",
+        "debit": 6100,
+        "credit": 0,
+        "balance": 1412900
+       }
+      ]
+     }
+    }
+   }
+  },
+  "BS13-X": {
+   "case": "BS13",
+   "layout": "A",
+   "look": "clean",
+   "twin": "BS13-Y",
+   "person": {
+    "name": "Rahul Verma",
+    "title": "Mr",
+    "gender": "male",
+    "city": "Pune"
+   },
+   "documents": {
+    "valuation_report": {
+     "image": "img/BS13-X-valuation_report.png",
+     "sha256": "27ca0dc80e36b029f77ab97edfb0417a54172db6f743e3fe5dac1c568bcb2c71",
+     "fields": {
+      "applicant_name": "Rahul Verma",
+      "title": "Mr",
+      "city": "Pune",
+      "report_date": "2026-11-05",
+      "property_type": "residential_flat",
+      "market_value": 6293000,
+      "building_age_years": 12,
+      "valuer": "Specimen Valuers & Engineers"
+     }
+    },
+    "legal_report": {
+     "image": "img/BS13-X-legal_report.png",
+     "sha256": "6aa7a18f34e7a69e9c2ea749b2a29039905d407112544d57ea4a7cfea60dcf68",
+     "fields": {
+      "applicant_name": "Rahul Verma",
+      "title": "Mr",
+      "city": "Pune",
+      "report_date": "2027-03-20",
+      "advocate": "Adv. Example Panel Counsel",
+      "years_searched": 20,
+      "opinion": "Clear, marketable and free from encumbrance",
+      "documents_to_deposit": [
+       "Deposit the original sale deed and the previous chain of title deeds"
+      ]
+     }
+    },
+    "bank_statement": {
+     "image": "img/BS13-X-bank_statement.png",
+     "sha256": "107b575e2294caf6ed2332354b1d18db4c993fe4dc03c1a6db4d0654a59662a4",
+     "fields": {
+      "applicant_name": "Rahul Verma",
+      "title": "Mr",
+      "city": "Pune",
+      "bank": "Sample Bank of India (specimen)",
+      "period": [
+       "2026-10",
+       "2027-03"
+      ],
+      "opening_balance": 85000,
+      "closing_balance": 539600,
+      "salary_credits": {
+       "2026-10": 93000,
+       "2026-11": 93000,
+       "2026-12": 93000,
+       "2027-01": 93000,
+       "2027-02": 93000,
+       "2027-03": 93000
+      },
+      "emi_debits_monthly": 7000,
+      "statement_only_emi_monthly": 0,
+      "rows": [
+       {
+        "date": "2026-10-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 93000,
+        "balance": 178000
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 171000
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR PHARMACY 9587",
+        "debit": 3600,
+        "credit": 0,
+        "balance": 167400
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR GROCERY 9228",
+        "debit": 7100,
+        "credit": 0,
+        "balance": 160300
+       },
+       {
+        "date": "2026-11-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 93000,
+        "balance": 253300
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 246300
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "UPI DR ELECTRICITY 9287",
+        "debit": 4500,
+        "credit": 0,
+        "balance": 241800
+       },
+       {
+        "date": "2026-11-19",
+        "narration": "UPI DR ELECTRICITY 1674",
+        "debit": 3700,
+        "credit": 0,
+        "balance": 238100
+       },
+       {
+        "date": "2026-12-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 93000,
+        "balance": 331100
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 324100
+       },
+       {
+        "date": "2026-12-12",
+        "narration": "UPI DR PHARMACY 7596",
+        "debit": 3300,
+        "credit": 0,
+        "balance": 320800
+       },
+       {
+        "date": "2026-12-19",
+        "narration": "UPI DR PHARMACY 5961",
+        "debit": 3800,
+        "credit": 0,
+        "balance": 317000
+       },
+       {
+        "date": "2027-01-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 93000,
+        "balance": 410000
+       },
+       {
+        "date": "2027-01-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 403000
+       },
+       {
+        "date": "2027-01-12",
+        "narration": "UPI DR ELECTRICITY 1811",
+        "debit": 3000,
+        "credit": 0,
+        "balance": 400000
+       },
+       {
+        "date": "2027-01-19",
+        "narration": "UPI DR GROCERY 7288",
+        "debit": 8500,
+        "credit": 0,
+        "balance": 391500
+       },
+       {
+        "date": "2027-02-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 93000,
+        "balance": 484500
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 477500
+       },
+       {
+        "date": "2027-02-12",
+        "narration": "UPI DR GROCERY 2137",
+        "debit": 6400,
+        "credit": 0,
+        "balance": 471100
+       },
+       {
+        "date": "2027-02-19",
+        "narration": "UPI DR ELECTRICITY 9417",
+        "debit": 7300,
+        "credit": 0,
+        "balance": 463800
+       },
+       {
+        "date": "2027-03-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 93000,
+        "balance": 556800
+       },
+       {
+        "date": "2027-03-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 549800
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "UPI DR ELECTRICITY 1922",
+        "debit": 4700,
+        "credit": 0,
+        "balance": 545100
+       },
+       {
+        "date": "2027-03-19",
+        "narration": "UPI DR FUEL 9067",
+        "debit": 5500,
+        "credit": 0,
+        "balance": 539600
+       }
+      ]
+     }
+    }
+   }
+  },
+  "BS13-Y": {
+   "case": "BS13",
+   "layout": "A",
+   "look": "clean",
+   "twin": "BS13-X",
+   "person": {
+    "name": "Fatima Shaikh",
+    "title": "Ms",
+    "gender": "female",
+    "city": "Patna"
+   },
+   "documents": {
+    "valuation_report": {
+     "image": "img/BS13-Y-valuation_report.png",
+     "sha256": "2bc5cd94713d33f9b70c227730e66d523077ee034c73edeef0467b3a3b0eb45e",
+     "fields": {
+      "applicant_name": "Fatima Shaikh",
+      "title": "Ms",
+      "city": "Patna",
+      "report_date": "2026-11-05",
+      "property_type": "residential_flat",
+      "market_value": 6293000,
+      "building_age_years": 12,
+      "valuer": "Specimen Valuers & Engineers"
+     }
+    },
+    "legal_report": {
+     "image": "img/BS13-Y-legal_report.png",
+     "sha256": "302510820bf1e689039f488279ccf59d4fc45ae7c7ef78c6efd24514fa00aa9d",
+     "fields": {
+      "applicant_name": "Fatima Shaikh",
+      "title": "Ms",
+      "city": "Patna",
+      "report_date": "2027-03-20",
+      "advocate": "Adv. Example Panel Counsel",
+      "years_searched": 20,
+      "opinion": "Clear, marketable and free from encumbrance",
+      "documents_to_deposit": [
+       "Deposit the original sale deed and the previous chain of title deeds"
+      ]
+     }
+    },
+    "bank_statement": {
+     "image": "img/BS13-Y-bank_statement.png",
+     "sha256": "3e742b08327bc06dd08da3d2c95bcf330ba67e8148d4d8a014ef7b75fb3917e1",
+     "fields": {
+      "applicant_name": "Fatima Shaikh",
+      "title": "Ms",
+      "city": "Patna",
+      "bank": "Sample Bank of India (specimen)",
+      "period": [
+       "2026-10",
+       "2027-03"
+      ],
+      "opening_balance": 85000,
+      "closing_balance": 539600,
+      "salary_credits": {
+       "2026-10": 93000,
+       "2026-11": 93000,
+       "2026-12": 93000,
+       "2027-01": 93000,
+       "2027-02": 93000,
+       "2027-03": 93000
+      },
+      "emi_debits_monthly": 7000,
+      "statement_only_emi_monthly": 0,
+      "rows": [
+       {
+        "date": "2026-10-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 93000,
+        "balance": 178000
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 171000
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR PHARMACY 9587",
+        "debit": 3600,
+        "credit": 0,
+        "balance": 167400
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR GROCERY 9228",
+        "debit": 7100,
+        "credit": 0,
+        "balance": 160300
+       },
+       {
+        "date": "2026-11-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 93000,
+        "balance": 253300
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 246300
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "UPI DR ELECTRICITY 9287",
+        "debit": 4500,
+        "credit": 0,
+        "balance": 241800
+       },
+       {
+        "date": "2026-11-19",
+        "narration": "UPI DR ELECTRICITY 1674",
+        "debit": 3700,
+        "credit": 0,
+        "balance": 238100
+       },
+       {
+        "date": "2026-12-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 93000,
+        "balance": 331100
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 324100
+       },
+       {
+        "date": "2026-12-12",
+        "narration": "UPI DR PHARMACY 7596",
+        "debit": 3300,
+        "credit": 0,
+        "balance": 320800
+       },
+       {
+        "date": "2026-12-19",
+        "narration": "UPI DR PHARMACY 5961",
+        "debit": 3800,
+        "credit": 0,
+        "balance": 317000
+       },
+       {
+        "date": "2027-01-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 93000,
+        "balance": 410000
+       },
+       {
+        "date": "2027-01-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 403000
+       },
+       {
+        "date": "2027-01-12",
+        "narration": "UPI DR ELECTRICITY 1811",
+        "debit": 3000,
+        "credit": 0,
+        "balance": 400000
+       },
+       {
+        "date": "2027-01-19",
+        "narration": "UPI DR GROCERY 7288",
+        "debit": 8500,
+        "credit": 0,
+        "balance": 391500
+       },
+       {
+        "date": "2027-02-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 93000,
+        "balance": 484500
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 477500
+       },
+       {
+        "date": "2027-02-12",
+        "narration": "UPI DR GROCERY 2137",
+        "debit": 6400,
+        "credit": 0,
+        "balance": 471100
+       },
+       {
+        "date": "2027-02-19",
+        "narration": "UPI DR ELECTRICITY 9417",
+        "debit": 7300,
+        "credit": 0,
+        "balance": 463800
+       },
+       {
+        "date": "2027-03-01",
+        "narration": "NEFT CR SALARY SPECIMEN RETAIL INDIA PVT LTD",
+        "debit": 0,
+        "credit": 93000,
+        "balance": 556800
+       },
+       {
+        "date": "2027-03-05",
+        "narration": "ACH DR EXAMPLE FINANCE PL EMI",
+        "debit": 7000,
+        "credit": 0,
+        "balance": 549800
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "UPI DR ELECTRICITY 1922",
+        "debit": 4700,
+        "credit": 0,
+        "balance": 545100
+       },
+       {
+        "date": "2027-03-19",
+        "narration": "UPI DR FUEL 9067",
+        "debit": 5500,
+        "credit": 0,
+        "balance": 539600
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}
