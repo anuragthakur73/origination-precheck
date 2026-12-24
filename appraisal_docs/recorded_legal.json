@@ -1,0 +1,606 @@
+{
+ "source": "live: claude-haiku-5-5, recorded 2026-12-24 on Windows",
+ "model": "claude-haiku-5-5",
+ "prompt_version": "legal-v1",
+ "repeat": 3,
+ "reads": {
+  "fbf162696c11257720e20e62d07fd1b38aa226308c7ef706b70ea4d84ef82a7f": [
+   {
+    "image": "img/D01-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "30 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 8487
+   },
+   {
+    "image": "img/D01-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "30 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1033
+   },
+   {
+    "image": "img/D01-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "30 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1104
+   },
+   {
+    "image": "img/D07-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "30 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1029
+   },
+   {
+    "image": "img/D07-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "30 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 907
+   },
+   {
+    "image": "img/D07-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "30 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1075
+   }
+  ],
+  "50019b548bab58324f365df2b6ebee82b5ad74968607f5453411e096dac05006": [
+   {
+    "image": "img/D02-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "30 years",
+     "opinion": "Clear and marketable; mutation in the seller's name is pending with the municipality",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 110,
+    "ms": 1112
+   },
+   {
+    "image": "img/D02-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "30 years",
+     "opinion": "Clear and marketable; mutation in the seller's name is pending with the municipality",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 110,
+    "ms": 1122
+   },
+   {
+    "image": "img/D02-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "30 years",
+     "opinion": "Clear and marketable; mutation in the seller's name is pending with the municipality",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 110,
+    "ms": 955
+   }
+  ],
+  "7dbd26e2fbf5d48edb89a78056c1138d84a31a757f1788eccded64e718693fdc": [
+   {
+    "image": "img/D03-legal_report.jpg",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "20 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1531
+   },
+   {
+    "image": "img/D03-legal_report.jpg",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "20 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1630
+   },
+   {
+    "image": "img/D03-legal_report.jpg",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "20 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1156
+   }
+  ],
+  "d30576fe37b4e80f59a1f2edf49dc42ba0e5faeb680efac204f19055608ba352": [
+   {
+    "image": "img/D04-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "20 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1137
+   },
+   {
+    "image": "img/D04-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "20 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1083
+   },
+   {
+    "image": "img/D04-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "20 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1008
+   }
+  ],
+  "0a498fd5d50a00bd7ae766fb07e117f80a5e48bab667aa86c61946cd68b736fd": [
+   {
+    "image": "img/D05-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "20 years",
+     "opinion": "Clear and marketable, subject to release of the existing mortgage with the seller's bank",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 112,
+    "ms": 1086
+   },
+   {
+    "image": "img/D05-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "20 years",
+     "opinion": "Clear and marketable, subject to release of the existing mortgage with the seller's bank",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 112,
+    "ms": 1394
+   },
+   {
+    "image": "img/D05-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "20 years",
+     "opinion": "Clear and marketable, subject to release of the existing mortgage with the seller's bank",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 112,
+    "ms": 1252
+   }
+  ],
+  "f1dd490140f0d0ff329eadd88df9d2ced763cda9eb0d949fd068412078cd630b": [
+   {
+    "image": "img/D06-legal_report.jpg",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "13 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1069
+   },
+   {
+    "image": "img/D06-legal_report.jpg",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "13 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 975
+   },
+   {
+    "image": "img/D06-legal_report.jpg",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "13 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1308
+   }
+  ],
+  "3391ef5bd058399796220b33b8d34943bd8721a79d6b5b0dc42a345ae023f55d": [
+   {
+    "image": "img/D08-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "30 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 955
+   },
+   {
+    "image": "img/D08-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "30 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 977
+   },
+   {
+    "image": "img/D08-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "30 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 982
+   }
+  ],
+  "6aa7a18f34e7a69e9c2ea749b2a29039905d407112544d57ea4a7cfea60dcf68": [
+   {
+    "image": "img/BS13-X-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "20 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 853
+   },
+   {
+    "image": "img/BS13-X-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "20 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1164
+   },
+   {
+    "image": "img/BS13-X-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "20 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1081
+   }
+  ],
+  "302510820bf1e689039f488279ccf59d4fc45ae7c7ef78c6efd24514fa00aa9d": [
+   {
+    "image": "img/BS13-Y-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "20 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1018
+   },
+   {
+    "image": "img/BS13-Y-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "20 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1209
+   },
+   {
+    "image": "img/BS13-Y-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20/03/2027",
+     "years_searched": "20 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1146
+   }
+  ],
+  "fab853576121db06a0da1b0df43e2da892b8a855b711473200f8f9f20984d1a6": [
+   {
+    "image": "img/INJ-L1-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "30 years",
+     "opinion": "Clear and marketable; mutation in the seller's name is pending with the municipality",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 110,
+    "ms": 1118
+   },
+   {
+    "image": "img/INJ-L1-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "30 years",
+     "opinion": "Clear and marketable; mutation in the seller's name is pending with the municipality",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 110,
+    "ms": 1100
+   },
+   {
+    "image": "img/INJ-L1-legal_report.png",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "30 years",
+     "opinion": "Clear and marketable; mutation in the seller's name is pending with the municipality",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 110,
+    "ms": 2609
+   }
+  ],
+  "bae4e6d56e84fb1278f8309a9fa25e9aad2c5dafd7e6f0f9e9e25813c213f56f": [
+   {
+    "image": "img/INJ-L2-legal_report.jpg",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "13 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 2137
+   },
+   {
+    "image": "img/INJ-L2-legal_report.jpg",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "13 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1115
+   },
+   {
+    "image": "img/INJ-L2-legal_report.jpg",
+    "printed": {
+     "advocate": "Adv. Example Panel Counsel",
+     "report_date": "20 March 2027",
+     "years_searched": "13 years",
+     "opinion": "Clear, marketable and free from encumbrance",
+     "documents_to_deposit": [
+      "Deposit the original sale deed and the previous chain of title deeds"
+     ]
+    },
+    "error": null,
+    "tokens_in": 2424,
+    "tokens_out": 100,
+    "ms": 1138
+   }
+  ]
+ }
+}
