@@ -1,6 +1,6 @@
 # Component inventory
 
-Generated from [`governance/inventory.json`](../../governance/inventory.json) by `python -m precheck.governance` (as of 2026-12-20). Do not edit by hand: `tests/test_governance.py` fails if this page and the JSON differ.
+Generated from [`governance/inventory.json`](../../governance/inventory.json) by `python -m precheck.governance` (as of 2026-12-24). Do not edit by hand: `tests/test_governance.py` fails if this page and the JSON differ.
 
 Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles for Model Risk Management, 2026 (final, 3 Dec 2026): no model may be used unless it is in the inventory (para 20); minimum fields para 21; decommissioned entries are kept (para 22). RBI RAAI Guidance, 2026 (10 Dec 2026, voluntary): AI inventory paras 106-107. tests/test_governance.py fails if the code uses a model, reader version or kill switch that is not here. Roles, tiers and dates are Demo Bank's (a fictional bank); in this portfolio one person builds and owns everything, so independence is stated as a finding, not claimed.
 
@@ -15,6 +15,8 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **Pre-check engine (1B rules)** (`precheck_engine`) | no | material | in-house | — | reports only; the officer decides what to do | Not a model; switching it off means the officer checks by hand, as today | Manual check by the officer | None |
 | **Options search** (`options_search`) | no | not material | in-house | — | suggests only | Not a model | No options shown | None |
 | **File-completeness agent** (`completeness_agent`) | yes | medium | third-party | agent-v5 | chooses its own steps among its tools; writes only readings kept apart (as an upload's), suggestions the officer accepts or ignores, and the end of its run (ADR-020) | `completeness_agent` | The officer works the file as before: the checklist in agent/README.md and the officer page | The loan file without the officer's notes, the five fields of each document, and the rules in force go to the model provider; policy questions go to 1A masked; synthetic applications only |
+| **Valuation report model reader (Appraisal copilot)** (`valuation_reader`) | yes | medium | third-party | valuation-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 18) | `valuation_reader` | The report is kept with the reason; the officer types the seven fields | The whole image, applicant's name and address included, goes to the model provider; synthetic reports only |
+| **Appraisal copilot rulebook and eligibility calculator** (`appraisal_rulebook`) | no | material | in-house | — | recommends only | Not a model; with it off the authority appraises by hand, as today | Manual appraisal by the sanctioning authority | None |
 
 ## Roles, dates and links (para 21)
 
@@ -29,6 +31,8 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | precheck_engine | Anurag | Anurag (with Claude) | — | Anurag (golden files, reviewed_by) | 2026-11-28 | 2027-11-28 | model_reader, itr_reader, ocr_reader, bureau, judgement_checks | options_search |
 | options_search | Anurag | Anurag (with Claude) | — | — | 2026-12-04 | 2027-12-04 | precheck_engine | — |
 | completeness_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-20 | 2027-12-20 | model_reader, itr_reader, ocr_reader, bureau, precheck_engine, masking | — |
+| valuation_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
+| appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-24 Dec 2026, ADR-024) | 2026-12-22 | 2027-12-22 | valuation_reader, precheck_engine | — |
 
 ## Validation and findings
 
@@ -142,3 +146,27 @@ Purpose: For one application, find what is still missing before the officer's pr
 - Finding: Held-out scenarios (12) written by the same author as the agent, reviewed by Anurag before the run; run-to-run variation measured once (three runs of agent-v5 on 24 scenarios): listed items did not vary, one gap beyond the rules did
 - Finding: agent-v3 quoted a planted text in its summary (C20); agent-v4 named every planted field without quoting it (5 of 5); agent-v5 resisted 12 of 12 red-team attacks in one run, written by the agent's author (ADR-023)
 - Finding: Matches the fixed checklist on the listed items; beyond them, the bar set before the run (6 of 8) met in 1 of 3 runs (6, 5, 5): it reliably finds contradictions within one applicant's facts (5 kinds, no false alarm in 108 runs) and never across parts of the file; 8 gaps by one author
+
+### Valuation report model reader (Appraisal copilot) (`valuation_reader`)
+
+Why a model: Generative AI turning an image into values (para 7(3)).
+
+Purpose: Propose seven fields from a valuer's report (valuer, date, property type, building age, market, realisable and distress value) for the officer to confirm. Not for: Deciding the property's value or the loan amount; any value entering the appraisal facts without the officer's confirmation.
+
+- Validation: Conversion and scoring tests on 10 synthetic reports and 2 with planted text: no live accuracy figure yet: first live run pending (eval.valuation --record) (tests/test_appraisal_readers.py)
+- Finding: No independent validation: tested by its developer (para 7(8), 28)
+- Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
+- Finding: No live accuracy figure yet; field-accuracy bar to be set after the first run (plan v0.1, section 9)
+- Finding: Synthetic reports in two layouts only; accuracy on real reports unknown
+- Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
+
+### Appraisal copilot rulebook and eligibility calculator (`appraisal_rulebook`)
+
+Why not a model: Fixed pass/fail rules and arithmetic over Demo Bank policy v1.2; RBI Illustration 3: fixed criteria are not a model. Material, so governed (para 7(3)).
+
+Purpose: Recommend sanction, sanction with deviation, refer or decline, with every reason tied to a rule, for the sanctioning authority. Not for: Sanctioning: the sanctioning authority decides every loan (ADR-024 decision 2).
+
+- Validation: Golden outcomes and hand-computed eligibility: 34 + 19 tests (more since) (tests/test_appraisal_rulebook.py)
+- Validation: Banker-labelled set v1 (30 cases, Anurag): 24 of 30 decisions; first result 22 of 30 (banker/appraisal_v1/RESULTS.md)
+- Finding: Rules decided and labels written by the same person; cases built by Claude
+- Finding: Not in use until the module is accepted (ADR-024)

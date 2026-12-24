@@ -82,7 +82,8 @@ def test_a_reader_dropped_from_the_inventory_is_found():
 
 @pytest.fixture
 def repo_copy(tmp_path):
-    shutil.copytree(G.ROOT / "precheck", tmp_path / "precheck", ignore=shutil.ignore_patterns("__pycache__"))
+    for d in ("precheck", "appraisal"):                 # both are scanned (Project 2C S5)
+        shutil.copytree(G.ROOT / d, tmp_path / d, ignore=shutil.ignore_patterns("__pycache__"))
     return tmp_path
 
 def test_new_code_calling_a_model_is_found(repo_copy):
@@ -133,3 +134,11 @@ def test_every_gap_in_the_table_is_a_finding_or_listed_below():
     gaps = MAPPING.split("## The gaps, in one place")[1]
     for word in ("independent validation", "bias", "third-party model", "prompt-injection", "incident", "switch", "PMLA"):
         assert word in gaps, word
+
+def test_the_appraisal_code_is_scanned_too():
+    # Project 2C S5: the valuation reader lives in appraisal/, outside precheck/; dropping it must still be found
+    inv = copy.deepcopy(INV)
+    inv["components"] = [c for c in inv["components"] if c["id"] != "valuation_reader"]
+    found = G.problems(inv)
+    assert any("appraisal/readers.py uses a model API" in p for p in found), found
+    assert any("valuation_reader" in p and "no entry" in p for p in found), found

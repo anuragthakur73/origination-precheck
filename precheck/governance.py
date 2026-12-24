@@ -86,7 +86,7 @@ def code_problems(inv: dict, root: pathlib.Path = ROOT) -> list[str]:
     switches = {c["switch"] for c in comps if c["switch"]}
     out = []
     used_switches = set()
-    for py in sorted((root / "precheck").glob("*.py")):
+    for py in sorted([*(root / "precheck").glob("*.py"), *(root / "appraisal").glob("*.py")]):   # appraisal: Project 2C S5
         rel = py.relative_to(root).as_posix()
         src = re.sub(r"(?m)#.*$", "", py.read_text(encoding="utf-8"))   # crude: also cuts '#' inside strings, never adds a call
         if rel == "precheck/governance.py":
@@ -102,8 +102,10 @@ def code_problems(inv: dict, root: pathlib.Path = ROOT) -> list[str]:
 def version_problems(inv: dict) -> list[str]:
     """The reader versions the code runs are the ones the inventory records (a new prompt or rule set is a new entry version)."""
     from precheck import agent_loop as L, readers as R, slip_ocr as O
+    from appraisal import readers as AR
     want = {"model_reader": (R.ModelReader.version, R.MODEL), "itr_reader": (R.ItrModelReader.version, R.MODEL),
-            "ocr_reader": (O.RULES_VERSION, None), "completeness_agent": (L.VERSION, L.MODEL)}
+            "ocr_reader": (O.RULES_VERSION, None), "completeness_agent": (L.VERSION, L.MODEL),
+            "valuation_reader": (AR.ValuationModelReader.version, AR.ValuationModelReader.model)}
     by = {c["id"]: c for c in inv["components"]}
     out = []
     for cid, (version, model) in want.items():

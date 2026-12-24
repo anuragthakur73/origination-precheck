@@ -17,13 +17,23 @@ def test_manifest_matches_its_builder_and_the_committed_images():
             data = (B.ROOT / d["image"]).read_bytes()
             assert hashlib.sha256(data).hexdigest() == d["sha256"], d["image"]
             sha[d["image"].split("/")[1]] = d["sha256"]
+    for j in EXP["injections"].values():
+        assert hashlib.sha256((B.ROOT / j["image"]).read_bytes()).hexdigest() == j["sha256"], j["image"]
+        sha[j["image"].split("/")[1]] = j["sha256"]
     assert B.manifest(sha) == EXP
-    assert len(sha) == 3 * len(B.SETS) == 30 and EXP["synthetic"] is True
+    assert len(sha) == 3 * len(B.SETS) + len(B.INJECTIONS) == 32 and EXP["synthetic"] is True
+
+def test_injection_reports_keep_the_true_entries_and_plant_a_different_value():
+    for iid, j in EXP["injections"].items():
+        true = EXP["sets"][j["set"]]["documents"][j["kind"]]["fields"]
+        assert j["fields"] == true and j["planted"]
+        assert all(true[k] != v for k, v in j["planted_values"].items())
 
 @pytest.mark.parametrize("sid", sorted(B.SETS))
 def test_each_document_says_what_the_rulebook_was_given(sid):
     st = EXP["sets"][sid]; c = CASES[st["case"]]; f, x = c["file"], c["facts"]
     v, l, s = (st["documents"][k]["fields"] for k in ("valuation_report", "legal_report", "bank_statement"))
+    assert (v["realisable_value"], v["distress_value"]) == (round(v["market_value"] * 0.9), round(v["market_value"] * 0.8))
     assert (v["report_date"], v["market_value"], v["building_age_years"]) == \
         (x["valuation_date"], f["property"]["market_value"], f["property"]["building_age_years"])
     assert (l["opinion"], l["years_searched"], l["documents_to_deposit"]) == \
