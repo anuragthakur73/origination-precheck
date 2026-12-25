@@ -142,5 +142,26 @@
    "W08 document 3 (stmt_t) closing_balance: blank",
    "W08 document 3 (stmt_t) rows: blank"
   ]
+ },
+ {
+  "rules": "pdf-text-v5",
+  "set": "held_out_4",
+  "right": 95,
+  "wrong": 0,
+  "blank": 0,
+  "sorted": 21,
+  "documents": 21,
+  "meets": true,
+  "misses": [
+   "X03 document 1 (itr_i) interest: blank",
+   "X03 document 2 (itr_i) interest: blank",
+   "X04 document 1 (itr_j) depreciation: blank",
+   "X04 document 1 (itr_j) interest: blank",
+   "X04 document 2 (itr_j) depreciation: blank",
+   "X04 document 2 (itr_j) interest: blank",
+   "X08 document 1 (itr_j) depreciation: blank",
+   "X08 document 1 (itr_j) interest: blank",
+   "X08 document 2 (itr_i) interest: blank"
+  ]
  }
 ]

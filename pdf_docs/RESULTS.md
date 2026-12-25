@@ -12,6 +12,7 @@ Kept as they were, whatever the rules do now.
 | pdf-text-v1 | held-out set 1 | 93 of 115 (81%) | 0 | 22 | 25 of 27 | no |
 | pdf-text-v2 | held-out set 2 | 87 of 95 (92%) | 2 | 6 | 21 of 21 | no |
 | pdf-text-v3 | held-out set 3 | 62 of 95 (65%) | 6 | 27 | 19 of 21 | no |
+| pdf-text-v5 | held-out set 4 | 95 of 95 (100%) | 0 | 0 | 21 of 21 | yes |
 
 ## The text rules now (pdf-text-v5)
 
@@ -110,6 +111,30 @@ Documents put together right: 21 of 21 (scans included). Digital documents read:
 | bank statement | rows | 2 | 0 | 2 | 50% |
 
 Meets the bar: no.
+
+### Held-out set 4
+
+Documents put together right: 21 of 21 (scans included). Digital documents read: 19. Values right 95, wrong 0, blank 0. Statements whose every balance adds up: 4 of 4. Business figures of a return (shown only): right 21, wrong 0, blank 9.
+
+| Document | Field | Right | Wrong | Blank | Right % |
+|---|---|---|---|---|---|
+| salary slip | employer | 9 | 0 | 0 | 100% |
+| salary slip | pay_month | 9 | 0 | 0 | 100% |
+| salary slip | net_pay | 9 | 0 | 0 | 100% |
+| salary slip | gross_pay | 9 | 0 | 0 | 100% |
+| salary slip | date_of_joining | 9 | 0 | 0 | 100% |
+| income tax return | assessment_year | 6 | 0 | 0 | 100% |
+| income tax return | itr_form | 6 | 0 | 0 | 100% |
+| income tax return | gross_total_income | 6 | 0 | 0 | 100% |
+| income tax return | total_income | 6 | 0 | 0 | 100% |
+| income tax return | filed_on | 6 | 0 | 0 | 100% |
+| bank statement | period_from | 4 | 0 | 0 | 100% |
+| bank statement | period_to | 4 | 0 | 0 | 100% |
+| bank statement | opening_balance | 4 | 0 | 0 | 100% |
+| bank statement | closing_balance | 4 | 0 | 0 | 100% |
+| bank statement | rows | 4 | 0 | 0 | 100% |
+
+Meets the bar: yes.
 
 ## The model readers on PDF pages
 

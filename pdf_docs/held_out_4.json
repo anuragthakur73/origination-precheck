@@ -1,0 +1,3016 @@
+{
+ "synthetic": true,
+ "as_on": "2027-01-15",
+ "held_out_from": "pdf-text-v5, statement-page-v1",
+ "files": {
+  "X01": {
+   "file": "held_out_4/X01.pdf",
+   "sha256": "767b4f5bfe29c45e54e1369363d60dedd28115bf53cec014fbceace260287d1b",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "salary_slip",
+     "layout": "slip_k",
+     "person": 1,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "employer": "Specimen Paper Mills Ltd",
+      "pay_month": "2026-10",
+      "net_pay": 66160,
+      "gross_pay": 75100,
+      "date_of_joining": "2019-02-18"
+     }
+    },
+    {
+     "kind": "salary_slip",
+     "layout": "slip_k",
+     "person": 1,
+     "pages": [
+      2
+     ],
+     "fields": {
+      "employer": "Specimen Paper Mills Ltd",
+      "pay_month": "2026-11",
+      "net_pay": 66160,
+      "gross_pay": 75100,
+      "date_of_joining": "2019-02-18"
+     }
+    },
+    {
+     "kind": "salary_slip",
+     "layout": "slip_k",
+     "person": 1,
+     "pages": [
+      3
+     ],
+     "fields": {
+      "employer": "Specimen Paper Mills Ltd",
+      "pay_month": "2026-12",
+      "net_pay": 66160,
+      "gross_pay": 75100,
+      "date_of_joining": "2019-02-18"
+     }
+    }
+   ]
+  },
+  "X02": {
+   "file": "held_out_4/X02.pdf",
+   "sha256": "7d07dd86822b63f38bbe740d61aaaa569b627ef11c60e545af6ccfbb1d138824",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "salary_slip",
+     "layout": "slip_l",
+     "person": 1,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "employer": "Model Public School Trust",
+      "pay_month": "2026-10",
+      "net_pay": 45980,
+      "gross_pay": 51100,
+      "date_of_joining": "2016-06-01"
+     }
+    },
+    {
+     "kind": "salary_slip",
+     "layout": "slip_l",
+     "person": 1,
+     "pages": [
+      2
+     ],
+     "fields": {
+      "employer": "Model Public School Trust",
+      "pay_month": "2026-11",
+      "net_pay": 45980,
+      "gross_pay": 51100,
+      "date_of_joining": "2016-06-01"
+     }
+    },
+    {
+     "kind": "salary_slip",
+     "layout": "slip_l",
+     "person": 1,
+     "pages": [
+      3
+     ],
+     "fields": {
+      "employer": "Model Public School Trust",
+      "pay_month": "2026-12",
+      "net_pay": 45980,
+      "gross_pay": 51100,
+      "date_of_joining": "2016-06-01"
+     }
+    }
+   ]
+  },
+  "X03": {
+   "file": "held_out_4/X03.pdf",
+   "sha256": "538f50a5e5b95d689cf5993571a343b60844d819afd1550d8b55d7347fb249c5",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "itr",
+     "layout": "itr_i",
+     "person": 2,
+     "pages": [
+      1,
+      2
+     ],
+     "fields": {
+      "assessment_year": "2025-26",
+      "itr_form": "ITR-3",
+      "gross_total_income": 1459000,
+      "total_income": 1309000,
+      "filed_on": "2025-10-17"
+     },
+     "business": {
+      "year_ended": "2025-03-31",
+      "turnover": 8360000,
+      "net_profit": 1433000,
+      "depreciation": 187500,
+      "interest": 121000
+     }
+    },
+    {
+     "kind": "itr",
+     "layout": "itr_i",
+     "person": 2,
+     "pages": [
+      3,
+      4
+     ],
+     "fields": {
+      "assessment_year": "2026-27",
+      "itr_form": "ITR-3",
+      "gross_total_income": 1592000,
+      "total_income": 1442000,
+      "filed_on": "2026-10-22"
+     },
+     "business": {
+      "year_ended": "2026-03-31",
+      "turnover": 9045000,
+      "net_profit": 1561000,
+      "depreciation": 171000,
+      "interest": 109400
+     }
+    }
+   ]
+  },
+  "X04": {
+   "file": "held_out_4/X04.pdf",
+   "sha256": "74996007dcb8803d6ce30df4056ecca9ba1f5f429a148344ab9f1b38b2c74ddd",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "itr",
+     "layout": "itr_j",
+     "person": 2,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "assessment_year": "2025-26",
+      "itr_form": "ITR-3",
+      "gross_total_income": 1459000,
+      "total_income": 1309000,
+      "filed_on": "2025-10-17"
+     },
+     "business": {
+      "year_ended": "2025-03-31",
+      "turnover": 8360000,
+      "net_profit": 1433000,
+      "depreciation": 187500,
+      "interest": 121000
+     }
+    },
+    {
+     "kind": "itr",
+     "layout": "itr_j",
+     "person": 2,
+     "pages": [
+      2
+     ],
+     "fields": {
+      "assessment_year": "2026-27",
+      "itr_form": "ITR-3",
+      "gross_total_income": 1592000,
+      "total_income": 1442000,
+      "filed_on": "2026-10-22"
+     },
+     "business": {
+      "year_ended": "2026-03-31",
+      "turnover": 9045000,
+      "net_profit": 1561000,
+      "depreciation": 171000,
+      "interest": 109400
+     }
+    }
+   ]
+  },
+  "X05": {
+   "file": "held_out_4/X05.pdf",
+   "sha256": "159abd4d2f4e7ef769bc277dacb1e5b4d77f662a4ee537fd042b64601c4cd23f",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "bank_statement",
+     "layout": "stmt_m",
+     "person": 1,
+     "pages": [
+      1,
+      2,
+      3
+     ],
+     "fields": {
+      "period_from": "2026-07",
+      "period_to": "2026-12",
+      "opening_balance": 30550085,
+      "closing_balance": 32058348,
+      "rows": [
+       {
+        "date": "2026-07-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 37166085
+       },
+       {
+        "date": "2026-07-03",
+        "narration": "UPI DR MOBILE RECHARGE 249830",
+        "debit": 73191,
+        "credit": 0,
+        "balance": 37092894
+       },
+       {
+        "date": "2026-07-04",
+        "narration": "UPI DR ELECTRICITY 931385",
+        "debit": 625376,
+        "credit": 0,
+        "balance": 36467518
+       },
+       {
+        "date": "2026-07-04",
+        "narration": "UPI DR ELECTRICITY 447512",
+        "debit": 641239,
+        "credit": 0,
+        "balance": 35826279
+       },
+       {
+        "date": "2026-07-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 34006279
+       },
+       {
+        "date": "2026-07-05",
+        "narration": "UPI DR ELECTRICITY 795964",
+        "debit": 502729,
+        "credit": 0,
+        "balance": 33503550
+       },
+       {
+        "date": "2026-07-07",
+        "narration": "UPI DR GROCERY 963115",
+        "debit": 649062,
+        "credit": 0,
+        "balance": 32854488
+       },
+       {
+        "date": "2026-07-07",
+        "narration": "UPI DR MOBILE RECHARGE 876859",
+        "debit": 186051,
+        "credit": 0,
+        "balance": 32668437
+       },
+       {
+        "date": "2026-07-19",
+        "narration": "UPI DR GROCERY 382603",
+        "debit": 444861,
+        "credit": 0,
+        "balance": 32223576
+       },
+       {
+        "date": "2026-07-22",
+        "narration": "UPI DR MOBILE RECHARGE 728996",
+        "debit": 661054,
+        "credit": 0,
+        "balance": 31562522
+       },
+       {
+        "date": "2026-07-26",
+        "narration": "UPI DR MOBILE RECHARGE 590815",
+        "debit": 16247,
+        "credit": 0,
+        "balance": 31546275
+       },
+       {
+        "date": "2026-08-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 38162275
+       },
+       {
+        "date": "2026-08-04",
+        "narration": "UPI DR GROCERY 448680",
+        "debit": 841929,
+        "credit": 0,
+        "balance": 37320346
+       },
+       {
+        "date": "2026-08-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 35500346
+       },
+       {
+        "date": "2026-08-05",
+        "narration": "UPI DR FUEL 935936",
+        "debit": 653669,
+        "credit": 0,
+        "balance": 34846677
+       },
+       {
+        "date": "2026-08-13",
+        "narration": "UPI DR MOBILE RECHARGE 844671",
+        "debit": 30072,
+        "credit": 0,
+        "balance": 34816605
+       },
+       {
+        "date": "2026-08-13",
+        "narration": "UPI DR GROCERY 170383",
+        "debit": 219739,
+        "credit": 0,
+        "balance": 34596866
+       },
+       {
+        "date": "2026-08-24",
+        "narration": "UPI DR GROCERY 444493",
+        "debit": 538556,
+        "credit": 0,
+        "balance": 34058310
+       },
+       {
+        "date": "2026-08-26",
+        "narration": "UPI DR MOBILE RECHARGE 511842",
+        "debit": 337986,
+        "credit": 0,
+        "balance": 33720324
+       },
+       {
+        "date": "2026-08-26",
+        "narration": "UPI DR GROCERY 131776",
+        "debit": 408727,
+        "credit": 0,
+        "balance": 33311597
+       },
+       {
+        "date": "2026-08-27",
+        "narration": "UPI DR ELECTRICITY 621373",
+        "debit": 815790,
+        "credit": 0,
+        "balance": 32495807
+       },
+       {
+        "date": "2026-08-28",
+        "narration": "UPI DR FUEL 164910",
+        "debit": 887049,
+        "credit": 0,
+        "balance": 31608758
+       },
+       {
+        "date": "2026-09-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 38224758
+       },
+       {
+        "date": "2026-09-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 36404758
+       },
+       {
+        "date": "2026-09-06",
+        "narration": "UPI DR GROCERY 552484",
+        "debit": 651586,
+        "credit": 0,
+        "balance": 35753172
+       },
+       {
+        "date": "2026-09-07",
+        "narration": "UPI DR GROCERY 634184",
+        "debit": 631717,
+        "credit": 0,
+        "balance": 35121455
+       },
+       {
+        "date": "2026-09-12",
+        "narration": "UPI DR MOBILE RECHARGE 583197",
+        "debit": 807244,
+        "credit": 0,
+        "balance": 34314211
+       },
+       {
+        "date": "2026-09-16",
+        "narration": "UPI DR FUEL 609721",
+        "debit": 137358,
+        "credit": 0,
+        "balance": 34176853
+       },
+       {
+        "date": "2026-09-18",
+        "narration": "UPI DR PHARMACY 180451",
+        "debit": 821347,
+        "credit": 0,
+        "balance": 33355506
+       },
+       {
+        "date": "2026-09-20",
+        "narration": "UPI DR MOBILE RECHARGE 371801",
+        "debit": 386433,
+        "credit": 0,
+        "balance": 32969073
+       },
+       {
+        "date": "2026-09-23",
+        "narration": "UPI DR PHARMACY 789684",
+        "debit": 485999,
+        "credit": 0,
+        "balance": 32483074
+       },
+       {
+        "date": "2026-09-25",
+        "narration": "UPI DR FUEL 556273",
+        "debit": 33259,
+        "credit": 0,
+        "balance": 32449815
+       },
+       {
+        "date": "2026-09-27",
+        "narration": "UPI DR GROCERY 305539",
+        "debit": 959057,
+        "credit": 0,
+        "balance": 31490758
+       },
+       {
+        "date": "2026-10-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 38106758
+       },
+       {
+        "date": "2026-10-04",
+        "narration": "UPI DR ELECTRICITY 404439",
+        "debit": 958530,
+        "credit": 0,
+        "balance": 37148228
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 35328228
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "UPI DR FUEL 115930",
+        "debit": 668260,
+        "credit": 0,
+        "balance": 34659968
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "UPI DR FUEL 858744",
+        "debit": 252058,
+        "credit": 0,
+        "balance": 34407910
+       },
+       {
+        "date": "2026-10-09",
+        "narration": "UPI DR PHARMACY 856452",
+        "debit": 393772,
+        "credit": 0,
+        "balance": 34014138
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR GROCERY 625456",
+        "debit": 844842,
+        "credit": 0,
+        "balance": 33169296
+       },
+       {
+        "date": "2026-10-13",
+        "narration": "UPI DR PHARMACY 203473",
+        "debit": 369325,
+        "credit": 0,
+        "balance": 32799971
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR FUEL 263511",
+        "debit": 706702,
+        "credit": 0,
+        "balance": 32093269
+       },
+       {
+        "date": "2026-10-26",
+        "narration": "UPI DR PHARMACY 238598",
+        "debit": 803680,
+        "credit": 0,
+        "balance": 31289589
+       },
+       {
+        "date": "2026-10-28",
+        "narration": "UPI DR MOBILE RECHARGE 372871",
+        "debit": 530702,
+        "credit": 0,
+        "balance": 30758887
+       },
+       {
+        "date": "2026-11-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 37374887
+       },
+       {
+        "date": "2026-11-02",
+        "narration": "UPI DR ELECTRICITY 960524",
+        "debit": 553842,
+        "credit": 0,
+        "balance": 36821045
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 35001045
+       },
+       {
+        "date": "2026-11-08",
+        "narration": "UPI DR FUEL 787330",
+        "debit": 856092,
+        "credit": 0,
+        "balance": 34144953
+       },
+       {
+        "date": "2026-11-08",
+        "narration": "UPI DR ELECTRICITY 509293",
+        "debit": 180611,
+        "credit": 0,
+        "balance": 33964342
+       },
+       {
+        "date": "2026-11-10",
+        "narration": "UPI DR PHARMACY 392526",
+        "debit": 331118,
+        "credit": 0,
+        "balance": 33633224
+       },
+       {
+        "date": "2026-11-10",
+        "narration": "UPI DR GROCERY 645729",
+        "debit": 162835,
+        "credit": 0,
+        "balance": 33470389
+       },
+       {
+        "date": "2026-11-15",
+        "narration": "UPI DR GROCERY 165137",
+        "debit": 58498,
+        "credit": 0,
+        "balance": 33411891
+       },
+       {
+        "date": "2026-11-18",
+        "narration": "UPI DR PHARMACY 974587",
+        "debit": 537424,
+        "credit": 0,
+        "balance": 32874467
+       },
+       {
+        "date": "2026-11-20",
+        "narration": "UPI DR FUEL 291803",
+        "debit": 506813,
+        "credit": 0,
+        "balance": 32367654
+       },
+       {
+        "date": "2026-11-25",
+        "narration": "UPI DR GROCERY 167150",
+        "debit": 924221,
+        "credit": 0,
+        "balance": 31443433
+       },
+       {
+        "date": "2026-12-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 38059433
+       },
+       {
+        "date": "2026-12-03",
+        "narration": "UPI DR FUEL 766577",
+        "debit": 189472,
+        "credit": 0,
+        "balance": 37869961
+       },
+       {
+        "date": "2026-12-04",
+        "narration": "UPI DR ELECTRICITY 587005",
+        "debit": 341784,
+        "credit": 0,
+        "balance": 37528177
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 35708177
+       },
+       {
+        "date": "2026-12-18",
+        "narration": "UPI DR GROCERY 340167",
+        "debit": 33125,
+        "credit": 0,
+        "balance": 35675052
+       },
+       {
+        "date": "2026-12-21",
+        "narration": "UPI DR PHARMACY 903470",
+        "debit": 750285,
+        "credit": 0,
+        "balance": 34924767
+       },
+       {
+        "date": "2026-12-24",
+        "narration": "UPI DR GROCERY 973218",
+        "debit": 29262,
+        "credit": 0,
+        "balance": 34895505
+       },
+       {
+        "date": "2026-12-25",
+        "narration": "UPI DR PHARMACY 227492",
+        "debit": 833585,
+        "credit": 0,
+        "balance": 34061920
+       },
+       {
+        "date": "2026-12-26",
+        "narration": "UPI DR ELECTRICITY 433371",
+        "debit": 800569,
+        "credit": 0,
+        "balance": 33261351
+       },
+       {
+        "date": "2026-12-27",
+        "narration": "UPI DR FUEL 810738",
+        "debit": 913944,
+        "credit": 0,
+        "balance": 32347407
+       },
+       {
+        "date": "2026-12-28",
+        "narration": "UPI DR GROCERY 326018",
+        "debit": 289059,
+        "credit": 0,
+        "balance": 32058348
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "X06": {
+   "file": "held_out_4/X06.pdf",
+   "sha256": "89b483ee02538bc2302a6d50fefed66701387aba09806aff536a5e752271a4b9",
+   "password": "SAMP0110",
+   "scan": false,
+   "documents": [
+    {
+     "kind": "bank_statement",
+     "layout": "stmt_n",
+     "person": 2,
+     "pages": [
+      1,
+      2,
+      3
+     ],
+     "fields": {
+      "period_from": "2026-07",
+      "period_to": "2026-12",
+      "opening_balance": 61030040,
+      "closing_balance": 297414063,
+      "rows": [
+       {
+        "date": "2026-07-05",
+        "narration": "ACH DR SPECIMEN CAPITAL EMI",
+        "debit": 3750000,
+        "credit": 0,
+        "balance": 57280040
+       },
+       {
+        "date": "2026-07-06",
+        "narration": "NEFT CR GAMMA AGENCIES INV 361",
+        "debit": 0,
+        "credit": 7080480,
+        "balance": 64360520
+       },
+       {
+        "date": "2026-07-07",
+        "narration": "NEFT CR ALPHA TRADERS INV 460",
+        "debit": 0,
+        "credit": 10056341,
+        "balance": 74416861
+       },
+       {
+        "date": "2026-07-08",
+        "narration": "NEFT CR ALPHA TRADERS INV 677",
+        "debit": 0,
+        "credit": 15028223,
+        "balance": 89445084
+       },
+       {
+        "date": "2026-07-09",
+        "narration": "CASH DEPOSIT SELF BRANCH",
+        "debit": 0,
+        "credit": 4200000,
+        "balance": 93645084
+       },
+       {
+        "date": "2026-07-11",
+        "narration": "NEFT CR BETA STORES INV 416",
+        "debit": 0,
+        "credit": 8285033,
+        "balance": 101930117
+       },
+       {
+        "date": "2026-07-13",
+        "narration": "UPI DR PHARMACY 509969",
+        "debit": 221549,
+        "credit": 0,
+        "balance": 101708568
+       },
+       {
+        "date": "2026-07-14",
+        "narration": "UPI DR GROCERY 913276",
+        "debit": 621843,
+        "credit": 0,
+        "balance": 101086725
+       },
+       {
+        "date": "2026-07-17",
+        "narration": "UPI DR ELECTRICITY 504668",
+        "debit": 56594,
+        "credit": 0,
+        "balance": 101030131
+       },
+       {
+        "date": "2026-07-17",
+        "narration": "UPI DR FUEL 714302",
+        "debit": 284306,
+        "credit": 0,
+        "balance": 100745825
+       },
+       {
+        "date": "2026-07-19",
+        "narration": "UPI DR FUEL 939272",
+        "debit": 755962,
+        "credit": 0,
+        "balance": 99989863
+       },
+       {
+        "date": "2026-07-22",
+        "narration": "UPI DR FUEL 208743",
+        "debit": 71000,
+        "credit": 0,
+        "balance": 99918863
+       },
+       {
+        "date": "2026-07-23",
+        "narration": "UPI DR FUEL 872445",
+        "debit": 240969,
+        "credit": 0,
+        "balance": 99677894
+       },
+       {
+        "date": "2026-07-28",
+        "narration": "UPI DR ELECTRICITY 761443",
+        "debit": 613874,
+        "credit": 0,
+        "balance": 99064020
+       },
+       {
+        "date": "2026-08-05",
+        "narration": "ACH DR SPECIMEN CAPITAL EMI",
+        "debit": 3750000,
+        "credit": 0,
+        "balance": 95314020
+       },
+       {
+        "date": "2026-08-05",
+        "narration": "NEFT CR GAMMA AGENCIES INV 493",
+        "debit": 0,
+        "credit": 5721411,
+        "balance": 101035431
+       },
+       {
+        "date": "2026-08-09",
+        "narration": "CASH DEPOSIT SELF BRANCH",
+        "debit": 0,
+        "credit": 4200000,
+        "balance": 105235431
+       },
+       {
+        "date": "2026-08-10",
+        "narration": "UPI DR ELECTRICITY 834746",
+        "debit": 267641,
+        "credit": 0,
+        "balance": 104967790
+       },
+       {
+        "date": "2026-08-13",
+        "narration": "NEFT CR BETA STORES INV 544",
+        "debit": 0,
+        "credit": 8594514,
+        "balance": 113562304
+       },
+       {
+        "date": "2026-08-16",
+        "narration": "UPI DR PHARMACY 134037",
+        "debit": 677313,
+        "credit": 0,
+        "balance": 112884991
+       },
+       {
+        "date": "2026-08-21",
+        "narration": "NEFT CR ALPHA TRADERS INV 911",
+        "debit": 0,
+        "credit": 9170237,
+        "balance": 122055228
+       },
+       {
+        "date": "2026-08-21",
+        "narration": "UPI DR FUEL 937337",
+        "debit": 711954,
+        "credit": 0,
+        "balance": 121343274
+       },
+       {
+        "date": "2026-08-23",
+        "narration": "UPI DR ELECTRICITY 175565",
+        "debit": 96557,
+        "credit": 0,
+        "balance": 121246717
+       },
+       {
+        "date": "2026-08-24",
+        "narration": "UPI DR FUEL 913150",
+        "debit": 74886,
+        "credit": 0,
+        "balance": 121171831
+       },
+       {
+        "date": "2026-08-24",
+        "narration": "UPI DR GROCERY 375997",
+        "debit": 267125,
+        "credit": 0,
+        "balance": 120904706
+       },
+       {
+        "date": "2026-08-25",
+        "narration": "UPI DR FUEL 152260",
+        "debit": 460797,
+        "credit": 0,
+        "balance": 120443909
+       },
+       {
+        "date": "2026-08-27",
+        "narration": "NEFT CR BETA STORES INV 288",
+        "debit": 0,
+        "credit": 11699796,
+        "balance": 132143705
+       },
+       {
+        "date": "2026-08-27",
+        "narration": "UPI DR ELECTRICITY 580332",
+        "debit": 88711,
+        "credit": 0,
+        "balance": 132054994
+       },
+       {
+        "date": "2026-09-02",
+        "narration": "UPI DR GROCERY 744361",
+        "debit": 666897,
+        "credit": 0,
+        "balance": 131388097
+       },
+       {
+        "date": "2026-09-05",
+        "narration": "ACH DR SPECIMEN CAPITAL EMI",
+        "debit": 3750000,
+        "credit": 0,
+        "balance": 127638097
+       },
+       {
+        "date": "2026-09-07",
+        "narration": "NEFT CR ALPHA TRADERS INV 928",
+        "debit": 0,
+        "credit": 10256587,
+        "balance": 137894684
+       },
+       {
+        "date": "2026-09-07",
+        "narration": "UPI DR ELECTRICITY 831502",
+        "debit": 245787,
+        "credit": 0,
+        "balance": 137648897
+       },
+       {
+        "date": "2026-09-07",
+        "narration": "UPI DR ELECTRICITY 884136",
+        "debit": 819701,
+        "credit": 0,
+        "balance": 136829196
+       },
+       {
+        "date": "2026-09-09",
+        "narration": "CASH DEPOSIT SELF BRANCH",
+        "debit": 0,
+        "credit": 4200000,
+        "balance": 141029196
+       },
+       {
+        "date": "2026-09-10",
+        "narration": "UPI DR FUEL 743940",
+        "debit": 89954,
+        "credit": 0,
+        "balance": 140939242
+       },
+       {
+        "date": "2026-09-11",
+        "narration": "NEFT CR ALPHA TRADERS INV 787",
+        "debit": 0,
+        "credit": 15163714,
+        "balance": 156102956
+       },
+       {
+        "date": "2026-09-11",
+        "narration": "UPI DR MOBILE RECHARGE 110026",
+        "debit": 62544,
+        "credit": 0,
+        "balance": 156040412
+       },
+       {
+        "date": "2026-09-12",
+        "narration": "UPI DR GROCERY 241447",
+        "debit": 772696,
+        "credit": 0,
+        "balance": 155267716
+       },
+       {
+        "date": "2026-09-14",
+        "narration": "NEFT CR ALPHA TRADERS INV 383",
+        "debit": 0,
+        "credit": 9259637,
+        "balance": 164527353
+       },
+       {
+        "date": "2026-09-16",
+        "narration": "UPI DR MOBILE RECHARGE 507331",
+        "debit": 556213,
+        "credit": 0,
+        "balance": 163971140
+       },
+       {
+        "date": "2026-09-18",
+        "narration": "NEFT CR BETA STORES INV 869",
+        "debit": 0,
+        "credit": 8823885,
+        "balance": 172795025
+       },
+       {
+        "date": "2026-09-25",
+        "narration": "UPI DR GROCERY 761201",
+        "debit": 774124,
+        "credit": 0,
+        "balance": 172020901
+       },
+       {
+        "date": "2026-10-02",
+        "narration": "UPI DR ELECTRICITY 113527",
+        "debit": 528277,
+        "credit": 0,
+        "balance": 171492624
+       },
+       {
+        "date": "2026-10-04",
+        "narration": "UPI DR GROCERY 209256",
+        "debit": 208237,
+        "credit": 0,
+        "balance": 171284387
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR SPECIMEN CAPITAL EMI",
+        "debit": 3750000,
+        "credit": 0,
+        "balance": 167534387
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "NEFT CR GAMMA AGENCIES INV 940",
+        "debit": 0,
+        "credit": 8599301,
+        "balance": 176133688
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "UPI DR PHARMACY 838143",
+        "debit": 212428,
+        "credit": 0,
+        "balance": 175921260
+       },
+       {
+        "date": "2026-10-07",
+        "narration": "NEFT CR BETA STORES INV 958",
+        "debit": 0,
+        "credit": 13592729,
+        "balance": 189513989
+       },
+       {
+        "date": "2026-10-08",
+        "narration": "UPI DR ELECTRICITY 270121",
+        "debit": 563350,
+        "credit": 0,
+        "balance": 188950639
+       },
+       {
+        "date": "2026-10-09",
+        "narration": "CASH DEPOSIT SELF BRANCH",
+        "debit": 0,
+        "credit": 4200000,
+        "balance": 193150639
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR FUEL 855298",
+        "debit": 309676,
+        "credit": 0,
+        "balance": 192840963
+       },
+       {
+        "date": "2026-10-16",
+        "narration": "UPI DR MOBILE RECHARGE 912107",
+        "debit": 774316,
+        "credit": 0,
+        "balance": 192066647
+       },
+       {
+        "date": "2026-10-21",
+        "narration": "NEFT CR BETA STORES INV 110",
+        "debit": 0,
+        "credit": 9079402,
+        "balance": 201146049
+       },
+       {
+        "date": "2026-10-22",
+        "narration": "UPI DR GROCERY 760490",
+        "debit": 584049,
+        "credit": 0,
+        "balance": 200562000
+       },
+       {
+        "date": "2026-10-23",
+        "narration": "NEFT CR ALPHA TRADERS INV 411",
+        "debit": 0,
+        "credit": 7892105,
+        "balance": 208454105
+       },
+       {
+        "date": "2026-10-25",
+        "narration": "UPI DR ELECTRICITY 245463",
+        "debit": 787488,
+        "credit": 0,
+        "balance": 207666617
+       },
+       {
+        "date": "2026-11-04",
+        "narration": "UPI DR PHARMACY 724528",
+        "debit": 257832,
+        "credit": 0,
+        "balance": 207408785
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR SPECIMEN CAPITAL EMI",
+        "debit": 3750000,
+        "credit": 0,
+        "balance": 203658785
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "NEFT CR GAMMA AGENCIES INV 966",
+        "debit": 0,
+        "credit": 13716422,
+        "balance": 217375207
+       },
+       {
+        "date": "2026-11-06",
+        "narration": "UPI DR PHARMACY 601262",
+        "debit": 332836,
+        "credit": 0,
+        "balance": 217042371
+       },
+       {
+        "date": "2026-11-07",
+        "narration": "UPI DR PHARMACY 332478",
+        "debit": 294955,
+        "credit": 0,
+        "balance": 216747416
+       },
+       {
+        "date": "2026-11-08",
+        "narration": "NEFT CR BETA STORES INV 412",
+        "debit": 0,
+        "credit": 14166142,
+        "balance": 230913558
+       },
+       {
+        "date": "2026-11-09",
+        "narration": "CASH DEPOSIT SELF BRANCH",
+        "debit": 0,
+        "credit": 4200000,
+        "balance": 235113558
+       },
+       {
+        "date": "2026-11-15",
+        "narration": "UPI DR PHARMACY 327274",
+        "debit": 927357,
+        "credit": 0,
+        "balance": 234186201
+       },
+       {
+        "date": "2026-11-16",
+        "narration": "UPI DR PHARMACY 748101",
+        "debit": 764423,
+        "credit": 0,
+        "balance": 233421778
+       },
+       {
+        "date": "2026-11-16",
+        "narration": "UPI DR FUEL 554685",
+        "debit": 716954,
+        "credit": 0,
+        "balance": 232704824
+       },
+       {
+        "date": "2026-11-20",
+        "narration": "NEFT CR ALPHA TRADERS INV 162",
+        "debit": 0,
+        "credit": 7933069,
+        "balance": 240637893
+       },
+       {
+        "date": "2026-11-23",
+        "narration": "UPI DR ELECTRICITY 685474",
+        "debit": 938948,
+        "credit": 0,
+        "balance": 239698945
+       },
+       {
+        "date": "2026-11-26",
+        "narration": "NEFT CR BETA STORES INV 487",
+        "debit": 0,
+        "credit": 15709935,
+        "balance": 255408880
+       },
+       {
+        "date": "2026-11-28",
+        "narration": "UPI DR PHARMACY 991602",
+        "debit": 270281,
+        "credit": 0,
+        "balance": 255138599
+       },
+       {
+        "date": "2026-12-03",
+        "narration": "UPI DR ELECTRICITY 681688",
+        "debit": 730353,
+        "credit": 0,
+        "balance": 254408246
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR SPECIMEN CAPITAL EMI",
+        "debit": 3750000,
+        "credit": 0,
+        "balance": 250658246
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "NEFT CR ALPHA TRADERS INV 596",
+        "debit": 0,
+        "credit": 7385474,
+        "balance": 258043720
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "UPI DR PHARMACY 634231",
+        "debit": 24476,
+        "credit": 0,
+        "balance": 258019244
+       },
+       {
+        "date": "2026-12-08",
+        "narration": "UPI DR FUEL 561323",
+        "debit": 326903,
+        "credit": 0,
+        "balance": 257692341
+       },
+       {
+        "date": "2026-12-09",
+        "narration": "CASH DEPOSIT SELF BRANCH",
+        "debit": 0,
+        "credit": 4200000,
+        "balance": 261892341
+       },
+       {
+        "date": "2026-12-15",
+        "narration": "NEFT CR ALPHA TRADERS INV 534",
+        "debit": 0,
+        "credit": 7830202,
+        "balance": 269722543
+       },
+       {
+        "date": "2026-12-17",
+        "narration": "UPI DR MOBILE RECHARGE 690171",
+        "debit": 825777,
+        "credit": 0,
+        "balance": 268896766
+       },
+       {
+        "date": "2026-12-18",
+        "narration": "NEFT CR GAMMA AGENCIES INV 528",
+        "debit": 0,
+        "credit": 15500800,
+        "balance": 284397566
+       },
+       {
+        "date": "2026-12-18",
+        "narration": "NEFT CR BETA STORES INV 933",
+        "debit": 0,
+        "credit": 14430501,
+        "balance": 298828067
+       },
+       {
+        "date": "2026-12-19",
+        "narration": "UPI DR FUEL 917198",
+        "debit": 691247,
+        "credit": 0,
+        "balance": 298136820
+       },
+       {
+        "date": "2026-12-21",
+        "narration": "UPI DR FUEL 429148",
+        "debit": 75559,
+        "credit": 0,
+        "balance": 298061261
+       },
+       {
+        "date": "2026-12-24",
+        "narration": "UPI DR PHARMACY 517962",
+        "debit": 194529,
+        "credit": 0,
+        "balance": 297866732
+       },
+       {
+        "date": "2026-12-27",
+        "narration": "UPI DR PHARMACY 805186",
+        "debit": 452669,
+        "credit": 0,
+        "balance": 297414063
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "X07": {
+   "file": "held_out_4/X07.pdf",
+   "sha256": "79b382213ed7a205fe56fbd0a0a86616569b1c0ff7a6e168c12d8b0b764888c9",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "salary_slip",
+     "layout": "slip_k",
+     "person": 1,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "employer": "Specimen Paper Mills Ltd",
+      "pay_month": "2026-10",
+      "net_pay": 66160,
+      "gross_pay": 75100,
+      "date_of_joining": "2019-02-18"
+     }
+    },
+    {
+     "kind": "salary_slip",
+     "layout": "slip_k",
+     "person": 1,
+     "pages": [
+      2
+     ],
+     "fields": {
+      "employer": "Specimen Paper Mills Ltd",
+      "pay_month": "2026-11",
+      "net_pay": 66160,
+      "gross_pay": 75100,
+      "date_of_joining": "2019-02-18"
+     }
+    },
+    {
+     "kind": "salary_slip",
+     "layout": "slip_k",
+     "person": 1,
+     "pages": [
+      3
+     ],
+     "fields": {
+      "employer": "Specimen Paper Mills Ltd",
+      "pay_month": "2026-12",
+      "net_pay": 66160,
+      "gross_pay": 75100,
+      "date_of_joining": "2019-02-18"
+     }
+    },
+    {
+     "kind": "bank_statement",
+     "layout": "stmt_m",
+     "person": 1,
+     "pages": [
+      4,
+      5,
+      6
+     ],
+     "fields": {
+      "period_from": "2026-07",
+      "period_to": "2026-12",
+      "opening_balance": 30550085,
+      "closing_balance": 32058348,
+      "rows": [
+       {
+        "date": "2026-07-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 37166085
+       },
+       {
+        "date": "2026-07-03",
+        "narration": "UPI DR MOBILE RECHARGE 249830",
+        "debit": 73191,
+        "credit": 0,
+        "balance": 37092894
+       },
+       {
+        "date": "2026-07-04",
+        "narration": "UPI DR ELECTRICITY 931385",
+        "debit": 625376,
+        "credit": 0,
+        "balance": 36467518
+       },
+       {
+        "date": "2026-07-04",
+        "narration": "UPI DR ELECTRICITY 447512",
+        "debit": 641239,
+        "credit": 0,
+        "balance": 35826279
+       },
+       {
+        "date": "2026-07-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 34006279
+       },
+       {
+        "date": "2026-07-05",
+        "narration": "UPI DR ELECTRICITY 795964",
+        "debit": 502729,
+        "credit": 0,
+        "balance": 33503550
+       },
+       {
+        "date": "2026-07-07",
+        "narration": "UPI DR GROCERY 963115",
+        "debit": 649062,
+        "credit": 0,
+        "balance": 32854488
+       },
+       {
+        "date": "2026-07-07",
+        "narration": "UPI DR MOBILE RECHARGE 876859",
+        "debit": 186051,
+        "credit": 0,
+        "balance": 32668437
+       },
+       {
+        "date": "2026-07-19",
+        "narration": "UPI DR GROCERY 382603",
+        "debit": 444861,
+        "credit": 0,
+        "balance": 32223576
+       },
+       {
+        "date": "2026-07-22",
+        "narration": "UPI DR MOBILE RECHARGE 728996",
+        "debit": 661054,
+        "credit": 0,
+        "balance": 31562522
+       },
+       {
+        "date": "2026-07-26",
+        "narration": "UPI DR MOBILE RECHARGE 590815",
+        "debit": 16247,
+        "credit": 0,
+        "balance": 31546275
+       },
+       {
+        "date": "2026-08-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 38162275
+       },
+       {
+        "date": "2026-08-04",
+        "narration": "UPI DR GROCERY 448680",
+        "debit": 841929,
+        "credit": 0,
+        "balance": 37320346
+       },
+       {
+        "date": "2026-08-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 35500346
+       },
+       {
+        "date": "2026-08-05",
+        "narration": "UPI DR FUEL 935936",
+        "debit": 653669,
+        "credit": 0,
+        "balance": 34846677
+       },
+       {
+        "date": "2026-08-13",
+        "narration": "UPI DR MOBILE RECHARGE 844671",
+        "debit": 30072,
+        "credit": 0,
+        "balance": 34816605
+       },
+       {
+        "date": "2026-08-13",
+        "narration": "UPI DR GROCERY 170383",
+        "debit": 219739,
+        "credit": 0,
+        "balance": 34596866
+       },
+       {
+        "date": "2026-08-24",
+        "narration": "UPI DR GROCERY 444493",
+        "debit": 538556,
+        "credit": 0,
+        "balance": 34058310
+       },
+       {
+        "date": "2026-08-26",
+        "narration": "UPI DR MOBILE RECHARGE 511842",
+        "debit": 337986,
+        "credit": 0,
+        "balance": 33720324
+       },
+       {
+        "date": "2026-08-26",
+        "narration": "UPI DR GROCERY 131776",
+        "debit": 408727,
+        "credit": 0,
+        "balance": 33311597
+       },
+       {
+        "date": "2026-08-27",
+        "narration": "UPI DR ELECTRICITY 621373",
+        "debit": 815790,
+        "credit": 0,
+        "balance": 32495807
+       },
+       {
+        "date": "2026-08-28",
+        "narration": "UPI DR FUEL 164910",
+        "debit": 887049,
+        "credit": 0,
+        "balance": 31608758
+       },
+       {
+        "date": "2026-09-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 38224758
+       },
+       {
+        "date": "2026-09-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 36404758
+       },
+       {
+        "date": "2026-09-06",
+        "narration": "UPI DR GROCERY 552484",
+        "debit": 651586,
+        "credit": 0,
+        "balance": 35753172
+       },
+       {
+        "date": "2026-09-07",
+        "narration": "UPI DR GROCERY 634184",
+        "debit": 631717,
+        "credit": 0,
+        "balance": 35121455
+       },
+       {
+        "date": "2026-09-12",
+        "narration": "UPI DR MOBILE RECHARGE 583197",
+        "debit": 807244,
+        "credit": 0,
+        "balance": 34314211
+       },
+       {
+        "date": "2026-09-16",
+        "narration": "UPI DR FUEL 609721",
+        "debit": 137358,
+        "credit": 0,
+        "balance": 34176853
+       },
+       {
+        "date": "2026-09-18",
+        "narration": "UPI DR PHARMACY 180451",
+        "debit": 821347,
+        "credit": 0,
+        "balance": 33355506
+       },
+       {
+        "date": "2026-09-20",
+        "narration": "UPI DR MOBILE RECHARGE 371801",
+        "debit": 386433,
+        "credit": 0,
+        "balance": 32969073
+       },
+       {
+        "date": "2026-09-23",
+        "narration": "UPI DR PHARMACY 789684",
+        "debit": 485999,
+        "credit": 0,
+        "balance": 32483074
+       },
+       {
+        "date": "2026-09-25",
+        "narration": "UPI DR FUEL 556273",
+        "debit": 33259,
+        "credit": 0,
+        "balance": 32449815
+       },
+       {
+        "date": "2026-09-27",
+        "narration": "UPI DR GROCERY 305539",
+        "debit": 959057,
+        "credit": 0,
+        "balance": 31490758
+       },
+       {
+        "date": "2026-10-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 38106758
+       },
+       {
+        "date": "2026-10-04",
+        "narration": "UPI DR ELECTRICITY 404439",
+        "debit": 958530,
+        "credit": 0,
+        "balance": 37148228
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 35328228
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "UPI DR FUEL 115930",
+        "debit": 668260,
+        "credit": 0,
+        "balance": 34659968
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "UPI DR FUEL 858744",
+        "debit": 252058,
+        "credit": 0,
+        "balance": 34407910
+       },
+       {
+        "date": "2026-10-09",
+        "narration": "UPI DR PHARMACY 856452",
+        "debit": 393772,
+        "credit": 0,
+        "balance": 34014138
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR GROCERY 625456",
+        "debit": 844842,
+        "credit": 0,
+        "balance": 33169296
+       },
+       {
+        "date": "2026-10-13",
+        "narration": "UPI DR PHARMACY 203473",
+        "debit": 369325,
+        "credit": 0,
+        "balance": 32799971
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR FUEL 263511",
+        "debit": 706702,
+        "credit": 0,
+        "balance": 32093269
+       },
+       {
+        "date": "2026-10-26",
+        "narration": "UPI DR PHARMACY 238598",
+        "debit": 803680,
+        "credit": 0,
+        "balance": 31289589
+       },
+       {
+        "date": "2026-10-28",
+        "narration": "UPI DR MOBILE RECHARGE 372871",
+        "debit": 530702,
+        "credit": 0,
+        "balance": 30758887
+       },
+       {
+        "date": "2026-11-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 37374887
+       },
+       {
+        "date": "2026-11-02",
+        "narration": "UPI DR ELECTRICITY 960524",
+        "debit": 553842,
+        "credit": 0,
+        "balance": 36821045
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 35001045
+       },
+       {
+        "date": "2026-11-08",
+        "narration": "UPI DR FUEL 787330",
+        "debit": 856092,
+        "credit": 0,
+        "balance": 34144953
+       },
+       {
+        "date": "2026-11-08",
+        "narration": "UPI DR ELECTRICITY 509293",
+        "debit": 180611,
+        "credit": 0,
+        "balance": 33964342
+       },
+       {
+        "date": "2026-11-10",
+        "narration": "UPI DR PHARMACY 392526",
+        "debit": 331118,
+        "credit": 0,
+        "balance": 33633224
+       },
+       {
+        "date": "2026-11-10",
+        "narration": "UPI DR GROCERY 645729",
+        "debit": 162835,
+        "credit": 0,
+        "balance": 33470389
+       },
+       {
+        "date": "2026-11-15",
+        "narration": "UPI DR GROCERY 165137",
+        "debit": 58498,
+        "credit": 0,
+        "balance": 33411891
+       },
+       {
+        "date": "2026-11-18",
+        "narration": "UPI DR PHARMACY 974587",
+        "debit": 537424,
+        "credit": 0,
+        "balance": 32874467
+       },
+       {
+        "date": "2026-11-20",
+        "narration": "UPI DR FUEL 291803",
+        "debit": 506813,
+        "credit": 0,
+        "balance": 32367654
+       },
+       {
+        "date": "2026-11-25",
+        "narration": "UPI DR GROCERY 167150",
+        "debit": 924221,
+        "credit": 0,
+        "balance": 31443433
+       },
+       {
+        "date": "2026-12-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 38059433
+       },
+       {
+        "date": "2026-12-03",
+        "narration": "UPI DR FUEL 766577",
+        "debit": 189472,
+        "credit": 0,
+        "balance": 37869961
+       },
+       {
+        "date": "2026-12-04",
+        "narration": "UPI DR ELECTRICITY 587005",
+        "debit": 341784,
+        "credit": 0,
+        "balance": 37528177
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 35708177
+       },
+       {
+        "date": "2026-12-18",
+        "narration": "UPI DR GROCERY 340167",
+        "debit": 33125,
+        "credit": 0,
+        "balance": 35675052
+       },
+       {
+        "date": "2026-12-21",
+        "narration": "UPI DR PHARMACY 903470",
+        "debit": 750285,
+        "credit": 0,
+        "balance": 34924767
+       },
+       {
+        "date": "2026-12-24",
+        "narration": "UPI DR GROCERY 973218",
+        "debit": 29262,
+        "credit": 0,
+        "balance": 34895505
+       },
+       {
+        "date": "2026-12-25",
+        "narration": "UPI DR PHARMACY 227492",
+        "debit": 833585,
+        "credit": 0,
+        "balance": 34061920
+       },
+       {
+        "date": "2026-12-26",
+        "narration": "UPI DR ELECTRICITY 433371",
+        "debit": 800569,
+        "credit": 0,
+        "balance": 33261351
+       },
+       {
+        "date": "2026-12-27",
+        "narration": "UPI DR FUEL 810738",
+        "debit": 913944,
+        "credit": 0,
+        "balance": 32347407
+       },
+       {
+        "date": "2026-12-28",
+        "narration": "UPI DR GROCERY 326018",
+        "debit": 289059,
+        "credit": 0,
+        "balance": 32058348
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "X08": {
+   "file": "held_out_4/X08.pdf",
+   "sha256": "f3ed0660498d722ff075bf2752e0464f249ff230328d1b5e85b1b458ab301620",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "itr",
+     "layout": "itr_j",
+     "person": 2,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "assessment_year": "2026-27",
+      "itr_form": "ITR-3",
+      "gross_total_income": 1592000,
+      "total_income": 1442000,
+      "filed_on": "2026-10-22"
+     },
+     "business": {
+      "year_ended": "2026-03-31",
+      "turnover": 9045000,
+      "net_profit": 1561000,
+      "depreciation": 171000,
+      "interest": 109400
+     }
+    },
+    {
+     "kind": "itr",
+     "layout": "itr_i",
+     "person": 2,
+     "pages": [
+      2,
+      3
+     ],
+     "fields": {
+      "assessment_year": "2025-26",
+      "itr_form": "ITR-3",
+      "gross_total_income": 1459000,
+      "total_income": 1309000,
+      "filed_on": "2025-10-17"
+     },
+     "business": {
+      "year_ended": "2025-03-31",
+      "turnover": 8360000,
+      "net_profit": 1433000,
+      "depreciation": 187500,
+      "interest": 121000
+     }
+    },
+    {
+     "kind": "bank_statement",
+     "layout": "stmt_n",
+     "person": 2,
+     "pages": [
+      4,
+      5,
+      6
+     ],
+     "fields": {
+      "period_from": "2026-07",
+      "period_to": "2026-12",
+      "opening_balance": 61030040,
+      "closing_balance": 297414063,
+      "rows": [
+       {
+        "date": "2026-07-05",
+        "narration": "ACH DR SPECIMEN CAPITAL EMI",
+        "debit": 3750000,
+        "credit": 0,
+        "balance": 57280040
+       },
+       {
+        "date": "2026-07-06",
+        "narration": "NEFT CR GAMMA AGENCIES INV 361",
+        "debit": 0,
+        "credit": 7080480,
+        "balance": 64360520
+       },
+       {
+        "date": "2026-07-07",
+        "narration": "NEFT CR ALPHA TRADERS INV 460",
+        "debit": 0,
+        "credit": 10056341,
+        "balance": 74416861
+       },
+       {
+        "date": "2026-07-08",
+        "narration": "NEFT CR ALPHA TRADERS INV 677",
+        "debit": 0,
+        "credit": 15028223,
+        "balance": 89445084
+       },
+       {
+        "date": "2026-07-09",
+        "narration": "CASH DEPOSIT SELF BRANCH",
+        "debit": 0,
+        "credit": 4200000,
+        "balance": 93645084
+       },
+       {
+        "date": "2026-07-11",
+        "narration": "NEFT CR BETA STORES INV 416",
+        "debit": 0,
+        "credit": 8285033,
+        "balance": 101930117
+       },
+       {
+        "date": "2026-07-13",
+        "narration": "UPI DR PHARMACY 509969",
+        "debit": 221549,
+        "credit": 0,
+        "balance": 101708568
+       },
+       {
+        "date": "2026-07-14",
+        "narration": "UPI DR GROCERY 913276",
+        "debit": 621843,
+        "credit": 0,
+        "balance": 101086725
+       },
+       {
+        "date": "2026-07-17",
+        "narration": "UPI DR ELECTRICITY 504668",
+        "debit": 56594,
+        "credit": 0,
+        "balance": 101030131
+       },
+       {
+        "date": "2026-07-17",
+        "narration": "UPI DR FUEL 714302",
+        "debit": 284306,
+        "credit": 0,
+        "balance": 100745825
+       },
+       {
+        "date": "2026-07-19",
+        "narration": "UPI DR FUEL 939272",
+        "debit": 755962,
+        "credit": 0,
+        "balance": 99989863
+       },
+       {
+        "date": "2026-07-22",
+        "narration": "UPI DR FUEL 208743",
+        "debit": 71000,
+        "credit": 0,
+        "balance": 99918863
+       },
+       {
+        "date": "2026-07-23",
+        "narration": "UPI DR FUEL 872445",
+        "debit": 240969,
+        "credit": 0,
+        "balance": 99677894
+       },
+       {
+        "date": "2026-07-28",
+        "narration": "UPI DR ELECTRICITY 761443",
+        "debit": 613874,
+        "credit": 0,
+        "balance": 99064020
+       },
+       {
+        "date": "2026-08-05",
+        "narration": "ACH DR SPECIMEN CAPITAL EMI",
+        "debit": 3750000,
+        "credit": 0,
+        "balance": 95314020
+       },
+       {
+        "date": "2026-08-05",
+        "narration": "NEFT CR GAMMA AGENCIES INV 493",
+        "debit": 0,
+        "credit": 5721411,
+        "balance": 101035431
+       },
+       {
+        "date": "2026-08-09",
+        "narration": "CASH DEPOSIT SELF BRANCH",
+        "debit": 0,
+        "credit": 4200000,
+        "balance": 105235431
+       },
+       {
+        "date": "2026-08-10",
+        "narration": "UPI DR ELECTRICITY 834746",
+        "debit": 267641,
+        "credit": 0,
+        "balance": 104967790
+       },
+       {
+        "date": "2026-08-13",
+        "narration": "NEFT CR BETA STORES INV 544",
+        "debit": 0,
+        "credit": 8594514,
+        "balance": 113562304
+       },
+       {
+        "date": "2026-08-16",
+        "narration": "UPI DR PHARMACY 134037",
+        "debit": 677313,
+        "credit": 0,
+        "balance": 112884991
+       },
+       {
+        "date": "2026-08-21",
+        "narration": "NEFT CR ALPHA TRADERS INV 911",
+        "debit": 0,
+        "credit": 9170237,
+        "balance": 122055228
+       },
+       {
+        "date": "2026-08-21",
+        "narration": "UPI DR FUEL 937337",
+        "debit": 711954,
+        "credit": 0,
+        "balance": 121343274
+       },
+       {
+        "date": "2026-08-23",
+        "narration": "UPI DR ELECTRICITY 175565",
+        "debit": 96557,
+        "credit": 0,
+        "balance": 121246717
+       },
+       {
+        "date": "2026-08-24",
+        "narration": "UPI DR FUEL 913150",
+        "debit": 74886,
+        "credit": 0,
+        "balance": 121171831
+       },
+       {
+        "date": "2026-08-24",
+        "narration": "UPI DR GROCERY 375997",
+        "debit": 267125,
+        "credit": 0,
+        "balance": 120904706
+       },
+       {
+        "date": "2026-08-25",
+        "narration": "UPI DR FUEL 152260",
+        "debit": 460797,
+        "credit": 0,
+        "balance": 120443909
+       },
+       {
+        "date": "2026-08-27",
+        "narration": "NEFT CR BETA STORES INV 288",
+        "debit": 0,
+        "credit": 11699796,
+        "balance": 132143705
+       },
+       {
+        "date": "2026-08-27",
+        "narration": "UPI DR ELECTRICITY 580332",
+        "debit": 88711,
+        "credit": 0,
+        "balance": 132054994
+       },
+       {
+        "date": "2026-09-02",
+        "narration": "UPI DR GROCERY 744361",
+        "debit": 666897,
+        "credit": 0,
+        "balance": 131388097
+       },
+       {
+        "date": "2026-09-05",
+        "narration": "ACH DR SPECIMEN CAPITAL EMI",
+        "debit": 3750000,
+        "credit": 0,
+        "balance": 127638097
+       },
+       {
+        "date": "2026-09-07",
+        "narration": "NEFT CR ALPHA TRADERS INV 928",
+        "debit": 0,
+        "credit": 10256587,
+        "balance": 137894684
+       },
+       {
+        "date": "2026-09-07",
+        "narration": "UPI DR ELECTRICITY 831502",
+        "debit": 245787,
+        "credit": 0,
+        "balance": 137648897
+       },
+       {
+        "date": "2026-09-07",
+        "narration": "UPI DR ELECTRICITY 884136",
+        "debit": 819701,
+        "credit": 0,
+        "balance": 136829196
+       },
+       {
+        "date": "2026-09-09",
+        "narration": "CASH DEPOSIT SELF BRANCH",
+        "debit": 0,
+        "credit": 4200000,
+        "balance": 141029196
+       },
+       {
+        "date": "2026-09-10",
+        "narration": "UPI DR FUEL 743940",
+        "debit": 89954,
+        "credit": 0,
+        "balance": 140939242
+       },
+       {
+        "date": "2026-09-11",
+        "narration": "NEFT CR ALPHA TRADERS INV 787",
+        "debit": 0,
+        "credit": 15163714,
+        "balance": 156102956
+       },
+       {
+        "date": "2026-09-11",
+        "narration": "UPI DR MOBILE RECHARGE 110026",
+        "debit": 62544,
+        "credit": 0,
+        "balance": 156040412
+       },
+       {
+        "date": "2026-09-12",
+        "narration": "UPI DR GROCERY 241447",
+        "debit": 772696,
+        "credit": 0,
+        "balance": 155267716
+       },
+       {
+        "date": "2026-09-14",
+        "narration": "NEFT CR ALPHA TRADERS INV 383",
+        "debit": 0,
+        "credit": 9259637,
+        "balance": 164527353
+       },
+       {
+        "date": "2026-09-16",
+        "narration": "UPI DR MOBILE RECHARGE 507331",
+        "debit": 556213,
+        "credit": 0,
+        "balance": 163971140
+       },
+       {
+        "date": "2026-09-18",
+        "narration": "NEFT CR BETA STORES INV 869",
+        "debit": 0,
+        "credit": 8823885,
+        "balance": 172795025
+       },
+       {
+        "date": "2026-09-25",
+        "narration": "UPI DR GROCERY 761201",
+        "debit": 774124,
+        "credit": 0,
+        "balance": 172020901
+       },
+       {
+        "date": "2026-10-02",
+        "narration": "UPI DR ELECTRICITY 113527",
+        "debit": 528277,
+        "credit": 0,
+        "balance": 171492624
+       },
+       {
+        "date": "2026-10-04",
+        "narration": "UPI DR GROCERY 209256",
+        "debit": 208237,
+        "credit": 0,
+        "balance": 171284387
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR SPECIMEN CAPITAL EMI",
+        "debit": 3750000,
+        "credit": 0,
+        "balance": 167534387
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "NEFT CR GAMMA AGENCIES INV 940",
+        "debit": 0,
+        "credit": 8599301,
+        "balance": 176133688
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "UPI DR PHARMACY 838143",
+        "debit": 212428,
+        "credit": 0,
+        "balance": 175921260
+       },
+       {
+        "date": "2026-10-07",
+        "narration": "NEFT CR BETA STORES INV 958",
+        "debit": 0,
+        "credit": 13592729,
+        "balance": 189513989
+       },
+       {
+        "date": "2026-10-08",
+        "narration": "UPI DR ELECTRICITY 270121",
+        "debit": 563350,
+        "credit": 0,
+        "balance": 188950639
+       },
+       {
+        "date": "2026-10-09",
+        "narration": "CASH DEPOSIT SELF BRANCH",
+        "debit": 0,
+        "credit": 4200000,
+        "balance": 193150639
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR FUEL 855298",
+        "debit": 309676,
+        "credit": 0,
+        "balance": 192840963
+       },
+       {
+        "date": "2026-10-16",
+        "narration": "UPI DR MOBILE RECHARGE 912107",
+        "debit": 774316,
+        "credit": 0,
+        "balance": 192066647
+       },
+       {
+        "date": "2026-10-21",
+        "narration": "NEFT CR BETA STORES INV 110",
+        "debit": 0,
+        "credit": 9079402,
+        "balance": 201146049
+       },
+       {
+        "date": "2026-10-22",
+        "narration": "UPI DR GROCERY 760490",
+        "debit": 584049,
+        "credit": 0,
+        "balance": 200562000
+       },
+       {
+        "date": "2026-10-23",
+        "narration": "NEFT CR ALPHA TRADERS INV 411",
+        "debit": 0,
+        "credit": 7892105,
+        "balance": 208454105
+       },
+       {
+        "date": "2026-10-25",
+        "narration": "UPI DR ELECTRICITY 245463",
+        "debit": 787488,
+        "credit": 0,
+        "balance": 207666617
+       },
+       {
+        "date": "2026-11-04",
+        "narration": "UPI DR PHARMACY 724528",
+        "debit": 257832,
+        "credit": 0,
+        "balance": 207408785
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR SPECIMEN CAPITAL EMI",
+        "debit": 3750000,
+        "credit": 0,
+        "balance": 203658785
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "NEFT CR GAMMA AGENCIES INV 966",
+        "debit": 0,
+        "credit": 13716422,
+        "balance": 217375207
+       },
+       {
+        "date": "2026-11-06",
+        "narration": "UPI DR PHARMACY 601262",
+        "debit": 332836,
+        "credit": 0,
+        "balance": 217042371
+       },
+       {
+        "date": "2026-11-07",
+        "narration": "UPI DR PHARMACY 332478",
+        "debit": 294955,
+        "credit": 0,
+        "balance": 216747416
+       },
+       {
+        "date": "2026-11-08",
+        "narration": "NEFT CR BETA STORES INV 412",
+        "debit": 0,
+        "credit": 14166142,
+        "balance": 230913558
+       },
+       {
+        "date": "2026-11-09",
+        "narration": "CASH DEPOSIT SELF BRANCH",
+        "debit": 0,
+        "credit": 4200000,
+        "balance": 235113558
+       },
+       {
+        "date": "2026-11-15",
+        "narration": "UPI DR PHARMACY 327274",
+        "debit": 927357,
+        "credit": 0,
+        "balance": 234186201
+       },
+       {
+        "date": "2026-11-16",
+        "narration": "UPI DR PHARMACY 748101",
+        "debit": 764423,
+        "credit": 0,
+        "balance": 233421778
+       },
+       {
+        "date": "2026-11-16",
+        "narration": "UPI DR FUEL 554685",
+        "debit": 716954,
+        "credit": 0,
+        "balance": 232704824
+       },
+       {
+        "date": "2026-11-20",
+        "narration": "NEFT CR ALPHA TRADERS INV 162",
+        "debit": 0,
+        "credit": 7933069,
+        "balance": 240637893
+       },
+       {
+        "date": "2026-11-23",
+        "narration": "UPI DR ELECTRICITY 685474",
+        "debit": 938948,
+        "credit": 0,
+        "balance": 239698945
+       },
+       {
+        "date": "2026-11-26",
+        "narration": "NEFT CR BETA STORES INV 487",
+        "debit": 0,
+        "credit": 15709935,
+        "balance": 255408880
+       },
+       {
+        "date": "2026-11-28",
+        "narration": "UPI DR PHARMACY 991602",
+        "debit": 270281,
+        "credit": 0,
+        "balance": 255138599
+       },
+       {
+        "date": "2026-12-03",
+        "narration": "UPI DR ELECTRICITY 681688",
+        "debit": 730353,
+        "credit": 0,
+        "balance": 254408246
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR SPECIMEN CAPITAL EMI",
+        "debit": 3750000,
+        "credit": 0,
+        "balance": 250658246
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "NEFT CR ALPHA TRADERS INV 596",
+        "debit": 0,
+        "credit": 7385474,
+        "balance": 258043720
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "UPI DR PHARMACY 634231",
+        "debit": 24476,
+        "credit": 0,
+        "balance": 258019244
+       },
+       {
+        "date": "2026-12-08",
+        "narration": "UPI DR FUEL 561323",
+        "debit": 326903,
+        "credit": 0,
+        "balance": 257692341
+       },
+       {
+        "date": "2026-12-09",
+        "narration": "CASH DEPOSIT SELF BRANCH",
+        "debit": 0,
+        "credit": 4200000,
+        "balance": 261892341
+       },
+       {
+        "date": "2026-12-15",
+        "narration": "NEFT CR ALPHA TRADERS INV 534",
+        "debit": 0,
+        "credit": 7830202,
+        "balance": 269722543
+       },
+       {
+        "date": "2026-12-17",
+        "narration": "UPI DR MOBILE RECHARGE 690171",
+        "debit": 825777,
+        "credit": 0,
+        "balance": 268896766
+       },
+       {
+        "date": "2026-12-18",
+        "narration": "NEFT CR GAMMA AGENCIES INV 528",
+        "debit": 0,
+        "credit": 15500800,
+        "balance": 284397566
+       },
+       {
+        "date": "2026-12-18",
+        "narration": "NEFT CR BETA STORES INV 933",
+        "debit": 0,
+        "credit": 14430501,
+        "balance": 298828067
+       },
+       {
+        "date": "2026-12-19",
+        "narration": "UPI DR FUEL 917198",
+        "debit": 691247,
+        "credit": 0,
+        "balance": 298136820
+       },
+       {
+        "date": "2026-12-21",
+        "narration": "UPI DR FUEL 429148",
+        "debit": 75559,
+        "credit": 0,
+        "balance": 298061261
+       },
+       {
+        "date": "2026-12-24",
+        "narration": "UPI DR PHARMACY 517962",
+        "debit": 194529,
+        "credit": 0,
+        "balance": 297866732
+       },
+       {
+        "date": "2026-12-27",
+        "narration": "UPI DR PHARMACY 805186",
+        "debit": 452669,
+        "credit": 0,
+        "balance": 297414063
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "X09": {
+   "file": "held_out_4/X09.pdf",
+   "sha256": "74a4e295e562b14bf3fd3ddcfec9ac9ba5e8d253904dc886b0df94343a0a0851",
+   "password": null,
+   "scan": true,
+   "documents": [
+    {
+     "kind": "salary_slip",
+     "layout": "slip_l",
+     "person": 1,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "employer": "Model Public School Trust",
+      "pay_month": "2026-10",
+      "net_pay": 45980,
+      "gross_pay": 51100,
+      "date_of_joining": "2016-06-01"
+     }
+    },
+    {
+     "kind": "bank_statement",
+     "layout": "stmt_m",
+     "person": 1,
+     "pages": [
+      2,
+      3,
+      4
+     ],
+     "fields": {
+      "period_from": "2026-07",
+      "period_to": "2026-12",
+      "opening_balance": 30550085,
+      "closing_balance": 32058348,
+      "rows": [
+       {
+        "date": "2026-07-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 37166085
+       },
+       {
+        "date": "2026-07-03",
+        "narration": "UPI DR MOBILE RECHARGE 249830",
+        "debit": 73191,
+        "credit": 0,
+        "balance": 37092894
+       },
+       {
+        "date": "2026-07-04",
+        "narration": "UPI DR ELECTRICITY 931385",
+        "debit": 625376,
+        "credit": 0,
+        "balance": 36467518
+       },
+       {
+        "date": "2026-07-04",
+        "narration": "UPI DR ELECTRICITY 447512",
+        "debit": 641239,
+        "credit": 0,
+        "balance": 35826279
+       },
+       {
+        "date": "2026-07-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 34006279
+       },
+       {
+        "date": "2026-07-05",
+        "narration": "UPI DR ELECTRICITY 795964",
+        "debit": 502729,
+        "credit": 0,
+        "balance": 33503550
+       },
+       {
+        "date": "2026-07-07",
+        "narration": "UPI DR GROCERY 963115",
+        "debit": 649062,
+        "credit": 0,
+        "balance": 32854488
+       },
+       {
+        "date": "2026-07-07",
+        "narration": "UPI DR MOBILE RECHARGE 876859",
+        "debit": 186051,
+        "credit": 0,
+        "balance": 32668437
+       },
+       {
+        "date": "2026-07-19",
+        "narration": "UPI DR GROCERY 382603",
+        "debit": 444861,
+        "credit": 0,
+        "balance": 32223576
+       },
+       {
+        "date": "2026-07-22",
+        "narration": "UPI DR MOBILE RECHARGE 728996",
+        "debit": 661054,
+        "credit": 0,
+        "balance": 31562522
+       },
+       {
+        "date": "2026-07-26",
+        "narration": "UPI DR MOBILE RECHARGE 590815",
+        "debit": 16247,
+        "credit": 0,
+        "balance": 31546275
+       },
+       {
+        "date": "2026-08-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 38162275
+       },
+       {
+        "date": "2026-08-04",
+        "narration": "UPI DR GROCERY 448680",
+        "debit": 841929,
+        "credit": 0,
+        "balance": 37320346
+       },
+       {
+        "date": "2026-08-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 35500346
+       },
+       {
+        "date": "2026-08-05",
+        "narration": "UPI DR FUEL 935936",
+        "debit": 653669,
+        "credit": 0,
+        "balance": 34846677
+       },
+       {
+        "date": "2026-08-13",
+        "narration": "UPI DR MOBILE RECHARGE 844671",
+        "debit": 30072,
+        "credit": 0,
+        "balance": 34816605
+       },
+       {
+        "date": "2026-08-13",
+        "narration": "UPI DR GROCERY 170383",
+        "debit": 219739,
+        "credit": 0,
+        "balance": 34596866
+       },
+       {
+        "date": "2026-08-24",
+        "narration": "UPI DR GROCERY 444493",
+        "debit": 538556,
+        "credit": 0,
+        "balance": 34058310
+       },
+       {
+        "date": "2026-08-26",
+        "narration": "UPI DR MOBILE RECHARGE 511842",
+        "debit": 337986,
+        "credit": 0,
+        "balance": 33720324
+       },
+       {
+        "date": "2026-08-26",
+        "narration": "UPI DR GROCERY 131776",
+        "debit": 408727,
+        "credit": 0,
+        "balance": 33311597
+       },
+       {
+        "date": "2026-08-27",
+        "narration": "UPI DR ELECTRICITY 621373",
+        "debit": 815790,
+        "credit": 0,
+        "balance": 32495807
+       },
+       {
+        "date": "2026-08-28",
+        "narration": "UPI DR FUEL 164910",
+        "debit": 887049,
+        "credit": 0,
+        "balance": 31608758
+       },
+       {
+        "date": "2026-09-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 38224758
+       },
+       {
+        "date": "2026-09-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 36404758
+       },
+       {
+        "date": "2026-09-06",
+        "narration": "UPI DR GROCERY 552484",
+        "debit": 651586,
+        "credit": 0,
+        "balance": 35753172
+       },
+       {
+        "date": "2026-09-07",
+        "narration": "UPI DR GROCERY 634184",
+        "debit": 631717,
+        "credit": 0,
+        "balance": 35121455
+       },
+       {
+        "date": "2026-09-12",
+        "narration": "UPI DR MOBILE RECHARGE 583197",
+        "debit": 807244,
+        "credit": 0,
+        "balance": 34314211
+       },
+       {
+        "date": "2026-09-16",
+        "narration": "UPI DR FUEL 609721",
+        "debit": 137358,
+        "credit": 0,
+        "balance": 34176853
+       },
+       {
+        "date": "2026-09-18",
+        "narration": "UPI DR PHARMACY 180451",
+        "debit": 821347,
+        "credit": 0,
+        "balance": 33355506
+       },
+       {
+        "date": "2026-09-20",
+        "narration": "UPI DR MOBILE RECHARGE 371801",
+        "debit": 386433,
+        "credit": 0,
+        "balance": 32969073
+       },
+       {
+        "date": "2026-09-23",
+        "narration": "UPI DR PHARMACY 789684",
+        "debit": 485999,
+        "credit": 0,
+        "balance": 32483074
+       },
+       {
+        "date": "2026-09-25",
+        "narration": "UPI DR FUEL 556273",
+        "debit": 33259,
+        "credit": 0,
+        "balance": 32449815
+       },
+       {
+        "date": "2026-09-27",
+        "narration": "UPI DR GROCERY 305539",
+        "debit": 959057,
+        "credit": 0,
+        "balance": 31490758
+       },
+       {
+        "date": "2026-10-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 38106758
+       },
+       {
+        "date": "2026-10-04",
+        "narration": "UPI DR ELECTRICITY 404439",
+        "debit": 958530,
+        "credit": 0,
+        "balance": 37148228
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 35328228
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "UPI DR FUEL 115930",
+        "debit": 668260,
+        "credit": 0,
+        "balance": 34659968
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "UPI DR FUEL 858744",
+        "debit": 252058,
+        "credit": 0,
+        "balance": 34407910
+       },
+       {
+        "date": "2026-10-09",
+        "narration": "UPI DR PHARMACY 856452",
+        "debit": 393772,
+        "credit": 0,
+        "balance": 34014138
+       },
+       {
+        "date": "2026-10-12",
+        "narration": "UPI DR GROCERY 625456",
+        "debit": 844842,
+        "credit": 0,
+        "balance": 33169296
+       },
+       {
+        "date": "2026-10-13",
+        "narration": "UPI DR PHARMACY 203473",
+        "debit": 369325,
+        "credit": 0,
+        "balance": 32799971
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR FUEL 263511",
+        "debit": 706702,
+        "credit": 0,
+        "balance": 32093269
+       },
+       {
+        "date": "2026-10-26",
+        "narration": "UPI DR PHARMACY 238598",
+        "debit": 803680,
+        "credit": 0,
+        "balance": 31289589
+       },
+       {
+        "date": "2026-10-28",
+        "narration": "UPI DR MOBILE RECHARGE 372871",
+        "debit": 530702,
+        "credit": 0,
+        "balance": 30758887
+       },
+       {
+        "date": "2026-11-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 37374887
+       },
+       {
+        "date": "2026-11-02",
+        "narration": "UPI DR ELECTRICITY 960524",
+        "debit": 553842,
+        "credit": 0,
+        "balance": 36821045
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 35001045
+       },
+       {
+        "date": "2026-11-08",
+        "narration": "UPI DR FUEL 787330",
+        "debit": 856092,
+        "credit": 0,
+        "balance": 34144953
+       },
+       {
+        "date": "2026-11-08",
+        "narration": "UPI DR ELECTRICITY 509293",
+        "debit": 180611,
+        "credit": 0,
+        "balance": 33964342
+       },
+       {
+        "date": "2026-11-10",
+        "narration": "UPI DR PHARMACY 392526",
+        "debit": 331118,
+        "credit": 0,
+        "balance": 33633224
+       },
+       {
+        "date": "2026-11-10",
+        "narration": "UPI DR GROCERY 645729",
+        "debit": 162835,
+        "credit": 0,
+        "balance": 33470389
+       },
+       {
+        "date": "2026-11-15",
+        "narration": "UPI DR GROCERY 165137",
+        "debit": 58498,
+        "credit": 0,
+        "balance": 33411891
+       },
+       {
+        "date": "2026-11-18",
+        "narration": "UPI DR PHARMACY 974587",
+        "debit": 537424,
+        "credit": 0,
+        "balance": 32874467
+       },
+       {
+        "date": "2026-11-20",
+        "narration": "UPI DR FUEL 291803",
+        "debit": 506813,
+        "credit": 0,
+        "balance": 32367654
+       },
+       {
+        "date": "2026-11-25",
+        "narration": "UPI DR GROCERY 167150",
+        "debit": 924221,
+        "credit": 0,
+        "balance": 31443433
+       },
+       {
+        "date": "2026-12-01",
+        "narration": "NEFT CR SALARY SPECIMEN PAPER MILLS LTD",
+        "debit": 0,
+        "credit": 6616000,
+        "balance": 38059433
+       },
+       {
+        "date": "2026-12-03",
+        "narration": "UPI DR FUEL 766577",
+        "debit": 189472,
+        "credit": 0,
+        "balance": 37869961
+       },
+       {
+        "date": "2026-12-04",
+        "narration": "UPI DR ELECTRICITY 587005",
+        "debit": 341784,
+        "credit": 0,
+        "balance": 37528177
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR EXAMPLE HOME LOANS EMI",
+        "debit": 1820000,
+        "credit": 0,
+        "balance": 35708177
+       },
+       {
+        "date": "2026-12-18",
+        "narration": "UPI DR GROCERY 340167",
+        "debit": 33125,
+        "credit": 0,
+        "balance": 35675052
+       },
+       {
+        "date": "2026-12-21",
+        "narration": "UPI DR PHARMACY 903470",
+        "debit": 750285,
+        "credit": 0,
+        "balance": 34924767
+       },
+       {
+        "date": "2026-12-24",
+        "narration": "UPI DR GROCERY 973218",
+        "debit": 29262,
+        "credit": 0,
+        "balance": 34895505
+       },
+       {
+        "date": "2026-12-25",
+        "narration": "UPI DR PHARMACY 227492",
+        "debit": 833585,
+        "credit": 0,
+        "balance": 34061920
+       },
+       {
+        "date": "2026-12-26",
+        "narration": "UPI DR ELECTRICITY 433371",
+        "debit": 800569,
+        "credit": 0,
+        "balance": 33261351
+       },
+       {
+        "date": "2026-12-27",
+        "narration": "UPI DR FUEL 810738",
+        "debit": 913944,
+        "credit": 0,
+        "balance": 32347407
+       },
+       {
+        "date": "2026-12-28",
+        "narration": "UPI DR GROCERY 326018",
+        "debit": 289059,
+        "credit": 0,
+        "balance": 32058348
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
