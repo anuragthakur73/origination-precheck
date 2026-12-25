@@ -43,6 +43,14 @@ jobs:
           .venv/bin/python -m pip install --upgrade pip
           .venv/bin/pip install -r requirements.txt
 
+      # ADR-029: scanned PDFs are read with Tesseract, as in the Dockerfile (same version, or the build fails), so the
+      # PDF results page (tests/test_pdfs.py::test_the_results_page_is_current) is checked on scans as well.
+      - name: Install Tesseract (scanned PDFs)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
+          tesseract --version 2>&1 | head -1 | grep -q "tesseract 5.3.4"
+
       - name: Golden files match their builder
         run: .venv/bin/python -m golden.build && git diff --exit-code golden/
 
