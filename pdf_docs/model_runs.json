@@ -1,0 +1,58 @@
+[
+ {
+  "run": "live, 2026-12-26",
+  "versions": {
+   "salary_slip": "slip-v1",
+   "itr": "itr-v1",
+   "bank_statement": "statement-v1"
+  },
+  "rules": "pdf-text-v4",
+  "set": "expected",
+  "right": 282,
+  "wrong": 0,
+  "blank": 63,
+  "meets": false
+ },
+ {
+  "run": "live, 2026-12-26",
+  "versions": {
+   "salary_slip": "slip-v1",
+   "itr": "itr-v1",
+   "bank_statement": "statement-v1"
+  },
+  "rules": "pdf-text-v4",
+  "set": "held_out",
+  "right": 321,
+  "wrong": 14,
+  "blank": 70,
+  "meets": false
+ },
+ {
+  "run": "live, 2026-12-26",
+  "versions": {
+   "salary_slip": "slip-v1",
+   "itr": "itr-v1",
+   "bank_statement": "statement-v1"
+  },
+  "rules": "pdf-text-v4",
+  "set": "held_out_2",
+  "right": 273,
+  "wrong": 12,
+  "blank": 30,
+  "meets": false
+ },
+ {
+  "run": "live, 2026-12-26",
+  "versions": {
+   "salary_slip": "slip-v1",
+   "itr": "itr-v1",
+   "bank_statement": "statement-v1"
+  },
+  "rules": "pdf-text-v4",
+  "set": "held_out_3",
+  "right": 273,
+  "wrong": 12,
+  "blank": 30,
+  "meets": false
+ }
+]

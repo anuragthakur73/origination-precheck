@@ -13,7 +13,8 @@ from precheck import documents as D, pdf_read as R, pdf_text as X
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "pdf_docs"
 RECORDED, RESULTS, FIRST = DIR / "recorded_model.json", DIR / "RESULTS.md", DIR / "first_results.json"
-SETS = {"expected": "the layouts the rules were written on", "held_out": "held-out set 1", "held_out_2": "held-out set 2", "held_out_3": "held-out set 3"}
+RUNS = DIR / "model_runs.json"                         # each live run's score as it was on the day, whatever the code does later
+SETS = {"expected": "the layouts the rules were written on", "held_out": "held-out set 1", "held_out_2": "held-out set 2", "held_out_3": "held-out set 3", "held_out_4": "held-out set 4"}
 KIND = {"salary_slip": "salary slip", "itr": "income tax return", "bank_statement": "bank statement"}
 
 def files(name: str) -> dict:
@@ -68,10 +69,26 @@ def meets(fields: dict) -> bool:
 def total(fields: dict) -> dict:
     return {j: sum(c[j] for fs in fields.values() for c in fs.values()) for j in _empty()}
 
+def scans_unsorted(only: str | None = None) -> list[str]:
+    """Scanned files whose pages can't be sorted here, so that no reader would be asked about them. No paid call."""
+    return [fid for name in SETS for fid, f in files(name).items() if f["scan"] and (not only or fid in only.split(","))
+            and any(d.kind is None for d in R.read((DIR / f["file"]).read_bytes(), f["password"]).documents)]
+
+def run_scores(rec: dict) -> list[dict]:
+    """One line per set for model_runs.json."""
+    out = []
+    for name in SETS:
+        if (s := score_model(rec, name))["documents"]:
+            out.append({"run": rec["source"], "versions": rec["versions"], "rules": rec["rules"], "set": name, **total(s["fields"]), "meets": meets(s["fields"])})
+    return out
+
 def record(repeat: int, only: str | None) -> dict:
     from precheck.readers import ItrModelReader, ModelReader
-    from appraisal.readers import StatementModelReader
-    readers = {"salary_slip": {"model": ModelReader()}, "itr": {"model": ItrModelReader()}, "bank_statement": {"model": StatementModelReader()}}
+    from appraisal.readers import StatementPageReader
+    readers = {"salary_slip": {"model": ModelReader()}, "itr": {"model": ItrModelReader()}, "bank_statement": {"model": StatementPageReader()}}
+    if bad := scans_unsorted(only):
+        raise SystemExit(f"nothing recorded and nothing spent: the scanned file(s) {', '.join(bad)} could not be sorted, so the model would never be shown them. "
+                         "Sorting a scan needs Tesseract: install it, or set TESSERACT_CMD to tesseract.exe, and check that KILL_SWITCH_OCR_READER is not set.")
     versions = {k: r["model"].version for k, r in readers.items()}
     reads = {}
     for name in SETS:
@@ -140,6 +157,12 @@ def page() -> str:
     if not RECORDED.exists():
         out += ["Not measured yet: this needs a live run with an API key (`python -m eval.pdfs --record --repeat 3 --env ..\\bank-policy-qa\\.env`).", ""]
         return "\n".join(out)
+    if RUNS.exists():
+        out += ["### Each live run, as scored on the day", "", "| Run | Prompts | Set | Right | Wrong | Blank | Met the bar |", "|---|---|---|---|---|---|---|"]
+        for r in json.loads(RUNS.read_text(encoding="utf-8")):
+            n = r["right"] + r["wrong"] + r["blank"]
+            out.append(f"| {r['run']} | {', '.join(r['versions'].values())} | {SETS[r['set']]} | {r['right']} of {n} ({100 * r['right'] / n:.0f}%) | {r['wrong']} | {r['blank']} | {'yes' if r['meets'] else 'no'} |")
+        out += ["", "Below, the last recording scored by the code as it is now.", ""]
     rec = json.loads(RECORDED.read_text(encoding="utf-8"))
     out += [f"{rec['source']}, {rec['model']}, {rec['repeat']} run(s), prompts {', '.join(rec['versions'].values())}; names, PAN and account numbers blacked out on digital pages.", ""]
     for name, what in SETS.items():
@@ -179,6 +202,8 @@ def main():
             return
         if all(d.get("error") for runs in rec["reads"].values() for run in runs for d in run):
             raise SystemExit("nothing recorded: every read failed")
+        old = json.loads(RUNS.read_text(encoding="utf-8")) if RUNS.exists() else []
+        RUNS.write_text(json.dumps(old + run_scores(rec), indent=1) + "\n", encoding="utf-8", newline="\n")
         RECORDED.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8", newline="\n")
     text = page()
     if a.write or a.record or a.first:

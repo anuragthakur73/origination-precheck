@@ -56,7 +56,7 @@
     "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
     "Synthetic slips only; accuracy on real slips unknown",
     "Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)",
-    "On PDF pages: not measured yet; needs a live run (python -m eval.pdfs --record) (ADR-029)"
+    "On PDF pages: the first live run (26 Dec 2026) missed the bar, mostly through this service's own blacking-out and joining, and never reached the scanned files; fixed, and not measured since (ADR-029)"
    ]
   },
   {
@@ -108,7 +108,7 @@
     "No approver: generative AI is approved by the MRMC (para 12)",
     "No held-out layouts yet, unlike the slip reader (para 49(4))",
     "Personal data in the image reaches a third party; no redaction before the model",
-    "On PDF pages: not measured yet; needs a live run (python -m eval.pdfs --record) (ADR-029)"
+    "On PDF pages: the first live run (26 Dec 2026) missed the bar, mostly through this service's own blacking-out and joining, and never reached the scanned files; fixed, and not measured since (ADR-029)"
    ]
   },
   {
@@ -173,7 +173,7 @@
    "kind": "fixed rules on a PDF's own text",
    "source": "in-house, on open-source PDF libraries",
    "engine": "None (PDFium through pypdfium2 opens the file; pyHanko checks signatures)",
-   "version": "pdf-text-v4",
+   "version": "pdf-text-v5",
    "code": [
     "precheck/pdfs.py",
     "precheck/pdf_worker.py",
@@ -215,7 +215,7 @@
    ],
    "findings": [
     "Does not meet the bar on new layouts by itself: 65% right in the last round",
-    "The current version (v4) has no score on layouts new to it",
+    "The current version (v5: v4 with + amounts) is scored on layouts new to it in pdf_docs/RESULTS.md, held-out set 4",
     "No independent validation: the same author wrote the rules and drew the tests",
     "Who signed a document is not checked: no root certificates of the Controller of Certifying Authorities are held"
    ]
@@ -694,7 +694,7 @@
    "kind": "generative AI, image to a transactions table, structured output",
    "source": "third-party",
    "engine": "Anthropic Claude Haiku 5.5 (claude-haiku-5-5)",
-   "version": "statement-v1",
+   "version": "statement-v1, statement-page-v1 (PDF pages)",
    "code": [
     "appraisal/readers.py",
     "appraisal/statement.py"
@@ -740,7 +740,7 @@
     "Field-accuracy bar (0 wrong, >=95% right per field, owner 24 Dec 2026) met on the first live run",
     "Synthetic statements from one bank in two layouts; narration patterns (salary, EMI, bounce) untested on real banks' statements",
     "Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)",
-    "On PDF pages: not measured yet; needs a live run (python -m eval.pdfs --record) (ADR-029)"
+    "On PDF pages: the first live run (26 Dec 2026) missed the bar, mostly through this service's own blacking-out and joining, and never reached the scanned files; fixed, and not measured since (ADR-029)"
    ]
   },
   {

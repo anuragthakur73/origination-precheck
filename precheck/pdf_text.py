@@ -17,7 +17,7 @@ from precheck import slip_text as T
 from precheck.pdfs import Page, Word
 from precheck.slip_ocr import DATE as _DATE4, FIRM
 
-RULES_VERSION = "pdf-text-v4"
+RULES_VERSION = "pdf-text-v5"                         # v5: v4, and "+500.00" is an amount
 PAN = re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b")
 DATE = rf"{_DATE4}|\d{{1,2}}[/.-]\d{{1,2}}[/.-]\d{{2}}(?!\d)|\d{{1,2}}[\s-]{T._NAME}[\s-]\d{{2}}(?!\d)"
 MONEY = re.compile(r"(?:rs\.?|inr|₹)?\s*[-(]?\s*\d[\d,]*(?:\.\d{1,2})?\s*\)?\s*(?:/-)?\s*\(?(?:cr|dr)?\.?\)?", re.I)
@@ -224,13 +224,13 @@ def paise(s) -> int | None:
     """'1,18,000.50' -> 11800050; '500.00 Dr' and '(500.00)' -> negative. None unless it is exactly one amount."""
     if not isinstance(s, str):
         return None
-    m = re.fullmatch(r"(?:rs\.?|inr|₹)?\s*([-(]?)\s*(\d[\d,]*)(?:\.(\d{1,2}))?\s*(\)?)\s*(?:/-)?\s*\(?(cr|dr)?\.?\)?", s.strip(), re.I)
+    m = re.fullmatch(r"(?:rs\.?|inr|₹)?\s*([-+(]?)\s*(\d[\d,]*)(?:\.(\d{1,2}))?\s*(\)?)\s*(?:/-)?\s*\(?(cr|dr)?\.?\)?", s.strip(), re.I)
     if not m or not T._GROUPED.fullmatch(m[2]) or (m[1] == "(") != (m[4] == ")") and m[1] == "(":
         return None
     v = int(m[2].replace(",", "")) * 100 + int((m[3] or "0").ljust(2, "0"))
     if v > 10 ** 14:
         return None
-    return -v if m[1] or (m[5] or "").lower() == "dr" else v
+    return -v if m[1] in ("-", "(") or (m[5] or "").lower() == "dr" else v
 
 def rupees(s) -> int | None:
     v = paise(s)
@@ -615,6 +615,46 @@ def _nameish(s: str) -> bool:
 # words of a form, not of a name: where labels stand above their values, the next label is not the person
 _LABEL = re.compile(r"\b(pan|doj|dob|date|designation|department|code|id|no|number|address|period|status|type|form|year|month|branch|location|account|bank|currency|email|mobile)\b", re.I)
 
+def _is_label(c: Cell) -> bool:
+    """A field's name, not somebody's details: 'Assessment Year', 'AY', 'Opening Balance'."""
+    return not re.search(r"\d", c.text) and bool(_LABEL.search(c.text) or re.search(r"\b(ay|a\.y|balance|income|pay|salary|joining|joined|filed|filing)\b", c.text, re.I))
+
+def _details(ps: list[Pair]) -> list[Cell]:
+    """What stands beside or under the labels of identifying details. Where one of the two is itself a label, it is the next
+    field's name and must stay readable; the other is the detail."""
+    out = []
+    for p in ps:
+        if MASKED.fullmatch(p.label):
+            other = [q for q in ps if q is not p and q.at.box == p.at.box]
+            if not (_is_label(p.values[0]) and any(not _is_label(q.values[0]) for q in other)):
+                out.append(p.values[0])
+    return out
+
+_PERIOD = re.compile(r"(statement |transaction )?(period|from|to|start|end|from date|to date|start date|end date|period from|period to|date from|date to)( of statement)?")
+_DATES = re.compile(rf"(?:from\s+)?(?:{DATE})(?:\s*(?:to|-|–)\s*(?:{DATE}))?", re.I)
+
+def _head_kept(ln: list[Cell]) -> list[Cell]:
+    """What stays readable of a line above a statement's table: the period and the balances, each only beside its own label."""
+    kept, label = [], None                             # label: what the nearest label to the left is about
+    for c in ln:
+        s = _strip(c)
+        text = s.text if s else ""
+        if ACCOUNT.search(text) or PAN.search(text):
+            label = None
+            continue
+        n = norm(text)
+        if OPEN.match(n) or CLOSE.match(n):
+            label = "balance"; kept.append(c)
+        elif re.search(rf"\b(from|to|period|statement)\b.*({DATE}|20\d\d)", text, re.I):
+            kept.append(c)
+        elif _PERIOD.fullmatch(n):
+            label = "period"; kept.append(c)
+        elif not text or label == "balance" and _is_money(text) or label == "period" and _DATES.fullmatch(text):
+            kept.append(c)
+        elif re.search(r"[A-Za-z]{2}", text):
+            label = None
+    return kept
+
 def _names(ps: list[Pair]) -> list[Cell]:
     """The cells that hold a person's name: beside a name label, or under it where a label is all that is beside it."""
     beside = [p.values[0] for p in ps if not p.below and NAME.fullmatch(p.label) and _nameish(p.values[0].text)]
@@ -672,7 +712,7 @@ def private(pages: list[Page], kind: str) -> dict[int, list[tuple]] | None:
         return None
     for n, ls in ls_all.items():
         ps = pairs(ls[:starts.get(n)])                 # inside a statement's table a "label" is only a narration
-        out[n] += [p.values[0].box[1:] for p in ps if MASKED.fullmatch(p.label)]
+        out[n] += [c.box[1:] for c in _details(ps)]
         for c in _names(ps):
             named = True
             out[n].append(c.box[1:])
@@ -683,12 +723,8 @@ def private(pages: list[Page], kind: str) -> dict[int, list[tuple]] | None:
                 out[page.n].append((w.x0, w.top, w.x1, w.bottom))
     for n, start in starts.items():
         for ln in ls_all[n][:start]:
-            whole = " ".join(c.text for c in ln)
-            for c in ln:
-                keep = (OPEN.match(norm(c.text)) or CLOSE.match(norm(c.text)) or _is_money(c.text) and re.search(r"(opening|closing) bal", norm(whole))
-                        or re.search(rf"\b(from|to|period|statement)\b.*({DATE}|20\d\d)", c.text, re.I))
-                if not keep or ACCOUNT.search(c.text) or PAN.search(c.text):
-                    out[n].append(c.box[1:])
+            kept = _head_kept(ln)
+            out[n] += [c.box[1:] for c in ln if c not in kept]
         named = True
     for n, ls in ls_all.items():                       # the same name wherever else it is printed
         for ln in ls:

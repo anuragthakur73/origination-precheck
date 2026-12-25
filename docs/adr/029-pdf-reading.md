@@ -40,6 +40,11 @@ sending anything out.
 12. **A bank statement is read and checked but not kept.** The application has no place for one until the case manager (phase 4).
 13. **Own switch.** `KILL_SWITCH_PDF_TEXT_READER` stops the rules and the sorting; the officer says what the file is and types the values.
 
+14. **A statement page has its own prompt** (`statement-page-v1`): the reader sees one page and is told so, gives the period and the
+    balances only where the page prints them as such, and leaves the cheque number out of the narration. The Appraisal copilot's
+    `statement-v1` was measured on whole one-page statements and is unchanged. When the pages are joined, a page's own months
+    or last balance never pass for the statement's.
+
 ## Libraries
 pypdfium2 (BSD-3-Clause or Apache-2.0) to open, draw and split; pyHanko (MIT) for signatures; ReportLab (BSD) draws the synthetic
 files. PyMuPDF was not used: it is AGPL or a paid licence.
@@ -60,8 +65,20 @@ Three rounds. Each time the rules were frozen in a commit, new layouts were draw
   out. The six in set 3 were the label "Company Name" read as the employer. No pay, income or balance figure was read wrong.
 - In set 3 one statement layout prints the end of a long narration over the amount beside it. That was a drawing accident; the
   overprint check refused the statement, as decision 5 says it should, and it was left in.
-- **The model on PDF pages is not measured.** It needs a live run: `python -m eval.pdfs --record --repeat 3 --env ..\bank-policy-qa\.env`.
-  Phase 1 is not finished until that run shows what the two readings do together.
+- **The model's first live run on PDF pages missed the bar** (Anurag, 26 Dec 2026, three runs; `pdf_docs/model_runs.json`): 82% right on the
+  layouts the rules were written on, then 79%, 87% and 87%; 38 values wrong, all on statements; 193 blank. What the recording showed:
+
+| Cause | Values | Whose | What was done |
+|---|---|---|---|
+| The four scanned files were never sent: the pages could not be sorted on the machine that ran it | 180 blank | ours | the live run now stops before the first call if a scan can't be sorted |
+| The blacking-out covered the period and balances of one statement layout, and the label "Assessment Year" on two return layouts | 14 wrong, 13 blank | ours | identity is covered; the next field's label and the head of a statement stay readable; a test checks every layout |
+| One page's last balance or months taken for the whole statement's | 6 wrong, and part of the 14 above | ours and the model's | the joining rule in decision 14, and the new prompt |
+| "+71,980.00" not accepted as an amount | 6 wrong | ours | accepted |
+| The cheque number copied into the narration, no figure affected | 6 wrong | the model's | the new prompt |
+| An amount overprinted by its narration (the drawing accident in set 3) | 6 wrong | the drawing's | nothing: the balance check refuses the statement, as it should |
+
+- **The fix is not measured live yet.** Prompt and code have now learnt from sets 1 to 3, so set 4, drawn after both were frozen, is the fair
+  test: `python -m eval.pdfs --record --repeat 3 --env ..\bank-policy-qa\.env`. Phase 1 is not finished until that run meets the bar.
 
 ## Limits
 - All layouts are Claude's own and tidier than real ones, and one author wrote the rules and drew the tests.

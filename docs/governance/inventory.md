@@ -9,7 +9,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **Salary-slip model reader** (`model_reader`) | yes | medium | third-party | slip-v1 | proposes only; the officer accepts or corrects every field (ADR-009) | `model_reader` | The slip is kept with the reason; the officer types the five fields | The whole image, name and PAN included, goes to the model provider; synthetic slips only. On a digital PDF page the name, PAN and account number are blacked out first; a scanned page goes whole (ADR-029) |
 | **ITR model reader** (`itr_reader`) | yes | medium | third-party | itr-v1 | proposes only; the officer accepts or corrects every field (ADR-013) | `itr_reader` | The return is kept with the reason; the officer types the five fields | The whole image, name and PAN included, goes to the model provider; synthetic returns only. On a digital PDF page the name, PAN and account number are blacked out first; a scanned page goes whole (ADR-029) |
 | **Salary-slip OCR reader** (`ocr_reader`) | yes | low | open-source | ocr-v1 | proposes only; the officer accepts or corrects every field | `ocr_reader` | The officer types the five fields | None: runs on the machine |
-| **PDF opening, sorting and text rules** (`pdf_text_reader`) | no | material | in-house, on open-source PDF libraries | pdf-text-v4 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-029) | `pdf_text_reader` | The officer says what the file is and types the fields | None: runs on the machine. It blacks out name, PAN and account number on digital pages before a model reader sees them |
+| **PDF opening, sorting and text rules** (`pdf_text_reader`) | no | material | in-house, on open-source PDF libraries | pdf-text-v5 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-029) | `pdf_text_reader` | The officer says what the file is and types the fields | None: runs on the machine. It blacks out name, PAN and account number on digital pages before a model reader sees them |
 | **Judgement checks through 1A /v1/answer** (`judgement_checks`) | yes | medium | other service (1A) | — | can fail or pass one check; doubt, refusal or no citation = officer to confirm (ADR-005) | `judgement_checks` | needs_judgement: the notes checks go to the officer (Query, officer to confirm); the switch is recorded on the pre-check event | Masked notes only (masking runs first and fails closed) |
 | **Masking of the officer's notes through 1A /v1/mask** (`masking`) | yes | high | other service (1A) | — | automatic; fails closed (MaskUnavailable: the notes go nowhere) | `masking` | Notes withheld: every check that reads the notes goes to the officer (a file with no notes would pass DB-HL-002, so the notes are replaced, not removed) | None itself; it is the control on what leaves |
 | **Mock credit bureau** (`bureau`) | no | material | in-house | — | none: every open loan is decided by the officer (ADR-012) | `bureau` | The officer types the score and EMIs from the bureau report; the refused pull is recorded as an event | None |
@@ -18,7 +18,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **File-completeness agent** (`completeness_agent`) | yes | medium | third-party | agent-v5 | chooses its own steps among its tools; writes only readings kept apart (as an upload's), suggestions the officer accepts or ignores, and the end of its run (ADR-020) | `completeness_agent` | The officer works the file as before: the checklist in agent/README.md and the officer page | The loan file without the officer's notes, the five fields of each document, and the rules in force go to the model provider; policy questions go to 1A masked; synthetic applications only |
 | **Valuation report model reader (Appraisal copilot)** (`valuation_reader`) | yes | medium | third-party | valuation-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 18) | `valuation_reader` | The report is kept with the reason; the officer types the seven fields | The whole image, applicant's name and address included, goes to the model provider; synthetic reports only |
 | **Legal report model reader (Appraisal copilot)** (`legal_reader`) | yes | medium | third-party | legal-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 19) | `legal_reader` | The report is kept with the reason; the officer types the five fields | The whole image, borrower's name and city included, goes to the model provider; synthetic reports only |
-| **Bank statement model reader (Appraisal copilot)** (`statement_reader`) | yes | medium | third-party | statement-v1 | proposes only; the officer accepts or corrects the lines code finds (ADR-009, ADR-024 decision 20) | `statement_reader` | The statement is kept with the reason; the officer enters the salary credits and EMI debits | The whole image, account holder's name, branch and masked account number included, goes to the model provider; synthetic statements only. On a digital PDF page the name, PAN and account number are blacked out first; a scanned page goes whole (ADR-029) |
+| **Bank statement model reader (Appraisal copilot)** (`statement_reader`) | yes | medium | third-party | statement-v1, statement-page-v1 (PDF pages) | proposes only; the officer accepts or corrects the lines code finds (ADR-009, ADR-024 decision 20) | `statement_reader` | The statement is kept with the reason; the officer enters the salary credits and EMI debits | The whole image, account holder's name, branch and masked account number included, goes to the model provider; synthetic statements only. On a digital PDF page the name, PAN and account number are blacked out first; a scanned page goes whole (ADR-029) |
 | **Financial statements model reader (Appraisal copilot)** (`financials_reader`) | yes | medium | third-party | financials-v1 | proposes only; the officer accepts or corrects every line (ADR-009, ADR-026) | `financials_reader` | The document is kept with the reason; the officer types the lines | The whole image, the applicant's name and PAN included, goes to the model provider; synthetic statements only |
 | **Appraisal copilot rulebook and eligibility calculator** (`appraisal_rulebook`) | no | material | in-house | — | recommends only | Not a model; with it off the authority appraises by hand, as today | Manual appraisal by the sanctioning authority | None |
 | **Appraisal copilot agent** (`appraisal_agent`) | yes | high | third-party | appraisal-agent-v3 | chooses its own steps among its tools; writes only suggestions and questions to the officer; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-024 decision 22) | `appraisal_agent` | The sanctioning authority appraises by hand, as today; the rulebook can still be run on confirmed facts | The loan file (no names), readers' values in their fixed schema, the bureau summary, the rules and the officer's answers go to the model provider; never a document image; synthetic cases only |
@@ -58,7 +58,7 @@ Purpose: Propose five fields from a salary slip (employer, pay month, net pay, g
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 - Finding: Synthetic slips only; accuracy on real slips unknown
 - Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
-- Finding: On PDF pages: not measured yet; needs a live run (python -m eval.pdfs --record) (ADR-029)
+- Finding: On PDF pages: the first live run (26 Dec 2026) missed the bar, mostly through this service's own blacking-out and joining, and never reached the scanned files; fixed, and not measured since (ADR-029)
 
 ### ITR model reader (`itr_reader`)
 
@@ -71,7 +71,7 @@ Purpose: Propose five fields from an ITR (assessment year, form, gross total inc
 - Finding: No approver: generative AI is approved by the MRMC (para 12)
 - Finding: No held-out layouts yet, unlike the slip reader (para 49(4))
 - Finding: Personal data in the image reaches a third party; no redaction before the model
-- Finding: On PDF pages: not measured yet; needs a live run (python -m eval.pdfs --record) (ADR-029)
+- Finding: On PDF pages: the first live run (26 Dec 2026) missed the bar, mostly through this service's own blacking-out and joining, and never reached the scanned files; fixed, and not measured since (ADR-029)
 
 ### Salary-slip OCR reader (`ocr_reader`)
 
@@ -93,7 +93,7 @@ Purpose: Open a PDF safely, sort its pages into salary slips, returns and bank s
 
 - Validation: First score on layouts new to the rules, three rounds (v1, v2, v3): 93/115, 87/95 and 62/95 fields right; wrong 0, 2 and 6 (none a pay, income or balance figure that reached a result); the rest blank (pdf_docs/RESULTS.md)
 - Finding: Does not meet the bar on new layouts by itself: 65% right in the last round
-- Finding: The current version (v4) has no score on layouts new to it
+- Finding: The current version (v5: v4 with + amounts) is scored on layouts new to it in pdf_docs/RESULTS.md, held-out set 4
 - Finding: No independent validation: the same author wrote the rules and drew the tests
 - Finding: Who signed a document is not checked: no root certificates of the Controller of Certifying Authorities are held
 
@@ -214,7 +214,7 @@ Purpose: Copy a bank statement's transactions table (date, narration, debit, cre
 - Finding: Field-accuracy bar (0 wrong, >=95% right per field, owner 24 Dec 2026) met on the first live run
 - Finding: Synthetic statements from one bank in two layouts; narration patterns (salary, EMI, bounce) untested on real banks' statements
 - Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
-- Finding: On PDF pages: not measured yet; needs a live run (python -m eval.pdfs --record) (ADR-029)
+- Finding: On PDF pages: the first live run (26 Dec 2026) missed the bar, mostly through this service's own blacking-out and joining, and never reached the scanned files; fixed, and not measured since (ADR-029)
 
 ### Financial statements model reader (Appraisal copilot) (`financials_reader`)
 

@@ -24,24 +24,48 @@ def _row(r) -> dict | None:
         return None
     return {"date": d, "narration": text, "debit": dr, "credit": cr, "balance": bal}
 
+def _said(found: list, last=None):
+    """The one thing the pages say of the whole statement. found: (as printed, its value, what the page's own rows would give).
+    A reader shown one page may give that page's own months or last balance as if they were the statement's. Such a value
+    says nothing new, so it counts only if no page says more and all agree, or it is the last page's closing balance."""
+    more = [(p, v) for p, v, own in found if v != own]
+    if more:
+        return more[0][0] if all(v == more[0][1] for _, v in more) else None
+    if last is not None:
+        return last
+    return found[0][0] if found and all(v == found[0][1] for _, v, _ in found) else None
+
 def join(pages: list[dict]) -> dict:
-    """One table from the model's reading of each page: balances carried between pages are not transactions, the opening
-    balance is the first page's and the closing balance the last's."""
-    rows, opening, closing = [], None, None
+    """One table from the model's reading of each page: balances carried between pages are not transactions; the period and
+    the balances are the statement's own, not one page's."""
+    rows, opening, own = [], None, []
     for p in pages:
+        mine, closing = [], p.get("closing_balance")
         for r in p.get("rows") or []:
             label = norm(r.get("narration") or "")
             if CARRY.fullmatch(label) and not (r.get("debit") or r.get("credit")):
                 if OPEN.fullmatch(label) and opening is None:
                     opening = r.get("balance")
                 elif CLOSE.fullmatch(label):
-                    closing = r.get("balance")
+                    closing = closing or r.get("balance")
             else:
-                rows.append(r)
-    pick = lambda k, ps: next((p[k] for p in ps if p.get(k)), None)
-    return {"period_from": pick("period_from", pages), "period_to": pick("period_to", pages),
-            "opening_balance": pick("opening_balance", pages) or opening, "closing_balance": pick("closing_balance", pages[::-1]) or closing,
-            "rows": rows or None}
+                mine.append(r)
+        rows += mine
+        own.append((mine, closing))
+    days = [d for r in rows if (d := day(r.get("date")))]
+    back = bool(days) and days[0] > days[-1]           # newest first: the statement ends on its first page
+    periods, closings, last = [], [], None
+    for p, (mine, closing) in list(zip(pages, own))[::-1 if back else 1]:
+        months = sorted(d[:7] for r in mine if (d := day(r.get("date"))))
+        if p.get("period_from") or p.get("period_to"):
+            pair = (p.get("period_from"), p.get("period_to"))
+            periods.append((pair, tuple(map(_month, pair)), (months[0], months[-1]) if months else None))
+        if closing:
+            closings.append((closing, paise(closing), paise(mine[0 if back else -1].get("balance")) if mine else None))
+        last = closing                                 # of the page the statement ends on, None if it gives none
+    a, b = _said(periods) or (None, None)
+    return {"period_from": a, "period_to": b, "opening_balance": next((p["opening_balance"] for p in pages if p.get("opening_balance")), None) or opening,
+            "closing_balance": _said(closings, last) if last or any(v != o for _, v, o in closings) else None, "rows": rows or None}
 
 def values(printed: dict) -> dict:
     """Balances and rows in paise; rows oldest first, whichever way the bank prints them."""

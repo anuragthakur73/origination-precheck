@@ -1,12 +1,12 @@
 # PDFs (ADR-029): opened safely, sorted, read by fixed rules and by the model on a picture with the identity blacked out, checked,
 # and added to an application. No network: the model is a stand-in. Live accuracy comes only from eval/pdfs.py --record.
-import base64, copy, hashlib, io, json, types
+import base64, copy, hashlib, io, json, re, types
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 from reportlab.pdfgen import canvas
 from appraisal import statement_pdf as SP
-from appraisal.readers import StatementModelReader
+from appraisal.readers import StatementModelReader, StatementPageReader
 from eval import pdfs as E
 from pdf_docs import build as B
 from precheck import application as A, auth, documents as D, pdf_read as R, pdf_text as X, pdfs as P, slip_ocr
@@ -352,21 +352,75 @@ def test_on_every_digital_page_that_would_be_sent_the_identity_is_covered(name):
                 assert who not in text and pan not in text and acc not in text, (fid, p.n)
 
 @pytest.mark.parametrize("name", list(E.SETS))
-def test_covering_the_identity_covers_no_value_the_model_is_asked_for(name):
+def test_covering_the_identity_covers_no_value_the_model_is_asked_for_nor_its_label(name):
+    """The first live run read blanks because the period, the balances and the words 'Assessment Year' were under the ink."""
     for fid, f in EXP[name].items():
         if f["scan"]:
             continue
         got = P.open_pdf((E.DIR / f["file"]).read_bytes(), f["password"])
         for d in f["documents"]:
-            if d["kind"] == "bank_statement":
-                continue
             pages = [got.pages[n - 1] for n in d["pages"]]
             black = X.private(pages, d["kind"])
-            r = X.slip(pages) if d["kind"] == "salary_slip" else X.itr(pages)[0]
+            under = lambda n, x, y: any(q[0] <= x <= q[2] and q[1] <= y <= q[3] for q in black[n])
+            r = X.slip(pages) if d["kind"] == "salary_slip" else (X.itr if d["kind"] == "itr" else X.statement)(pages)[0]
             for k, (n, x0, t, x1, b) in r.where.items():
-                if k in D.FIELDS + D.ITR_FIELDS and x1 - x0 < 250:      # not a whole sentence
-                    mid = ((x0 + x1) / 2, (t + b) / 2)
-                    assert not any(q[0] <= mid[0] <= q[2] and q[1] <= mid[1] <= q[3] for q in black[n]), (fid, k)
+                if k in R.FIELDS[d["kind"]] and k != "rows":
+                    assert not under(n, x1 - 2, (t + b) / 2), (fid, d["layout"], k)
+            for p in pages:                             # every word of a label we ask for
+                for w in p.words:
+                    if re.fullmatch(r"(assessment|a\.?y\.?|opening|closing|period|joining|doj|filed|filing|start|end|gross|net)[:.]?", w.text, re.I):
+                        assert not under(p.n, (w.x0 + w.x1) / 2, (w.top + w.bottom) / 2), (fid, d["layout"], w.text)
+
+def test_a_label_under_an_identity_label_stays_and_the_detail_under_a_card_goes():
+    form = P.open_pdf(pdf([(40, 40, "INCOME TAX RETURN"), (40, 60, "Name"), (200, 60, ": SAMPLE PROPRIETOR"), (40, 78, "PAN"), (200, 78, ": FGHIJ5678K"),
+                           (40, 96, "Assessment Year"), (200, 96, ": 2026-27")])).pages
+    cards = P.open_pdf(pdf([(40, 60, "Name"), (200, 60, "PAN"), (40, 74, "SAMPLE PROPRIETOR"), (200, 74, "FGHIJ5678K")])).pages
+    seen = lambda ps: {w.text for p in ps for w in p.words if not any(b[0] <= (w.x0 + w.x1) / 2 <= b[2] and b[1] <= (w.top + w.bottom) / 2 <= b[3] for b in X.private(ps, "itr")[p.n])}
+    assert {"Assessment", "Year", "2026-27"} <= seen(form) and not seen(form) & {"SAMPLE", "PROPRIETOR", "FGHIJ5678K"}
+    assert not seen(cards) & {"SAMPLE", "PROPRIETOR", "FGHIJ5678K"}
+
+# ------------------------------------------------------------------ one page is not the statement
+def _pg(rows, a=None, b=None, op=None, cl=None):
+    return {"period_from": a, "period_to": b, "opening_balance": op, "closing_balance": cl,
+            "rows": [{"date": d, "narration": "UPI DR A", "debit": "10.00", "credit": None, "balance": x} for d, x in rows]}
+OLD_FIRST = ([("01/10/26", "90.00"), ("05/11/26", "80.00")], [("06/11/26", "70.00"), ("09/12/26", "60.00")])
+
+def _joined(*pages):
+    v = SP.values(SP.join(list(pages)))
+    return v["period_from"], v["period_to"], v["closing_balance"]
+
+def test_a_pages_own_months_and_last_balance_are_not_the_statements():
+    one, two = OLD_FIRST
+    head = ("2026-10-01", "2026-12-28", "100.00")
+    want = ("2026-10", "2026-12", 6000)
+    assert _joined(_pg(one, *head, "60.00"), _pg(two, "Nov 2026", "Dec 2026", None, "60.00")) == want
+    assert _joined(_pg(one, *head, "80.00"), _pg(two, None, None, None, "60.00")) == want          # page 1 gave its own last balance
+    assert _joined(_pg(one, "Oct 2026", "Nov 2026"), _pg(two, "Nov 2026", "Dec 2026")) == (None, None, None)     # never put together from pieces
+    assert _joined(_pg(one, *head, "80.00"), _pg(two)) == ("2026-10", "2026-12", None)
+    assert _joined(_pg(one, *head, "55.00"), _pg(two, None, None, None, "50.00")) == ("2026-10", "2026-12", None)      # two that disagree
+    back = [_pg(two[::-1], *head, "60.00"), _pg(one[::-1], "Oct 2026", "Nov 2026", None, "80.00")]                  # newest first
+    assert _joined(*back) == want
+
+def test_a_missing_last_page_is_still_caught_by_the_printed_closing_balance():
+    one, _ = OLD_FIRST
+    v = SP.values(SP.join([_pg(one, "2026-10-01", "2026-12-28", "100.00", "60.00")]))
+    assert not SP.figures(v)["ready"]
+
+def test_a_signed_amount_is_an_amount():
+    assert X.paise("+71,980.00") == 7198000 and X.paise("-71,980.00") == -7198000 and X.paise("+-5") is None
+
+def test_the_page_reader_has_its_own_prompt_and_the_same_switch(monkeypatch):
+    assert StatementPageReader.version != StatementModelReader.version and "one page" in StatementPageReader.system
+    monkeypatch.setenv("KILL_SWITCH_STATEMENT_READER", "1")
+    f = Fake({})
+    assert StatementPageReader(f).read(b"png", "image/png").error == "switched off" and f.pictures == []
+
+def test_a_live_run_stops_before_paying_if_scans_cannot_be_sorted(monkeypatch):
+    monkeypatch.setattr(slip_ocr, "available", lambda: False)
+    assert E.scans_unsorted("P08") == ["P08"] and E.scans_unsorted("P01") == []
+    monkeypatch.setattr(R, "_model_read", lambda *a: pytest.fail("a paid call"))
+    with pytest.raises(SystemExit, match="nothing spent"):
+        E.record(1, "P08")
 
 def test_a_page_with_no_name_to_hide_is_not_sent():
     f = Fake(PRINTED)

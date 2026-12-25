@@ -107,7 +107,7 @@ def version_problems(inv: dict) -> list[str]:
             "ocr_reader": (O.RULES_VERSION, None), "pdf_text_reader": (X.RULES_VERSION, None), "completeness_agent": (L.VERSION, L.MODEL),
             "valuation_reader": (AR.ValuationModelReader.version, AR.ValuationModelReader.model),
             "legal_reader": (AR.LegalModelReader.version, AR.LegalModelReader.model),
-            "statement_reader": (AR.StatementModelReader.version, AR.StatementModelReader.model),
+            "statement_reader": (f"{AR.StatementModelReader.version}, {AR.StatementPageReader.version} (PDF pages)", AR.StatementModelReader.model),
             "financials_reader": (AR.FinancialsModelReader.version, AR.FinancialsModelReader.model),
             "appraisal_agent": (AA.VERSION, AA.MODEL)}
     by = {c["id"]: c for c in inv["components"]}
