@@ -113,4 +113,191 @@ Meets the bar: no.
 
 ## The model readers on PDF pages
 
-Not measured yet: this needs a live run with an API key (`python -m eval.pdfs --record --repeat 3 --env ..\bank-policy-qa\.env`).
+live, 2026-12-26, claude-haiku-5-5, 3 run(s), prompts slip-v1, itr-v1, statement-v1; names, PAN and account numbers blacked out on digital pages.
+
+### The layouts the rules were written on
+
+Values right 282, wrong 0, blank 63; documents not sent because no name was found to hide: 0. Median cost USD 0.00062 a document.
+
+| Document | Field | Right | Wrong | Blank | Right % |
+|---|---|---|---|---|---|
+| salary slip | employer | 27 | 0 | 9 | 75% |
+| salary slip | pay_month | 27 | 0 | 9 | 75% |
+| salary slip | net_pay | 27 | 0 | 9 | 75% |
+| salary slip | gross_pay | 27 | 0 | 9 | 75% |
+| salary slip | date_of_joining | 27 | 0 | 9 | 75% |
+| income tax return | assessment_year | 15 | 0 | 3 | 83% |
+| income tax return | itr_form | 18 | 0 | 0 | 100% |
+| income tax return | gross_total_income | 18 | 0 | 0 | 100% |
+| income tax return | total_income | 18 | 0 | 0 | 100% |
+| income tax return | filed_on | 18 | 0 | 0 | 100% |
+| bank statement | period_from | 12 | 0 | 3 | 80% |
+| bank statement | period_to | 12 | 0 | 3 | 80% |
+| bank statement | opening_balance | 12 | 0 | 3 | 80% |
+| bank statement | closing_balance | 12 | 0 | 3 | 80% |
+| bank statement | rows | 12 | 0 | 3 | 80% |
+
+Meets the bar: no.
+
+Not right:
+
+- P06 document 1 (itr_a) assessment_year: blank
+- P08 document 1 (slip_a) date_of_joining: blank
+- P08 document 1 (slip_a) employer: blank
+- P08 document 1 (slip_a) gross_pay: blank
+- P08 document 1 (slip_a) net_pay: blank
+- P08 document 1 (slip_a) pay_month: blank
+- P08 document 2 (slip_a) date_of_joining: blank
+- P08 document 2 (slip_a) employer: blank
+- P08 document 2 (slip_a) gross_pay: blank
+- P08 document 2 (slip_a) net_pay: blank
+- P08 document 2 (slip_a) pay_month: blank
+- P08 document 3 (slip_a) date_of_joining: blank
+- P08 document 3 (slip_a) employer: blank
+- P08 document 3 (slip_a) gross_pay: blank
+- P08 document 3 (slip_a) net_pay: blank
+- P08 document 3 (slip_a) pay_month: blank
+- P08 document 4 (stmt_p) closing_balance: blank
+- P08 document 4 (stmt_p) opening_balance: blank
+- P08 document 4 (stmt_p) period_from: blank
+- P08 document 4 (stmt_p) period_to: blank
+- P08 document 4 (stmt_p) rows: blank
+
+### Held-out set 1
+
+Values right 321, wrong 14, blank 70; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document.
+
+| Document | Field | Right | Wrong | Blank | Right % |
+|---|---|---|---|---|---|
+| salary slip | employer | 36 | 0 | 9 | 80% |
+| salary slip | pay_month | 36 | 0 | 9 | 80% |
+| salary slip | net_pay | 36 | 0 | 9 | 80% |
+| salary slip | gross_pay | 36 | 0 | 9 | 80% |
+| salary slip | date_of_joining | 36 | 0 | 9 | 80% |
+| income tax return | assessment_year | 12 | 0 | 6 | 67% |
+| income tax return | itr_form | 15 | 0 | 3 | 83% |
+| income tax return | gross_total_income | 15 | 0 | 3 | 83% |
+| income tax return | total_income | 15 | 0 | 3 | 83% |
+| income tax return | filed_on | 15 | 0 | 3 | 83% |
+| bank statement | period_from | 12 | 6 | 0 | 67% |
+| bank statement | period_to | 15 | 3 | 0 | 83% |
+| bank statement | opening_balance | 12 | 0 | 6 | 67% |
+| bank statement | closing_balance | 12 | 5 | 1 | 67% |
+| bank statement | rows | 18 | 0 | 0 | 100% |
+
+Meets the bar: no.
+
+Not right:
+
+- U05 document 1 (stmt_v) closing_balance: blank
+- U05 document 1 (stmt_v) closing_balance: wrong
+- U05 document 1 (stmt_v) opening_balance: blank
+- U05 document 1 (stmt_v) period_from: wrong
+- U05 document 1 (stmt_v) period_to: wrong
+- U07 document 1 (itr_c) assessment_year: blank
+- U10 document 2 (stmt_v) closing_balance: wrong
+- U10 document 2 (stmt_v) opening_balance: blank
+- U10 document 2 (stmt_v) period_from: wrong
+- U10 document 2 (stmt_v) period_to: wrong
+- U11 document 1 (slip_e) date_of_joining: blank
+- U11 document 1 (slip_e) employer: blank
+- U11 document 1 (slip_e) gross_pay: blank
+- U11 document 1 (slip_e) net_pay: blank
+- U11 document 1 (slip_e) pay_month: blank
+- U11 document 2 (slip_e) date_of_joining: blank
+- U11 document 2 (slip_e) employer: blank
+- U11 document 2 (slip_e) gross_pay: blank
+- U11 document 2 (slip_e) net_pay: blank
+- U11 document 2 (slip_e) pay_month: blank
+- U11 document 3 (slip_e) date_of_joining: blank
+- U11 document 3 (slip_e) employer: blank
+- U11 document 3 (slip_e) gross_pay: blank
+- U11 document 3 (slip_e) net_pay: blank
+- U11 document 3 (slip_e) pay_month: blank
+- U11 document 4 (itr_c) assessment_year: blank
+- U11 document 4 (itr_c) filed_on: blank
+- U11 document 4 (itr_c) gross_total_income: blank
+- U11 document 4 (itr_c) itr_form: blank
+- U11 document 4 (itr_c) total_income: blank
+
+### Held-out set 2
+
+Values right 273, wrong 12, blank 30; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document.
+
+| Document | Field | Right | Wrong | Blank | Right % |
+|---|---|---|---|---|---|
+| salary slip | employer | 27 | 0 | 0 | 100% |
+| salary slip | pay_month | 27 | 0 | 0 | 100% |
+| salary slip | net_pay | 27 | 0 | 0 | 100% |
+| salary slip | gross_pay | 27 | 0 | 0 | 100% |
+| salary slip | date_of_joining | 27 | 0 | 0 | 100% |
+| income tax return | assessment_year | 18 | 0 | 3 | 86% |
+| income tax return | itr_form | 18 | 0 | 3 | 86% |
+| income tax return | gross_total_income | 18 | 0 | 3 | 86% |
+| income tax return | total_income | 18 | 0 | 3 | 86% |
+| income tax return | filed_on | 18 | 0 | 3 | 86% |
+| bank statement | period_from | 12 | 0 | 3 | 80% |
+| bank statement | period_to | 12 | 0 | 3 | 80% |
+| bank statement | opening_balance | 12 | 0 | 3 | 80% |
+| bank statement | closing_balance | 6 | 6 | 3 | 40% |
+| bank statement | rows | 6 | 6 | 3 | 40% |
+
+Meets the bar: no.
+
+Not right:
+
+- V05 document 1 (stmt_x) rows: wrong
+- V06 document 1 (stmt_y) closing_balance: wrong
+- V07 document 1 (stmt_x) rows: wrong
+- V08 document 3 (stmt_y) closing_balance: wrong
+- V09 document 1 (itr_f) assessment_year: blank
+- V09 document 1 (itr_f) filed_on: blank
+- V09 document 1 (itr_f) gross_total_income: blank
+- V09 document 1 (itr_f) itr_form: blank
+- V09 document 1 (itr_f) total_income: blank
+- V09 document 2 (stmt_y) closing_balance: blank
+- V09 document 2 (stmt_y) opening_balance: blank
+- V09 document 2 (stmt_y) period_from: blank
+- V09 document 2 (stmt_y) period_to: blank
+- V09 document 2 (stmt_y) rows: blank
+
+### Held-out set 3
+
+Values right 273, wrong 12, blank 30; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document.
+
+| Document | Field | Right | Wrong | Blank | Right % |
+|---|---|---|---|---|---|
+| salary slip | employer | 27 | 0 | 3 | 90% |
+| salary slip | pay_month | 27 | 0 | 3 | 90% |
+| salary slip | net_pay | 27 | 0 | 3 | 90% |
+| salary slip | gross_pay | 27 | 0 | 3 | 90% |
+| salary slip | date_of_joining | 27 | 0 | 3 | 90% |
+| income tax return | assessment_year | 18 | 0 | 0 | 100% |
+| income tax return | itr_form | 18 | 0 | 0 | 100% |
+| income tax return | gross_total_income | 18 | 0 | 0 | 100% |
+| income tax return | total_income | 18 | 0 | 0 | 100% |
+| income tax return | filed_on | 18 | 0 | 0 | 100% |
+| bank statement | period_from | 12 | 0 | 3 | 80% |
+| bank statement | period_to | 12 | 0 | 3 | 80% |
+| bank statement | opening_balance | 12 | 0 | 3 | 80% |
+| bank statement | closing_balance | 12 | 0 | 3 | 80% |
+| bank statement | rows | 0 | 12 | 3 | 0% |
+
+Meets the bar: no.
+
+Not right:
+
+- W05 document 1 (stmt_s) rows: wrong
+- W06 document 1 (stmt_t) rows: wrong
+- W07 document 4 (stmt_s) rows: wrong
+- W08 document 3 (stmt_t) rows: wrong
+- W09 document 1 (slip_j) date_of_joining: blank
+- W09 document 1 (slip_j) employer: blank
+- W09 document 1 (slip_j) gross_pay: blank
+- W09 document 1 (slip_j) net_pay: blank
+- W09 document 1 (slip_j) pay_month: blank
+- W09 document 2 (stmt_t) closing_balance: blank
+- W09 document 2 (stmt_t) opening_balance: blank
+- W09 document 2 (stmt_t) period_from: blank
+- W09 document 2 (stmt_t) period_to: blank
+- W09 document 2 (stmt_t) rows: blank
