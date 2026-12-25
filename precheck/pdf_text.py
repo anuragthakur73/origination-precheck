@@ -633,8 +633,9 @@ def _details(ps: list[Pair]) -> list[Cell]:
 _PERIOD = re.compile(r"(statement |transaction )?(period|from|to|start|end|from date|to date|start date|end date|period from|period to|date from|date to)( of statement)?")
 _DATES = re.compile(rf"(?:from\s+)?(?:{DATE})(?:\s*(?:to|-|–)\s*(?:{DATE}))?", re.I)
 
-def _head_kept(ln: list[Cell]) -> list[Cell]:
-    """What stays readable of a line above a statement's table: the period and the balances, each only beside its own label."""
+def _head_kept(ln: list[Cell], above: list[Cell]) -> list[Cell]:
+    """What stays readable of a line above a statement's table: an amount, which names nobody, and the period, only beside its own
+    label or under it. above: the line before this one."""
     kept, label = [], None                             # label: what the nearest label to the left is about
     for c in ln:
         s = _strip(c)
@@ -649,7 +650,9 @@ def _head_kept(ln: list[Cell]) -> list[Cell]:
             kept.append(c)
         elif _PERIOD.fullmatch(n):
             label = "period"; kept.append(c)
-        elif not text or label == "balance" and _is_money(text) or label == "period" and _DATES.fullmatch(text):
+        elif not text or _is_money(text) and (label == "balance" or re.search(r"\.\d\d(?!\d)", text)):
+            kept.append(c)
+        elif _DATES.fullmatch(text) and (label == "period" or any(_PERIOD.fullmatch(norm(a.text)) and min(a.x1, c.x1) > max(a.x0, c.x0) for a in above)):
             kept.append(c)
         elif re.search(r"[A-Za-z]{2}", text):
             label = None
@@ -722,8 +725,8 @@ def private(pages: list[Page], kind: str) -> dict[int, list[tuple]] | None:
             if PAN.search(w.text.upper()) or "@" in w.text or kind != "bank_statement" and re.fullmatch(r"\d{12}|[X*]{4,}\d{3,}", w.text.upper()):
                 out[page.n].append((w.x0, w.top, w.x1, w.bottom))
     for n, start in starts.items():
-        for ln in ls_all[n][:start]:
-            kept = _head_kept(ln)
+        for i, ln in enumerate(ls_all[n][:start]):
+            kept = _head_kept(ln, ls_all[n][i - 1] if i else [])
             out[n] += [c.box[1:] for c in ln if c not in kept]
         named = True
     for n, ls in ls_all.items():                       # the same name wherever else it is printed

@@ -208,13 +208,13 @@
    "next_review": "2027-12-24",
    "validation": [
     {
-     "what": "First score on layouts new to the rules, three rounds (v1, v2, v3)",
-     "result": "93/115, 87/95 and 62/95 fields right; wrong 0, 2 and 6 (none a pay, income or balance figure that reached a result); the rest blank",
+     "what": "First score on layouts new to the rules, four rounds (v1, v2, v3, v5)",
+     "result": "93/115, 87/95, 62/95 and 95/95 fields right; wrong 0, 2, 6 and 0 (none a pay, income or balance figure that reached a result); the rest blank",
      "ref": "pdf_docs/RESULTS.md"
     }
    ],
    "findings": [
-    "Does not meet the bar on new layouts by itself: 65% right in the last round",
+    "Missed the bar on new layouts in three rounds of four (81%, 92%, 65%, then 100% on six layouts by the same author)",
     "The current version (v5: v4 with + amounts) is scored on layouts new to it in pdf_docs/RESULTS.md, held-out set 4",
     "No independent validation: the same author wrote the rules and drew the tests",
     "Who signed a document is not checked: no root certificates of the Controller of Certifying Authorities are held"

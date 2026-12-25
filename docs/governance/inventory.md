@@ -91,8 +91,8 @@ Why not a model: Fixed rules a person wrote: open the file, sort its pages, copy
 
 Purpose: Open a PDF safely, sort its pages into salary slips, returns and bank statements, read their fields from the page's own text, and compare them with the model's reading. Not for: Any value entering the file unconfirmed; reading a scan; saying who signed a document.
 
-- Validation: First score on layouts new to the rules, three rounds (v1, v2, v3): 93/115, 87/95 and 62/95 fields right; wrong 0, 2 and 6 (none a pay, income or balance figure that reached a result); the rest blank (pdf_docs/RESULTS.md)
-- Finding: Does not meet the bar on new layouts by itself: 65% right in the last round
+- Validation: First score on layouts new to the rules, four rounds (v1, v2, v3, v5): 93/115, 87/95, 62/95 and 95/95 fields right; wrong 0, 2, 6 and 0 (none a pay, income or balance figure that reached a result); the rest blank (pdf_docs/RESULTS.md)
+- Finding: Missed the bar on new layouts in three rounds of four (81%, 92%, 65%, then 100% on six layouts by the same author)
 - Finding: The current version (v5: v4 with + amounts) is scored on layouts new to it in pdf_docs/RESULTS.md, held-out set 4
 - Finding: No independent validation: the same author wrote the rules and drew the tests
 - Finding: Who signed a document is not checked: no root certificates of the Controller of Certifying Authorities are held

@@ -50,7 +50,7 @@ pypdfium2 (BSD-3-Clause or Apache-2.0) to open, draw and split; pyHanko (MIT) fo
 files. PyMuPDF was not used: it is AGPL or a paid licence.
 
 ## Results (synthetic, offline, 25 Dec 2026)
-Three rounds. Each time the rules were frozen in a commit, new layouts were drawn, and the first score was kept
+Four rounds. Each time the rules were frozen in a commit, new layouts were drawn, and the first score was kept
 (`pdf_docs/RESULTS.md`):
 
 | Rules | New layouts | Right | Wrong | Blank |
@@ -58,9 +58,10 @@ Three rounds. Each time the rules were frozen in a commit, new layouts were draw
 | v1 | set 1 | 93 of 115 (81%) | 0 | 22 |
 | v2 | set 2 | 87 of 95 (92%) | 2 | 6 |
 | v3 | set 3 | 62 of 95 (65%) | 6 | 27 |
+| v5 | set 4 | 95 of 95 (100%) | 0 | 0 |
 
-- **The bar (0 wrong, at least 95% of every field, on layouts not seen before) is not met by the rules alone.** They do not carry over
-  to new layouts by themselves. v4 has learnt from all three sets, so its high score on them proves nothing about a fourth.
+- **The bar (0 wrong, at least 95% of every field, on layouts not seen before) was missed three times by the rules alone and met on set 4.**
+  One pass on six layouts, drawn by the same author, is weak evidence: v4 and v5 had learnt from three sets by then, and real layouts vary more.
 - The two wrong in set 2 were statement tables with some amounts missing; the running balance refused both, so no figure came
   out. The six in set 3 were the label "Company Name" read as the employer. No pay, income or balance figure was read wrong.
 - In set 3 one statement layout prints the end of a long narration over the amount beside it. That was a drawing accident; the
@@ -78,7 +79,8 @@ Three rounds. Each time the rules were frozen in a commit, new layouts were draw
 | An amount overprinted by its narration (the drawing accident in set 3) | 6 wrong | the drawing's | nothing: the balance check refuses the statement, as it should |
 
 - **The fix is not measured live yet.** Prompt and code have now learnt from sets 1 to 3, so set 4, drawn after both were frozen, is the fair
-  test: `python -m eval.pdfs --record --repeat 3 --env ..\bank-policy-qa\.env`. Phase 1 is not finished until that run meets the bar.
+  test. Its pictures did show, before any paid call, that balances printed under their labels were still covered; the covering was corrected for
+  that, so on this one point set 4 is no longer new: `python -m eval.pdfs --record --repeat 3 --env ..\bank-policy-qa\.env`. Phase 1 is not finished until that run meets the bar.
 
 ## Limits
 - All layouts are Claude's own and tidier than real ones, and one author wrote the rules and drew the tests.

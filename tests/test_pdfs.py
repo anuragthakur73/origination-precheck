@@ -371,6 +371,20 @@ def test_covering_the_identity_covers_no_value_the_model_is_asked_for_nor_its_la
                     if re.fullmatch(r"(assessment|a\.?y\.?|opening|closing|period|joining|doj|filed|filing|start|end|gross|net)[:.]?", w.text, re.I):
                         assert not under(p.n, (w.x0 + w.x1) / 2, (w.top + w.bottom) / 2), (fid, d["layout"], w.text)
 
+def test_above_a_statements_table_the_balances_and_period_stay_and_the_rest_goes():
+    head = [(40, 40, "Example Bank"), (40, 60, "Customer Name"), (200, 60, "Account No"), (330, 60, "From Date"), (430, 60, "To Date"),
+            (40, 74, "SAMPLE PROPRIETOR"), (200, 74, "000033334444"), (330, 74, "01/07/2026"), (430, 74, "28/12/2026"),
+            (40, 100, "Date of Birth"), (200, 100, "02/03/1980"), (40, 120, "Opening Balance"), (200, 120, "Closing Balance"), (40, 134, "2,21,000.00"), (200, 134, "3,00,000.00"),
+            (40, 170, "Date"), (120, 170, "Narration"), (330, 170, "Debit"), (430, 170, "Credit"), (520, 170, "Balance"),
+            (40, 186, "03/07/2026"), (120, 186, "UPI DR FUEL"), (330, 186, "100.00"), (520, 186, "2,20,900.00")]
+    p = P.open_pdf(pdf(head)).pages
+    black = X.private(p, "bank_statement")[1]
+    seen = " ".join(w.text for w in p[0].words if not any(b[0] <= (w.x0 + w.x1) / 2 <= b[2] and b[1] <= (w.top + w.bottom) / 2 <= b[3] for b in black))
+    for s in ("01/07/2026", "28/12/2026", "2,21,000.00", "3,00,000.00", "UPI DR FUEL"):
+        assert s in seen
+    for s in ("PROPRIETOR", "000033334444", "02/03/1980"):
+        assert s not in seen
+
 def test_a_label_under_an_identity_label_stays_and_the_detail_under_a_card_goes():
     form = P.open_pdf(pdf([(40, 40, "INCOME TAX RETURN"), (40, 60, "Name"), (200, 60, ": SAMPLE PROPRIETOR"), (40, 78, "PAN"), (200, 78, ": FGHIJ5678K"),
                            (40, 96, "Assessment Year"), (200, 96, ": 2026-27")])).pages
@@ -565,7 +579,8 @@ def test_the_results_page_is_current():
 def test_no_set_has_a_wrong_value_now_and_first_scores_are_kept():
     first = json.loads(E.FIRST.read_text(encoding="utf-8"))
     assert [(r["rules"], r["set"], r["right"], r["wrong"], r["blank"]) for r in first] == [
-        ("pdf-text-v1", "held_out", 93, 0, 22), ("pdf-text-v2", "held_out_2", 87, 2, 6), ("pdf-text-v3", "held_out_3", 62, 6, 27)]
+        ("pdf-text-v1", "held_out", 93, 0, 22), ("pdf-text-v2", "held_out_2", 87, 2, 6), ("pdf-text-v3", "held_out_3", 62, 6, 27),
+        ("pdf-text-v5", "held_out_4", 95, 0, 0)]
 
 def test_the_scorer_counts_a_wrong_value_as_wrong(monkeypatch):
     real = X.slip
