@@ -1,6 +1,6 @@
 # ADR-036: From sanction to handover, by fixed code
 
-Date: 27 Dec 2026 · Status: **proposed** · Follows the authority's decision of ADR-024 and ADR-034 · Phase 5
+Date: 27 Dec 2026 · Status: **accepted** by Anurag, 27 Dec 2026 ("Accept and merge") · Follows the authority's decision of ADR-024 and ADR-034 · Phase 5
 
 ## Context
 After the sanction a home loan still needs a Key Facts Statement (KFS), a letter, its conditions met, and a payout. The plan's test for this phase: no handover opens while

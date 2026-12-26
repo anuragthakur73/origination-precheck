@@ -1,6 +1,6 @@
 # ADR-037: The closing agent (Agent 5)
 
-Date: 27 Dec 2026 · Status: **proposed** · Uses the loop of ADR-024 · Works on the record of ADR-036 · Phase 5
+Date: 27 Dec 2026 · Status: **accepted** by Anurag, 27 Dec 2026 ("Accept and merge") · Uses the loop of ADR-024 · Works on the record of ADR-036 · Phase 5
 
 ## Context
 Fixed code knows which conditions are open. It cannot tell whether "photocopy of the sale deed" answers "deposit the original sale deed", or word a request a customer understands.
