@@ -48,7 +48,7 @@ def test_no_set_has_a_wrong_value_and_first_scores_are_kept():
     for name in E.SETS:
         s, _ = E.score_text(name)
         assert s.total["wrong"] == 0 and (s.sorted == s.documents or not slip_ocr.command()), name
-        assert s.meets == (name != "held_out_4"), name
+        assert s.meets, name
     first = json.loads(E.FIRST.read_text(encoding="utf-8"))
     assert [(r["set"], r["right"], r["wrong"], r["blank"]) for r in first] == [("held_out", 135, 0, 76), ("held_out_2", 186, 0, 34), ("held_out_3", 121, 0, 52), ("held_out_4", 134, 0, 48)]
 
@@ -165,6 +165,18 @@ def test_the_switches_stop_each_reader(monkeypatch):
     monkeypatch.setenv("KILL_SWITCH_BUSINESS_TEXT_READER", "1")
     r = R.read(data, today=DAY)
     assert r.documents[0].reads["text"].error == "switched off" and r.refer
+
+@pytest.mark.parametrize("heading, year", [("As at 31.03.2026", "2026-03-31"), ("March 31, 2026", "2026-03-31"), ("Current Year (31.03.2026)", "2026-03-31"), ("F.Y. 2025-26", "2026-03-31"),
+                                           ("As at 31.03.2026 As at 31.03.2025", None), ("A.Y. 2026-27", None), ("2025-27", None), ("Current Year", None)])
+def test_a_column_headings_year_is_read_through_the_words_round_it(heading, year):
+    assert Z.heading_year(heading) == year
+
+@pytest.mark.parametrize("f, one, two, kept", [("year_ended", "As at 31.03.2026", "31.03.2026", True), ("year_ended", "As at 31.03.2026", "31.03.2025", False), ("year_ended", "unclear", "31.03.2026", False),
+                                               ("unit", "(Rupees)", "Rupees", True), ("unit", "Rs. in Lakhs", "Rupees", False), ("drawings", "5,000", "5,001", False),
+                                               ("certified_by", "For Example & Associates", "Example & Associates, Chartered Accountants", True)])
+def test_two_pages_agree_by_what_they_mean_not_by_how_it_is_printed(f, one, two, kept):
+    page = dict.fromkeys(Z.FIELDS["balance_sheet"]) | ({"unit": "Rs"} if f != "unit" else {})
+    assert Z.join("balance_sheet", [page | {f: one}, page | {f: two}])[f] == (one if kept else None)
 
 # ------------------------------------------------------------------ several files, through the service
 @pytest.fixture(scope="module")

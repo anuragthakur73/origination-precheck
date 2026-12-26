@@ -16,6 +16,9 @@
 # a dash between label and value, classification years in columns, a firm's name inside the title. v4 read 134 of 182 right on set 4, none
 # wrong, and could not say what one scanned account was. v5 changes one thing, how a page is recognised: a title that comes in two pieces.
 # No rule that reads a value has learnt from set 4, so the values left blank there are still blank.
+# The model's run on set 4 then showed two faults in how its copies are made into values: a heading with words round its date gave no year,
+# and two pages that print one thing in two ways were taken to disagree. v6 mends both (heading_year, join), and
+# learns one wording from set 4: "Income chargeable under the head Business". Set 5 was drawn after it.
 # Change a rule = change BUSINESS_RULES_VERSION, and a new set of layouts is needed for a score that counts (business_pdfs/RESULTS.md).
 import re
 from dataclasses import dataclass, field
@@ -26,7 +29,7 @@ from precheck import slip_text as T
 from precheck.pdf_text import AY, DATE, FORM, PAN, Cell, _is_money, _strip, _unnumbered, day, heads, lines, norm
 from precheck.pdfs import Page
 
-BUSINESS_RULES_VERSION = "business-text-v5"
+BUSINESS_RULES_VERSION = "business-text-v6"
 STATEMENTS = ("profit_and_loss", "balance_sheet", "computation")
 CERTIFICATES = ("gst_certificate", "udyam_certificate")
 KINDS = STATEMENTS + CERTIFICATES
@@ -453,7 +456,7 @@ def balance_sheet(pages: list[Page]) -> BusinessRead:
 
 # ------------------------------------------------------------------ computation of income
 _BOOKS = re.compile(r"(net )?(profits?|surplus)\b.*\b(as )?per\b.*|net profit( before tax)?")
-_BUSINESS = re.compile(r"(taxable |net )?((income|profits?|profits? and gains) (from|of|under)( the)?( head)?( profits? and gains (of|from))? ?business( ?(or|and) ?profession)?|business income)\b.*")
+_BUSINESS = re.compile(r"(taxable |net )?((income|profits?|profits? and gains) (from|of|under)( the)?( head)?( profits? and gains (of|from))? ?business( ?(or|and) ?profession)?|business income|income chargeable under( the)? head( profits? and gains (of|from))? ?business)\b.*")
 _GTI = re.compile(r"gross total income\b.*")
 _VIA = re.compile(r"(total )?(less )?(total )?(deductions?\b.*|chapter vi ?a\b.*|(u s |section )?80[a-z]+\b.*)")
 _TI = re.compile(r"((total|taxable|net taxable) income|total taxable income|(total )?income rounded|rounded off)\b.*")
@@ -690,7 +693,17 @@ READ = {"profit_and_loss": profit_and_loss, "balance_sheet": balance_sheet, "com
 def read(kind: str, pages: list[Page]) -> BusinessRead:
     return READ[kind](pages) if kind in READ else certificate(pages, kind)
 
+def heading_year(s) -> str | None:
+    """The year a column's heading names, with whatever words stand round it: 'As at 31.03.2026', 'March 31, 2026', 'F.Y. 2025-26'. None if it
+    names two, or an assessment or tax year, which is another year."""
+    if not isinstance(s, str) or re.search(r"assessment|\ba\.?\s?y\b|tax\s+year", s, re.I):
+        return None
+    got = {_year(m) for m in _YEAR.finditer(s)}
+    return next(iter(got)) if len(got) == 1 else None
+
 def values(kind: str, printed: dict) -> dict:
+    if kind in STATEMENTS:
+        printed = printed | {f: heading_year(printed[f]) or printed[f] for f in ("year_ended", "previous_year_ended") if printed.get(f)}
     li = printed.get("liabilities")
     if kind == "balance_sheet" and isinstance(li, list) and all(isinstance(r, dict) for r in li):
         # a capital account worked out inside the balance sheet ends in a 'Closing balance' with no name of its own
@@ -701,16 +714,21 @@ def values(kind: str, printed: dict) -> dict:
 
 def join(kind: str, printed: list[dict]) -> dict:
     """What a reader copied from each page of one document, as one document: lines one after another; a single value where the pages
-    that print it agree."""
+    that print it mean the same by it: 'As at 31.03.2026' on one page and '31.03.2026' on the next are one date, 'Rupees' and '(Rupees)' one unit."""
     if len(printed) == 1:
         return printed[0]
-    out = {}
+    out, blank = {}, dict.fromkeys(FIELDS[kind])
+    def means(f, x):
+        return values(kind, blank | {"unit": out.get("unit")} | {f: x})[f]
+    def agree(f, x, y):
+        a, b = means(f, x), means(f, y)
+        return x == y or a is not None and b is not None and same(kind, f, a, b)
     for f in FIELDS[kind]:
         got = [p.get(f) for p in printed if p and p.get(f) is not None]
         if any(isinstance(x, list) for x in got):
             out[f] = [r for x in got if isinstance(x, list) for r in x]
         else:
-            out[f] = got[0] if got and all(x == got[0] for x in got) else None
+            out[f] = got[0] if got and all(agree(f, x, got[0]) for x in got) else None
     return out
 
 def same(kind: str, f: str, a, b) -> bool:
