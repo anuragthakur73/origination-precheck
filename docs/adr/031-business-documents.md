@@ -1,0 +1,72 @@
+# ADR-031: Reading a business borrower's PDFs, and comparing them
+
+Date: 26 Dec 2026 · Status: **proposed** · Builds on ADR-009 (the officer confirms), ADR-026 (financial statements), ADR-029 (PDFs) · Phase 2 of
+the multi-agent plan
+
+## Context
+A proprietor's loan file holds two years' accounts, a computation of income for each return, the returns, a GST registration
+certificate and a Udyam registration certificate. The risk is in what they say about each other: accounts prepared for the bank that show
+more than the return does, a certificate that belongs to another firm. ADR-029 reads slips, returns and statements. This adds the rest.
+
+## Decision
+1. **Five more kinds**: profit and loss account, balance sheet, computation of income, GST certificate (Form GST REG-06), Udyam certificate.
+   A page the rules can't place is left for the officer, as before.
+2. **Two readings, as in ADR-029.** Fixed rules (`precheck/pdf_business.py`) read a digital page's own text. The model readers read a picture:
+   `financials-v1` for the three statements, prompts unchanged, and a new `certificates-v1` for the two certificates. Both are off unless switched on.
+3. **A statement that does not add up gives no figure**, only the reason. Assets equal liabilities, income less expenses is the net profit, the
+   capital account closes, the computation runs from net profit to total income.
+4. **Every line goes under a standard head** (sales, debtors, bank borrowing and so on) or is marked "not sorted" for the officer.
+   A head is for the officer to see; only the names `appraisal/financials.py` already knew enter any total or ratio.
+5. **The documents are compared by code** (`appraisal/business_docs.py`): profit, turnover and depreciation across accounts, computation and
+   return; the financial year; the accountant's signature; opening capital against last year's closing; the PAN inside the GST number; the names; constitution against the
+   form of return; validity of a temporary GST registration; the date business began against the accounts; the size on the Udyam
+   certificate against turnover. Turnover may differ by 1% (DB-BL-003, draft policy).
+6. **Any disagreement, and any document that could not be read, refers the case** until an officer looks. What could not be compared is
+   said as "not compared", so that silence is never taken for agreement.
+7. **What a certificate cannot show is said.** A GST certificate does not show a later cancellation: every one comes with "check the status
+   on the GST portal". A Udyam number has no check character; only its form is checked.
+8. **The GST number's last character is recomputed** from the other fourteen; a wrong one refers. On a scan a number OCR did not get cleanly
+   is "check it by eye", never "wrong".
+9. **Names, PAN, registration numbers and addresses are compared in memory** and appear in no answer. On a digital page everything
+   is blacked out except what the reader is asked for: the statement's title, years, unit, table and accountant, or the certificate's labels and six values. If no name is
+   found to cover, the page is not sent. **A scanned page is sent whole**: synthetic documents only.
+10. **Social category, gender and disability** are printed on a Udyam certificate. No reader is asked for them, no rule looks for them, and
+    they are blacked out with the rest on digital pages (DB-BL-016, draft policy).
+11. **Several files can be read together** (`POST /pdf/read-together`, up to 10 files and 20 MB in all). No page goes to a model until every
+    file has opened. Nothing is kept: an application has no place for business documents until the case manager (phase 4).
+12. **Own switches**: `KILL_SWITCH_BUSINESS_TEXT_READER` and `KILL_SWITCH_CERTIFICATE_READER`; `KILL_SWITCH_FINANCIALS_READER` as before.
+
+## Sources
+Form GST REG-06: rule 10(1) of the CGST Rules, 2017, read from a published copy ([taxguru](https://taxguru.in/goods-and-service-tax/gst-registration-certificate-form-gst-reg-06.html)).
+Udyam certificate: the labels of the [Udyam portal's print page](https://udyamregistration.gov.in/PrintUdyamApplication.aspx). Turnover limits: Ministry of MSME, S.O. 1364(E) of 21 March 2025, from 1 April 2025
+([gazette](https://egazette.gov.in/writeReadData/2025/261838.pdf)): micro Rs 10 crore, small Rs 100 crore, medium Rs 500 crore. GST check character: worked out as in the open-source [tk120404/gst](https://www.github.com/tk120404/gst) and
+checked on three example numbers. The form of a Udyam number is the known one; no official specification of it was found.
+
+## Results (synthetic, offline, 26 Dec 2026)
+As in phase 1, the rules were frozen in a commit, new layouts were drawn, and the first score was kept (`business_pdfs/RESULTS.md`). Text rules alone:
+
+| Rules | New layouts | Right | Wrong | Blank |
+|---|---|---|---|---|
+| v1 | set 1 | 135 of 211 (64%) | 0 | 76 |
+| v2 | set 2 | 186 of 220 (85%) | 0 | 34 |
+| v3 | set 3 | 121 of 173 (70%) | 0 | 52 |
+| v4 | set 4 | 134 of 182 (74%) | 0 | 48 |
+
+- **The rules alone have not met the bar** (0 wrong, at least 95% of every field) on any set. They were never wrong; they leave blank a
+  wording they don't know, and because a statement must add up, one line missed blanks the whole statement. In set 4 four of five layouts were read in full and
+  every blank is in the computation of income.
+- **The bar is judged on both readings together** (ADR-029 decision 18), and that needs a live run of the model on set 4. It has not been made, so
+  **whether phase 2 meets the bar is not known**.
+- Set 4 is kept for that run. One thing was learnt from it before the run (v5): how to recognise a scanned page whose title OCR gives in two pieces. No
+  rule that reads a value was changed.
+- **Planted mismatches: 23 of 23 refer the case for the reason planted; none of the 4 files with nothing wrong refers.** These files use
+  the layouts the rules were written on, so they test the checks and not the reading.
+
+## Limits
+- **No real document has been tried.** The layouts are Claude's, drawn from the published forms. Accountants' own layouts vary far more.
+- A name inside a line of the accounts (a lender, a relative) is not blacked out on a digital page.
+- Two statements printed on one page are not split: the page is left unsorted. Accounts with a net loss are left for the officer.
+- One proprietor only. A partnership's or company's accounts have other lines (partners' capital, share capital) and were not built.
+- Investment, the other half of the MSME size test, and exports, which are left out of turnover, are not in these documents.
+- Whoever alters every document alike passes every comparison here. That needs checks at the source: the GST portal, the Udyam portal, the return's
+  acknowledgement number.

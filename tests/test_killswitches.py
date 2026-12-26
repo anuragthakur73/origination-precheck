@@ -64,9 +64,15 @@ def _financials_model():
     from tests.test_financials import Fake, GOOD_PL
     return FinancialsModelReader("profit_and_loss", Fake(GOOD_PL))
 
+def _certificate_model():
+    from appraisal.readers import CertificateModelReader
+    from tests.test_financials import Fake
+    return CertificateModelReader("udyam_certificate", Fake({"enterprise_type": "MICRO", "classification_year": "2025-26", "major_activity": "TRADING",
+                                                              "incorporated_on": "02/04/2014", "commenced_on": "14/04/2014", "registered_on": "11/02/2021"}))
+
 READERS = {"model_reader": _slip_model, "itr_reader": _itr_model, "ocr_reader": lambda: OcrReader(run=lambda img: ""),
            "valuation_reader": _valuation_model, "legal_reader": _legal_model, "statement_reader": _statement_model,
-           "financials_reader": _financials_model}
+           "financials_reader": _financials_model, "certificate_reader": _certificate_model}
 
 def _run(gid: str, onea, as_on=None) -> dict:
     g = GOLD[gid]
@@ -82,10 +88,11 @@ def _run(gid: str, onea, as_on=None) -> dict:
 def test_every_model_in_the_inventory_has_its_own_switch():
     comps = governance.load()["components"]
     assert all(c["switch"] for c in comps if c["is_model"])
-    assert len(SWITCHED) == len(set(SWITCHED)) == 13       # no two share a switch (7th: the agent, Week 19 S3; 8th-10th:
+    assert len(SWITCHED) == len(set(SWITCHED)) == 15       # no two share a switch (7th: the agent, Week 19 S3; 8th-10th:
                                                            # the valuation, legal and statement readers, Project 2C S5-7;
                                                            # 11th: the appraisal agent, S9; 12th: financial statements, ADR-026;
-                                                           # 13th: the PDF text rules, ADR-029)
+                                                           # 13th: the PDF text rules, ADR-029; 14th, 15th: business
+                                                           # document rules and the certificate reader, ADR-031)
 
 # ---------------------------------------------------------------- readers: one switch stops one reader
 @pytest.mark.parametrize("switch", list(READERS))

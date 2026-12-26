@@ -1,6 +1,6 @@
 # Component inventory
 
-Generated from [`governance/inventory.json`](../../governance/inventory.json) by `python -m precheck.governance` (as of 2026-12-25). Do not edit by hand: `tests/test_governance.py` fails if this page and the JSON differ.
+Generated from [`governance/inventory.json`](../../governance/inventory.json) by `python -m precheck.governance` (as of 2026-12-26). Do not edit by hand: `tests/test_governance.py` fails if this page and the JSON differ.
 
 Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles for Model Risk Management, 2026 (final, 3 Dec 2026): no model may be used unless it is in the inventory (para 20); minimum fields para 21; decommissioned entries are kept (para 22). RBI RAAI Guidance, 2026 (10 Dec 2026, voluntary): AI inventory paras 106-107. tests/test_governance.py fails if the code uses a model, reader version or kill switch that is not here. Roles, tiers and dates are Demo Bank's (a fictional bank); in this portfolio one person builds and owns everything, so independence is stated as a finding, not claimed.
 
@@ -10,6 +10,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **ITR model reader** (`itr_reader`) | yes | medium | third-party | itr-v1 | proposes only; the officer accepts or corrects every field (ADR-013) | `itr_reader` | The return is kept with the reason; the officer types the five fields | The whole image, name and PAN included, goes to the model provider; synthetic returns only. On a digital PDF page the name, PAN and account number are blacked out first; a scanned page goes whole (ADR-029) |
 | **Salary-slip OCR reader** (`ocr_reader`) | yes | low | open-source | ocr-v1 | proposes only; the officer accepts or corrects every field | `ocr_reader` | The officer types the five fields | None: runs on the machine |
 | **PDF opening, sorting and text rules** (`pdf_text_reader`) | no | material | in-house, on open-source PDF libraries | pdf-text-v5 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-029) | `pdf_text_reader` | The officer says what the file is and types the fields | None: runs on the machine. It blacks out name, PAN and account number on digital pages before a model reader sees them |
+| **Business document rules and mismatch checks** (`business_text_reader`) | no | material | in-house | business-text-v5 | proposes and flags only; any disagreement refers the case to an officer (ADR-031) | `business_text_reader` | The officer reads the documents and types the lines | None: runs on the machine. It blacks out names, PAN, registration numbers, address, social category and gender on digital pages before a model reader sees them |
 | **Judgement checks through 1A /v1/answer** (`judgement_checks`) | yes | medium | other service (1A) | — | can fail or pass one check; doubt, refusal or no citation = officer to confirm (ADR-005) | `judgement_checks` | needs_judgement: the notes checks go to the officer (Query, officer to confirm); the switch is recorded on the pre-check event | Masked notes only (masking runs first and fails closed) |
 | **Masking of the officer's notes through 1A /v1/mask** (`masking`) | yes | high | other service (1A) | — | automatic; fails closed (MaskUnavailable: the notes go nowhere) | `masking` | Notes withheld: every check that reads the notes goes to the officer (a file with no notes would pass DB-HL-002, so the notes are replaced, not removed) | None itself; it is the control on what leaves |
 | **Mock credit bureau** (`bureau`) | no | material | in-house | — | none: every open loan is decided by the officer (ADR-012) | `bureau` | The officer types the score and EMIs from the bureau report; the refused pull is recorded as an event | None |
@@ -19,7 +20,8 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **Valuation report model reader (Appraisal copilot)** (`valuation_reader`) | yes | medium | third-party | valuation-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 18) | `valuation_reader` | The report is kept with the reason; the officer types the seven fields | The whole image, applicant's name and address included, goes to the model provider; synthetic reports only |
 | **Legal report model reader (Appraisal copilot)** (`legal_reader`) | yes | medium | third-party | legal-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-024 decision 19) | `legal_reader` | The report is kept with the reason; the officer types the five fields | The whole image, borrower's name and city included, goes to the model provider; synthetic reports only |
 | **Bank statement model reader (Appraisal copilot)** (`statement_reader`) | yes | medium | third-party | statement-v1, statement-page-v2 (PDF pages) | proposes only; the officer accepts or corrects the lines code finds (ADR-009, ADR-024 decision 20) | `statement_reader` | The statement is kept with the reason; the officer enters the salary credits and EMI debits | The whole image, account holder's name, branch and masked account number included, goes to the model provider; synthetic statements only. On a digital PDF page the name, PAN and account number are blacked out first; a scanned page goes whole (ADR-029) |
-| **Financial statements model reader (Appraisal copilot)** (`financials_reader`) | yes | medium | third-party | financials-v1 | proposes only; the officer accepts or corrects every line (ADR-009, ADR-026) | `financials_reader` | The document is kept with the reason; the officer types the lines | The whole image, the applicant's name and PAN included, goes to the model provider; synthetic statements only |
+| **Financial statements model reader (Appraisal copilot)** (`financials_reader`) | yes | medium | third-party | financials-v1 | proposes only; the officer accepts or corrects every line (ADR-009, ADR-026) | `financials_reader` | The document is kept with the reason; the officer types the lines | An uploaded image goes whole, the applicant's name and PAN included. A digital PDF page goes with everything but the statement itself blacked out, and is not sent if no name was found to cover; a scanned page goes whole. Synthetic statements only |
+| **GST and Udyam certificate model reader** (`certificate_reader`) | yes | medium | third-party | certificates-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-031) | `certificate_reader` | The fixed rules' reading of a digital page; for a scan the officer types the fields | A digital page goes with numbers, names, address, social category and gender blacked out, and is not sent if no name was found to cover; a scanned page goes whole. Synthetic certificates only |
 | **Appraisal copilot rulebook and eligibility calculator** (`appraisal_rulebook`) | no | material | in-house | — | recommends only | Not a model; with it off the authority appraises by hand, as today | Manual appraisal by the sanctioning authority | None |
 | **Appraisal copilot agent** (`appraisal_agent`) | yes | high | third-party | appraisal-agent-v3 | chooses its own steps among its tools; writes only suggestions and questions to the officer; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-024 decision 22) | `appraisal_agent` | The sanctioning authority appraises by hand, as today; the rulebook can still be run on confirmed facts | The loan file (no names), readers' values in their fixed schema, the bureau summary, the rules and the officer's answers go to the model provider; never a document image; synthetic cases only |
 
@@ -30,7 +32,8 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | model_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-17 | 2027-12-17 | pdf_text_reader | precheck_engine |
 | itr_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-18 | 2027-12-18 | pdf_text_reader | precheck_engine |
 | ocr_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-17 | 2027-12-17 | — | precheck_engine |
-| pdf_text_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-25 | 2027-12-24 | — | precheck_engine, model_reader, itr_reader, statement_reader |
+| pdf_text_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-25 | 2027-12-24 | — | precheck_engine, model_reader, itr_reader, statement_reader, business_text_reader |
+| business_text_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | pdf_text_reader | financials_reader, certificate_reader, appraisal_rulebook |
 | judgement_checks | Anurag | Anurag (with Claude) | — | — | 2026-11-29 | 2027-11-29 | masking | precheck_engine |
 | masking | Anurag | Anurag (with Claude) | — | — | 2026-11-29 | 2027-11-29 | — | judgement_checks |
 | bureau | Anurag | Anurag (with Claude) | — | — | 2026-12-17 | 2027-12-17 | — | precheck_engine |
@@ -40,7 +43,8 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | valuation_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
 | legal_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | — | appraisal_rulebook |
 | statement_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | pdf_text_reader | appraisal_rulebook |
-| financials_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-25 | 2027-12-25 | — | appraisal_rulebook |
+| financials_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-25 | 2027-12-25 | business_text_reader | appraisal_rulebook |
+| certificate_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | business_text_reader | appraisal_rulebook |
 | appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-25 Dec 2026; ADR-024 accepted 25 Dec 2026) | 2026-12-22 | 2027-12-22 | valuation_reader, legal_reader, statement_reader, financials_reader, precheck_engine | — |
 | appraisal_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | valuation_reader, legal_reader, statement_reader, appraisal_rulebook | — |
 
@@ -96,6 +100,19 @@ Purpose: Open a PDF safely, sort its pages into salary slips, returns and bank s
 - Finding: The current version (v5: v4 with + amounts) is scored on layouts new to it in pdf_docs/RESULTS.md, held-out set 4
 - Finding: No independent validation: the same author wrote the rules and drew the tests
 - Finding: Who signed a document is not checked: no root certificates of the Controller of Certifying Authorities are held
+
+### Business document rules and mismatch checks (`business_text_reader`)
+
+Why not a model: Fixed rules a person wrote: copy what is printed in a statement's columns or beside a certificate's labels, check that totals tie, compare documents (para 7(3) excludes a deterministic rule-based process).
+
+Purpose: Read a profit and loss account, balance sheet, computation of income, GST certificate and Udyam certificate from a digital PDF's own text, put each line of the accounts under a standard head, and compare the borrower's documents with each other. Not for: Any value entering a file unconfirmed; reading a scan; saying a registration is live (a certificate doesn't show a cancellation); deciding a loan.
+
+- Validation: First score on layouts new to the rules, four sets (v1, v2, v3, v4): 135/211, 186/220, 121/173 and 134/182 values right; none wrong in any; the rest blank (business_pdfs/RESULTS.md)
+- Validation: Planted mismatches, one in each of 23 borrower files, and 4 files with nothing wrong: 23 of 23 refer for the reason planted; 0 of 4 refer (business_pdfs/RESULTS.md)
+- Finding: Misses the bar on new layouts by itself in all four rounds (64%, 85%, 70%, 74% right): it leaves blank what it doesn't recognise
+- Finding: The planted files use the layouts the rules were written on, so they test the checks, not the reading
+- Finding: No independent validation: the same author wrote the rules and drew the tests
+- Finding: No real accountant's statement or issued certificate has been tried: synthetic documents only
 
 ### Judgement checks through 1A /v1/answer (`judgement_checks`)
 
@@ -220,7 +237,7 @@ Purpose: Copy a bank statement's transactions table (date, narration, debit, cre
 
 Why a model: Generative AI turning an image into values (para 7(3)).
 
-Purpose: Copy the lines of a self-employed applicant's profit and loss account, balance sheet and computation of income for the officer to confirm; code scales the amounts, checks each document adds up, names the lines and sets them against the return. Not for: Adding, converting or judging anything (code does that); any figure used without the officer's confirmation; the agent, which does not use it yet.
+Purpose: Copy the lines of a self-employed applicant's profit and loss account, balance sheet and computation of income for the officer to confirm; code scales the amounts, checks each document adds up, names the lines and sets them against the return; also reads pages of these documents that come as PDFs (ADR-031), where its reading is set beside the fixed rules'. Not for: Adding, converting or judging anything (code does that); any figure used without the officer's confirmation; the agent, which does not use it yet.
 
 - Validation: Conversion, add-up, comparison and scoring tests on 32 synthetic documents and 3 with planted text; 14 planted disagreements: no live accuracy figure yet: first live run pending (eval.financials --record); comparison code: 14 of 14 planted disagreements refer the case, 8 of 8 agreeing sets unchanged (tests/test_financials.py)
 - Finding: No live run yet: accuracy is unknown, and the reader is not to be used until the bar (0 wrong, >=95% right per field, owner 24 Dec 2026) is met
@@ -228,6 +245,18 @@ Purpose: Copy the lines of a self-employed applicant's profit and loss account, 
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 - Finding: Synthetic statements in three invented layouts; line names (sales, debtors, cash credit) untested on real accountants' wording
 - Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
+
+### GST and Udyam certificate model reader (`certificate_reader`)
+
+Why a model: Generative AI turning an image into values (para 7(3)).
+
+Purpose: Copy six fields from a GST registration certificate or a Udyam registration certificate for the officer to confirm. Not for: Registration numbers, names, addresses, social category or gender, none of which it is asked for; any value used without the officer's confirmation.
+
+- Validation: Conversion, switch and black-out tests with a stand-in model: no live accuracy figure yet: first live run pending (eval.business_pdfs --record) (tests/test_business_pdfs.py)
+- Finding: No live run yet: accuracy is unknown, and the reader is not to be used until the bar (0 wrong, >=95% right per field, owner 24 Dec 2026) is met
+- Finding: No independent validation: tested by its developer (para 7(8), 28)
+- Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
+- Finding: A scanned certificate shows the owner's social category and gender to a third party; no redaction before the model on scans (RAAI 154, 157)
 
 ### Appraisal copilot rulebook and eligibility calculator (`appraisal_rulebook`)
 
