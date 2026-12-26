@@ -391,13 +391,13 @@ Documents put together right: 30 of 30 (scans included). Values right 182, wrong
 
 ## The model readers
 
-live, 2026-12-26, claude-haiku-5-5, 3 run(s), prompts certificates-v1, financials-v1. Median cost USD 0.00045 a document, USD 0.05 in all.
+live, 2026-12-26, claude-haiku-5-5, 3 run(s), prompts certificates-v1, financials-v1. Median cost USD 0.00070 a document, USD 0.06 in all.
 
 | Set | Model alone | Both together | Wrong | Blank | Model alone met the bar | Both met the bar |
 |---|---|---|---|---|---|---|
-| held-out set 4 | 732 of 732 (100%) | 732 of 732 (100%) | 0 | 0 | yes | yes |
+| held-out set 6 | 750 of 750 (100%) | 750 of 750 (100%) | 0 | 0 | yes | yes |
 
-### Held-out set 4: both together
+### Held-out set 6: both together
 
 | Document | Field | Right | Wrong | Blank |
 |---|---|---|---|---|
@@ -430,12 +430,12 @@ live, 2026-12-26, claude-haiku-5-5, 3 run(s), prompts certificates-v1, financial
 | computation of income | gross_total_income | 24 | 0 | 0 |
 | computation of income | deductions | 24 | 0 | 0 |
 | computation of income | total_income | 24 | 0 | 0 |
-| GST certificate | constitution | 15 | 0 | 0 |
-| GST certificate | registration_type | 15 | 0 | 0 |
-| GST certificate | liability_from | 15 | 0 | 0 |
-| GST certificate | valid_from | 15 | 0 | 0 |
-| GST certificate | valid_to | 15 | 0 | 0 |
-| GST certificate | issued_on | 15 | 0 | 0 |
+| GST certificate | constitution | 18 | 0 | 0 |
+| GST certificate | registration_type | 18 | 0 | 0 |
+| GST certificate | liability_from | 18 | 0 | 0 |
+| GST certificate | valid_from | 18 | 0 | 0 |
+| GST certificate | valid_to | 18 | 0 | 0 |
+| GST certificate | issued_on | 18 | 0 | 0 |
 | Udyam certificate | enterprise_type | 15 | 0 | 0 |
 | Udyam certificate | classification_year | 15 | 0 | 0 |
 | Udyam certificate | major_activity | 15 | 0 | 0 |
