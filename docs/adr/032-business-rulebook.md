@@ -1,6 +1,6 @@
 # ADR-032: The business-loan rulebook: ratios and outcome in code
 
-Date: 26 Dec 2026 · Status: **proposed** · Builds on ADR-024 (the Appraisal copilot), ADR-025 (draft rules and hand-worked borrowers), ADR-031
+Date: 26 Dec 2026 · Status: **accepted** by Anurag, 26 Dec 2026 (see Acceptance, at the end) · Builds on ADR-024 (the Appraisal copilot), ADR-025 (draft rules and hand-worked borrowers), ADR-031
 (business documents) · Phase 3 of the multi-agent plan, first part
 
 ## Context
@@ -42,3 +42,7 @@ decisions. The review was made with the rulebook in view, so it mostly shows tha
 - A balance sheet does not show how old the debtors are, so the working capital suggestion waits for that figure.
 - The accounts reader doesn't know which income is one-off: an officer must say.
 - Term loan principal due next year is taken from the balance sheet's "due within 12 months" line; the existing loans' schedules are not read.
+
+## Acceptance
+Accepted by Anurag on 26 Dec 2026 ("Accept and merge", to the question "Accept the phase 3 designs and merge phase 3 into main?").
+The policy it reads is still a draft: accepting the design does not approve the rules.

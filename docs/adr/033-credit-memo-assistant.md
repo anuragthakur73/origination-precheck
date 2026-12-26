@@ -1,6 +1,6 @@
 # ADR-033: The credit memo assistant (Agent 3)
 
-Date: 26 Dec 2026 · Status: **proposed** · Builds on ADR-024 (the Appraisal copilot), ADR-031 (business documents), ADR-032 (the rulebook) · Phase 3
+Date: 26 Dec 2026 · Status: **accepted** by Anurag, 26 Dec 2026 (see Acceptance, at the end) · Builds on ADR-024 (the Appraisal copilot), ADR-031 (business documents), ADR-032 (the rulebook) · Phase 3
 of the multi-agent plan, second part
 
 ## Context
@@ -50,3 +50,7 @@ memo-agent-v1, each case once, USD 1.16 in all (median 0.085 a run, 25 s). Recor
 - It has no screen: the shared sign-off page is phase 4.
 - A loan whose name holds the word "capital" is taken by code as the owner's capital. The capital account then does not add up, so no figure is used
   and the case is referred.
+
+## Acceptance
+Accepted by Anurag on 26 Dec 2026 ("Accept and merge", to the question "Accept the phase 3 designs and merge phase 3 into main?").
+Accepted with one item of the live run's bar missed and the memo weakness open (see First live run); it stays off by default.
