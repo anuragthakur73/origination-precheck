@@ -18,7 +18,9 @@
 # No rule that reads a value has learnt from set 4, so the values left blank there are still blank.
 # The model's run on set 4 then showed two faults in how its copies are made into values: a heading with words round its date gave no year,
 # and two pages that print one thing in two ways were taken to disagree. v6 mends both (heading_year, join), and
-# learns one wording from set 4: "Income chargeable under the head Business". Set 5 was drawn after it.
+# learns one wording from set 4: "Income chargeable under the head Business". v6 read 126 of 182 right on set 5,
+# none wrong, and five accounts over two pages were not put together. v7 learnt from that: a page that holds one side of an account, a side's
+# name in the line of the years ("Capital and Liabilities"), "Valid from" and "Valid upto" on lines of their own.
 # Change a rule = change BUSINESS_RULES_VERSION, and a new set of layouts is needed for a score that counts (business_pdfs/RESULTS.md).
 import re
 from dataclasses import dataclass, field
@@ -29,7 +31,7 @@ from precheck import slip_text as T
 from precheck.pdf_text import AY, DATE, FORM, PAN, Cell, _is_money, _strip, _unnumbered, day, heads, lines, norm
 from precheck.pdfs import Page
 
-BUSINESS_RULES_VERSION = "business-text-v6"
+BUSINESS_RULES_VERSION = "business-text-v7"
 STATEMENTS = ("profit_and_loss", "balance_sheet", "computation")
 CERTIFICATES = ("gst_certificate", "udyam_certificate")
 KINDS = STATEMENTS + CERTIFICATES
@@ -88,9 +90,9 @@ def kind_of(page: Page, ls=None) -> str | None:
         return None                                    # a return, or its own computation: precheck/pdf_text.py reads it
     top = [_unnumbered(c).text for ln in ls for c in ln if c.top < page.height * .3 and not any(_is_money(d.text) for d in ln if d is not c)]
     top += [" ".join(c.text for c in ln) for ln in ls if len(ln) > 1 and ln[0].top < page.height * .3 and not any(_is_money(c.text) for c in ln)]
-    got = []
+    columns, got = any(_year_line(ln) for ln in ls), []
     for k in STATEMENTS:
-        need = 3 if k == "computation" else 2
+        need = 3 if k == "computation" else 1 if columns else 2          # a page can hold one side of an account and no more
         if any(_TITLE[k].search(t) for t in top) and sum(bool(re.search(p, text, re.I)) for p in _SEEN[k]) >= need:
             got.append(k)
     return got[0] if len(got) == 1 else None
@@ -188,8 +190,8 @@ def _year_line(ln: list[Cell]) -> list[Col] | None:
     text, at = "", []
     for w in ws:
         at.append(len(text)); text += w.text + " "
-    if re.search(r"\b(and|with|compared|between)\b", text, re.I):
-        return None
+    if any(_YEAR.search(c.text) and re.search(r"\b(and|with|compared|between)\b", c.text, re.I) for c in ln):
+        return None                                    # a sentence that names two years, not two columns
     cols = []
     for m in _YEAR.finditer(text):
         y = _year(m)
@@ -208,6 +210,8 @@ class Item:
 
 _AMOUNT = re.compile(r"[-(]?\d[\d,]*(\.\d{1,2})?\)?|[-–—]+|nil", re.I)
 _MONEY_SIGN = re.compile(r"rs\.?|inr|₹", re.I)
+
+_SIDE = re.compile(r"((capital|equity|funds|income|expenses?|expenditure|revenue|assets|liabilities|and) ?)+")
 
 def _side_items(ln: list[Cell], cols: list[Col], lo: float, hi: float, page: int, side: int) -> Item | None:
     ws = [w for c in ln for w in c.words if lo <= w.x0 < hi]
@@ -235,7 +239,7 @@ def _first_figure(ls) -> int:
     for i, ln in enumerate(ls):
         if _year_line(ln):
             return i
-    return next((i for i, ln in enumerate(ls) if len(ln) > 1 and any(re.search(r"\d[\d,]{3,}", c.text) and _is_money(c.text) for c in ln[1:])), len(ls))
+    return next((i for i, ln in enumerate(ls) if len(ln) > 1 and any(re.search(r"\d[\d,]{3,}|\d\.\d\d$", c.text) and _is_money(c.text) for c in ln[1:])), len(ls))
 
 _SIGNED = re.compile(r"chartered\s+accountants?|as\s+per\s+our\s+(\w+\s+)?report|\bmembership\s+no|\bUDIN\b|^\s*for\s+(m/s\.?\s+)?[A-Z]", re.I)
 
@@ -281,6 +285,8 @@ def items(pages: list[Page]) -> tuple[list[Item], list[Col]]:
                 if n and side == 0:
                     out.append(Item("", {}, p.n, (p.n, 0, 0, 0, 0), -1))        # a new table
                 side_out: list[Item] = []
+                if (n or here) and (t := [c for c in ls[s - 1] if lo <= c.x0 < hi and not _YEAR.search(c.text) and _SIDE.fullmatch(norm(c.text))]):
+                    side_out.append(Item(t[0].text, {}, p.n, t[0].box, side))         # the side's name, in the line of the years
                 for ln in ls[s:e]:
                     it = _side_items(ln, cs, lo, hi, p.n, side)
                     if it is None:
@@ -575,7 +581,8 @@ def certificate_values(kind: str, printed: dict) -> dict:
 
 _LABELS = {"constitution": re.compile(r"constitution( of( the)?)?( business)?"), "registration_type": re.compile(r"type of registration|registration type"),
            "liability_from": re.compile(r"date of liability|liability date"), "issued_on": re.compile(r"date of issue( of( the| this)?( registration)? certificate)?|issue date|certificate issued on"),
-           "period": re.compile(r"((period|date) of )?validity( period)?|valid(ity)? from|validity period"),
+           "period": re.compile(r"((period|date) of )?validity( period)?|validity period"),
+           "valid_from": re.compile(r"valid(ity)? from"), "valid_to": re.compile(r"valid(ity)? (up ?to|to|till)"),
            "enterprise_type": re.compile(r"(type of enterprise|enterprise type|enterprise category|category of enterprise)( as on.*)?"),
            "classification_year": re.compile(r"classification year|year of classification"),
            "major_activity": re.compile(r"(major|main) activity( of( the)? enterprise)?"),
@@ -666,11 +673,13 @@ def certificate(pages: list[Page], kind: str) -> BusinessRead:
                     label, v = norm(m[1]), Cell([w for w in c.words if w.x0 > _x_after(c, m.start(2) + 1)], c.page)
                     v = v if v.words and day(v.text) else None
                 f = next((f for f, x in _LABELS.items() if label and x.fullmatch(label)), None)
-                if f == "period" and kind == "gst_certificate":
+                pair = False
+                if f in ("period", "valid_from") and kind == "gst_certificate":
                     rest = " ".join([whole[whole.find(c.text):]] + ([" ".join(d.text for d in ls[i + 1])] if i + 1 < len(ls) and not _is_known(ls[i + 1][0].text) else []))
                     if m := re.search(rf"(?:from\s*:?\s*)?({DATE})\s*(?:[-–]|to|till|upto|valid to)\s*:?\s*(?:to\s*:?\s*)?({DATE}|not applicable|n\.?/?a\.?(?!\w)|nil|-)", rest, re.I):
                         seen.setdefault("valid_from", []).append((m[1], box)); seen.setdefault("valid_to", []).append((m[m.lastindex], box))
-                elif f in ask and v is not None:
+                        pair = True
+                if f in ask and not pair and v is not None:
                     if f == "enterprise_type" and (m := re.search(r"\b20\d\d\s?-\s?(?:20)?\d\d\b", v.text)):
                         seen.setdefault("classification_year", []).append((m[0], v.box))
                     seen.setdefault(f, []).append((v.text, v.box))

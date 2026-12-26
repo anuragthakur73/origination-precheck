@@ -230,7 +230,7 @@
    "kind": "fixed rules on a PDF's own text",
    "source": "in-house",
    "engine": "None",
-   "version": "business-text-v6",
+   "version": "business-text-v7",
    "code": [
     "precheck/pdf_business.py",
     "appraisal/business_docs.py"
