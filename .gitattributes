@@ -6,3 +6,4 @@ slips/expected.json text eol=lf
 itr/expected.json text eol=lf
 *.pdf binary
 pdf_docs/*.json text eol=lf
+business_pdfs/*.json text eol=lf
