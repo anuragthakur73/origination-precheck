@@ -9,6 +9,8 @@
 # an answer, never sent to a model from a digital page. Social category, gender and disability are printed on a Udyam certificate;
 # no rule here looks for them and they are blacked out with the rest (DB-BL-016).
 #
+# business-text-v1 read 135 of 211 values right on held-out set 1, none wrong. v2 learnt from that set: labels over two lines, a cost of
+# goods worked out inside the account, a capital account on its own page, drawings in brackets, "Rs. P." over a column.
 # Change a rule = change BUSINESS_RULES_VERSION, and a new set of layouts is needed for a score that counts (business_pdfs/RESULTS.md).
 import re
 from dataclasses import dataclass, field
@@ -19,7 +21,7 @@ from precheck import slip_text as T
 from precheck.pdf_text import AY, DATE, FORM, PAN, Cell, _is_money, _strip, _unnumbered, day, heads, lines, norm
 from precheck.pdfs import Page
 
-BUSINESS_RULES_VERSION = "business-text-v1"
+BUSINESS_RULES_VERSION = "business-text-v2"
 STATEMENTS = ("profit_and_loss", "balance_sheet", "computation")
 CERTIFICATES = ("gst_certificate", "udyam_certificate")
 KINDS = STATEMENTS + CERTIFICATES
@@ -85,8 +87,8 @@ def kind_of(page: Page, ls=None) -> str | None:
     return got[0] if len(got) == 1 else None
 
 # ------------------------------------------------------------------ whose it is: in memory only
-_NAMED = re.compile(r"(legal |trade |business |firm |enterprise )?name( of (the )?(enterprise|business|firm|assessee|proprietor|taxpayer|unit|concern))?( if any)?|(name of )?(the )?(assessee|proprietor|proprietrix)|prop")
-_NOT_NAME = re.compile(r"\b(tax|pan|gstin|address|road|street|floor|page|annexure|certificate|government|ministry|rupees|lakhs?|account|a/c|statement|sheet|income|year|assessment|particulars|specimen -|not a real|chartered|udin|note|partner|membership|officer|designation|status|name of|proprietor of|assessee|previous)\b|\d", re.I)
+_NAMED = re.compile(r"(legal |trade |business |firm |enterprise )?name( of (the )?(enterprise|business|firm|assessee|proprietor|taxpayer|unit|concern))?( if( any)?)?|(name of )?(the )?(assessee|proprietor|proprietrix)|prop")
+_NOT_NAME = re.compile(r"\b(tax|pan|gstin|address|road|street|floor|page|annexure|certificate|government|ministry|rupees|lakhs?|account|a/c|statement|sheet|income|year|assessment|particulars|specimen -|not a real|chartered|udin|note|partner|membership|officer|designation|status|name of|proprietor of|assessee|previous|individual|huf|resident|profits?|gains|total|computation|schedule|expenses?|assets|liabilities)\b|\d", re.I)
 
 def person(s: str) -> str | None:
     """A name as it is compared: 'M/s. Sample Traders (Prop.)' -> 'SAMPLE TRADERS'."""
@@ -99,7 +101,7 @@ def person(s: str) -> str | None:
 def _name(s: str) -> str | None:
     """person(), unless the words are a form's and not somebody's name."""
     s = re.sub(r"\([^)]*\)?|" + PAN.pattern, " ", s)
-    return None if _NOT_NAME.search(s) else person(s)
+    return None if _NOT_NAME.search(s) or _NAMED.fullmatch(norm(s)) else person(s)
 
 @dataclass
 class Ids:
@@ -231,6 +233,7 @@ def _foot(ls, start: int) -> int:
     last = max((i for i, ln in enumerate(ls) if _year_line(ln)), default=start)
     return next((i for i in range(max(start, last), len(ls)) if any(_SIGNED.search(c.text) for c in ls[i])), len(ls))
 
+_PAGE_NO = re.compile(r"\s*(page\s*(no\.?)?\s*:?\s*)?\d{1,3}\s*(of|/)\s*\d{1,3}\s*|\s*page\s*(no\.?)?\s*:?\s*\d{1,3}\s*", re.I)
 _LOWER = re.compile(r"^[(a-z]")
 
 def items(pages: list[Page]) -> tuple[list[Item], list[Col]]:
@@ -243,9 +246,11 @@ def items(pages: list[Page]) -> tuple[list[Item], list[Col]]:
             if years and {c.year for c in here} != years:
                 return [], []                          # another pair of years on a later page: not one statement
             cols, years = here, {c.year for c in here}
-        ls = ls[:_foot(ls, i0 + 1)]
+        ls = [[] if all(_PAGE_NO.fullmatch(c.text) for c in ln) else ln for ln in ls[:_foot(ls, i0 + 1)]]
         if not cols:
             continue
+        if here and out:
+            out.append(Item("", {}, p.n, (p.n, 0, 0, 0, 0), -1))                    # a table of its own, or the last one carried on
         def sides(cols, body):
             if len(cols) == 2:
                 return [(cols, 0, 1e9, 0)]
@@ -286,7 +291,7 @@ _INCOME = re.compile(r"\b(income|revenue|receipts|credits?|cr)\b")
 _EXPENSE = re.compile(r"\b(expenses?|expenditure|payments|costs?|debits?|dr)\b")
 _CLOSING_STOCK = re.compile(r"(to |by |less |add )?closing (stock|inventory)\b.*")
 _OPENING = re.compile(r"(to |by )?(opening (balance|capital)|(balance|capital) (b f|b d|brought forward|brought down|as per last.*|at the beginning.*)|(as )?per last (balance sheet|year))\b.*")
-_CLOSE = re.compile(r"(to |by )?(closing (balance|capital)|balance (c f|c d|carried (forward|down)|at the end.*))\b.*")
+_CLOSE = re.compile(r"(to |by )?(closing (balance|capital)|balance (c f|c d|carried\b.*|transferred to.*|at the end.*|as per balance sheet))\b.*")
 _PROFIT_IN = re.compile(r"(to |by |add )?(net profit|profit (for the year|transferred|as per|from)|share of profit)\b.*")
 _DRAWINGS = re.compile(r"(to |by |less )?(drawings|withdrawals?)\b.*")
 _ASSETS = re.compile(r"\bassets\b|\bapplications? of funds\b")
@@ -302,15 +307,19 @@ class BusinessRead:
 
 def _unit(pages) -> str | None:
     """The words that say what the amounts are in: one unit, wherever and however often it is printed."""
-    got = {}
+    got, column = {}, {}
     for p in pages:
         for ln in lines(p):
             for c in ln:
+                if re.fullmatch(r"\(?\s*(rs\.?|₹|inr|rupees)(\s*p\.?)?\s*\)?", c.text, re.I):
+                    column.setdefault("rupees", c.text)                             # over a column of figures; anything said in words wins
                 for m in _UNIT.finditer(c.text):
                     if u := FN.unit(m[0]):
                         got.setdefault(u, m[0].strip())
+    got = got or column
     return next(iter(got.values())) if len(got) == 1 else None
 
+_FIRM = re.compile(r"&|\b(associates|and co|co|company|llp|chartered)\b", re.I)
 _CA = re.compile(r"chartered\s+accountants?", re.I)
 
 def _signed(pages) -> tuple[str, tuple] | None:
@@ -329,6 +338,8 @@ def _signed(pages) -> tuple[str, tuple] | None:
                 up = [d for d in (ls[i - 1] if i else []) if min(d.x1, c.x1) > max(d.x0, c.x0)]
                 if len(up) == 1 and (m := re.match(r"\s*for\s+(?:M/s\.?\s+)?(.{3,80})", up[0].text, re.I)):
                     got.setdefault(norm(m[1]), (m[1].strip(" ,"), up[0].box))
+                elif len(up) == 1 and _FIRM.search(up[0].text) and not re.search(r"\d", up[0].text) and c.top - up[0].bottom < c.bottom - c.top:
+                    got.setdefault(norm(up[0].text), (up[0].text.strip(" ,"), up[0].box))
     return next(iter(got.values())) if len(got) == 1 else None
 
 def _amounts(it: Item, years) -> dict:
@@ -373,13 +384,15 @@ def profit_and_loss(pages: list[Page]) -> BusinessRead:
                 now = "expenses"
             elif _INCOME.search(n):
                 now = "income"
+        elif re.match(r"(add )?gross profit\b", n):
+            now = "income"                             # what follows is added to it, until expenses are named
         if not it.amounts or not n or _TOTAL.fullmatch(n) or done and not two:
             continue
         if _LOSS.fullmatch(n):
             notes.append("net_loss"); continue
         if _NET.fullmatch(n):
             net.append(it); done = True; continue
-        side = "income" if _CLOSING_STOCK.fullmatch(n) else now
+        side = "income" if _CLOSING_STOCK.fullmatch(n) or not two and re.match(r"add\b", n) else "expenses" if not two and re.match(r"less\b", n) else now
         rows[side].append({"label": it.label} | _amounts(it, years)); where.setdefault(side, it.box)
     if its:
         printed |= rows
@@ -549,7 +562,7 @@ def certificate_values(kind: str, printed: dict) -> dict:
 
 _LABELS = {"constitution": re.compile(r"constitution( of( the)?)?( business)?"), "registration_type": re.compile(r"type of registration|registration type"),
            "liability_from": re.compile(r"date of liability|liability date"), "issued_on": re.compile(r"date of issue( of( the| this)?( registration)? certificate)?|issue date|certificate issued on"),
-           "period": re.compile(r"(period of )?validity( period)?|valid(ity)? from|validity period"),
+           "period": re.compile(r"((period|date) of )?validity( period)?|valid(ity)? from|validity period"),
            "enterprise_type": re.compile(r"(type of enterprise|enterprise type|enterprise category|category of enterprise)( as on.*)?"),
            "major_activity": re.compile(r"(major|main) activity( of( the)? enterprise)?"),
            "incorporated_on": re.compile(r"date of incorporation( registration)?( of( the)? enterprise)?|incorporation date|incorporated on"),
@@ -560,6 +573,8 @@ _OTHERS = re.compile(r"(gstin|registration number|udyam registration number|lega
 
 def _is_known(s: str) -> bool:
     n = norm(s)
+    if re.search(r"\d|,\s*[A-Z][a-z]+.*,", re.sub(r"\bnic \d", "", n) + s.replace("Digit", "") if not n.startswith("nic") else ""):
+        return False                                   # an address, or a value: a label carries no figures
     return any(x.fullmatch(n) for x in _LABELS.values()) or bool(_OTHERS.fullmatch(n))
 
 def _label_value(ln: list[Cell], k: int, under: list[Cell]) -> tuple[str | None, Cell | None]:
@@ -584,6 +599,16 @@ def _label_value(ln: list[Cell], k: int, under: list[Cell]) -> tuple[str | None,
         return label, below[0]
     return label, None
 
+# only a form's own words can be the second line of a label: a name printed under its label is not one
+_LABEL_WORDS = re.compile(r"((any|if|place|of|the|business|registration|enterprise|certificate|principal|production|or|and|liability|validity|entrepreneur|issue|incorporation|commencement|approving|authority) ?)+")
+
+def _rest(ls, i: int, c: Cell) -> Cell | None:
+    """The second line of a label: alone at the label's own left edge, close under it."""
+    c = _unnumbered(c)
+    under = ls[i + 1] if i + 1 < len(ls) else []
+    d = next((d for d in under if abs(d.x0 - c.x0) < 3), None)
+    return d if d and len(under) == 1 and d.top - c.bottom < c.bottom - c.top and ":" not in c.text and _LABEL_WORDS.fullmatch(norm(d.text)) and _is_known(f"{c.text} {d.text}") else None
+
 def certificate(pages: list[Page], kind: str) -> BusinessRead:
     printed, where, seen = dict.fromkeys(CERTIFICATE_FIELDS[kind]), {}, {}
     ask = set(CERTIFICATE_FIELDS[kind])
@@ -597,6 +622,11 @@ def certificate(pages: list[Page], kind: str) -> BusinessRead:
                 classed.append((T.assessment_year(m[1]) or "", m[1], m[2], box)); continue
             for k, c in enumerate(ln):
                 label, v = _label_value(ln, k, ls[i + 1] if i + 1 < len(ls) else [])
+                if label and not _is_known(label) and (more := _rest(ls, i, c)):      # a label printed over two lines
+                    label = f"{label} {norm(more.text)}"
+                if label and v is None and (m := re.fullmatch(rf"(.*?)\s*[-–]\s*({DATE})", c.text, re.I)):
+                    label, v = norm(m[1]), Cell([w for w in c.words if w.x0 > _x_after(c, m.start(2) + 1)], c.page)
+                    v = v if v.words and day(v.text) else None
                 f = next((f for f, x in _LABELS.items() if label and x.fullmatch(label)), None)
                 if f == "period" and kind == "gst_certificate":
                     rest = " ".join([whole[whole.find(c.text):]] + ([" ".join(d.text for d in ls[i + 1])] if i + 1 < len(ls) and not _is_known(ls[i + 1][0].text) else []))
@@ -657,7 +687,12 @@ def same(kind: str, f: str, a, b) -> bool:
             if not x or not y or (x["amount"], x.get("previous")) != (y["amount"], y.get("previous")):
                 return False
             return norm(x["label"]) == norm(y["label"]) or f in _NAMES and (h := head_of(f, x["label"])) is not None and h == head_of(f, y["label"])
-        return len(a) == len(b) and all(line(x, y) for x, y in zip(a, b))
+        left = list(b)                                 # the order of lines means nothing
+        for x in a:
+            if (k := next((i for i, y in enumerate(left) if line(x, y)), None)) is None:
+                return False
+            left.pop(k)
+        return not left
     return a == b
 
 # ------------------------------------------------------------------ each line under a standard head, for the officer to see
@@ -679,7 +714,7 @@ _HEAD_WORDS = re.compile(r"particulars|amounts?|note|no\.?|sch(edule)?\.?|liabil
 
 def _head_word(s: str) -> bool:
     """Part of a statement's own heading: its title, its year, its unit, a column's name."""
-    return bool(any(x.search(s) for x in _TITLE.values()) or _YEAR.search(s) or AY.search(s) or FN.unit(s) or re.search(r"\byear\b|\bschedule\b", s, re.I)
+    return bool(any(x.search(s) for x in _TITLE.values()) or re.fullmatch(r"\s*a\.?\s?y\.?\s*:?|.*\b(income|gains)\b.*\b(business|profession)\b.*", s, re.I) or _YEAR.search(s) or AY.search(s) or FN.unit(s) or re.search(r"\byear\b|\bschedule\b", s, re.I)
                 or all(_HEAD_WORDS.fullmatch(w) for w in re.findall(r"[A-Za-z.]+", s)))
 
 _WANTED = re.compile(rf".*(?:{DATE}).*|.*\b(micro|small|medium|manufacturing|services|trading)\b.*|.*\b(proprietorship|partnership|private limited|public limited|hindu undivided).*|.*\b(regular|composition|casual|non-resident)\b.*|(from|to)\b.*|not applicable|n\.?/?a\.?|.*20\d\d\s?-\s?\d\d.*", re.I)
@@ -698,9 +733,18 @@ def private(pages: list[Page], kind: str) -> dict[int, list[tuple]] | None:
     for p in pages:
         ls = alls[p.n]
         if kind in CERTIFICATES:
+            second = {x.box for i, ln in enumerate(ls) for c in ln if (d := _rest(ls, i, c)) for x in (_unnumbered(c), d)}      # labels over two lines
+            for i, ln in enumerate(ls):                # what stands under a label whose value is never sent, where the value is not beside it
+                for c in ln:
+                    if _private_label(c.text) and ":" not in c.text and i + 1 < len(ls):
+                        for d in ls[i + 1]:
+                            if min(c.x1, d.x1) > max(c.x0, d.x0) and d.box not in second and not _is_known(d.text):
+                                cover(p.n, d.words)
             for ln in ls:
                 for c in ln:
                     c = _unnumbered(c)
+                    if c.box in second:
+                        continue
                     m = re.search(r"\s*:\s*", c.text)
                     value = Cell([w for w in c.words if w.x0 > _x_after(c, m.end())], c.page) if m and m.start() and _is_known(c.text[:m.start()]) else None
                     if value and value.words:
@@ -709,7 +753,7 @@ def private(pages: list[Page], kind: str) -> dict[int, list[tuple]] | None:
                     elif not (_is_known(c.text) or _CERT_TITLE.search(c.text) or _WANTED.fullmatch(c.text)) or person(c.text) in who:
                         cover(p.n, c.words)
                 for a, b in zip(ln, ln[1:]):           # a wanted-looking word beside a label that is not wanted
-                    if _private_label(a.text):
+                    if _private_label(a.text) and not _is_known(b.text):
                         cover(p.n, b.words)
             continue
         first = _first_figure(ls)
@@ -717,7 +761,8 @@ def private(pages: list[Page], kind: str) -> dict[int, list[tuple]] | None:
             if p is pages[0]:
                 return None
             first = 0
-        last = max((i for i, ln in enumerate(ls) if any(_AMOUNT.fullmatch(c.text.split()[-1]) and re.search(r"\d{3}", c.text) for c in ln[-1:]) and len(ln) > 1), default=first)
+        foot = _foot(ls, first)
+        last = max((i for i, ln in enumerate(ls[:foot]) if len(ln) > 1 and _AMOUNT.fullmatch(ln[-1].text.split()[-1]) and re.search(r"\d", ln[-1].text)), default=first)
         if p is not pages[0] and not any(_head_word(c.text) for ln in ls[:first] for c in ln):
             first = 0
         for i, ln in enumerate(ls):

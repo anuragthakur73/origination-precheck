@@ -105,7 +105,8 @@ def profit_and_loss_values(p: dict) -> dict:
     return _statement(p, PL_ROWS, PL_AMOUNTS)
 
 def balance_sheet_values(p: dict) -> dict:
-    return _statement(p, BS_ROWS, BS_AMOUNTS)
+    v = _statement(p, BS_ROWS, BS_AMOUNTS)             # '(1,50,000)' for drawings only says they were taken off
+    return v | {k: abs(v[k]) if v[k] is not None else None for k in ("drawings", "drawings_previous")}
 
 def computation_values(p: dict) -> dict:
     """A computation of income is always in whole rupees."""
