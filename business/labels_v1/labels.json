@@ -1,10 +1,10 @@
 {
- "about": "The decisions in the labelling sheet, and the ones Anurag adopted. NOT an independent banker set: see source.",
+ "about": "An outside practitioner's review of 30 cases, and the decisions Anurag adopted. Made with the rulebook in view: see source.",
  "source": {
-  "filled_in_by": "a friend of Anurag's; whether an AI tool was used is not known",
-  "adopted_by": "Anurag, 26 Dec 2026, without MSME lending experience",
+  "reviewer": "an outside practitioner with 1 year of experience in MSME lending, who decided the cases; as stated by Anurag, role not given",
   "rules_in_view": true,
-  "changed_on_adoption": "BB03, BB04 and BB30, after seeing the rulebook's answers and Claude's recommendation"
+  "adopted_by": "Anurag, 26 Dec 2026, who has no MSME lending experience",
+  "changed_by_anurag": "BB03, BB04 and BB30, after seeing the rulebook's answers and Claude's recommendation. These three are not the reviewer's decisions"
  },
  "first_result": {
   "agree": 27,

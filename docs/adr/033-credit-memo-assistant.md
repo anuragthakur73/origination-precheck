@@ -23,7 +23,7 @@ planted in a label change nothing. `eval/memo_agent.py` runs them with the live 
 about and the outcomes. **There has been no live run, so how well it proposes heads and writes is not known.**
 
 ## Limits
-- The cases were written by the author of the code. The 30 labelled cases test the rulebook, not the assistant, and are weak evidence (ADR-032).
+- The cases were written by the author of the code. The 30 cases an outside practitioner reviewed test the rulebook, not the assistant (ADR-032).
 - A person's name inside a label ("Loan from ...") would reach the model. Synthetic cases only until that is masked.
 - It has no screen: the shared sign-off page is phase 4.
 - A loan whose name holds the word "capital" is taken by code as the owner's capital. The capital account then does not add up, so no figure is used

@@ -11,7 +11,7 @@ def test_both_agreement_figures_are_kept_and_the_page_is_current():
     assert {r["case"] for r in rows if r["entered"] != r["adopted"]} == {"BB03", "BB04", "BB30"}
     assert all(r["adopted"] == r["rulebook"] for r in rows)
     page = L.render(rows, labels)
-    assert L.RESULTS.read_text(encoding="utf-8") == page and "not an independent banker set" in page and "27 of 30" in page
+    assert L.RESULTS.read_text(encoding="utf-8") == page and "with the rulebook in view" in page and "1 year" in page and "27 of 30" in page
 
 def scripted(cid):
     return script(G.synthetic_case(cid))

@@ -1,13 +1,13 @@
-# Business loans: the rulebook against 30 labelled cases
+# Business loans: an outside practitioner's review of 30 cases
 
 Written by `python -m eval.business_labels --write`, offline. Made-up cases ([cases.json](cases.json)), draft policy.
 
-- **As entered in the sheet: 27 of 30 agree** (first result: 27 of 30, business-rulebook-v4).
-- As adopted by Anurag: 30 of 30. Changed: BB03, BB04 and BB30, after seeing the rulebook's answers and Claude's recommendation. This figure is not evidence that the rules are right.
+- **The reviewer and the rulebook agree on 27 of 30** (first result: 27 of 30, business-rulebook-v4).
+- After Anurag's changes: 30 of 30. Changed: BB03, BB04 and BB30, after seeing the rulebook's answers and Claude's recommendation. These three are not the reviewer's decisions. This figure is not evidence that the rules are right.
 
-**This is not an independent banker set.** The sheet was filled in by a friend of Anurag's; whether an AI tool was used is not known. It was done with the rules in view. Adopted by Anurag, 26 Dec 2026, without MSME lending experience. It shows that the code and a reader of the rules reach the same answer, no more.
+Reviewer: an outside practitioner with 1 year of experience in MSME lending, who decided the cases; as stated by Anurag, role not given. **The review was made with the rulebook in view**, so it mostly shows that the rules are applied as written; it is weaker evidence than labels made without it. Adopted by Anurag, 26 Dec 2026, who has no MSME lending experience.
 
-| Case | Business | As entered | Adopted | Rulebook | Rulebook's reasons |
+| Case | Business | Reviewer | After Anurag's changes | Rulebook | Rulebook's reasons |
 |---|---|---|---|---|---|
 | BB01 | Rice mill | refer | refer | refer | DB-BL-010: Total debt to EBITDA: 4.29 |
 | BB02 | Building materials dealer | refer | refer | refer | DB-BL-008: Total outside liabilities to tangible net worth: 3.58 |

@@ -27,13 +27,14 @@ a word. Three borrowers were worked by hand before this code existed (ADR-025).
    (BB03, DB-BL-003, as decision 5).
 9. **The policy is read while still a draft, and the result says so** (`draft`). Nothing calls the module yet.
 
-## The 30 labelled cases
-`business/labels_v1`, scored by `eval/business_labels.py`: **27 of 30 as entered**, 30 of 30 after Anurag changed the three above. This is weak evidence.
-A friend of Anurag's filled in the sheet with the rules in view, and whether an AI tool was used is not known. Anurag adopted the decisions without
-MSME lending experience. The set shows that the rules are applied as written, not that they are right. Never call it banker-labelled.
+## The outside review
+An outside practitioner with 1 year in MSME lending decided 30 made-up cases (as stated by Anurag; role not given). `business/labels_v1`, scored by
+`eval/business_labels.py`: **the reviewer and the rulebook agree on 27 of 30.** Anurag then changed the three above, which are not the reviewer's
+decisions. The review was made with the rulebook in view, so it mostly shows that the rules are applied as written, not that they are right.
 
 ## Limits
-- **The limits and rules are project decisions, not an MSME lender's.** Anurag's 14 years are in retail lending. An MSME credit officer should check
+- **The limits and rules are project decisions, not an MSME lender's.** Anurag's 14 years are in retail lending, and the reviewer has 1 year in MSME
+  lending. An experienced MSME credit officer should check
   them before anyone relies on them.
 - The policy is still a draft as a whole: DB-BL-002, 013, 014, 016 and the rest of 003 and 004 are not confirmed. No banker has checked the hand-worked cases.
 - Loans from friends or relatives ("other borrowings") count in total outside liabilities and total debt, not in term debt.

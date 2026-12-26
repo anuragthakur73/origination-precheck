@@ -1,8 +1,9 @@
 # run: python -m eval.business_labels            the business rulebook against 30 labelled cases, offline
 #      python -m eval.business_labels --write    ... and rewrite business/labels_v1/RESULTS.md
 #
-# Phase 3 (ADR-032). NOT an independent banker set, unlike banker/appraisal_v1: business/labels_v1/labels.json says who filled in the labels,
-# that the rules were in view, and which decisions changed afterwards. Both figures are always shown together. Not a CI gate.
+# Phase 3 (ADR-032). An outside practitioner's review (1 year in MSME lending, as stated by Anurag), made with the rulebook in view, so weaker
+# evidence than banker/appraisal_v1, whose labels came before any rule was run. The reviewer's result and the one after Anurag changed three
+# decisions are always shown apart. Not a CI gate.
 import argparse, json, pathlib, sys
 
 from appraisal import business_rulebook as B
@@ -28,15 +29,15 @@ def score() -> tuple[list[dict], dict]:
 
 def render(rows, labels) -> str:
     n, first, s = len(rows), labels["first_result"], labels["source"]
-    out = ["# Business loans: the rulebook against 30 labelled cases", "",
+    out = ["# Business loans: an outside practitioner's review of 30 cases", "",
            "Written by `python -m eval.business_labels --write`, offline. Made-up cases ([cases.json](cases.json)), draft policy.", "",
-           f"- **As entered in the sheet: {sum(r['entered'] == r['rulebook'] for r in rows)} of {n} agree** (first result: {first['agree']} of "
-           f"{first['of']}, {first['rulebook']}).",
-           f"- As adopted by Anurag: {sum(r['adopted'] == r['rulebook'] for r in rows)} of {n}. Changed: {s['changed_on_adoption']}. This figure "
-           "is not evidence that the rules are right.", "",
-           f"**This is not an independent banker set.** The sheet was filled in by {s['filled_in_by']}. It was done with the rules in view. "
-           f"Adopted by {s['adopted_by']}. It shows that the code and a reader of the rules reach the same answer, no more.", "",
-           "| Case | Business | As entered | Adopted | Rulebook | Rulebook's reasons |", "|---|---|---|---|---|---|"]
+           f"- **The reviewer and the rulebook agree on {sum(r['entered'] == r['rulebook'] for r in rows)} of {n}** (first result: "
+           f"{first['agree']} of {first['of']}, {first['rulebook']}).",
+           f"- After Anurag's changes: {sum(r['adopted'] == r['rulebook'] for r in rows)} of {n}. Changed: {s['changed_by_anurag']}. This "
+           "figure is not evidence that the rules are right.", "",
+           f"Reviewer: {s['reviewer']}. **The review was made with the rulebook in view**, so it mostly shows that the rules are applied as "
+           f"written; it is weaker evidence than labels made without it. Adopted by {s['adopted_by']}.", "",
+           "| Case | Business | Reviewer | After Anurag's changes | Rulebook | Rulebook's reasons |", "|---|---|---|---|---|---|"]
     out += [f"| {r['case']} | {r['business']} | {r['entered']} | {r['adopted']} | {r['rulebook']} | {r['why']} |" for r in rows]
     return "\n".join(out) + "\n"
 
