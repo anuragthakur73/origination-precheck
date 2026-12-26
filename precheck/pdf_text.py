@@ -583,6 +583,7 @@ class About:
     year: str | None                                   # an ITR page's assessment year, a slip's month
     titled: bool
     columns: tuple | None = None                       # a statement page's table headings, in order
+    who: dict = field(default_factory=dict, repr=False)     # names and numbers to compare business documents by
 
 def about(page: Page) -> About:
     ls = lines(page)
@@ -668,12 +669,28 @@ class Group:
     kind: str | None                                   # None: the rules can't tell; the officer says
     pages: list[int]
     person: int | None = None                          # 1, 2, ... in the order people appear in the file; no name kept
+    who: dict = field(default_factory=dict, repr=False)     # PAN, name and account, to number the people by: in memory only
+
+def number_people(whos: list[dict]) -> list[int | None]:
+    """A number for each person, in the order they appear: the same one where a PAN, a name or an account is the same and no PAN differs."""
+    out, people = [], []
+    for who in whos:
+        if not any(who.values()):
+            out.append(None); continue
+        for i, p in enumerate(people):
+            same = [k for k in who if who[k] and p.get(k) and who[k] == p[k]]
+            differ = who["pan"] and p.get("pan") and who["pan"] != p["pan"]
+            if same and not differ:
+                p.update({k: v for k, v in who.items() if v and not p.get(k)}); out.append(i + 1)
+                break
+        else:
+            people.append({k: v for k, v in who.items() if v}); out.append(len(people))
+    return out
 
 def sort(abouts: list[About]) -> list[Group]:
     """Pages into documents, in the file's order. A new document starts where the kind, the person, the account, the
     year or the month changes, or the page numbering starts again."""
     out, cur, seen = [], None, {}
-    people: list[dict] = []
     for a in abouts:
         new = cur is None or a.kind != cur.kind
         if not new:
@@ -688,19 +705,9 @@ def sort(abouts: list[About]) -> list[Group]:
         cur.pages.append(a.n)
         for k in ("pan", "name", "account", "year", "number", "columns"):
             seen[k] = getattr(a, k) or seen.get(k)
-        cur.__dict__["_who"] = {k: seen.get(k) for k in ("pan", "name", "account")}
-    for g in out:
-        who = g.__dict__.pop("_who")
-        if not any(who.values()):
-            continue
-        for i, p in enumerate(people):
-            same = [k for k in who if who[k] and p.get(k) and who[k] == p[k]]
-            differ = who["pan"] and p.get("pan") and who["pan"] != p["pan"]
-            if same and not differ:
-                p.update({k: v for k, v in who.items() if v and not p.get(k)}); g.person = i + 1
-                break
-        else:
-            people.append({k: v for k, v in who.items() if v}); g.person = len(people)
+        cur.who = {k: seen.get(k) for k in ("pan", "name", "account")}
+    for g, n in zip(out, number_people([g.who for g in out])):
+        g.person = n
     return out
 
 # ------------------------------------------------------------------ what is blacked out before a page goes to a model

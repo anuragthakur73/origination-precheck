@@ -6,15 +6,15 @@
 #           account number blacked out, or not sent at all if no name was found to black out. A SCANNED PAGE IS SENT WHOLE:
 #           synthetic documents only, and off unless the readers are switched on.
 # A page whose text is not what a reader would see on it (hidden or overprinted words) is not read by the text rules.
-import copy
+import copy, datetime
 from dataclasses import asdict, dataclass, field
 
-from appraisal import statement_pdf as SP
-from precheck import documents as D, killswitch, pdf_text as X, pdfs as P, slip_ocr
+from appraisal import business_docs as BD, statement_pdf as SP
+from precheck import documents as D, killswitch, pdf_business as Z, pdf_text as X, pdfs as P, slip_ocr
 from precheck.slip_text import itr_values, values as slip_values
 
-KINDS = ("salary_slip", "itr", "bank_statement")
-FIELDS = {"salary_slip": D.FIELDS, "itr": D.ITR_FIELDS, "bank_statement": SP.HEAD + ("rows",)}
+KINDS = ("salary_slip", "itr", "bank_statement") + Z.KINDS
+FIELDS = {"salary_slip": D.FIELDS, "itr": D.ITR_FIELDS, "bank_statement": SP.HEAD + ("rows",)} | Z.FIELDS
 
 @dataclass
 class Read:
@@ -38,7 +38,10 @@ class Doc:
     agree: dict[str, str] = field(default_factory=dict)        # field -> same | differ | one | none
     notes: list[str] = field(default_factory=list)
     business: dict | None = None                       # an ITR's business figures, from the text; shown only
-    figures: dict | None = None                        # a statement's figures, or why there are none
+    figures: dict | None = None                        # a bank statement's figures, or why there are none
+    lines: dict | None = None                          # a business statement's lines, each under its standard head
+    file: int = 1                                      # which file it came in, when several are read together
+    who: dict = field(default_factory=dict, repr=False)     # PAN, names, account: compared in memory, never in an answer
 
 @dataclass
 class Result:
@@ -47,11 +50,13 @@ class Result:
     pages: list[dict]
     documents: list[Doc]
     checks: list[dict]
+    refer: bool = False                                # business documents that don't agree, or could not be used
 
     def view(self) -> dict:
         """For the API: a statement's rows are counted, not listed, and its balances are in rupees like every other figure."""
         out = asdict(self)
         for d in out["documents"]:
+            d.pop("who")
             for r in d["reads"].values():
                 r.pop("printed"); r["where"].pop("rows", None); r["values"].pop("moved", None)
                 for k in ("opening_balance", "closing_balance"):
@@ -67,13 +72,16 @@ def _blank(kind, by, error, **kw) -> Read:
     return Read(by, dict.fromkeys(FIELDS[kind]), error, **kw)
 
 def _text_read(kind: str, pages: list[P.Page]) -> tuple[Read, list[str], dict | None]:
-    by = X.RULES_VERSION
-    if killswitch.off("pdf_text_reader"):
+    by = Z.BUSINESS_RULES_VERSION if kind in Z.KINDS else X.RULES_VERSION
+    if killswitch.off("business_text_reader") if kind in Z.KINDS else killswitch.off("pdf_text_reader"):
         return _blank(kind, by, "switched off"), [], None
     if any(p.kind == "scanned" for p in pages):
         return _blank(kind, by, "a scanned page has no text to read"), [], None
     if any(p.notes for p in pages):
         return _blank(kind, by, "the page's text is not what the page shows"), [], None
+    if kind in Z.KINDS:
+        b = Z.read(kind, pages)
+        return Read(by, Z.values(kind, b.printed), None, b.where, printed=b.printed), b.notes, None
     business = None
     if kind == "salary_slip":
         r = X.slip(pages); v = slip_values(r.printed)
@@ -93,6 +101,8 @@ def from_printed(kind: str, printed: list[dict]) -> dict:
     """A document's values from what a reader copied from each of its pages."""
     if kind == "bank_statement":
         return SP.sides(SP.values(SP.join(printed)))
+    if kind in Z.KINDS:
+        return Z.values(kind, Z.join(kind, printed))
     vals = [(slip_values if kind == "salary_slip" else itr_values)(p) for p in printed]
     return {f: _one([v[f] for v in vals]) for f in FIELDS[kind]}
 
@@ -100,7 +110,7 @@ def _model_read(kind: str, reader, pages: list[P.Page], pdf: P.Pdf) -> Read:
     reader = copy.copy(reader)                         # its own `last`: the service reads for several officers at once
     by = f"{getattr(reader, 'model', type(reader).__name__)} {reader.version}"
     digital = [p for p in pages if p.kind == "digital"]
-    black = X.private(digital, kind) if digital else {}
+    black = (Z if kind in Z.KINDS else X).private(digital, kind) if digital else {}
     if black is None or digital and len(digital) < len(pages):
         return _blank(kind, by, "not sent: no name was found to black out" if black is None
                       else "not sent: digital and scanned pages are mixed in one document")
@@ -123,7 +133,8 @@ def _agree(doc: Doc) -> dict:
         got = [v[f] for v in ok if v[f] is not None]
         if f == "employer":
             got = [D._firm(x) for x in got]
-        out[f] = "none" if not got else "one" if len(got) == 1 else "same" if all(x == got[0] for x in got) else "differ"
+        same = (lambda x: Z.same(doc.kind, f, x, got[0])) if doc.kind in Z.KINDS else (lambda x: x == got[0])
+        out[f] = "none" if not got else "one" if len(got) == 1 else "same" if all(map(same, got)) else "differ"
     return out
 
 def _figures(doc: Doc) -> dict:
@@ -139,6 +150,18 @@ def _figures(doc: Doc) -> dict:
 def _value(doc: Doc, f: str):
     """The value the readings give without disagreeing."""
     return None if doc.agree.get(f) == "differ" else next((r.values[f] for r in doc.reads.values() if not r.error and r.values[f] is not None), None)
+
+def _lines(doc: Doc) -> dict | None:
+    """Each line of the accounts under its standard head; head None: the officer sorts it."""
+    out = {side: [r | {"head": Z.head_of(side, r["label"])} for r in rows if r] for side in ("income", "expenses", "liabilities", "assets")
+           if side in FIELDS[doc.kind] and (rows := _value(doc, side))}
+    return out or None
+
+def business(docs: list[Doc], today: datetime.date | None = None) -> list[BD.Finding]:
+    """A business borrower's documents against each other (appraisal/business_docs.py), on the values as read."""
+    return BD.compare([BD.Paper(d.kind, {f: _value(d, f) for f in FIELDS[d.kind]}, d.who.get("pan"), d.who.get("names") or set(), d.who.get("number"),
+                                d.business or {}, bool(d.who.get("scan")),
+                                any(not r.error for r in d.reads.values())) for d in docs if d.kind in Z.KINDS + ("itr",)], today)
 
 def cross(docs: list[Doc]) -> list[dict]:
     """What the documents say about each other. Never a decision: each is for the officer to look at."""
@@ -191,16 +214,64 @@ def _about(pdf: P.Pdf, assume: str | None) -> list[X.About]:
             view = copy.copy(p)
             view.words = slip_ocr.page_words(pics[p.n], p.width)
         a = X.about(view)
+        a.who = {"names": {n} if (n := Z.person(a.name or "")) and p.kind == "digital" else set()}
         if p.kind == "digital" and p.notes:
             a.pan = a.name = a.account = None
-        if a.kind is None and assume:
+            a.who = {}
+        if (k := Z.kind_of(view)) or a.kind is None and assume in Z.KINDS:
+            _business_page(a, k or assume, p, view)
+        elif a.kind is None and assume:
             a.kind, a.titled = assume, assume == "salary_slip"
         out.append(a)
     return out
 
-def read(data: bytes, password: str | None = None, readers: dict | None = None, assume: str | None = None) -> Result:
+def _business_page(a: X.About, kind: str, p: P.Page, view: P.Page):
+    """A page of the accounts or a certificate. Its names are compared apart: a firm's name is not a second person."""
+    a.kind, a.titled, a.name, a.account, a.columns, a.year = kind, False, None, None, None, Z.year_of(view, kind)
+    if a.number is None and Z.begins(view, kind):
+        a.number = 1
+    if p.kind == "digital" and p.notes:
+        return
+    w = Z.ids(view, kind)
+    if p.kind == "scanned":                            # words from OCR: a number that passes its check was read right, any other proves nothing
+        w = Z.Ids(w.pan if w.number == "ok" or kind in Z.STATEMENTS else None, set(), w.number and ("ok" if w.number == "ok" else "unclear"))
+        a.who = {"scan": True}
+    a.pan = w.pan
+    a.who |= {"names": w.names, "number": w.number}
+
+def _who(g: X.Group, abouts: list[X.About]) -> dict:
+    ws = [a.who for a in abouts if a.n in g.pages]
+    numbers = {w["number"] for w in ws if w.get("number")} - ({"missing"} if any(w.get("number") not in (None, "missing") for w in ws) else set())
+    return g.who | {"names": set().union(*(w.get("names") or set() for w in ws)), "scan": any(w.get("scan") for w in ws),
+                    "number": next(iter(numbers)) if len(numbers) == 1 else "several" if numbers else None}
+
+def read(data: bytes, password: str | None = None, readers: dict | None = None, assume: str | None = None, today: datetime.date | None = None) -> Result:
     """Everything the service can say about this PDF. readers: kind -> {name: image reader}. assume: the kind the officer
     gave, used only for pages whose kind the rules can't tell. Raises pdfs.Refused if the file can't be opened."""
+    pdf, docs = _documents(data, password, readers, assume)
+    return Result(pdf.locked, pdf.signature, [{"n": p.n, "kind": p.kind, "notes": p.notes} for p in pdf.pages], docs, *_checks(_signed(pdf.signature), docs, today))
+
+def read_together(files: list[tuple[bytes, str | None]], readers: dict | None = None, assume: str | None = None, today: datetime.date | None = None) -> Result:
+    """Several files of one borrower as if they were one: each document says which file it came in, and all are compared. Nothing is read
+    unless every file opens."""
+    got = [_documents(data, pw, None, assume) for data, pw in files] if readers else []      # no paid call before every file has opened
+    got = [_documents(data, pw, readers, assume) for data, pw in files]
+    docs, signed, pages = [], [], []
+    for i, (pdf, ds) in enumerate(got, 1):
+        for d in ds:
+            d.file = i
+        docs += ds
+        signed += [c | {"text": f"file {i}: {c['text']}"} for c in _signed(pdf.signature)]
+        pages += [{"n": p.n, "kind": p.kind, "notes": p.notes, "file": i} for p in pdf.pages]
+    for d, n in zip(docs, X.number_people([{k: d.who.get(k) for k in ("pan", "name", "account")} for d in docs])):
+        d.person = n
+    return Result(any(pdf.locked for pdf, _ in got), "none", pages, docs, *_checks(signed, docs, today))
+
+def _checks(signed: list[dict], docs: list[Doc], today) -> tuple[list[dict], bool]:
+    found = business(docs, today)
+    return signed + cross(docs) + [{k: v for k, v in asdict(f).items() if k != "rule" or v} for f in found], BD.refers(found)
+
+def _documents(data, password, readers, assume) -> tuple[P.Pdf, list[Doc]]:
     pdf = P.open_pdf(data, password)
     if killswitch.off("pdf_text_reader"):              # no rules at all: the officer says what the file is
         about = [X.About(p.n, assume, None, None, None, None, None, assume == "salary_slip") for p in pdf.pages if p.kind != "blank"]
@@ -208,7 +279,7 @@ def read(data: bytes, password: str | None = None, readers: dict | None = None, 
         about = _about(pdf, assume)
     docs = []
     for g in X.sort(about):
-        d = Doc(g.kind, g.pages, g.person)
+        d = Doc(g.kind, g.pages, g.person, who=_who(g, about))
         docs.append(d)
         pages = [pdf.pages[n - 1] for n in g.pages]
         d.notes += sorted({x for p in pages for x in p.notes})
@@ -222,4 +293,6 @@ def read(data: bytes, password: str | None = None, readers: dict | None = None, 
         d.agree = _agree(d)
         if d.kind == "bank_statement":
             d.figures = _figures(d)
-    return Result(pdf.locked, pdf.signature, [{"n": p.n, "kind": p.kind, "notes": p.notes} for p in pdf.pages], docs, _signed(pdf.signature) + cross(docs))
+        if d.kind in ("profit_and_loss", "balance_sheet"):
+            d.lines = _lines(d)
+    return pdf, docs
