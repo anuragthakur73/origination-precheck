@@ -240,7 +240,7 @@ Why a model: Generative AI turning an image into values (para 7(3)).
 Purpose: Copy the lines of a self-employed applicant's profit and loss account, balance sheet and computation of income for the officer to confirm; code scales the amounts, checks each document adds up, names the lines and sets them against the return; also reads pages of these documents that come as PDFs (ADR-031), where its reading is set beside the fixed rules'. Not for: Adding, converting or judging anything (code does that); any figure used without the officer's confirmation; the agent, which does not use it yet.
 
 - Validation: Conversion, add-up, comparison and scoring tests on 32 synthetic documents and 3 with planted text; 14 planted disagreements: no live accuracy figure yet: first live run pending (eval.financials --record); comparison code: 14 of 14 planted disagreements refer the case, 8 of 8 agreeing sets unchanged (tests/test_financials.py)
-- Finding: No live run yet: accuracy is unknown, and the reader is not to be used until the bar (0 wrong, >=95% right per field, owner 24 Dec 2026) is met
+- Finding: On PDF pages: with the text rules it missed the bar on held-out set 4 and met it on set 6 after a fix to the page joining (0 wrong in both), live runs of 26 Dec 2026; the image-only set of ADR-026 has no live run yet
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 - Finding: Synthetic statements in three invented layouts; line names (sales, debtors, cash credit) untested on real accountants' wording
@@ -252,8 +252,8 @@ Why a model: Generative AI turning an image into values (para 7(3)).
 
 Purpose: Copy six fields from a GST registration certificate or a Udyam registration certificate for the officer to confirm. Not for: Registration numbers, names, addresses, social category or gender, none of which it is asked for; any value used without the officer's confirmation.
 
-- Validation: Conversion, switch and black-out tests with a stand-in model: live run, 26 Dec 2026, set 4, three times: every value right on GST and Udyam certificates, none wrong or blank (business_pdfs/model_runs.json) (tests/test_business_pdfs.py)
-- Finding: One live run on two synthetic layouts; the bar for all business documents together was missed in that run and a second run on set 6 is pending
+- Validation: Conversion, switch and black-out tests with a stand-in model: live runs, 26 Dec 2026, sets 4 and 6, three times each: every value right on GST and Udyam certificates, none wrong or blank (business_pdfs/model_runs.json) (tests/test_business_pdfs.py)
+- Finding: Two live runs on synthetic layouts only; no real certificate has been read
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 - Finding: A scanned certificate shows the owner's social category and gender to a third party; no redaction before the model on scans (RAAI 154, 157)

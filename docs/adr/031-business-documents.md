@@ -64,8 +64,10 @@ As in phase 1, the rules were frozen in a commit, new layouts were drawn, and th
   "(Rupees)" and "Rupees", and the code took them to disagree. v6 compares what the pages mean. With those wordings taken as the same, every one of the 117
   comes back from the recorded answers, which is a diagnosis and not a score.
 - Set 5 was drawn to prove that fix. Before any paid run it showed that accounts over two pages were often not put together or not sent, so the rules
-  learnt from it (v7) and set 6 was drawn. **Set 6 is kept for the second live run, which has not been made: whether phase 2 meets the bar is not known.**
-- Two things were learnt from set 6 before that run (v8): how to recognise a page of a computation, and to leave one heading uncovered. Set 4 taught v5 one such
+  learnt from it (v7) and set 6 was drawn. Set 6 was kept for the second live run.
+- **The second live run met the bar** (Anurag, 26 Dec 2026, set 6, three times, rules v8, USD 0.064): the model alone and both readers together each got
+  750 of 750 values right, 0 wrong, 0 blank. It was the model's first run on set 6. All documents are synthetic; no real one has been read.
+- **The figure for both together is not from fully unseen pages.** Two things were learnt from set 6 before that run (v8): how to recognise a page of a computation, and to leave one heading uncovered. Set 4 taught v5 one such
   thing before the first run. No rule that reads a value was changed in either case.
 - **Planted mismatches: 23 of 23 refer the case for the reason planted; none of the 4 files with nothing wrong refers.** These files use
   the layouts the rules were written on, so they test the checks and not the reading.
