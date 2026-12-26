@@ -23,6 +23,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **Financial statements model reader (Appraisal copilot)** (`financials_reader`) | yes | medium | third-party | financials-v1 | proposes only; the officer accepts or corrects every line (ADR-009, ADR-026) | `financials_reader` | The document is kept with the reason; the officer types the lines | An uploaded image goes whole, the applicant's name and PAN included. A digital PDF page goes with everything but the statement itself blacked out, and is not sent if no name was found to cover; a scanned page goes whole. Synthetic statements only |
 | **GST and Udyam certificate model reader** (`certificate_reader`) | yes | medium | third-party | certificates-v1 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-031) | `certificate_reader` | The fixed rules' reading of a digital page; for a scan the officer types the fields | A digital page goes with numbers, names, address, social category and gender blacked out, and is not sent if no name was found to cover; a scanned page goes whole. Synthetic certificates only |
 | **Appraisal copilot rulebook and eligibility calculator** (`appraisal_rulebook`) | no | material | in-house | — | recommends only | Not a model; with it off the authority appraises by hand, as today | Manual appraisal by the sanctioning authority | None |
+| **Business-loan ratios and rulebook** (`business_rulebook`) | no | material | in-house | — | recommends only | Not a model; nothing calls it yet | Manual appraisal by the credit officer | None |
 | **Appraisal copilot agent** (`appraisal_agent`) | yes | high | third-party | appraisal-agent-v3 | chooses its own steps among its tools; writes only suggestions and questions to the officer; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-024 decision 22) | `appraisal_agent` | The sanctioning authority appraises by hand, as today; the rulebook can still be run on confirmed facts | The loan file (no names), readers' values in their fixed schema, the bureau summary, the rules and the officer's answers go to the model provider; never a document image; synthetic cases only |
 
 ## Roles, dates and links (para 21)
@@ -46,6 +47,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | financials_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-25 | 2027-12-25 | business_text_reader | appraisal_rulebook |
 | certificate_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | business_text_reader | appraisal_rulebook |
 | appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-25 Dec 2026; ADR-024 accepted 25 Dec 2026) | 2026-12-22 | 2027-12-22 | valuation_reader, legal_reader, statement_reader, financials_reader, precheck_engine | — |
+| business_rulebook | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | financials_reader, business_text_reader | — |
 | appraisal_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | valuation_reader, legal_reader, statement_reader, appraisal_rulebook | — |
 
 ## Validation and findings
@@ -272,6 +274,17 @@ Purpose: Recommend sanction, sanction with deviation, refer or decline, with eve
 - Validation: Appraisals and decisions kept in the applications database (session 12): survive a restart, numbering carries on (tests/test_appraisal_service.py)
 - Finding: Rules decided and labels written by the same person; cases built by Claude
 - Finding: ADR-024 accepted as the project's decision (25 Dec 2026), not a bank's approval; synthetic cases only
+
+### Business-loan ratios and rulebook (`business_rulebook`)
+
+Why not a model: Fixed pass/fail rules and arithmetic over Demo Bank's draft business-loan policy; RBI Illustration 3: fixed criteria are not a model. Material, so governed (para 7(3)).
+
+Purpose: Work out eight ratios from confirmed figures and recommend sanction, refer or decline, with every reason tied to a rule, for the credit officer. Not for: Any real decision; and sanctioning: a person decides every loan (ADR-032). The policy it reads is a draft.
+
+- Validation: Three borrowers and three variants worked by hand before the code existed; every edge of every limit: all match exactly (tests/test_business_rulebook.py)
+- Finding: The policy is a draft: the limits are not confirmed by the owner
+- Finding: The hand-worked cases were made and worked by the same author as the code; no banker has checked them
+- Finding: No route or screen uses it yet
 
 ### Appraisal copilot agent (`appraisal_agent`)
 

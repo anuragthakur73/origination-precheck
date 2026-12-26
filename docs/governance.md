@@ -19,7 +19,7 @@ and masking (spaCy NER) models is this project's reading, confirmed by Anurag (1
 [component inventory](governance/inventory.md) (`model_reader`, `itr_reader`, `ocr_reader`, `judgement_checks`, `masking`,
 `bureau`, `precheck_engine`, `options_search`, `completeness_agent`; Project 2C: `valuation_reader`, `legal_reader`, `statement_reader`, `financials_reader`
 ([ADR-026](adr/026-financial-statements.md)) and `appraisal_agent`, models, and `appraisal_rulebook`, fixed rules and not a model, [ADR-024](adr/024-appraisal-copilot.md); PDFs: `pdf_text_reader`, fixed rules and not a model,
-[ADR-029](adr/029-pdf-reading.md); business documents: `business_text_reader`, fixed rules, and `certificate_reader`, a model, [ADR-031](adr/031-business-documents.md)).
+[ADR-029](adr/029-pdf-reading.md); business documents: `business_text_reader`, fixed rules, and `certificate_reader`, a model, [ADR-031](adr/031-business-documents.md); business loans: `business_rulebook`, fixed rules, not connected yet, [ADR-032](adr/032-business-rulebook.md)).
 
 ## Control by control
 Status: **met** (built and tested here), **partial** (built, with a stated limit), **gap** (not done; why).

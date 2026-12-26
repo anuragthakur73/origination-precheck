@@ -257,6 +257,7 @@ after a change to `golden/build.py` ([list of golden files and how to review one
 | `precheck/judge.py`, `onea.py` | Judgement checks via 1A `/v1/answer`; the 1A client (fails closed) |
 | `financial_docs/`, `appraisal/financials.py` | Made-up profit and loss accounts, balance sheets and computations of income; the lines read, added up and set against the ITR by code ([ADR-026](docs/adr/026-financial-statements.md)) |
 | `business/` | Three made-up business borrowers worked by hand from the draft business-loan rules, before any calculator ([ADR-025](docs/adr/025-business-loan-cases.md)) |
+| `appraisal/business_rulebook.py` | Business loans: eight ratios and one recommended outcome from confirmed figures, limits read from the draft policy; not connected to any screen yet ([ADR-032](docs/adr/032-business-rulebook.md)) |
 | `precheck/rules.py`, `rules_snapshot/` | Rules by product and date: saved from 1A, or live |
 | `precheck/report.py`, `docs/reports/` | The officer's report (Markdown + HTML); example reports, rebuilt and checked in CI |
 | `precheck/application.py`, `documents.py`, `api.py` | Project 2: the application record, salary slips with the officer-confirm step, the API |
@@ -275,5 +276,5 @@ after a change to `golden/build.py` ([list of golden files and how to review one
 | `scripts/` | Rule snapshots and drift check, live golden run, report builder, demo builder |
 | `web/`, `tests/pyodide/` | [Browser demo](https://anuragthakur73.github.io/origination-precheck/demo/) (Pyodide, pinned in `web/pins.json`); its CI check: every golden run in the browser build = CPython |
 | `pdf_docs/` | Synthetic PDFs and what they hold, three sets of layouts the rules had not seen, and the [scores](pdf_docs/RESULTS.md) (`python -m eval.pdfs`) |
-| `business_pdfs/` | Synthetic business documents, four sets of layouts the rules had not seen, 27 borrower files (23 with a mismatch planted) and the [scores](business_pdfs/RESULTS.md) (`python -m eval.business_pdfs`) |
+| `business_pdfs/` | Synthetic business documents, six sets of layouts the rules had not seen, 27 borrower files (23 with a mismatch planted) and the [scores](business_pdfs/RESULTS.md) (`python -m eval.business_pdfs`) |
 | `docs/` | [case study](docs/case-study.md), [ADRs](docs/adr/), [discovery notes](docs/discovery/branch-interviews-2026-11-28.md), example reports |
