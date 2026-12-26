@@ -24,7 +24,7 @@ def sanctioned(sid="D05", amount=None) -> dict:
     """The record an authority leaves behind, from a synthetic set."""
     case, r, _ = S.build(sid, None)
     return {"id": "AP-0001", "case": case.case_id, "product": "home_loan", "status": "sanctioned", "terms": C.terms(case.file, r, case.rules),
-            "recommendation": {"conditions": r.conditions}, "decision": {"decision": "sanction", "amount": amount or r.amount}}
+            "recommendation": {"conditions": r.conditions}, "decision": {"decision": "sanction", "amount": amount or r.amount, "by": "rcb"}}
 
 def closing(ap, upto="ready") -> dict:
     c = C.start(ap, "priya", RULES)
@@ -100,6 +100,15 @@ def test_whoever_worked_on_it_does_not_release_it(ap):
     c = closing(ap)
     with pytest.raises(C.Refused, match="another person"):
         C.hand_over(c, ap, "priya", RULES)
+
+def test_whoever_sanctioned_it_does_not_release_it(ap):
+    c = closing(ap)
+    with pytest.raises(C.Refused, match="does not release the money"):
+        C.hand_over(c, ap, "rcb", RULES)
+    del ap["decision"]["by"]
+    with pytest.raises(C.Refused, match="does not say who sanctioned"):
+        C.hand_over(c, ap, "rca", RULES)
+    assert c["handover"] is None
 
 # ------------------------------------------------------------------ the steps, in order
 def test_steps_out_of_order_are_refused(ap):
@@ -225,7 +234,7 @@ def test_the_agents_switch(ap, switch, monkeypatch):
 
 # ------------------------------------------------------------------ through the service
 KEYS, USERS = {}, {}
-for name, role in (("priya", "officer"), ("rca", "authority"), ("boss", "admin"), ("agent-x", "agent")):
+for name, role in (("priya", "officer"), ("rca", "authority"), ("rcb", "authority"), ("boss", "admin"), ("agent-x", "agent")):
     KEYS[name], u = auth.new_key(name, role)
     USERS.update(u)
 H = {n: {"X-API-Key": k} for n, k in KEYS.items()}
@@ -271,8 +280,9 @@ def test_a_loan_from_its_sanction_to_its_handover(api):
         v = go("met", {"condition": todo[0]["id"], "evidence": "original seen at the branch"})
     assert v["blocks"] == [] and v["pay_by"]
     go("handover", code=403)                                                 # an officer does not release
-    v = go("handover", who="rca")
-    assert v["status"] == "handed_over" and v["handover"]["by"] == "rca"
+    assert "sanctioned" in go("handover", who="rca", code=409)["detail"]       # nor does the person who sanctioned it
+    v = go("handover", who="rcb")
+    assert v["status"] == "handed_over" and v["handover"]["by"] == "rcb"
     go("cancel", {"text": "the customer changed their mind"}, code=409)
     v = go("met", {"condition": "C6", "evidence": "mortgage registered on 20 April"})
     assert v["after"] == []

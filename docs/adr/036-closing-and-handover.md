@@ -23,7 +23,7 @@ They define the KFS and carry its format as Annex XIII. The [same directions for
 6. **The spread is checked:** the loan's rate less the repo rate the officer types must be the spread DB-HL-013 gives this borrower.
 7. **Conditions before the payout:** each one in the legal report, property insurance, the signed agreement, the charges paid, and any the authority adds before the letter. The mortgage comes after, within 60 days of
    the sale deed or possession, because DB-HL-023 says so.
-8. **An officer records each condition with what they saw. Another person, the authority or an admin, releases the loan.** Nobody who worked on the closing can.
+8. **An officer records each condition with what they saw. Another person, the authority or an admin, releases the loan.** Nobody who worked on the closing can. Nor can the person who sanctioned the loan (Anurag, 27 Dec 2026, after attack W8 of [ADR-038](038-full-test-and-attacks.md)).
 9. **The handover is a record in this database** in place of a loan system. No money moves and nothing is sent. Its own switch, `handover`, shuts it.
 10. **A car's registration certificate** is read by fixed text rules (`precheck/rc.py`) and compared with the loan: chassis, engine, the bank's charge, validity, and DB-VL-015's 30 days. It stands
     alone, because car loans are not appraised here.

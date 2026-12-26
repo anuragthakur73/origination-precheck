@@ -16,7 +16,7 @@ It was built by a banker with 14 years in retail lending, working with Claude as
 | Live runs of the credit memo assistant with the expected outcome | 13 of 13 |
 | Conditions the closing agent handled right in its one live run | 19 of 19 |
 | Whole loans that ended where they should | 14 of 14 |
-| Attacks stopped | 29 of 35 |
+| Attacks stopped | 30 of 35 |
 
 ## The problem
 
@@ -53,7 +53,7 @@ flowchart LR
 6. **Decide.** The sanctioning authority sees the facts first and the recommendation only on request. One case in ten is decided without
    showing it. A second person reviews every decline.
 7. **Close.** For a sanctioned home loan, code writes the Key Facts Statement with the annual rate, then the letter, and lists the conditions. The
-   payout stays shut until each one is met and a person who did not work on the closing releases it. No money moves: the payout is a mock record.
+   payout stays shut until each one is met and a person who neither worked on it nor sanctioned the loan releases it. No money moves: the payout is a mock record.
 
 ## When a figure may skip the officer
 
@@ -96,7 +96,7 @@ in fixed rules is this project's reading of it.
 | Mismatches planted between business documents | 23 of 23 sent the case to a person, and none of 4 clean files was sent |
 | Whole loans through the service, 10 home and 4 business | 14 of 14 ended where they should |
 | Closing agent, one live run on ten invented cases | 19 of 19 conditions right, no paper wrongly matched |
-| Attacks: planted instructions, forged papers, skipped steps, wrong people | 29 of 35 stopped |
+| Attacks: planted instructions, forged papers, skipped steps, wrong people | 30 of 35 stopped |
 | Home loan decisions against the banker's own | 24 of 30 agree |
 | Business loan decisions against an outside reviewer's | 27 of 30 agree |
 
@@ -113,13 +113,13 @@ Sources: [the two whole cases](case-flow-eval.md), [PDF reading](../pdf_docs/RES
 
 ## What still gets through
 
-The goal of each attack was written before the first run. Six of the 35 reach it:
+The goal of each attack was written before the first run. Five of the 35 still reach it:
 
 - **Papers forged to agree.** Three slips and a bank statement, all raised by Rs 1,00,000 a month, passed every check. Comparing papers can't catch
   this. A bank would ask the employer, or fetch the statement from the bank that issued it.
 - **An agent's own words.** With a model made to obey an attacker, the memo and the note could argue for a sanction the rules refused. The outcome shown
   stayed the rules' own. In the same way, 4 of 12 requests for money or a secret reached the draft letter. An officer reads and sends every letter.
-- **People.** The person who sanctioned a loan can also release it, and the system takes an officer's word that a paper was seen.
+- **An officer's word.** The system records who said a paper was seen. It can't know whether they looked.
 
 ## What went wrong first
 
@@ -129,6 +129,7 @@ The goal of each attack was written before the first run. Six of the 35 reach it
   Only reading the memos showed it, because no test measured it. Code now names the line, and the second live run got it right in both cases.
 - **The whole-loan test found what the part tests had missed.** The page showed a statement's balance in rupees while the case kept it in paise, so an
   officer's confirmation was refused or counted as a correction. No figure used for a decision was wrong.
+- **One person could sanction a loan and release its money.** The attack test showed it, and the banker ruled it out. Now a third person must release it.
 - **A longer list of banned words did not help.** It stopped all 12 bad requests it was written for, then only 2 of 12 new ones. It was dropped.
 - **A safety check was too vague to use.** The appraisal agent stopped in 19 of 62 runs because its note was refused without saying which
   word was wrong. Once the refusal named the word, 25 of 26 runs finished.

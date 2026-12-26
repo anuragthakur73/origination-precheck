@@ -3,7 +3,7 @@
 For a screen recording on synthetic data (phases 1 to 4 of the loan system, [ADR-034](../adr/034-case-manager.md)). Every step below was tried on the
 screens on 27 Dec 2026. No key, no paid call: stored replies stand in for the model.
 
-**Before recording:** run `python -m eval.case_demo` in the repo folder. It prints two addresses with a key each. Sign in as the officer in one browser
+**Before recording:** run `python -m eval.case_demo` in the repo folder. It prints three addresses with a key each; this script uses the first two. Sign in as the officer in one browser
 tab and as the authority in another before you press record, so no key is on screen.
 
 | Time | Screen | Say |

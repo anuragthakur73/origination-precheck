@@ -42,11 +42,11 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=8000)
     port, users = ap.parse_args().port, {}
     print("Synthetic papers, stored replies, no paid call. The keys work only until this window is closed.\n")
-    for name, role, page in (("officer", "officer", "case"), ("authority", "authority", "appraisal")):
+    for name, role, page in (("officer", "officer", "case"), ("authority", "authority", "appraisal"), ("releaser", "authority", "closing")):
         key, user = auth.new_key(name, role)
         users |= user
         print(f"  {name:<10} http://127.0.0.1:{port}/{page}/ui   key: {key}")
-    print(f"\n  file to upload: {F.BUSINESS.relative_to(F.ROOT)}\n  after the sanction, both: http://127.0.0.1:{port}/closing/ui\n  Ctrl+C ends it.\n", flush=True)
+    print(f"\n  file to upload: {F.BUSINESS.relative_to(F.ROOT)}\n  after the sanction, the officer closes the loan at http://127.0.0.1:{port}/closing/ui and the releaser, not the authority, releases it\n  Ctrl+C ends it.\n", flush=True)
     uvicorn.run(app(users), host="127.0.0.1", port=port, log_level="warning")
 
 if __name__ == "__main__":

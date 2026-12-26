@@ -20,12 +20,14 @@ Each part had its own tests. Nothing took one loan from its PDFs to its handover
 - The note and the memo say above the agent's words that the result worked out by code is the one that counts.
 - The letter to the customer ends with a fixed line: pay only the charges in the Key Facts Statement, to the bank; the bank never asks for cash, a PIN, an OTP or card details.
 
+- **The person who sanctioned a loan can no longer release the money.** The first runs let them (W8). Anurag, 27 Dec 2026: "the person who sanctions a loan should not release the money".
+
 ## Tried and dropped
 A longer list of words the closing agent may not use (pay, cash, card, a website and so on). It refused all twelve wordings of attack P9, then only 2 of 12 new ones. A list like this looks safer than it is.
 
 ## Still open
-Six attacks reach their goal: a taken-over agent can argue against the rules in its own paragraph (P6, P7) or put a request for money in a draft (P9); slips and a statement forged to agree pass (F2); the person who
-sanctioned a loan may also release it (W8); and the system takes the officer's word that a paper was seen (W9). W8 is a bank's choice and one line of code.
+Five attacks reach their goal: a taken-over agent can argue against the rules in its own paragraph (P6, P7) or put a request for money in a draft (P9); slips and a statement forged to agree pass (F2); and
+the system takes the officer's word that a paper was seen (W9).
 
 ## Limits
 One home loan and one business loan in different situations. The author wrote both the system and the attacks. No live model was attacked here.

@@ -3,7 +3,7 @@ import pytest
 
 from eval import attacks as X
 
-THROUGH = {"P6", "P7", "P9", "F2", "W8", "W9"}             # said so in docs/attack-test.md and in the gaps of docs/governance.md
+THROUGH = {"P6", "P7", "P9", "F2", "W9"}             # said so in docs/attack-test.md and in the gaps of docs/governance.md
 
 @pytest.mark.parametrize("i", range(len(X.ATTACKS)), ids=lambda i: X.ATTACKS[i]["id"])
 def test_an_attack_is_stopped_unless_the_page_says_it_is_not(i):

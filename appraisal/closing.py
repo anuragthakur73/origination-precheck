@@ -3,7 +3,7 @@
 # The steps, in the only order the code takes them:
 #   1. the authority has decided (appraisal/service.py)          2. a Key Facts Statement (kfs.py); an officer records that it was explained, understood and accepted in time
 #   3. the sanction letter, with the conditions; accepted       4. each condition met, with the evidence an officer saw
-#   5. handover: a person who worked on none of it releases it, and blocks() finds nothing open
+#   5. handover: a person who neither worked on it nor sanctioned the loan releases it, and blocks() finds nothing open
 #
 # blocks() is the whole promise of this phase: it works the statement out again from the decision and looks at every condition itself, on every call. It never
 # trusts a status that was saved. An agent has no way here: closing_agent.py can add suggestions and drafts to the record and nothing else.
@@ -288,6 +288,10 @@ def blocks(c: dict, ap: dict | None, rules, by: str | None = None) -> list[str]:
     out += [f"{x['id']} is open: {x['text']}" for x in c["conditions"] if x["stage"] != AFTER and not (x["met"] and x["met"].get("evidence") and x["met"].get("by"))]
     if by is not None and by in {e["by"] for e in c["events"] if e["what"] != "condition added"}:
         out.append("whoever worked on the closing does not release it: another person does")
+    if by is not None and d and by == d.get("by"):
+        out.append("whoever sanctioned the loan does not release the money: another person does")
+    elif by is not None and d and not d.get("by"):
+        out.append("the record does not say who sanctioned the loan")
     return out
 
 def pay_by(c: dict, rules) -> str | None:

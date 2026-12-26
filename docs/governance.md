@@ -83,12 +83,12 @@ Added on 27 Dec 2026, for the system that takes a loan from its PDFs to its hand
 | Control | MRM | In the loan system | Evidence | Status |
 |---|---|---|---|---|
 | Model or not | 7(3), Illus. 3 | The outcome, every figure, the order of work and the handover are fixed code. The readers and four agents are models | [inventory](governance/inventory.md) | met |
-| Human oversight | 56 | A person sanctions every loan, and nobody who worked on the closing releases it. An officer confirms every figure that five conditions do not clear, and one case in ten in full | [full test](full-test.md): 14 of 14 loans ended where they should | met on synthetic cases |
+| Human oversight | 56 | A person sanctions every loan, and someone else releases it. An officer confirms every figure that five conditions do not clear, and one case in ten in full | [full test](full-test.md): 14 of 14 loans ended where they should | met on synthetic cases |
 | Figures that skip a person | 49(2), 56 | Two readers must agree and every check must pass ([ADR-030](adr/030-confirm-exceptions.md)) | One reader wrong: 0 of 1,220 got past. Both wrong the same way: 18 of 610 did ([page](case-flow-eval.md)) | partial: only the one-in-ten sample guards the second kind |
-| Separation of duties | 56 | Whoever worked on a case can't decide it. A second person reviews a decline. Whoever worked on the closing can't release it | attacks W1 to W3 | partial: the person who sanctioned a loan may also release it (W8) |
+| Separation of duties | 56 | Whoever worked on a case can't decide it. A second person reviews a decline. Neither whoever worked on the closing nor whoever sanctioned the loan can release it | attacks W1 to W3, W8 | met on synthetic cases; people who agree to cheat together are not stopped |
 | Agentic safeguards | 54 | Each agent has fixed tools, a step and a cost limit, and its own switch. None has a tool to confirm a figure, choose an outcome, clear a check, mark a condition met, send or release | attacks P5 to P8 | partial: a taken-over agent can still argue in its own paragraph (P6, P7) or word a bad request in a draft (P9) |
 | Validation before use | 28–30 | Live runs with the answers written before them: credit memo assistant 13 of 13 outcomes, closing agent 19 of 19 conditions, Appraisal copilot 25 of 25 submitted runs | [ADR-033](adr/033-credit-memo-assistant.md), [ADR-037](adr/037-closing-agent.md), [appraisal eval](appraisal-eval.md) | partial: small sets by the developer; the document agent has no live run |
-| Stress and adversarial tests | 50(i) | 35 attacks on the whole system, goals fixed before the first run | [attack test](attack-test.md): 29 stopped, 6 reached their goal | partial: written by the author; no live model attacked in this set |
+| Stress and adversarial tests | 50(i) | 35 attacks on the whole system, goals fixed before the first run | [attack test](attack-test.md): 30 stopped, 5 reached their goal | partial: written by the author; no live model attacked in this set |
 | Switches | 50(ii) | One for each reader and agent, for figures accepted by checks and for the handover. With all AI models off, a home loan still reaches its handover, with the officer confirming every figure | loan H7; `tests/test_killswitches.py` | met |
 | Traceability | 23, 34, 52 | Every figure names its document and who or what accepted it; every step has a name and a time | `tests/test_case_manager.py`, `tests/test_closing.py` | met |
 | Third-party model | 43–47 | One provider for every model. Routine tests replay recordings | inventory | partial: no contract, audit rights or exit plan |
@@ -112,7 +112,7 @@ Added on 27 Dec 2026, for the system that takes a loan from its PDFs to its hand
    service with its own key; the readers were measured on one generator's two layouts; one banker labelled the cases;
    and agent v2 stopped on 19 of 62 live runs (a refused note, always referred); v3, which fixes the refusals, has no
    live run yet.
-7. **The whole loan system.** Six of 35 attacks reach their goal ([list](attack-test.md)). The widest is F2: slips and a statement forged to agree with each other pass every check, because the system
+7. **The whole loan system.** Five of 35 attacks reach their goal ([list](attack-test.md)). The widest is F2: slips and a statement forged to agree with each other pass every check, because the system
    compares papers and asks nobody outside. A bank would confirm the pay with the employer or fetch the statement from the bank that issued it. The document agent has never run live, the business loan policy is a
    draft, and a business loan stops at the sanction.
 8. **Retention**: whether a salary slip is a record the PMLA rules keep for 10 years, and the bank's own period for loan

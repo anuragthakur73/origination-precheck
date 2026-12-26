@@ -1330,7 +1330,7 @@
    ],
    "purpose": "Take a sanctioned home loan through its Key Facts Statement, letter and conditions, and open the mock handover only when nothing is open",
    "not_for": "Loans paid out in stages, takeovers, business and car loans; sending anything to a customer; moving money",
-   "autonomy": "works out every figure and every open point; an officer records each condition and another person releases the loan (ADR-036)",
+   "autonomy": "works out every figure and every open point; an officer records each condition, and a person who neither worked on the closing nor sanctioned the loan releases it (ADR-036)",
    "tier": null,
    "materiality": "material",
    "tier_basis": "Its APR and EMI bind the bank, and it is the last check before a payout",
