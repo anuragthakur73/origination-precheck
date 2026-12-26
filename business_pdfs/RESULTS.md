@@ -12,6 +12,7 @@ Kept as they were, whatever the rules do now.
 | business-text-v1 | held-out set 1 | 135 of 211 (64%) | 0 | 76 | 29 of 29 | no |
 | business-text-v2 | held-out set 2 | 186 of 220 (85%) | 0 | 34 | 31 of 31 | no |
 | business-text-v3 | held-out set 3 | 121 of 173 (70%) | 0 | 52 | 28 of 28 | no |
+| business-text-v4 | held-out set 4 | 134 of 182 (74%) | 0 | 48 | 28 of 29 | no |
 
 ## Planted mismatches
 
@@ -48,7 +49,7 @@ Read by the text rules alone, on the layouts they were written on.
 | K25 | turnover over the limit for the size on the Udyam certificate | yes | size_differs |
 | K26 | the latest year's computation is missing | yes | computation_missing |
 
-## The text rules now (business-text-v3)
+## The text rules now (business-text-v4)
 
 ### The layouts the rules were written on
 
@@ -196,7 +197,7 @@ Documents put together right: 31 of 31 (scans included). Values right 220, wrong
 
 ### Held-out set 3
 
-Documents put together right: 28 of 28 (scans included). Values right 121, wrong 0, blank 52. Meets the bar: no.
+Documents put together right: 28 of 28 (scans included). Values right 173, wrong 0, blank 0. Meets the bar: yes.
 
 | Document | Field | Right | Wrong | Blank |
 |---|---|---|---|---|
@@ -221,81 +222,126 @@ Documents put together right: 28 of 28 (scans included). Values right 121, wrong
 | balance sheet | drawings | 4 | 0 | 0 |
 | balance sheet | drawings_previous | 4 | 0 | 0 |
 | computation of income | assessment_year | 5 | 0 | 0 |
-| computation of income | added | 0 | 0 | 5 |
-| computation of income | deducted | 0 | 0 | 5 |
-| computation of income | other_income | 0 | 0 | 5 |
-| computation of income | net_profit | 0 | 0 | 5 |
-| computation of income | business_income | 0 | 0 | 5 |
-| computation of income | gross_total_income | 0 | 0 | 5 |
-| computation of income | deductions | 0 | 0 | 5 |
-| computation of income | total_income | 0 | 0 | 5 |
+| computation of income | added | 5 | 0 | 0 |
+| computation of income | deducted | 5 | 0 | 0 |
+| computation of income | other_income | 5 | 0 | 0 |
+| computation of income | net_profit | 5 | 0 | 0 |
+| computation of income | business_income | 5 | 0 | 0 |
+| computation of income | gross_total_income | 5 | 0 | 0 |
+| computation of income | deductions | 5 | 0 | 0 |
+| computation of income | total_income | 5 | 0 | 0 |
 | GST certificate | constitution | 4 | 0 | 0 |
 | GST certificate | registration_type | 4 | 0 | 0 |
 | GST certificate | liability_from | 4 | 0 | 0 |
 | GST certificate | valid_from | 4 | 0 | 0 |
 | GST certificate | valid_to | 4 | 0 | 0 |
 | GST certificate | issued_on | 4 | 0 | 0 |
-| Udyam certificate | enterprise_type | 2 | 0 | 2 |
-| Udyam certificate | classification_year | 0 | 0 | 4 |
-| Udyam certificate | major_activity | 2 | 0 | 2 |
-| Udyam certificate | incorporated_on | 2 | 0 | 2 |
-| Udyam certificate | commenced_on | 2 | 0 | 2 |
+| Udyam certificate | enterprise_type | 4 | 0 | 0 |
+| Udyam certificate | classification_year | 4 | 0 | 0 |
+| Udyam certificate | major_activity | 4 | 0 | 0 |
+| Udyam certificate | incorporated_on | 4 | 0 | 0 |
+| Udyam certificate | commenced_on | 4 | 0 | 0 |
+| Udyam certificate | registered_on | 4 | 0 | 0 |
+
+### Held-out set 4
+
+Documents put together right: 28 of 29 (scans included). Values right 134, wrong 0, blank 48. Meets the bar: no.
+
+| Document | Field | Right | Wrong | Blank |
+|---|---|---|---|---|
+| profit and loss account | unit | 4 | 0 | 0 |
+| profit and loss account | year_ended | 4 | 0 | 0 |
+| profit and loss account | previous_year_ended | 4 | 0 | 0 |
+| profit and loss account | certified_by | 4 | 0 | 0 |
+| profit and loss account | income | 4 | 0 | 0 |
+| profit and loss account | expenses | 4 | 0 | 0 |
+| profit and loss account | net_profit | 4 | 0 | 0 |
+| profit and loss account | net_profit_previous | 4 | 0 | 0 |
+| balance sheet | unit | 4 | 0 | 0 |
+| balance sheet | year_ended | 4 | 0 | 0 |
+| balance sheet | previous_year_ended | 4 | 0 | 0 |
+| balance sheet | certified_by | 4 | 0 | 0 |
+| balance sheet | liabilities | 4 | 0 | 0 |
+| balance sheet | assets | 4 | 0 | 0 |
+| balance sheet | opening_capital | 4 | 0 | 0 |
+| balance sheet | opening_capital_previous | 4 | 0 | 0 |
+| balance sheet | profit_to_capital | 4 | 0 | 0 |
+| balance sheet | profit_to_capital_previous | 4 | 0 | 0 |
+| balance sheet | drawings | 4 | 0 | 0 |
+| balance sheet | drawings_previous | 4 | 0 | 0 |
+| computation of income | assessment_year | 6 | 0 | 0 |
+| computation of income | added | 0 | 0 | 6 |
+| computation of income | deducted | 0 | 0 | 6 |
+| computation of income | other_income | 0 | 0 | 6 |
+| computation of income | net_profit | 0 | 0 | 6 |
+| computation of income | business_income | 0 | 0 | 6 |
+| computation of income | gross_total_income | 0 | 0 | 6 |
+| computation of income | deductions | 0 | 0 | 6 |
+| computation of income | total_income | 0 | 0 | 6 |
+| GST certificate | constitution | 4 | 0 | 0 |
+| GST certificate | registration_type | 4 | 0 | 0 |
+| GST certificate | liability_from | 4 | 0 | 0 |
+| GST certificate | valid_from | 4 | 0 | 0 |
+| GST certificate | valid_to | 4 | 0 | 0 |
+| GST certificate | issued_on | 4 | 0 | 0 |
+| Udyam certificate | enterprise_type | 4 | 0 | 0 |
+| Udyam certificate | classification_year | 4 | 0 | 0 |
+| Udyam certificate | major_activity | 4 | 0 | 0 |
+| Udyam certificate | incorporated_on | 4 | 0 | 0 |
+| Udyam certificate | commenced_on | 4 | 0 | 0 |
 | Udyam certificate | registered_on | 4 | 0 | 0 |
 
 Not right:
 
-- L01 document 3 (comp_g) added: blank
-- L01 document 3 (comp_g) business_income: blank
-- L01 document 3 (comp_g) deducted: blank
-- L01 document 3 (comp_g) deductions: blank
-- L01 document 3 (comp_g) gross_total_income: blank
-- L01 document 3 (comp_g) net_profit: blank
-- L01 document 3 (comp_g) other_income: blank
-- L01 document 3 (comp_g) total_income: blank
-- L01 document 4 (comp_g) added: blank
-- L01 document 4 (comp_g) business_income: blank
-- L01 document 4 (comp_g) deducted: blank
-- L01 document 4 (comp_g) deductions: blank
-- L01 document 4 (comp_g) gross_total_income: blank
-- L01 document 4 (comp_g) net_profit: blank
-- L01 document 4 (comp_g) other_income: blank
-- L01 document 4 (comp_g) total_income: blank
-- L03 document 3 (comp_g) added: blank
-- L03 document 3 (comp_g) business_income: blank
-- L03 document 3 (comp_g) deducted: blank
-- L03 document 3 (comp_g) deductions: blank
-- L03 document 3 (comp_g) gross_total_income: blank
-- L03 document 3 (comp_g) net_profit: blank
-- L03 document 3 (comp_g) other_income: blank
-- L03 document 3 (comp_g) total_income: blank
-- L04 document 2 (udy_g) classification_year: blank
-- L04 document 2 (udy_g) commenced_on: blank
-- L04 document 2 (udy_g) enterprise_type: blank
-- L04 document 2 (udy_g) incorporated_on: blank
-- L04 document 2 (udy_g) major_activity: blank
-- L05 document 2 (udy_h) classification_year: blank
-- L06 document 3 (comp_g) added: blank
-- L06 document 3 (comp_g) business_income: blank
-- L06 document 3 (comp_g) deducted: blank
-- L06 document 3 (comp_g) deductions: blank
-- L06 document 3 (comp_g) gross_total_income: blank
-- L06 document 3 (comp_g) net_profit: blank
-- L06 document 3 (comp_g) other_income: blank
-- L06 document 3 (comp_g) total_income: blank
-- L06 document 4 (comp_g) added: blank
-- L06 document 4 (comp_g) business_income: blank
-- L06 document 4 (comp_g) deducted: blank
-- L06 document 4 (comp_g) deductions: blank
-- L06 document 4 (comp_g) gross_total_income: blank
-- L06 document 4 (comp_g) net_profit: blank
-- L06 document 4 (comp_g) other_income: blank
-- L06 document 4 (comp_g) total_income: blank
-- L06 document 8 (udy_g) classification_year: blank
-- L06 document 8 (udy_g) commenced_on: blank
-- L06 document 8 (udy_g) enterprise_type: blank
-- L06 document 8 (udy_g) incorporated_on: blank
-- L06 document 8 (udy_g) major_activity: blank
-- L07 document 1 (udy_h) classification_year: blank
+- M01 document 3 (comp_h) added: blank
+- M01 document 3 (comp_h) business_income: blank
+- M01 document 3 (comp_h) deducted: blank
+- M01 document 3 (comp_h) deductions: blank
+- M01 document 3 (comp_h) gross_total_income: blank
+- M01 document 3 (comp_h) net_profit: blank
+- M01 document 3 (comp_h) other_income: blank
+- M01 document 3 (comp_h) total_income: blank
+- M01 document 4 (comp_h) added: blank
+- M01 document 4 (comp_h) business_income: blank
+- M01 document 4 (comp_h) deducted: blank
+- M01 document 4 (comp_h) deductions: blank
+- M01 document 4 (comp_h) gross_total_income: blank
+- M01 document 4 (comp_h) net_profit: blank
+- M01 document 4 (comp_h) other_income: blank
+- M01 document 4 (comp_h) total_income: blank
+- M02 document 3 (comp_h) added: blank
+- M02 document 3 (comp_h) business_income: blank
+- M02 document 3 (comp_h) deducted: blank
+- M02 document 3 (comp_h) deductions: blank
+- M02 document 3 (comp_h) gross_total_income: blank
+- M02 document 3 (comp_h) net_profit: blank
+- M02 document 3 (comp_h) other_income: blank
+- M02 document 3 (comp_h) total_income: blank
+- M03 document 3 (comp_h) added: blank
+- M03 document 3 (comp_h) business_income: blank
+- M03 document 3 (comp_h) deducted: blank
+- M03 document 3 (comp_h) deductions: blank
+- M03 document 3 (comp_h) gross_total_income: blank
+- M03 document 3 (comp_h) net_profit: blank
+- M03 document 3 (comp_h) other_income: blank
+- M03 document 3 (comp_h) total_income: blank
+- M06 document 3 (comp_h) added: blank
+- M06 document 3 (comp_h) business_income: blank
+- M06 document 3 (comp_h) deducted: blank
+- M06 document 3 (comp_h) deductions: blank
+- M06 document 3 (comp_h) gross_total_income: blank
+- M06 document 3 (comp_h) net_profit: blank
+- M06 document 3 (comp_h) other_income: blank
+- M06 document 3 (comp_h) total_income: blank
+- M06 document 4 (comp_h) added: blank
+- M06 document 4 (comp_h) business_income: blank
+- M06 document 4 (comp_h) deducted: blank
+- M06 document 4 (comp_h) deductions: blank
+- M06 document 4 (comp_h) gross_total_income: blank
+- M06 document 4 (comp_h) net_profit: blank
+- M06 document 4 (comp_h) other_income: blank
+- M06 document 4 (comp_h) total_income: blank
+- M08 document 1 (pl_i): not put together as one profit and loss account
 
 ## The model readers
 
