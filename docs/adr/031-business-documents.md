@@ -61,8 +61,8 @@ As in phase 1, the rules were frozen in a commit, new layouts were drawn, and th
   both readers together 711 of 732 right (97%), 0 wrong, 21 blank; the model alone 615 of 732 (84%), 0 wrong, 117 blank. Four of the five kinds were 100% right.
   The balance sheet's two year fields were right 12 times of 18, and nine more of its fields 17 of 18, all on scans of one layout of two pages.
 - **The cause was the code that joins pages, not the model's reading.** The model copied "As at 31.03.2026" from one page and "31.03.2026" from the next, or
-  "(Rupees)" and "Rupees", and the code took them to disagree. v6 compares what the pages mean. On the recorded answers this gives every one of the 117 back,
-  which is a diagnosis and not a score.
+  "(Rupees)" and "Rupees", and the code took them to disagree. v6 compares what the pages mean. With those wordings taken as the same, every one of the 117
+  comes back from the recorded answers, which is a diagnosis and not a score.
 - Set 5 was drawn to prove that fix. Before any paid run it showed that accounts over two pages were often not put together or not sent, so the rules
   learnt from it (v7) and set 6 was drawn. **Set 6 is kept for the second live run, which has not been made: whether phase 2 meets the bar is not known.**
 - Two things were learnt from set 6 before that run (v8): how to recognise a page of a computation, and to leave one heading uncovered. Set 4 taught v5 one such
