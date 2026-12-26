@@ -1,0 +1,1374 @@
+{
+ "synthetic": true,
+ "as_on": "2027-01-15",
+ "held_out_from": "business-text-v4, certificates-v1",
+ "files": {
+  "M01": {
+   "file": "held_out_4/M01.pdf",
+   "sha256": "ac64a4b6fc8082783a9d2abdd2a07ba2ccd3e5a91fdd8c9b5b1381a3910c2885",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "profit_and_loss",
+     "layout": "pl_i",
+     "person": 1,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "unit": "rupees",
+      "year_ended": "2026-03-31",
+      "previous_year_ended": "2025-03-31",
+      "certified_by": "Example & Associates",
+      "income": [
+       {
+        "label": "Sales (net of GST)",
+        "amount": 21722000,
+        "previous": 18362000
+       },
+       {
+        "label": "Closing stock",
+        "amount": 2607000,
+        "previous": 2112000
+       },
+       {
+        "label": "Miscellaneous income",
+        "amount": 5000,
+        "previous": 29000
+       }
+      ],
+      "expenses": [
+       {
+        "label": "Opening stock",
+        "amount": 2112000,
+        "previous": 2020000
+       },
+       {
+        "label": "Purchases",
+        "amount": 17771000,
+        "previous": 14383000
+       },
+       {
+        "label": "Salaries and wages",
+        "amount": 760000,
+        "previous": 643000
+       },
+       {
+        "label": "Rent",
+        "amount": 261000,
+        "previous": 220000
+       },
+       {
+        "label": "General expenses",
+        "amount": 434000,
+        "previous": 367000
+       },
+       {
+        "label": "Interest on cash credit",
+        "amount": 109000,
+        "previous": 101000
+       },
+       {
+        "label": "Interest on term loan",
+        "amount": 65000,
+        "previous": 77000
+       },
+       {
+        "label": "Depreciation",
+        "amount": 106000,
+        "previous": 129000
+       }
+      ],
+      "net_profit": 2716000,
+      "net_profit_previous": 2563000
+     }
+    },
+    {
+     "kind": "balance_sheet",
+     "layout": "bs_i",
+     "person": 1,
+     "pages": [
+      2,
+      3
+     ],
+     "fields": {
+      "unit": "rupees",
+      "year_ended": "2026-03-31",
+      "previous_year_ended": "2025-03-31",
+      "certified_by": "Example & Associates",
+      "liabilities": [
+       {
+        "label": "Proprietor's capital account",
+        "amount": 4556000,
+        "previous": 3120000
+       },
+       {
+        "label": "Term loan from bank",
+        "amount": 532000,
+        "previous": 652000
+       },
+       {
+        "label": "Term loan instalments due within 12 months",
+        "amount": 120000,
+        "previous": 120000
+       },
+       {
+        "label": "Cash credit from bank",
+        "amount": 1086000,
+        "previous": 1010000
+       },
+       {
+        "label": "Trade payables",
+        "amount": 1303000,
+        "previous": 1194000
+       },
+       {
+        "label": "Expenses payable",
+        "amount": 174000,
+        "previous": 147000
+       }
+      ],
+      "assets": [
+       {
+        "label": "Fixed assets (net of depreciation)",
+        "amount": 1712000,
+        "previous": 1411000
+       },
+       {
+        "label": "Security deposits",
+        "amount": 150000,
+        "previous": 150000
+       },
+       {
+        "label": "Closing stock",
+        "amount": 2607000,
+        "previous": 2112000
+       },
+       {
+        "label": "Trade receivables",
+        "amount": 2824000,
+        "previous": 2203000
+       },
+       {
+        "label": "Cash and balance with bank",
+        "amount": 478000,
+        "previous": 367000
+       }
+      ],
+      "opening_capital": 3120000,
+      "opening_capital_previous": 2351000,
+      "profit_to_capital": 2716000,
+      "profit_to_capital_previous": 2563000,
+      "drawings": 1280000,
+      "drawings_previous": 1794000
+     }
+    },
+    {
+     "kind": "computation",
+     "layout": "comp_h",
+     "person": 1,
+     "pages": [
+      4
+     ],
+     "fields": {
+      "assessment_year": "2026-27",
+      "net_profit": 2716000,
+      "added": [
+       {
+        "label": "Depreciation as per books",
+        "amount": 106000
+       },
+       {
+        "label": "Expenses disallowed",
+        "amount": 8000
+       }
+      ],
+      "deducted": [
+       {
+        "label": "Depreciation as per Income-tax Act",
+        "amount": 127000
+       }
+      ],
+      "business_income": 2703000,
+      "other_income": [
+       {
+        "label": "Interest on savings and deposits",
+        "amount": 32000
+       }
+      ],
+      "gross_total_income": 2735000,
+      "deductions": 150000,
+      "total_income": 2585000
+     }
+    },
+    {
+     "kind": "computation",
+     "layout": "comp_h",
+     "person": 1,
+     "pages": [
+      5
+     ],
+     "fields": {
+      "assessment_year": "2025-26",
+      "net_profit": 2563000,
+      "added": [
+       {
+        "label": "Depreciation as per books",
+        "amount": 129000
+       },
+       {
+        "label": "Expenses disallowed",
+        "amount": 6000
+       }
+      ],
+      "deducted": [
+       {
+        "label": "Depreciation as per Income-tax Act",
+        "amount": 155000
+       }
+      ],
+      "business_income": 2543000,
+      "other_income": [
+       {
+        "label": "Interest on savings and deposits",
+        "amount": 38000
+       }
+      ],
+      "gross_total_income": 2581000,
+      "deductions": 175000,
+      "total_income": 2406000
+     }
+    }
+   ]
+  },
+  "M02": {
+   "file": "held_out_4/M02.pdf",
+   "sha256": "bc18e5da6fdcaa1af01642fa52ecd828a335571548827431b2322c1934c33da0",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "profit_and_loss",
+     "layout": "pl_i",
+     "person": 2,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "unit": "lakhs",
+      "year_ended": "2026-03-31",
+      "previous_year_ended": "2025-03-31",
+      "certified_by": "Example & Associates",
+      "income": [
+       {
+        "label": "Professional receipts",
+        "amount": 7411000,
+        "previous": 6414000
+       },
+       {
+        "label": "Miscellaneous income",
+        "amount": 4000,
+        "previous": 30000
+       }
+      ],
+      "expenses": [
+       {
+        "label": "Salaries and wages",
+        "amount": 1334000,
+        "previous": 1155000
+       },
+       {
+        "label": "Rent",
+        "amount": 519000,
+        "previous": 449000
+       },
+       {
+        "label": "Office and other expenses",
+        "amount": 2048000,
+        "previous": 1778000
+       },
+       {
+        "label": "Interest on term loan",
+        "amount": 22000,
+        "previous": 34000
+       },
+       {
+        "label": "Depreciation",
+        "amount": 154000,
+        "previous": 93000
+       }
+      ],
+      "net_profit": 3338000,
+      "net_profit_previous": 2935000
+     }
+    },
+    {
+     "kind": "balance_sheet",
+     "layout": "bs_i",
+     "person": 2,
+     "pages": [
+      2,
+      3
+     ],
+     "fields": {
+      "unit": "lakhs",
+      "year_ended": "2026-03-31",
+      "previous_year_ended": "2025-03-31",
+      "certified_by": "Example & Associates",
+      "liabilities": [
+       {
+        "label": "Proprietor's capital account",
+        "amount": 2458000,
+        "previous": 1799000
+       },
+       {
+        "label": "Term loan from bank",
+        "amount": 102000,
+        "previous": 222000
+       },
+       {
+        "label": "Term loan instalments due within 12 months",
+        "amount": 120000,
+        "previous": 120000
+       },
+       {
+        "label": "Sundry creditors",
+        "amount": 445000,
+        "previous": 417000
+       },
+       {
+        "label": "Expenses payable",
+        "amount": 59000,
+        "previous": 51000
+       }
+      ],
+      "assets": [
+       {
+        "label": "Fixed assets (net of depreciation)",
+        "amount": 1908000,
+        "previous": 1561000
+       },
+       {
+        "label": "Security deposits",
+        "amount": 150000,
+        "previous": 150000
+       },
+       {
+        "label": "Sundry debtors",
+        "amount": 963000,
+        "previous": 770000
+       },
+       {
+        "label": "Cash and bank balances",
+        "amount": 163000,
+        "previous": 128000
+       }
+      ],
+      "opening_capital": 1799000,
+      "opening_capital_previous": 918000,
+      "profit_to_capital": 3338000,
+      "profit_to_capital_previous": 2935000,
+      "drawings": 2679000,
+      "drawings_previous": 2054000
+     }
+    },
+    {
+     "kind": "computation",
+     "layout": "comp_h",
+     "person": 2,
+     "pages": [
+      4
+     ],
+     "fields": {
+      "assessment_year": "2026-27",
+      "net_profit": 3338000,
+      "added": [
+       {
+        "label": "Depreciation as per books",
+        "amount": 154000
+       },
+       {
+        "label": "Expenses disallowed",
+        "amount": 15000
+       }
+      ],
+      "deducted": [
+       {
+        "label": "Depreciation as per Income-tax Act",
+        "amount": 185000
+       }
+      ],
+      "business_income": 3322000,
+      "other_income": [
+       {
+        "label": "Interest on savings and deposits",
+        "amount": 20000
+       }
+      ],
+      "gross_total_income": 3342000,
+      "deductions": 150000,
+      "total_income": 3192000
+     }
+    }
+   ]
+  },
+  "M03": {
+   "file": "held_out_4/M03.pdf",
+   "sha256": "14d56c30079585526d86fee4d0ba93a5abcb32a1d44656c0066a44ffbcc0049b",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "profit_and_loss",
+     "layout": "pl_i",
+     "person": 1,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "unit": "rupees",
+      "year_ended": "2026-03-31",
+      "previous_year_ended": "2025-03-31",
+      "certified_by": "Example & Associates",
+      "income": [
+       {
+        "label": "Professional receipts",
+        "amount": 4672000,
+        "previous": 3879000
+       },
+       {
+        "label": "Miscellaneous income",
+        "amount": 27000,
+        "previous": 10000
+       }
+      ],
+      "expenses": [
+       {
+        "label": "Salaries and wages",
+        "amount": 841000,
+        "previous": 698000
+       },
+       {
+        "label": "Rent",
+        "amount": 327000,
+        "previous": 272000
+       },
+       {
+        "label": "Office and other expenses",
+        "amount": 1249000,
+        "previous": 972000
+       },
+       {
+        "label": "Interest on term loan",
+        "amount": 14000,
+        "previous": 26000
+       },
+       {
+        "label": "Depreciation",
+        "amount": 122000,
+        "previous": 133000
+       }
+      ],
+      "net_profit": 2146000,
+      "net_profit_previous": 1788000
+     }
+    },
+    {
+     "kind": "balance_sheet",
+     "layout": "bs_i",
+     "person": 1,
+     "pages": [
+      2,
+      3
+     ],
+     "fields": {
+      "unit": "rupees",
+      "year_ended": "2026-03-31",
+      "previous_year_ended": "2025-03-31",
+      "certified_by": "Example & Associates",
+      "liabilities": [
+       {
+        "label": "Proprietor's capital account",
+        "amount": 1630000,
+        "previous": 1177000
+       },
+       {
+        "label": "Term loan from bank",
+        "amount": 20000,
+        "previous": 140000
+       },
+       {
+        "label": "Term loan instalments due within 12 months",
+        "amount": 120000,
+        "previous": 120000
+       },
+       {
+        "label": "Sundry creditors",
+        "amount": 280000,
+        "previous": 252000
+       },
+       {
+        "label": "Expenses payable",
+        "amount": 37000,
+        "previous": 31000
+       }
+      ],
+      "assets": [
+       {
+        "label": "Fixed assets (net of depreciation)",
+        "amount": 1227000,
+        "previous": 1027000
+       },
+       {
+        "label": "Security deposits",
+        "amount": 150000,
+        "previous": 150000
+       },
+       {
+        "label": "Sundry debtors",
+        "amount": 607000,
+        "previous": 465000
+       },
+       {
+        "label": "Cash and bank balances",
+        "amount": 103000,
+        "previous": 78000
+       }
+      ],
+      "opening_capital": 1177000,
+      "opening_capital_previous": 641000,
+      "profit_to_capital": 2146000,
+      "profit_to_capital_previous": 1788000,
+      "drawings": 1693000,
+      "drawings_previous": 1252000
+     }
+    },
+    {
+     "kind": "computation",
+     "layout": "comp_h",
+     "person": 1,
+     "pages": [
+      4
+     ],
+     "fields": {
+      "assessment_year": "2026-27",
+      "net_profit": 2146000,
+      "added": [
+       {
+        "label": "Depreciation as per books",
+        "amount": 122000
+       },
+       {
+        "label": "Expenses disallowed",
+        "amount": 11000
+       }
+      ],
+      "deducted": [
+       {
+        "label": "Depreciation as per Income-tax Act",
+        "amount": 146000
+       }
+      ],
+      "business_income": 2133000,
+      "other_income": [
+       {
+        "label": "Interest on savings and deposits",
+        "amount": 24000
+       }
+      ],
+      "gross_total_income": 2157000,
+      "deductions": 150000,
+      "total_income": 2007000
+     }
+    }
+   ]
+  },
+  "M04": {
+   "file": "held_out_4/M04.pdf",
+   "sha256": "1317e588e92c4489f5e4affc2e5b0b886fb018f1ac496a4da1011da6050cc79a",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "gst_certificate",
+     "layout": "gst_h",
+     "person": 1,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "constitution": "proprietorship",
+      "registration_type": "regular",
+      "liability_from": "2019-04-01",
+      "valid_from": "2019-04-11",
+      "valid_to": "none",
+      "issued_on": "2019-04-11"
+     }
+    },
+    {
+     "kind": "udyam_certificate",
+     "layout": "udy_i",
+     "person": 1,
+     "pages": [
+      2
+     ],
+     "fields": {
+      "enterprise_type": "micro",
+      "classification_year": "2025-26",
+      "major_activity": "services",
+      "incorporated_on": "2016-08-01",
+      "commenced_on": "2016-08-16",
+      "registered_on": "2020-09-03"
+     }
+    }
+   ]
+  },
+  "M05": {
+   "file": "held_out_4/M05.pdf",
+   "sha256": "35fed12ed83cd50ac3a527d27210e6a93266ab5c44abab61ea0499ab9fc51f3c",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "gst_certificate",
+     "layout": "gst_h",
+     "person": 2,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "constitution": "partnership",
+      "registration_type": "composition",
+      "liability_from": "2018-10-01",
+      "valid_from": "2018-10-09",
+      "valid_to": "none",
+      "issued_on": "2018-10-09"
+     }
+    },
+    {
+     "kind": "udyam_certificate",
+     "layout": "udy_i",
+     "person": 2,
+     "pages": [
+      2
+     ],
+     "fields": {
+      "enterprise_type": "medium",
+      "classification_year": "2025-26",
+      "major_activity": "manufacturing",
+      "incorporated_on": "2014-04-02",
+      "commenced_on": "2014-04-14",
+      "registered_on": "2021-02-11"
+     }
+    }
+   ]
+  },
+  "M06": {
+   "file": "held_out_4/M06.pdf",
+   "sha256": "a4048bbb108bc51b328af25d69eda76e186270156fa78b48321daa3f0b50219e",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "profit_and_loss",
+     "layout": "pl_i",
+     "person": 2,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "unit": "rupees",
+      "year_ended": "2026-03-31",
+      "previous_year_ended": "2025-03-31",
+      "certified_by": "Example & Associates",
+      "income": [
+       {
+        "label": "Sales (net of GST)",
+        "amount": 8801000,
+        "previous": 7842000
+       },
+       {
+        "label": "Closing stock",
+        "amount": 1056000,
+        "previous": 902000
+       },
+       {
+        "label": "Miscellaneous income",
+        "amount": 23000,
+        "previous": 5000
+       }
+      ],
+      "expenses": [
+       {
+        "label": "Opening stock",
+        "amount": 902000,
+        "previous": 863000
+       },
+       {
+        "label": "Purchases",
+        "amount": 7096000,
+        "previous": 6191000
+       },
+       {
+        "label": "Salaries and wages",
+        "amount": 308000,
+        "previous": 274000
+       },
+       {
+        "label": "Rent",
+        "amount": 106000,
+        "previous": 94000
+       },
+       {
+        "label": "General expenses",
+        "amount": 176000,
+        "previous": 157000
+       },
+       {
+        "label": "Interest on cash credit",
+        "amount": 44000,
+        "previous": 43000
+       },
+       {
+        "label": "Interest on term loan",
+        "amount": 26000,
+        "previous": 38000
+       },
+       {
+        "label": "Depreciation",
+        "amount": 94000,
+        "previous": 121000
+       }
+      ],
+      "net_profit": 1128000,
+      "net_profit_previous": 968000
+     }
+    },
+    {
+     "kind": "balance_sheet",
+     "layout": "bs_i",
+     "person": 2,
+     "pages": [
+      2,
+      3
+     ],
+     "fields": {
+      "unit": "rupees",
+      "year_ended": "2026-03-31",
+      "previous_year_ended": "2025-03-31",
+      "certified_by": "Example & Associates",
+      "liabilities": [
+       {
+        "label": "Proprietor's capital account",
+        "amount": 1922000,
+        "previous": 1367000
+       },
+       {
+        "label": "Term loan from bank",
+        "amount": 144000,
+        "previous": 264000
+       },
+       {
+        "label": "Term loan instalments due within 12 months",
+        "amount": 120000,
+        "previous": 120000
+       },
+       {
+        "label": "Cash credit from bank",
+        "amount": 440000,
+        "previous": 431000
+       },
+       {
+        "label": "Trade payables",
+        "amount": 528000,
+        "previous": 510000
+       },
+       {
+        "label": "Expenses payable",
+        "amount": 70000,
+        "previous": 63000
+       }
+      ],
+      "assets": [
+       {
+        "label": "Fixed assets (net of depreciation)",
+        "amount": 680000,
+        "previous": 605000
+       },
+       {
+        "label": "Security deposits",
+        "amount": 150000,
+        "previous": 150000
+       },
+       {
+        "label": "Closing stock",
+        "amount": 1056000,
+        "previous": 902000
+       },
+       {
+        "label": "Trade receivables",
+        "amount": 1144000,
+        "previous": 941000
+       },
+       {
+        "label": "Cash and balance with bank",
+        "amount": 194000,
+        "previous": 157000
+       }
+      ],
+      "opening_capital": 1367000,
+      "opening_capital_previous": 1077000,
+      "profit_to_capital": 1128000,
+      "profit_to_capital_previous": 968000,
+      "drawings": 573000,
+      "drawings_previous": 678000
+     }
+    },
+    {
+     "kind": "computation",
+     "layout": "comp_h",
+     "person": 2,
+     "pages": [
+      4
+     ],
+     "fields": {
+      "assessment_year": "2026-27",
+      "net_profit": 1128000,
+      "added": [
+       {
+        "label": "Depreciation as per books",
+        "amount": 94000
+       },
+       {
+        "label": "Expenses disallowed",
+        "amount": 9000
+       }
+      ],
+      "deducted": [
+       {
+        "label": "Depreciation as per Income-tax Act",
+        "amount": 113000
+       }
+      ],
+      "business_income": 1118000,
+      "other_income": [
+       {
+        "label": "Interest on savings and deposits",
+        "amount": 39000
+       }
+      ],
+      "gross_total_income": 1157000,
+      "deductions": 175000,
+      "total_income": 982000
+     }
+    },
+    {
+     "kind": "computation",
+     "layout": "comp_h",
+     "person": 2,
+     "pages": [
+      5
+     ],
+     "fields": {
+      "assessment_year": "2025-26",
+      "net_profit": 968000,
+      "added": [
+       {
+        "label": "Depreciation as per books",
+        "amount": 121000
+       },
+       {
+        "label": "Expenses disallowed",
+        "amount": 8000
+       }
+      ],
+      "deducted": [
+       {
+        "label": "Depreciation as per Income-tax Act",
+        "amount": 145000
+       }
+      ],
+      "business_income": 952000,
+      "other_income": [
+       {
+        "label": "Interest on savings and deposits",
+        "amount": 23000
+       }
+      ],
+      "gross_total_income": 975000,
+      "deductions": 175000,
+      "total_income": 800000
+     }
+    },
+    {
+     "kind": "itr",
+     "layout": "itr_b",
+     "person": 2,
+     "pages": [
+      6,
+      7
+     ],
+     "fields": {
+      "assessment_year": "2026-27",
+      "itr_form": "ITR-3",
+      "gross_total_income": 1157000,
+      "total_income": 982000,
+      "filed_on": "2026-09-28"
+     },
+     "business": {
+      "year_ended": "2026-03-31",
+      "turnover": 8801000,
+      "net_profit": 1118000,
+      "depreciation": 113000,
+      "interest": 70000
+     }
+    },
+    {
+     "kind": "itr",
+     "layout": "itr_b",
+     "person": 2,
+     "pages": [
+      8,
+      9
+     ],
+     "fields": {
+      "assessment_year": "2025-26",
+      "itr_form": "ITR-3",
+      "gross_total_income": 975000,
+      "total_income": 800000,
+      "filed_on": "2025-09-20"
+     },
+     "business": {
+      "year_ended": "2025-03-31",
+      "turnover": 7842000,
+      "net_profit": 952000,
+      "depreciation": 145000,
+      "interest": 81000
+     }
+    },
+    {
+     "kind": "gst_certificate",
+     "layout": "gst_h",
+     "person": 2,
+     "pages": [
+      10
+     ],
+     "fields": {
+      "constitution": "proprietorship",
+      "registration_type": "regular",
+      "liability_from": "2017-07-01",
+      "valid_from": "2017-07-01",
+      "valid_to": "none",
+      "issued_on": "2018-01-25"
+     }
+    },
+    {
+     "kind": "udyam_certificate",
+     "layout": "udy_i",
+     "person": 2,
+     "pages": [
+      11
+     ],
+     "fields": {
+      "enterprise_type": "micro",
+      "classification_year": "2025-26",
+      "major_activity": "trading",
+      "incorporated_on": "2014-04-02",
+      "commenced_on": "2014-04-14",
+      "registered_on": "2021-02-11"
+     }
+    }
+   ]
+  },
+  "M07": {
+   "file": "held_out_4/M07.pdf",
+   "sha256": "4e5c7dc97ef9a02a97ca71d7a9b47a5fc9f54df3503ea1ab0c92ec63277705d9",
+   "password": "SPEC0404",
+   "scan": false,
+   "documents": [
+    {
+     "kind": "udyam_certificate",
+     "layout": "udy_i",
+     "person": 3,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "enterprise_type": "micro",
+      "classification_year": "2025-26",
+      "major_activity": "trading",
+      "incorporated_on": "2014-04-02",
+      "commenced_on": "2014-04-14",
+      "registered_on": "2021-02-11"
+     }
+    },
+    {
+     "kind": "gst_certificate",
+     "layout": "gst_h",
+     "person": 3,
+     "pages": [
+      2
+     ],
+     "fields": {
+      "constitution": "proprietorship",
+      "registration_type": "casual",
+      "liability_from": "2026-12-20",
+      "valid_from": "2026-12-20",
+      "valid_to": "2027-03-19",
+      "issued_on": "2026-12-15"
+     }
+    }
+   ]
+  },
+  "M08": {
+   "file": "held_out_4/M08.pdf",
+   "sha256": "a2f25470f3b388fe08666a5014ed6e3396c10994c190436767141d4e12d785fe",
+   "password": null,
+   "scan": true,
+   "documents": [
+    {
+     "kind": "profit_and_loss",
+     "layout": "pl_i",
+     "person": 2,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "unit": "rupees",
+      "year_ended": "2026-03-31",
+      "previous_year_ended": "2025-03-31",
+      "certified_by": "Example & Associates",
+      "income": [
+       {
+        "label": "Sales (net of GST)",
+        "amount": 8801000,
+        "previous": 7842000
+       },
+       {
+        "label": "Closing stock",
+        "amount": 1056000,
+        "previous": 902000
+       },
+       {
+        "label": "Miscellaneous income",
+        "amount": 23000,
+        "previous": 5000
+       }
+      ],
+      "expenses": [
+       {
+        "label": "Opening stock",
+        "amount": 902000,
+        "previous": 863000
+       },
+       {
+        "label": "Purchases",
+        "amount": 7096000,
+        "previous": 6191000
+       },
+       {
+        "label": "Salaries and wages",
+        "amount": 308000,
+        "previous": 274000
+       },
+       {
+        "label": "Rent",
+        "amount": 106000,
+        "previous": 94000
+       },
+       {
+        "label": "General expenses",
+        "amount": 176000,
+        "previous": 157000
+       },
+       {
+        "label": "Interest on cash credit",
+        "amount": 44000,
+        "previous": 43000
+       },
+       {
+        "label": "Interest on term loan",
+        "amount": 26000,
+        "previous": 38000
+       },
+       {
+        "label": "Depreciation",
+        "amount": 94000,
+        "previous": 121000
+       }
+      ],
+      "net_profit": 1128000,
+      "net_profit_previous": 968000
+     }
+    },
+    {
+     "kind": "balance_sheet",
+     "layout": "bs_i",
+     "person": 2,
+     "pages": [
+      2,
+      3
+     ],
+     "fields": {
+      "unit": "rupees",
+      "year_ended": "2026-03-31",
+      "previous_year_ended": "2025-03-31",
+      "certified_by": "Example & Associates",
+      "liabilities": [
+       {
+        "label": "Proprietor's capital account",
+        "amount": 1922000,
+        "previous": 1367000
+       },
+       {
+        "label": "Term loan from bank",
+        "amount": 144000,
+        "previous": 264000
+       },
+       {
+        "label": "Term loan instalments due within 12 months",
+        "amount": 120000,
+        "previous": 120000
+       },
+       {
+        "label": "Cash credit from bank",
+        "amount": 440000,
+        "previous": 431000
+       },
+       {
+        "label": "Trade payables",
+        "amount": 528000,
+        "previous": 510000
+       },
+       {
+        "label": "Expenses payable",
+        "amount": 70000,
+        "previous": 63000
+       }
+      ],
+      "assets": [
+       {
+        "label": "Fixed assets (net of depreciation)",
+        "amount": 680000,
+        "previous": 605000
+       },
+       {
+        "label": "Security deposits",
+        "amount": 150000,
+        "previous": 150000
+       },
+       {
+        "label": "Closing stock",
+        "amount": 1056000,
+        "previous": 902000
+       },
+       {
+        "label": "Trade receivables",
+        "amount": 1144000,
+        "previous": 941000
+       },
+       {
+        "label": "Cash and balance with bank",
+        "amount": 194000,
+        "previous": 157000
+       }
+      ],
+      "opening_capital": 1367000,
+      "opening_capital_previous": 1077000,
+      "profit_to_capital": 1128000,
+      "profit_to_capital_previous": 968000,
+      "drawings": 573000,
+      "drawings_previous": 678000
+     }
+    },
+    {
+     "kind": "computation",
+     "layout": "comp_h",
+     "person": 2,
+     "pages": [
+      4
+     ],
+     "fields": {
+      "assessment_year": "2026-27",
+      "net_profit": 1128000,
+      "added": [
+       {
+        "label": "Depreciation as per books",
+        "amount": 94000
+       },
+       {
+        "label": "Expenses disallowed",
+        "amount": 9000
+       }
+      ],
+      "deducted": [
+       {
+        "label": "Depreciation as per Income-tax Act",
+        "amount": 113000
+       }
+      ],
+      "business_income": 1118000,
+      "other_income": [
+       {
+        "label": "Interest on savings and deposits",
+        "amount": 39000
+       }
+      ],
+      "gross_total_income": 1157000,
+      "deductions": 175000,
+      "total_income": 982000
+     }
+    },
+    {
+     "kind": "gst_certificate",
+     "layout": "gst_h",
+     "person": 2,
+     "pages": [
+      5
+     ],
+     "fields": {
+      "constitution": "partnership",
+      "registration_type": "composition",
+      "liability_from": "2018-10-01",
+      "valid_from": "2018-10-09",
+      "valid_to": "none",
+      "issued_on": "2018-10-09"
+     }
+    },
+    {
+     "kind": "udyam_certificate",
+     "layout": "udy_i",
+     "person": 2,
+     "pages": [
+      6
+     ],
+     "fields": {
+      "enterprise_type": "medium",
+      "classification_year": "2025-26",
+      "major_activity": "manufacturing",
+      "incorporated_on": "2014-04-02",
+      "commenced_on": "2014-04-14",
+      "registered_on": "2021-02-11"
+     }
+    }
+   ]
+  },
+  "M09": {
+   "file": "held_out_4/M09.pdf",
+   "sha256": "f16a10faa72becfe8b927a766ed682890e9e52ed80ccea686794d0805aef299e",
+   "password": null,
+   "scan": true,
+   "documents": [
+    {
+     "kind": "balance_sheet",
+     "layout": "bs_i",
+     "person": 1,
+     "pages": [
+      1,
+      2
+     ],
+     "fields": {
+      "unit": "rupees",
+      "year_ended": "2026-03-31",
+      "previous_year_ended": "2025-03-31",
+      "certified_by": "Example & Associates",
+      "liabilities": [
+       {
+        "label": "Proprietor's capital account",
+        "amount": 1630000,
+        "previous": 1177000
+       },
+       {
+        "label": "Term loan from bank",
+        "amount": 20000,
+        "previous": 140000
+       },
+       {
+        "label": "Term loan instalments due within 12 months",
+        "amount": 120000,
+        "previous": 120000
+       },
+       {
+        "label": "Sundry creditors",
+        "amount": 280000,
+        "previous": 252000
+       },
+       {
+        "label": "Expenses payable",
+        "amount": 37000,
+        "previous": 31000
+       }
+      ],
+      "assets": [
+       {
+        "label": "Fixed assets (net of depreciation)",
+        "amount": 1227000,
+        "previous": 1027000
+       },
+       {
+        "label": "Security deposits",
+        "amount": 150000,
+        "previous": 150000
+       },
+       {
+        "label": "Sundry debtors",
+        "amount": 607000,
+        "previous": 465000
+       },
+       {
+        "label": "Cash and bank balances",
+        "amount": 103000,
+        "previous": 78000
+       }
+      ],
+      "opening_capital": 1177000,
+      "opening_capital_previous": 641000,
+      "profit_to_capital": 2146000,
+      "profit_to_capital_previous": 1788000,
+      "drawings": 1693000,
+      "drawings_previous": 1252000
+     }
+    },
+    {
+     "kind": "computation",
+     "layout": "comp_h",
+     "person": 1,
+     "pages": [
+      3
+     ],
+     "fields": {
+      "assessment_year": "2026-27",
+      "net_profit": 2146000,
+      "added": [
+       {
+        "label": "Depreciation as per books",
+        "amount": 122000
+       },
+       {
+        "label": "Expenses disallowed",
+        "amount": 11000
+       }
+      ],
+      "deducted": [
+       {
+        "label": "Depreciation as per Income-tax Act",
+        "amount": 146000
+       }
+      ],
+      "business_income": 2133000,
+      "other_income": [
+       {
+        "label": "Interest on savings and deposits",
+        "amount": 24000
+       }
+      ],
+      "gross_total_income": 2157000,
+      "deductions": 150000,
+      "total_income": 2007000
+     }
+    }
+   ]
+  }
+ }
+}
