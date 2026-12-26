@@ -4,7 +4,7 @@
 # KILL_SWITCH stops every component this service runs; KILL_SWITCH_<COMPONENT> stops one: MODEL_READER (salary slips),
 # ITR_READER, OCR_READER, PDF_TEXT_READER, BUSINESS_TEXT_READER (precheck/pdf_read.py), BUREAU, JUDGEMENT_CHECKS, MASKING, VALUATION_READER, LEGAL_READER, STATEMENT_READER, FINANCIALS_READER, CERTIFICATE_READER (appraisal/readers.py) and
 # APPRAISAL_AGENT (appraisal/agent.py), Project 2C S5-9; MEMO_AGENT (appraisal/memo_agent.py, ADR-033); DOCUMENT_AGENT (ADR-035) and ACCEPT_BY_CHECKS
-# (appraisal/accept.py, ADR-034: with this or any reader or agent switch on, the officer confirms every figure of a case). Each works as an environment variable set to 1, or as a file of
+# (appraisal/accept.py, ADR-034), CLOSING_AGENT (ADR-037) and HANDOVER (appraisal/closing.py, ADR-036: no loan is released). ACCEPT_BY_CHECKS: with this or any reader or agent switch on, the officer confirms every figure of a case. Each works as an environment variable set to 1, or as a file of
 # that name in the repo folder - the file works without a restart. Read before every call.
 # Week 17 S2 (ADR-018): a third way, through the service (POST /governance/switches/{name}): stored in the applications
 # database with who, when and why. Environment and file stay the operator's switches; the service cannot undo them.

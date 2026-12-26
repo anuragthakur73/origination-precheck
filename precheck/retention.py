@@ -87,7 +87,7 @@ def run(store: A.Store, images, today: datetime.date, dry_run: bool = False, now
             store.save(new, app.version)
         if "clear_agent_text" in steps:                # after the record: a failed save leaves both for the next run
             store.clear_call_reasons(app.application_id)
-    return done + _cases(store, images, today, dry_run)
+    return done + _cases(store, images, today, dry_run) + _closings(store, today, dry_run)
 
 def _cases(store: A.Store, images, today: datetime.date, dry_run: bool) -> list[dict]:
     """The same rules for the case manager's cases (ADR-034): the clock starts at the decision, or after 90 days without a change."""
@@ -110,6 +110,24 @@ def _cases(store: A.Store, images, today: datetime.date, dry_run: bool) -> list[
         if "delete_images" in steps:
             CM.forget(case, images)
         store.case_put(case)
+    return done
+
+def _closings(store: A.Store, today: datetime.date, dry_run: bool) -> list[dict]:
+    """And for the closings (ADR-036), which hold no page: the clock starts at the handover or the cancelling, or after 90 days without a change."""
+    from appraisal import closing as CL
+    done = []
+    for c in store.closing_all():
+        steps, last = [], datetime.datetime.fromisoformat(c["events"][-1]["at"]).date()
+        if c["status"] == "open" and today >= last + datetime.timedelta(days=INACTIVE_DAYS):
+            steps.append("withdraw")
+            CL.cancel(c, REASON, "system")
+        ended = next((datetime.datetime.fromisoformat(e["at"]).date() for e in c["events"] if e["what"] in ("handed over", "cancelled")), None)
+        if ended and "withdraw" not in steps and today >= ended + datetime.timedelta(days=KEEP_DAYS) and CL.forget(c):
+            steps.append("clear_notes")
+        if steps:
+            done.append({"application_id": c["id"], "steps": steps})
+            if not dry_run:
+                store.closing_put(c)
     return done
 
 if __name__ == "__main__":

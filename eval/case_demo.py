@@ -1,5 +1,7 @@
 # The loan system on this machine for a demo or a recording: python -m eval.case_demo, then open the two pages it prints.
 #
+# Once the authority has sanctioned the home loan, the closing page takes it to its mock handover (ADR-036; repo rate to type: 5.9).
+#
 # No paid call, no key, nothing kept: the store is in memory and the readers replay stored replies (eval/case_flow.py says which are recorded from
 # the live model and which are made up). Synthetic documents only. Two cases are waiting:
 #   a business loan with its form typed, for business_pdfs/held_out_6/Q06.pdf to be uploaded on screen
@@ -44,7 +46,7 @@ def main() -> None:
         key, user = auth.new_key(name, role)
         users |= user
         print(f"  {name:<10} http://127.0.0.1:{port}/{page}/ui   key: {key}")
-    print(f"\n  file to upload: {F.BUSINESS.relative_to(F.ROOT)}\n  Ctrl+C ends it.\n", flush=True)
+    print(f"\n  file to upload: {F.BUSINESS.relative_to(F.ROOT)}\n  after the sanction, both: http://127.0.0.1:{port}/closing/ui\n  Ctrl+C ends it.\n", flush=True)
     uvicorn.run(app(users), host="127.0.0.1", port=port, log_level="warning")
 
 if __name__ == "__main__":

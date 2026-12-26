@@ -1,0 +1,117 @@
+{
+ "synthetic": true,
+ "files": {
+  "form23-good.pdf": {
+   "chassis": "MZ9SPEC1TEST00001",
+   "engine": "SP12T0000001",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "Demo Bank"
+  },
+  "form23-other_lender.pdf": {
+   "chassis": "MZ9SPEC1TEST00001",
+   "engine": "SP12T0000001",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "Sample Finance Ltd"
+  },
+  "form23-no_charge.pdf": {
+   "chassis": "MZ9SPEC1TEST00001",
+   "engine": "SP12T0000001",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "none"
+  },
+  "form23-other_car.pdf": {
+   "chassis": "MZ9SPEC1TEST00077",
+   "engine": "SP12T0000077",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "Demo Bank"
+  },
+  "card-good.pdf": {
+   "chassis": "MZ9SPEC1TEST00001",
+   "engine": "SP12T0000001",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "Demo Bank"
+  },
+  "card-other_lender.pdf": {
+   "chassis": "MZ9SPEC1TEST00001",
+   "engine": "SP12T0000001",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "Sample Finance Ltd"
+  },
+  "card-no_charge.pdf": {
+   "chassis": "MZ9SPEC1TEST00001",
+   "engine": "SP12T0000001",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "none"
+  },
+  "card-other_car.pdf": {
+   "chassis": "MZ9SPEC1TEST00077",
+   "engine": "SP12T0000077",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "Demo Bank"
+  },
+  "app-good.pdf": {
+   "chassis": "MZ9SPEC1TEST00001",
+   "engine": "SP12T0000001",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "Demo Bank"
+  },
+  "app-other_lender.pdf": {
+   "chassis": "MZ9SPEC1TEST00001",
+   "engine": "SP12T0000001",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "Sample Finance Ltd"
+  },
+  "app-no_charge.pdf": {
+   "chassis": "MZ9SPEC1TEST00001",
+   "engine": "SP12T0000001",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "none"
+  },
+  "app-other_car.pdf": {
+   "chassis": "MZ9SPEC1TEST00077",
+   "engine": "SP12T0000077",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "Demo Bank"
+  },
+  "letterhead-good.pdf": {
+   "chassis": "MZ9SPEC1TEST00001",
+   "engine": "SP12T0000001",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "Demo Bank"
+  },
+  "letterhead-other_lender.pdf": {
+   "chassis": "MZ9SPEC1TEST00001",
+   "engine": "SP12T0000001",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "Sample Finance Ltd"
+  },
+  "letterhead-no_charge.pdf": {
+   "chassis": "MZ9SPEC1TEST00001",
+   "engine": "SP12T0000001",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "none"
+  },
+  "letterhead-other_car.pdf": {
+   "chassis": "MZ9SPEC1TEST00077",
+   "engine": "SP12T0000077",
+   "made": "2027-03",
+   "valid_to": "2042-04-04",
+   "financier": "Demo Bank"
+  }
+ }
+}

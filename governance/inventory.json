@@ -945,7 +945,9 @@
     "financials_reader",
     "precheck_engine"
    ],
-   "downstream": [],
+   "downstream": [
+    "handover"
+   ],
    "commissioned": "2026-12-22",
    "next_review": "2027-12-22",
    "validation": [
@@ -1160,7 +1162,8 @@
    ],
    "downstream": [
     "appraisal_agent",
-    "memo_agent"
+    "memo_agent",
+    "handover"
    ],
    "commissioned": "2026-12-26",
    "next_review": "2027-12-25",
@@ -1308,6 +1311,158 @@
     "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
     "A person's name inside a line label (a lender, a relative) would reach the model; synthetic cases only",
     "Cases and expected outcomes were written by the author of the code; no banker has labelled them"
+   ]
+  },
+  {
+   "id": "handover",
+   "name": "Closing: Key Facts Statement, letter, conditions and handover",
+   "status": "active",
+   "is_model": false,
+   "model_basis": "Arithmetic and fixed pass/fail rules; RBI Illustration 3: fixed criteria are not a model. Material, so governed (para 7(3))",
+   "kind": "deterministic rules",
+   "source": "in-house",
+   "engine": "appraisal/closing.py, appraisal/kfs.py",
+   "version": "closing-v1, kfs-v1",
+   "code": [
+    "appraisal/closing.py",
+    "appraisal/kfs.py",
+    "appraisal/closing_service.py"
+   ],
+   "purpose": "Take a sanctioned home loan through its Key Facts Statement, letter and conditions, and open the mock handover only when nothing is open",
+   "not_for": "Loans paid out in stages, takeovers, business and car loans; sending anything to a customer; moving money",
+   "autonomy": "works out every figure and every open point; an officer records each condition and another person releases the loan (ADR-036)",
+   "tier": null,
+   "materiality": "material",
+   "tier_basis": "Its APR and EMI bind the bank, and it is the last check before a payout",
+   "roles": {
+    "owner": "Anurag",
+    "developer": "Anurag (with Claude)",
+    "validator": null,
+    "approver": null
+   },
+   "switch": "handover",
+   "switch_note": "KILL_SWITCH_HANDOVER or KILL_SWITCH: no loan is released; the steps before it go on",
+   "fallback": "No handover; the bank's own disbursement desk works from the paper file",
+   "personal_data_out": "None",
+   "upstream": [
+    "accept_by_checks",
+    "appraisal_rulebook"
+   ],
+   "downstream": [
+    "closing_agent"
+   ],
+   "commissioned": "2026-12-26",
+   "next_review": "2027-12-25",
+   "validation": [
+    {
+     "what": "RBI's own APR example (Annex B of the KFS circular)",
+     "result": "17.07%, as RBI gives",
+     "ref": "tests/test_kfs.py"
+    },
+    {
+     "what": "Every combination of open conditions (31), and 20 ways of spoiling the record behind the steps",
+     "result": "no handover opened",
+     "ref": "tests/test_closing.py"
+    }
+   ],
+   "findings": [
+    "The text of Annex A was taken from RBI's Hindi annex and its English circular page; the current Directions' own annex could not be opened",
+    "Working days leave out Sundays, second and fourth Saturdays and three national holidays; state holidays are not known",
+    "GST at 18% is in the code, not in the policy",
+    "It takes an officer's word for the evidence: no second person checks each condition",
+    "Built and tested by the same author; no independent validation (para 7(8), 28)"
+   ]
+  },
+  {
+   "id": "closing_agent",
+   "name": "Closing agent",
+   "status": "off by default",
+   "is_model": true,
+   "model_basis": "Generative AI choosing its own steps and tools over several turns (an agentic model, para 54); chatbots and similar AI are models (Illustration 4)",
+   "kind": "generative AI agent, tool use over the open conditions of one sanctioned loan",
+   "source": "third-party",
+   "engine": "Anthropic Claude Opus 5.5 (claude-opus-5-5), effort medium",
+   "version": "closing-agent-v1",
+   "code": [
+    "appraisal/closing_agent.py"
+   ],
+   "purpose": "Suggest which received paper answers which open condition, and word what to ask the customer for",
+   "not_for": "Marking a condition met; sending anything; changing a term; releasing a loan; real cases",
+   "autonomy": "chooses its own steps among its tools; everything it writes is a suggestion to the officer, and the handover never looks at it (ADR-037)",
+   "tier": "medium",
+   "tier_basis": "Agentic generative AI (para 54) whose words can reach a customer through an officer; it decides nothing; off by default",
+   "roles": {
+    "owner": "Anurag",
+    "developer": "Anurag (with Claude)",
+    "validator": null,
+    "approver": null
+   },
+   "switch": "closing_agent",
+   "switch_note": "KILL_SWITCH_CLOSING_AGENT or KILL_SWITCH; read before the run and before every tool",
+   "fallback": "The officer matches the papers, and the draft uses each condition's own words",
+   "personal_data_out": "The conditions' texts and the officer's one-line description of each paper; no name is asked for, and PAN and Aadhaar numbers are refused",
+   "upstream": [
+    "handover"
+   ],
+   "downstream": [],
+   "commissioned": "2026-12-26",
+   "next_review": "2027-12-25",
+   "validation": [
+    {
+     "what": "Scripted model: ten closings, refused requests, a run cut short, the switches",
+     "result": "as expected",
+     "ref": "tests/test_closing.py"
+    }
+   ],
+   "findings": [
+    "No live run yet: how well it tells a matching paper from a near one is not known (eval/closing.py holds the ten cases)",
+    "No independent validation: tested by its developer (para 7(8), 28)",
+    "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank"
+   ]
+  },
+  {
+   "id": "rc_reader",
+   "name": "Car registration certificate reader",
+   "status": "active",
+   "is_model": false,
+   "model_basis": "Fixed text rules on a digital PDF; RBI Illustration 3: fixed criteria are not a model",
+   "kind": "deterministic rules",
+   "source": "in-house",
+   "engine": "precheck/rc.py",
+   "version": "rc-text-v1",
+   "code": [
+    "precheck/rc.py"
+   ],
+   "purpose": "Read five fields of a car's registration certificate and compare them with the loan (DB-VL-015)",
+   "not_for": "Scans and photos; real certificates; deciding anything about a loan",
+   "autonomy": "none: it lists what is right, wrong or not found, and an officer compares with the paper",
+   "tier": null,
+   "materiality": "not material",
+   "tier_basis": "It runs after the payout, keeps nothing and changes no loan",
+   "roles": {
+    "owner": "Anurag",
+    "developer": "Anurag (with Claude)",
+    "validator": null,
+    "approver": null
+   },
+   "switch": null,
+   "switch_note": "none of its own: it calls no model and changes nothing",
+   "fallback": "The officer reads the certificate by eye",
+   "personal_data_out": "None",
+   "upstream": [],
+   "downstream": [],
+   "commissioned": "2026-12-26",
+   "next_review": "2027-12-25",
+   "validation": [
+    {
+     "what": "16 synthetic certificates in four layouts, two of them drawn after the rules were frozen",
+     "result": "80 of 80 fields",
+     "ref": "tests/test_rc.py"
+    }
+   ],
+   "findings": [
+    "Synthetic certificates only, drawn by the same author; a real one was not used",
+    "Built and tested by the same author; no independent validation (para 7(8), 28)"
    ]
   }
  ]

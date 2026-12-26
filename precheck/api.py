@@ -968,4 +968,6 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
     appraisal_service.add(api, gate=gate, db=store)   # the sanctioning authority's routes and page (Project 2C S10-12)
     from appraisal import case_service
     case_service.add(api, gate=gate, db=store, images=images, readers=pdf_readers, bureau=bureau, rules=rules, client=case_client)     # ADR-034
+    from appraisal import closing_service
+    closing_service.add(api, gate=gate, db=store, rules=rules, client=case_client)     # ADR-036
     return api

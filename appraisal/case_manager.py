@@ -16,6 +16,7 @@ import copy, dataclasses, datetime, hashlib, json, re, uuid
 from types import SimpleNamespace
 
 from appraisal import accept as K, agent as A, business_docs as BD, business_rulebook as B, financials as FN, memo as M, memo_agent as MA, note as N
+from appraisal import closing as CL
 from appraisal import statement_pdf as SP
 from appraisal.eligibility import SlipMonth
 from appraisal.rulebook import Account, Facts, recommend
@@ -877,12 +878,14 @@ def hand_over(case: dict, subject, db, narrative: str | None, run: dict | None) 
         shown, lines = N.facts_section(r, subject.file, cc.conflicts, subject.questions), N.recommendation_section(r)
         rec = {"outcome": r.outcome, "amount": r.amount, "eligible": r.eligibility.eligible if r.eligibility else None, "deviations": r.deviations,
                "approver": r.approver, "conditions": r.conditions}
+        terms = CL.terms(subject.file, r, subject.rules)
     else:
         r = B.recommend(subject.confirmed(), subject.policy)
         args = subject.code(r)
         code, stray = (lambda n: M.render(n, *args)), (lambda t: M.stray_numbers(t, *args))
         shown, lines = M.facts_section(*args), M.recommendation_section(r)
         rec = {"outcome": r.outcome, "amount": r.amount, "eligible": B._amount(subject.confirmed()) + case["typed"].get("cash_credit", 0), "deviations": [], "approver": None, "conditions": []}
+        terms = None
     if narrative and run["outcome"] != r.outcome:      # its words are about another outcome: they are left out
         narrative = None
     note = code(narrative)
@@ -892,7 +895,7 @@ def hand_over(case: dict, subject, db, narrative: str | None, run: dict | None) 
     def make(aid):
         ap = {"id": aid, "set": case["id"], "case": case["id"], "product": case["product"], "status": "awaiting_sanction", "blind": blind(aid), "source": source,
               "facts": shown + _trail(case), "makers": sorted(makers(case)), "recommendation": rec | {"lines": lines}, "note": note + "\n" + "\n".join(_trail(case)) + "\n",
-              "events": [], "decision": None, "review": None}
+              "terms": terms, "events": [], "decision": None, "review": None}
         event(ap, CHECKS, "created", source=source)
         return ap
     ap = db.appraisal_new(make)

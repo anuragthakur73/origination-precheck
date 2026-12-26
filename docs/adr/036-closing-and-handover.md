@@ -1,0 +1,43 @@
+# ADR-036: From sanction to handover, by fixed code
+
+Date: 27 Dec 2026 · Status: **proposed** · Follows the authority's decision of ADR-024 and ADR-034 · Phase 5
+
+## Context
+After the sanction a home loan still needs a Key Facts Statement (KFS), a letter, its conditions met, and a payout. The plan's test for this phase: no handover opens while
+a condition is unmet. The bank's rules are DB-HL-014 to 028 and 035. RBI's are in the [KFS circular of 15 April 2024](https://www.rbi.org.in/Scripts/FS_Notification.aspx?Id=12663).
+
+RBI moved its conduct rules for banks into the [Responsible Business Conduct Directions, 2025](https://www.rbi.org.in/SCRIPTs/BS_ViewMasDirections.aspx?id=13140), updated as on 1 October 2026.
+They define the KFS and carry its format as Annex XIII. The [same directions for NBFCs](https://rbidocs.rbi.org.in/rdocs/notification/PDFs/362MD26CA543937BA439A97E1BCFC08CF5808.PDF), paragraph 29, repeat the
+2024 rules and the same worked example. The banks' KFS paragraphs and Annex XIII themselves could not be opened here. An
+[amendment of 15 June 2026](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13485&Mode=0), in force from 1 January 2027, is about mis-selling and consent; it changes no KFS figure.
+
+## Decision
+1. **One gate, worked out afresh** (`blocks()` in `appraisal/closing.py`). It rebuilds the KFS from the sanctioned terms, compares it with the one the borrower accepted, and looks at the letter and
+   every condition. A saved status opens nothing. The answer is the full list of what is open.
+2. **Order:** decision, KFS, the borrower's acceptance, letter, the letter's acceptance, conditions, handover. DB-HL-025 wants the KFS before the sanction, but its amount is
+   known only once the authority has decided. So the authority's decision stays inside the bank, and the loan is sanctioned *to the borrower* by the letter, which needs an accepted KFS.
+3. **The KFS is arithmetic** (`appraisal/kfs.py`): EMI rounded up to a rupee, interest to the paisa, APR as 12 times the monthly internal rate of return. It gives 17.07% on RBI's own example.
+   Policy charges are read from the policy. The officer types legal, valuation, insurance and stamp duty, as an actual cost or an upper limit. None can be left out.
+4. **GST is counted in the APR**, at 18%. The refundable dishonour deposit is shown and not counted. RBI lets a lender show charges without GST; this is the more cautious way.
+5. **The KFS is valid for 3 working days.** Sundays, second and fourth Saturdays and three national holidays are left out. A lapsed or changed KFS needs a new one with a new number, and the letter falls away.
+6. **The spread is checked:** the loan's rate less the repo rate the officer types must be the spread DB-HL-013 gives this borrower.
+7. **Conditions before the payout:** each one in the legal report, property insurance, the signed agreement, the charges paid, and any the authority adds before the letter. The mortgage comes after, within 60 days of
+   the sale deed or possession, because DB-HL-023 says so.
+8. **An officer records each condition with what they saw. Another person, the authority or an admin, releases the loan.** Nobody who worked on the closing can.
+9. **The handover is a record in this database** in place of a loan system. No money moves and nothing is sent. Its own switch, `handover`, shuts it.
+10. **A car's registration certificate** is read by fixed text rules (`precheck/rc.py`) and compared with the loan: chassis, engine, the bank's charge, validity, and DB-VL-015's 30 days. It stands
+    alone, because car loans are not appraised here.
+11. **Kept:** as in ADR-016. Free words go 30 days after the handover; who did what stays. An untouched closing is cancelled after 90 days.
+
+## Tested
+All 31 combinations of open conditions, and 20 ways of changing the record behind the steps: no handover opened. Offline only; the certificates are synthetic, 80 of 80 fields right in four layouts,
+two of them drawn after the rules were frozen.
+
+## Limits
+- **Only a loan to buy a finished house or flat.** Construction, stages, repairs and takeovers are closed by hand.
+- **Business loans stop at the sanction:** the draft policy has no rate, fee, letter or security rule. RBI's KFS rules cover MSME term loans too, so this is a gap in the policy and not a choice.
+- Paying out before the mortgage exists is what the policy allows. A real bank would want cover for that time; DB-HL-023 names interim security only for a delayed mortgage.
+- DB-HL-015 charges the fee only after the sanction, and DB-HL-019 speaks of paying it at login. This follows DB-HL-015.
+- State bank holidays are not known, so a KFS can lapse a day early for the borrower. The officer then issues a new one.
+- One person records each condition. The second person sees the evidence line, not the paper.
+- KFS Part 2 says that the loan is not transferred, co-lent or digital; Demo Bank has no loan agreement or grievance officer to name.

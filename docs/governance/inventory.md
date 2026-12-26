@@ -28,6 +28,9 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **Case manager and figures accepted by checks** (`accept_by_checks`) | no | material | in-house | accept-by-checks-v1, case-manager-v1 | accepts a figure by itself when all five conditions hold; everything else is the officer's, and a person decides every loan (ADR-030, ADR-034) | `accept_by_checks` | The officer confirms every field, as before phase 4 | None |
 | **Document agent** (`document_agent`) | yes | medium | third-party | document-agent-v1 | chooses its own steps among its tools; every field of a document it named goes to the officer (ADR-035) | `document_agent` | The officer says what a paper is and asks for a better copy | Kinds of document, page counts, names of blank fields and words from a fixed list; no figure, name, page text or picture |
 | **Credit memo assistant (business loans)** (`memo_agent`) | yes | high | third-party | memo-agent-v2 | chooses its own steps among its tools; every head and fact is the officer's; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-033) | `memo_agent` | The credit officer appraises by hand; the rulebook can still be run on confirmed facts | The loan asked for, the accounts' line labels and figures, the mismatches, the rules and the officer's answers go to the model provider; no document image, PAN or borrower's name; synthetic cases only |
+| **Closing: Key Facts Statement, letter, conditions and handover** (`handover`) | no | material | in-house | closing-v1, kfs-v1 | works out every figure and every open point; an officer records each condition and another person releases the loan (ADR-036) | `handover` | No handover; the bank's own disbursement desk works from the paper file | None |
+| **Closing agent** (`closing_agent`) | yes | medium | third-party | closing-agent-v1 | chooses its own steps among its tools; everything it writes is a suggestion to the officer, and the handover never looks at it (ADR-037) | `closing_agent` | The officer matches the papers, and the draft uses each condition's own words | The conditions' texts and the officer's one-line description of each paper; no name is asked for, and PAN and Aadhaar numbers are refused |
+| **Car registration certificate reader** (`rc_reader`) | no | not material | in-house | rc-text-v1 | none: it lists what is right, wrong or not found, and an officer compares with the paper | none of its own: it calls no model and changes nothing | The officer reads the certificate by eye | None |
 
 ## Roles, dates and links (para 21)
 
@@ -49,12 +52,15 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | statement_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | pdf_text_reader | appraisal_rulebook |
 | financials_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-25 | 2027-12-25 | business_text_reader | appraisal_rulebook |
 | certificate_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | business_text_reader | appraisal_rulebook |
-| appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-25 Dec 2026; ADR-024 accepted 25 Dec 2026) | 2026-12-22 | 2027-12-22 | valuation_reader, legal_reader, statement_reader, financials_reader, precheck_engine | — |
+| appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-25 Dec 2026; ADR-024 accepted 25 Dec 2026) | 2026-12-22 | 2027-12-22 | valuation_reader, legal_reader, statement_reader, financials_reader, precheck_engine | handover |
 | business_rulebook | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | financials_reader, business_text_reader | memo_agent |
 | appraisal_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | valuation_reader, legal_reader, statement_reader, appraisal_rulebook | — |
-| accept_by_checks | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | pdf_text_reader, business_text_reader, model_reader, itr_reader, statement_reader, financials_reader, certificate_reader | appraisal_agent, memo_agent |
+| accept_by_checks | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | pdf_text_reader, business_text_reader, model_reader, itr_reader, statement_reader, financials_reader, certificate_reader | appraisal_agent, memo_agent, handover |
 | document_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | pdf_text_reader, business_text_reader, accept_by_checks | accept_by_checks |
 | memo_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | business_text_reader, financials_reader, certificate_reader, business_rulebook, accept_by_checks | — |
+| handover | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | accept_by_checks, appraisal_rulebook | closing_agent |
+| closing_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | handover | — |
+| rc_reader | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | — | — |
 
 ## Validation and findings
 
@@ -352,3 +358,38 @@ Purpose: For one business-loan case, propose which head an unusual line of the a
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 - Finding: A person's name inside a line label (a lender, a relative) would reach the model; synthetic cases only
 - Finding: Cases and expected outcomes were written by the author of the code; no banker has labelled them
+
+### Closing: Key Facts Statement, letter, conditions and handover (`handover`)
+
+Why not a model: Arithmetic and fixed pass/fail rules; RBI Illustration 3: fixed criteria are not a model. Material, so governed (para 7(3)).
+
+Purpose: Take a sanctioned home loan through its Key Facts Statement, letter and conditions, and open the mock handover only when nothing is open. Not for: Loans paid out in stages, takeovers, business and car loans; sending anything to a customer; moving money.
+
+- Validation: RBI's own APR example (Annex B of the KFS circular): 17.07%, as RBI gives (tests/test_kfs.py)
+- Validation: Every combination of open conditions (31), and 20 ways of spoiling the record behind the steps: no handover opened (tests/test_closing.py)
+- Finding: The text of Annex A was taken from RBI's Hindi annex and its English circular page; the current Directions' own annex could not be opened
+- Finding: Working days leave out Sundays, second and fourth Saturdays and three national holidays; state holidays are not known
+- Finding: GST at 18% is in the code, not in the policy
+- Finding: It takes an officer's word for the evidence: no second person checks each condition
+- Finding: Built and tested by the same author; no independent validation (para 7(8), 28)
+
+### Closing agent (`closing_agent`)
+
+Why a model: Generative AI choosing its own steps and tools over several turns (an agentic model, para 54); chatbots and similar AI are models (Illustration 4).
+
+Purpose: Suggest which received paper answers which open condition, and word what to ask the customer for. Not for: Marking a condition met; sending anything; changing a term; releasing a loan; real cases.
+
+- Validation: Scripted model: ten closings, refused requests, a run cut short, the switches: as expected (tests/test_closing.py)
+- Finding: No live run yet: how well it tells a matching paper from a near one is not known (eval/closing.py holds the ten cases)
+- Finding: No independent validation: tested by its developer (para 7(8), 28)
+- Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
+
+### Car registration certificate reader (`rc_reader`)
+
+Why not a model: Fixed text rules on a digital PDF; RBI Illustration 3: fixed criteria are not a model.
+
+Purpose: Read five fields of a car's registration certificate and compare them with the loan (DB-VL-015). Not for: Scans and photos; real certificates; deciding anything about a loan.
+
+- Validation: 16 synthetic certificates in four layouts, two of them drawn after the rules were frozen: 80 of 80 fields (tests/test_rc.py)
+- Finding: Synthetic certificates only, drawn by the same author; a real one was not used
+- Finding: Built and tested by the same author; no independent validation (para 7(8), 28)

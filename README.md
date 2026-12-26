@@ -12,7 +12,8 @@ The pre-check does **not** approve loans or predict the credit decision. A separ
 the project's decision, its AI parts off by default), recommends sanction,
 decline or refer to the sanctioning authority from fixed rules, and a person decides every loan. Nothing here
 disburses. The **loan system** ([ADR-034](docs/adr/034-case-manager.md), [case study](docs/case-study-loan-system.md), [results](docs/case-flow-eval.md)) joins these parts: a home or business
-loan goes from uploaded PDFs to a signed decision, and the officer confirms only what two readers and the checks don't settle. Try it on your machine,
+loan goes from uploaded PDFs to a signed decision, and the officer confirms only what two readers and the checks don't settle.
+A sanctioned home loan then goes through its Key Facts Statement, letter and conditions to a mock handover, which stays shut while anything is open ([ADR-036](docs/adr/036-closing-and-handover.md)). Try it on your machine,
 with no key: `python -m eval.case_demo`. Demo Bank is a fictional bank and every loan file is synthetic; no real customer data is used anywhere.
 
 **[Try it in your browser](https://anuragthakur73.github.io/origination-precheck/demo/)** — pick an example file, change the
@@ -263,6 +264,7 @@ after a change to `golden/build.py` ([list of golden files and how to review one
 | `appraisal/business_rulebook.py` | Business loans: eight ratios and one recommended outcome from confirmed figures, limits read from the draft policy ([ADR-032](docs/adr/032-business-rulebook.md)) |
 | `appraisal/memo_agent.py`, `memo.py` | The credit memo assistant for business loans: proposes heads for unusual account lines, asks the officer, drafts the memo; both live runs: 13 of 13 outcomes right, 4 of 5 unusual lines ([ADR-033](docs/adr/033-credit-memo-assistant.md)) |
 | `appraisal/case_manager.py`, `accept.py`, `document_agent.py`, `case_service.py` | One loan from upload to a signed decision, home or business: figures two readers and every check agree on are accepted, the officer settles the rest at `/case/ui`, an authority decides at `/appraisal/ui` ([ADR-034](docs/adr/034-case-manager.md), [ADR-035](docs/adr/035-document-agent.md), [results](docs/case-flow-eval.md)). `LOANPRECHECK_CASE_AGENTS=on` lets the agents run |
+| `appraisal/closing.py`, `kfs.py`, `closing_agent.py`, `closing_service.py`, `precheck/rc.py` | A sanctioned home loan to its mock handover at `/closing/ui`: Key Facts Statement with the APR, sanction letter, conditions; shut while anything is open; and a car's registration certificate against its loan ([ADR-036](docs/adr/036-closing-and-handover.md), [ADR-037](docs/adr/037-closing-agent.md)) |
 | `precheck/rules.py`, `rules_snapshot/` | Rules by product and date: saved from 1A, or live |
 | `precheck/report.py`, `docs/reports/` | The officer's report (Markdown + HTML); example reports, rebuilt and checked in CI |
 | `precheck/application.py`, `documents.py`, `api.py` | Project 2: the application record, salary slips with the officer-confirm step, the API |

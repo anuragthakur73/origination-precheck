@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Bank closings</title>
+<style>
+  :root { --ink:#1d1d1b; --quiet:#5f5e5a; --line:#d8d6cf; --bg:#faf9f6; --card:#fff; --accent:#1f5f99; --bad:#a32d2d; --good:#2f6b2f; --warn:#8a5a00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:16px 24px; background:var(--card); border-bottom:1px solid var(--line); }
+  h1 { margin:0; font-size:20px; } h2 { font-size:16px; margin:0 0 12px; } h3 { font-size:15px; margin:16px 0 4px; }
+  .quiet { color:var(--quiet); font-size:13px; } .banner { margin:8px 0 0; }
+  main { max-width:1180px; margin:0 auto; padding:16px 24px 64px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin:16px 0; }
+  label { font-size:13px; color:var(--quiet); }
+  input, select, textarea, button { font:inherit; }
+  input, select, textarea { padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; max-width:100%; }
+  input:focus, select:focus, textarea:focus, button:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  button { padding:6px 12px; border:1px solid var(--accent); border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; }
+  button.plain { background:#fff; color:var(--accent); } button:disabled { opacity:.5; cursor:wait; }
+  .row { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:end; margin:8px 0; }
+  .field { display:flex; flex-direction:column; gap:2px; min-width:200px; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.num, input.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .msg { padding:8px 12px; border-radius:6px; white-space:pre-wrap; position:fixed; left:16px; bottom:16px; max-width:calc(100vw - 32px); z-index:2; box-shadow:0 2px 8px rgba(0,0,0,.2); }
+  .msg.err { background:#fbebeb; color:var(--bad); } .msg.ok { background:#e5f4e4; color:var(--good); }
+  .hidden { display:none !important; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; background:#f0eee8; color:var(--quiet); }
+  .tag.bad { background:#fbebeb; color:var(--bad); } .tag.good { background:#e5f4e4; color:var(--good); } .tag.warn { background:#fdf3dc; color:var(--warn); }
+  .numbers { display:flex; flex-wrap:wrap; gap:8px 32px; margin:0; } .numbers div { display:flex; flex-direction:column; } .numbers dt { font-size:13px; color:var(--quiet); } .numbers dd { margin:0; font-size:20px; }
+  ul { margin:4px 0; padding-left:20px; }
+  .todo { border-top:1px solid var(--line); padding:12px 0; } .todo:first-of-type { border-top:0; }
+  .doc { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:16px; margin-top:8px; }
+  .doc img { width:100%; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  details { border-top:1px solid var(--line); padding:8px 0; } summary { cursor:pointer; }
+  pre { background:#f4f3ef; padding:12px; border-radius:6px; overflow:auto; white-space:pre-wrap; font-size:13px; }
+  @media (max-width:800px) { .doc { grid-template-columns:minmax(0, 1fr); } main { padding:8px 12px 48px; } }
+</style>
+
+</head>
+<body>
+<header>
+  <h1>From sanction to payout</h1>
+  <p class="banner quiet">Demo Bank is fictional and every loan here is synthetic. Nothing is sent to anyone and no money moves. An officer closes the open points; another person releases the loan, and only when nothing is open.</p>
+</header>
+<main>
+  <div id="msg" class="msg hidden"></div>
+  <section id="signin">
+    <h2>Sign in</h2>
+    <div class="row"><div class="field"><label for="key">Your API key (kept in this page only)</label><input id="key" type="password" autocomplete="off" size="44"></div><button id="go">Sign in</button></div>
+  </section>
+  <section id="list" class="hidden">
+    <h2>Sanctioned home loans</h2>
+    <div class="scroll"><table><thead><tr><th>Appraisal</th><th>Amount, Rs</th><th>Status</th><th>Open conditions</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="quiet" id="none">A loan appears here once the authority has sanctioned it.</p>
+  </section>
+  <section id="rcbox" class="hidden">
+    <h2>Check a car's registration certificate</h2>
+    <p class="quiet">For a car loan already paid out: is the bank's charge on the certificate, and is it the right car? The file is read and compared, not kept.</p>
+    <div class="row">
+      <div class="field"><label for="rcfile">Certificate, a PDF</label><input id="rcfile" type="file" accept="application/pdf"></div>
+      <div class="field"><label for="chassis">Chassis number on the invoice</label><input id="chassis" size="22"></div>
+      <div class="field"><label for="engine">Engine number on the invoice</label><input id="engine" size="18"></div>
+      <div class="field"><label for="paid">Paid out on</label><input id="paid" type="date"></div>
+      <button id="rcgo">Check</button>
+    </div>
+    <div id="rcout"></div>
+  </section>
+  <div id="closing" class="hidden">
+    <section>
+      <button class="plain" id="back">All loans</button>
+      <h2 id="title"></h2>
+      <dl class="numbers" id="numbers"></dl>
+    </section>
+    <section id="gate"><h2 id="gatehead"></h2><ul id="blocks"></ul><div id="release"></div></section>
+    <section id="kfsbox"><h2>1. Key Facts Statement</h2><div id="kfs"></div></section>
+    <section id="letterbox"><h2>2. Sanction letter</h2><div id="letter"></div></section>
+    <section id="condbox"><h2>3. Conditions</h2><div id="conds"></div></section>
+    <section id="askbox" class="hidden"><h2>What to ask the customer for</h2><div id="ask"></div></section>
+    <section><h2>Record</h2><pre id="events"></pre></section>
+  </div>
+</main>
+<script src="/closing/ui/app.js"></script>
+</body>
+</html>

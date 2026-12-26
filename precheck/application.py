@@ -809,6 +809,8 @@ class Store:
                          "updated_at TEXT NOT NULL, doc TEXT NOT NULL)")
         # the case manager's cases (ADR-034): one JSON document each
         self._db.execute("CREATE TABLE IF NOT EXISTS cases (id TEXT PRIMARY KEY, version INTEGER NOT NULL, updated_at TEXT NOT NULL, doc TEXT NOT NULL)")
+        # from the sanction to the handover (ADR-036): one JSON document for each sanctioned loan
+        self._db.execute("CREATE TABLE IF NOT EXISTS closings (id TEXT PRIMARY KEY, version INTEGER NOT NULL, updated_at TEXT NOT NULL, doc TEXT NOT NULL)")
         self._db.commit()
 
     # ---- cases (ADR-034)
@@ -832,6 +834,30 @@ class Store:
     def case_all(self) -> list[dict]:
         with self._lock:
             return [json.loads(r[0]) for r in self._db.execute("SELECT doc FROM cases ORDER BY updated_at DESC, id").fetchall()]
+
+    # ---- closings (ADR-036)
+    def closing_put(self, c: dict) -> dict:
+        """Store a closing as its next version. Refused if somebody saved it since it was read, or if the loan already has one."""
+        doc = c | {"version": c["version"] + 1}
+        row = (doc["version"], _now().isoformat(), json.dumps(doc, ensure_ascii=False))
+        with self._lock:
+            if c["version"] == 0:
+                n = self._db.execute("INSERT OR IGNORE INTO closings (version, updated_at, doc, id) VALUES (?, ?, ?, ?)", (*row, doc["id"])).rowcount
+            else:
+                n = self._db.execute("UPDATE closings SET version = ?, updated_at = ?, doc = ? WHERE id = ? AND version = ?", (*row, doc["id"], c["version"])).rowcount
+            self._db.commit()
+        if n != 1:
+            raise Refused("this loan already has a closing" if c["version"] == 0 else "the closing was changed by someone else meanwhile; load it again")
+        return doc
+
+    def closing_get(self, cid: str) -> dict | None:
+        with self._lock:
+            row = self._db.execute("SELECT doc FROM closings WHERE id = ?", (cid,)).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def closing_all(self) -> list[dict]:
+        with self._lock:
+            return [json.loads(r[0]) for r in self._db.execute("SELECT doc FROM closings ORDER BY updated_at DESC, id").fetchall()]
 
     # ---- appraisals (Project 2C S12)
     def appraisal_new(self, make) -> dict:

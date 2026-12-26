@@ -31,7 +31,7 @@ from precheck import auth
 from precheck.documents import _IDENTITY
 from precheck.engine import _rupees
 from precheck.officer_ui import CSP_PAGE, HEADERS, UI as _UI
-from appraisal import note as N
+from appraisal import closing as CL, note as N
 
 UI = _UI.parent.parent / "appraisal" / "ui"
 DECIDERS = {"authority", "admin"}
@@ -136,7 +136,7 @@ def add(api: FastAPI, *, gate, db) -> None:
                                      "deviations": r.deviations, "approver": r.approver,
                                      "conditions": r.conditions,
                                      "lines": N.recommendation_section(r)},
-                  "note": note, "events": [], "decision": None, "review": None}
+                  "terms": CL.terms(case.file, r, case.rules), "note": note, "events": [], "decision": None, "review": None}
             event(ap, "created", source=source)
             return ap
         ap = db.appraisal_new(make)
