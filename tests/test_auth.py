@@ -47,7 +47,8 @@ def test_every_data_route_needs_a_key(store):
     c = _c(store)
     open_ = {"/health", "/docs", "/openapi.json", "/docs/oauth2-redirect", "/redoc",
              "/ui", "/ui/app.js",                                        # the officer page holds no data (ADR-019)
-             "/appraisal/ui", "/appraisal/ui/app.js"}                    # nor the authority's (Project 2C S10)
+             "/appraisal/ui", "/appraisal/ui/app.js",                    # nor the authority's (Project 2C S10)
+             "/case/ui", "/case/ui/app.js"}                              # nor the case page (ADR-034)
     checked = []
     for route in c.app.routes:
         path = getattr(route, "path", "")

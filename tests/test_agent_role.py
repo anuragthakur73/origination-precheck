@@ -38,7 +38,8 @@ def test_agent_allowlist_is_its_tools_and_me():
     assert {p for _, p in auth.AGENT_ROUTES} - {"/me"} == {p for _, p in auth.AGENT_ROUTES if p.startswith("/agent/")}
     assert len(auth.AGENT_ROUTES) == 12        # /me, the eight tools of S2, and S3: a run starts, ask_policy, finish
 
-def test_every_other_route_refuses_the_agent_and_nothing_changes(store):
+def test_every_other_route_refuses_the_agent_and_nothing_changes(store, monkeypatch):
+    monkeypatch.setenv("LOANPRECHECK_COSTLY_PER_MIN", "100")               # this test calls every costly route in one minute
     c = TestClient(create_app(store, users=USERS))
     gid = json.loads((ROOT / "golden" / "F01.json").read_text(encoding="utf-8"))["file"]
     made = c.post("/applications", json={"product": "home_loan", "as_on": "2027-01-15"}, headers=_h(KEY_O)).json()
