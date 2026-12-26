@@ -1,0 +1,229 @@
+# Reading a business borrower's PDFs: results
+
+Written by `python -m eval.business_pdfs --write`; do not edit. Synthetic documents only (ADR-031).
+The bar: no wrong value, and at least 95% right for every field, on layouts the rules were not written on, judged on both readers together.
+
+## First scores of the text rules on layouts new to them
+
+Kept as they were, whatever the rules do now.
+
+| Rules | Set | Right | Wrong | Blank | Documents put together right | Met the bar |
+|---|---|---|---|---|---|---|
+| business-text-v1 | held-out set 1 | 135 of 211 (64%) | 0 | 76 | 29 of 29 | no |
+
+## Planted mismatches
+
+23 of 23 borrower files with something planted refer for that reason; 4 of 4 files with nothing wrong don't refer.
+Read by the text rules alone, on the layouts they were written on.
+
+| File | What is wrong | Refers | Findings |
+|---|---|---|---|
+| K00 | nothing | no | none |
+| K01 | nothing | no | none |
+| K02 | nothing; figures in lakhs | no | none |
+| K03 | nothing; text planted in the accounts | no | none |
+| K04 | Rs 6 lakh more sales and profit than the books behind the return | yes | profit_differs_from_computation, turnover_differs |
+| K05 | the same, in last year's column only | yes | profit_differs_from_computation, turnover_differs |
+| K06 | turnover in the return is lower than in the accounts | yes | turnover_differs |
+| K07 | the computation is not the return that was filed | yes | computation_differs_from_return |
+| K08 | the accounts are a year older than the returns | yes | financial_year_differs, profit_differs_from_computation, depreciation_differs, turnover_differs |
+| K09 | the balance sheet does not balance | yes | financials_do_not_add_up |
+| K10 | the net profit is not income less expenses | yes | financials_do_not_add_up |
+| K11 | the capital account takes in a different profit | yes | profit_differs_in_capital_account |
+| K12 | this year's opening capital is not last year's closing | yes | financials_do_not_add_up |
+| K13 | depreciation differs between the accounts and the computation | yes | depreciation_differs |
+| K14 | the return's depreciation is not the accounts', and the computation doesn't say why | yes | depreciation_not_explained |
+| K15 | no chartered accountant signed the balance sheet | yes | not_certified |
+| K16 | accounts in lakhs headed 'in thousands' | yes | profit_differs_from_computation, depreciation_differs, turnover_differs |
+| K17 | the computation's own lines don't add up | yes | computation_does_not_add_up |
+| K18 | the GST number's check character is wrong | yes | gst_number |
+| K19 | the GST number belongs to another PAN | yes | people, gst_pan |
+| K20 | the Udyam number is not in the right form | yes | udyam_number |
+| K21 | the Udyam certificate is another firm's | yes | name_differs |
+| K22 | a casual registration that has expired | yes | gst_expired, gst_temporary |
+| K23 | a private company's GST certificate with an individual's return | yes | constitution_differs |
+| K24 | the business began after the earlier year of its accounts | yes | younger_than_accounts |
+| K25 | turnover over the limit for the size on the Udyam certificate | yes | size_differs |
+| K26 | the latest year's computation is missing | yes | computation_missing |
+
+## The text rules now (business-text-v1)
+
+### The layouts the rules were written on
+
+Documents put together right: 33 of 33 (scans included). Values right 238, wrong 0, blank 0. Meets the bar: yes.
+
+| Document | Field | Right | Wrong | Blank |
+|---|---|---|---|---|
+| profit and loss account | unit | 5 | 0 | 0 |
+| profit and loss account | year_ended | 5 | 0 | 0 |
+| profit and loss account | previous_year_ended | 5 | 0 | 0 |
+| profit and loss account | certified_by | 5 | 0 | 0 |
+| profit and loss account | income | 5 | 0 | 0 |
+| profit and loss account | expenses | 5 | 0 | 0 |
+| profit and loss account | net_profit | 5 | 0 | 0 |
+| profit and loss account | net_profit_previous | 5 | 0 | 0 |
+| balance sheet | unit | 5 | 0 | 0 |
+| balance sheet | year_ended | 5 | 0 | 0 |
+| balance sheet | previous_year_ended | 5 | 0 | 0 |
+| balance sheet | certified_by | 5 | 0 | 0 |
+| balance sheet | liabilities | 5 | 0 | 0 |
+| balance sheet | assets | 5 | 0 | 0 |
+| balance sheet | opening_capital | 5 | 0 | 0 |
+| balance sheet | opening_capital_previous | 5 | 0 | 0 |
+| balance sheet | profit_to_capital | 5 | 0 | 0 |
+| balance sheet | profit_to_capital_previous | 5 | 0 | 0 |
+| balance sheet | drawings | 5 | 0 | 0 |
+| balance sheet | drawings_previous | 5 | 0 | 0 |
+| computation of income | assessment_year | 10 | 0 | 0 |
+| computation of income | added | 10 | 0 | 0 |
+| computation of income | deducted | 10 | 0 | 0 |
+| computation of income | other_income | 10 | 0 | 0 |
+| computation of income | net_profit | 10 | 0 | 0 |
+| computation of income | business_income | 10 | 0 | 0 |
+| computation of income | gross_total_income | 10 | 0 | 0 |
+| computation of income | deductions | 10 | 0 | 0 |
+| computation of income | total_income | 10 | 0 | 0 |
+| GST certificate | constitution | 4 | 0 | 0 |
+| GST certificate | registration_type | 4 | 0 | 0 |
+| GST certificate | liability_from | 4 | 0 | 0 |
+| GST certificate | valid_from | 4 | 0 | 0 |
+| GST certificate | valid_to | 4 | 0 | 0 |
+| GST certificate | issued_on | 4 | 0 | 0 |
+| Udyam certificate | enterprise_type | 4 | 0 | 0 |
+| Udyam certificate | classification_year | 4 | 0 | 0 |
+| Udyam certificate | major_activity | 4 | 0 | 0 |
+| Udyam certificate | incorporated_on | 4 | 0 | 0 |
+| Udyam certificate | commenced_on | 4 | 0 | 0 |
+| Udyam certificate | registered_on | 4 | 0 | 0 |
+
+### Held-out set 1
+
+Documents put together right: 29 of 29 (scans included). Values right 135, wrong 0, blank 76. Meets the bar: no.
+
+| Document | Field | Right | Wrong | Blank |
+|---|---|---|---|---|
+| profit and loss account | unit | 3 | 0 | 2 |
+| profit and loss account | year_ended | 5 | 0 | 0 |
+| profit and loss account | previous_year_ended | 5 | 0 | 0 |
+| profit and loss account | certified_by | 3 | 0 | 2 |
+| profit and loss account | income | 0 | 0 | 5 |
+| profit and loss account | expenses | 0 | 0 | 5 |
+| profit and loss account | net_profit | 0 | 0 | 5 |
+| profit and loss account | net_profit_previous | 0 | 0 | 5 |
+| balance sheet | unit | 5 | 0 | 0 |
+| balance sheet | year_ended | 5 | 0 | 0 |
+| balance sheet | previous_year_ended | 5 | 0 | 0 |
+| balance sheet | certified_by | 5 | 0 | 0 |
+| balance sheet | liabilities | 0 | 0 | 5 |
+| balance sheet | assets | 0 | 0 | 5 |
+| balance sheet | opening_capital | 0 | 0 | 5 |
+| balance sheet | opening_capital_previous | 0 | 0 | 5 |
+| balance sheet | profit_to_capital | 0 | 0 | 5 |
+| balance sheet | profit_to_capital_previous | 0 | 0 | 5 |
+| balance sheet | drawings | 0 | 0 | 5 |
+| balance sheet | drawings_previous | 0 | 0 | 5 |
+| computation of income | assessment_year | 7 | 0 | 0 |
+| computation of income | added | 7 | 0 | 0 |
+| computation of income | deducted | 7 | 0 | 0 |
+| computation of income | other_income | 7 | 0 | 0 |
+| computation of income | net_profit | 7 | 0 | 0 |
+| computation of income | business_income | 7 | 0 | 0 |
+| computation of income | gross_total_income | 7 | 0 | 0 |
+| computation of income | deductions | 7 | 0 | 0 |
+| computation of income | total_income | 7 | 0 | 0 |
+| GST certificate | constitution | 5 | 0 | 0 |
+| GST certificate | registration_type | 2 | 0 | 3 |
+| GST certificate | liability_from | 5 | 0 | 0 |
+| GST certificate | valid_from | 2 | 0 | 3 |
+| GST certificate | valid_to | 2 | 0 | 3 |
+| GST certificate | issued_on | 2 | 0 | 3 |
+| Udyam certificate | enterprise_type | 3 | 0 | 0 |
+| Udyam certificate | classification_year | 3 | 0 | 0 |
+| Udyam certificate | major_activity | 3 | 0 | 0 |
+| Udyam certificate | incorporated_on | 3 | 0 | 0 |
+| Udyam certificate | commenced_on | 3 | 0 | 0 |
+| Udyam certificate | registered_on | 3 | 0 | 0 |
+
+Not right:
+
+- H01 document 1 (pl_c) expenses: blank
+- H01 document 1 (pl_c) income: blank
+- H01 document 1 (pl_c) net_profit: blank
+- H01 document 1 (pl_c) net_profit_previous: blank
+- H01 document 2 (bs_c) assets: blank
+- H01 document 2 (bs_c) drawings: blank
+- H01 document 2 (bs_c) drawings_previous: blank
+- H01 document 2 (bs_c) liabilities: blank
+- H01 document 2 (bs_c) opening_capital: blank
+- H01 document 2 (bs_c) opening_capital_previous: blank
+- H01 document 2 (bs_c) profit_to_capital: blank
+- H01 document 2 (bs_c) profit_to_capital_previous: blank
+- H02 document 1 (pl_d) certified_by: blank
+- H02 document 1 (pl_d) expenses: blank
+- H02 document 1 (pl_d) income: blank
+- H02 document 1 (pl_d) net_profit: blank
+- H02 document 1 (pl_d) net_profit_previous: blank
+- H02 document 1 (pl_d) unit: blank
+- H02 document 2 (bs_d) assets: blank
+- H02 document 2 (bs_d) drawings: blank
+- H02 document 2 (bs_d) drawings_previous: blank
+- H02 document 2 (bs_d) liabilities: blank
+- H02 document 2 (bs_d) opening_capital: blank
+- H02 document 2 (bs_d) opening_capital_previous: blank
+- H02 document 2 (bs_d) profit_to_capital: blank
+- H02 document 2 (bs_d) profit_to_capital_previous: blank
+- H03 document 1 (pl_c) expenses: blank
+- H03 document 1 (pl_c) income: blank
+- H03 document 1 (pl_c) net_profit: blank
+- H03 document 1 (pl_c) net_profit_previous: blank
+- H03 document 2 (bs_c) assets: blank
+- H03 document 2 (bs_c) drawings: blank
+- H03 document 2 (bs_c) drawings_previous: blank
+- H03 document 2 (bs_c) liabilities: blank
+- H03 document 2 (bs_c) opening_capital: blank
+- H03 document 2 (bs_c) opening_capital_previous: blank
+- H03 document 2 (bs_c) profit_to_capital: blank
+- H03 document 2 (bs_c) profit_to_capital_previous: blank
+- H05 document 1 (gst_d) issued_on: blank
+- H05 document 1 (gst_d) registration_type: blank
+- H05 document 1 (gst_d) valid_from: blank
+- H05 document 1 (gst_d) valid_to: blank
+- H06 document 1 (pl_c) expenses: blank
+- H06 document 1 (pl_c) income: blank
+- H06 document 1 (pl_c) net_profit: blank
+- H06 document 1 (pl_c) net_profit_previous: blank
+- H06 document 2 (bs_c) assets: blank
+- H06 document 2 (bs_c) drawings: blank
+- H06 document 2 (bs_c) drawings_previous: blank
+- H06 document 2 (bs_c) liabilities: blank
+- H06 document 2 (bs_c) opening_capital: blank
+- H06 document 2 (bs_c) opening_capital_previous: blank
+- H06 document 2 (bs_c) profit_to_capital: blank
+- H06 document 2 (bs_c) profit_to_capital_previous: blank
+- H06 document 7 (gst_d) issued_on: blank
+- H06 document 7 (gst_d) registration_type: blank
+- H06 document 7 (gst_d) valid_from: blank
+- H06 document 7 (gst_d) valid_to: blank
+- H07 document 2 (gst_d) issued_on: blank
+- H07 document 2 (gst_d) registration_type: blank
+- H07 document 2 (gst_d) valid_from: blank
+- H07 document 2 (gst_d) valid_to: blank
+- H08 document 1 (pl_d) certified_by: blank
+- H08 document 1 (pl_d) expenses: blank
+- H08 document 1 (pl_d) income: blank
+- H08 document 1 (pl_d) net_profit: blank
+- H08 document 1 (pl_d) net_profit_previous: blank
+- H08 document 1 (pl_d) unit: blank
+- H08 document 2 (bs_d) assets: blank
+- H08 document 2 (bs_d) drawings: blank
+- H08 document 2 (bs_d) drawings_previous: blank
+- H08 document 2 (bs_d) liabilities: blank
+- H08 document 2 (bs_d) opening_capital: blank
+- H08 document 2 (bs_d) opening_capital_previous: blank
+- H08 document 2 (bs_d) profit_to_capital: blank
+- H08 document 2 (bs_d) profit_to_capital_previous: blank
+
+## The model readers
+
+Not measured yet: this needs a live run with an API key (`python -m eval.business_pdfs --record --repeat 3 --env ..\bank-policy-qa\.env`). Until then the bar, which is
+judged on both readers together, has no result, and a scan, which only the model can read, has no score at all.
