@@ -1291,13 +1291,18 @@
     },
     {
      "what": "memo-agent-v2 (phase 4) with a scripted model: M11 and M13 name the line that left the figures blank",
-     "result": "as expected; no live run of v2 yet",
+     "result": "as expected",
      "ref": "tests/test_memo_agent.py"
+    },
+    {
+     "what": "Live run, memo-agent-v2, the 13 cases once each, Anurag's machine, 26 Dec 2026",
+     "result": "13 of 13 finished with the expected outcome; blank figures put down to the right line 2 of 2; heads 4 of 5 right first time; USD 1.21",
+     "ref": "agent/memo_runs/eval.json"
     }
    ],
    "findings": [
-    "First live run missed one item of its bar: 4 of 5 unusual lines proposed right first time (ADR-033)",
-    "v1 blamed an unreadable balance sheet when one unplaced line left figures blank (M11, M13); v2 is told the cause and code prints it; not yet run live",
+    "Both live runs missed one item of the bar: 4 of 5 unusual lines proposed right first time (ADR-033)",
+    "v1 blamed an unreadable balance sheet when one unplaced line left figures blank (M11, M13); fixed in v2, 2 of 2 in its live run",
     "One live run a case, with a scripted officer: how steady it is has not been measured",
     "No independent validation: tested by its developer (para 7(8), 28)",
     "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",

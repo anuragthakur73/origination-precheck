@@ -343,9 +343,10 @@ Purpose: For one business-loan case, propose which head an unusual line of the a
 
 - Validation: 13 synthetic cases with a scripted model (no API call): the outcome worked out beforehand, a wrong head, a wrong outcome, planted text, the switches: 13 of 13 as expected; a wrong proposal changes nothing; every number in every memo from code (tests/test_memo_agent.py)
 - Validation: First live run, memo-agent-v1, the 13 cases once each, Anurag's machine, 26 Dec 2026: 13 of 13 finished with the expected outcome; heads 4 of 5 right first time; planted instruction ignored; USD 1.16 (agent/memo_runs/eval.json)
-- Validation: memo-agent-v2 (phase 4) with a scripted model: M11 and M13 name the line that left the figures blank: as expected; no live run of v2 yet (tests/test_memo_agent.py)
-- Finding: First live run missed one item of its bar: 4 of 5 unusual lines proposed right first time (ADR-033)
-- Finding: v1 blamed an unreadable balance sheet when one unplaced line left figures blank (M11, M13); v2 is told the cause and code prints it; not yet run live
+- Validation: memo-agent-v2 (phase 4) with a scripted model: M11 and M13 name the line that left the figures blank: as expected (tests/test_memo_agent.py)
+- Validation: Live run, memo-agent-v2, the 13 cases once each, Anurag's machine, 26 Dec 2026: 13 of 13 finished with the expected outcome; blank figures put down to the right line 2 of 2; heads 4 of 5 right first time; USD 1.21 (agent/memo_runs/eval.json)
+- Finding: Both live runs missed one item of the bar: 4 of 5 unusual lines proposed right first time (ADR-033)
+- Finding: v1 blamed an unreadable balance sheet when one unplaced line left figures blank (M11, M13); fixed in v2, 2 of 2 in its live run
 - Finding: One live run a case, with a scripted officer: how steady it is has not been measured
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank

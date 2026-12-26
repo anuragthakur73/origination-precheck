@@ -46,7 +46,18 @@ memo-agent-v1, each case once, USD 1.16 in all (median 0.085 a run, 25 s). Recor
 
 ## memo-agent-v2, phase 4
 When figures are blank, code now works out which line of the accounts is the cause, tells the assistant, and prints it in the memo under its own heading, so the memo
-is right even if the assistant words it badly. The eval checks that the assistant names the cause in M11 and M13. **Tested with a scripted model only; the live run is still to come.**
+is right even if the assistant words it badly. The eval checks that the assistant names the cause in M11 and M13. 
+
+**Live run, 26 Dec 2026** (each case once, USD 1.21, median 0.089 a run, `agent/memo_runs/eval.json`):
+
+| Measured | memo-agent-v1 | memo-agent-v2 |
+|---|---|---|
+| Finished with the expected outcome | 13 of 13 | 13 of 13 |
+| Blank figures put down to the right line (M11, M13) | not measured; wrong when read | 2 of 2 |
+| Unusual lines proposed right the first time | 4 of 5 | 4 of 5 |
+| Mismatches put to the officer | 3 of 3 | 3 of 3 |
+
+The weakness is fixed. The miss is the same one: M04's "Miscellaneous income", which its instructions say needs no sorting. One run a case, so how steady it is is still not known.
 
 ## Limits
 - The cases were written by the author of the code. The 30 cases an outside practitioner reviewed test the rulebook, not the assistant (ADR-032).
@@ -57,4 +68,4 @@ is right even if the assistant words it badly. The eval checks that the assistan
 
 ## Acceptance
 Accepted by Anurag on 26 Dec 2026 ("Accept and merge", to the question "Accept the phase 3 designs and merge phase 3 into main?").
-Accepted with one item of the live run's bar missed and the memo weakness open (see First live run); it stays off by default.
+Accepted with one item of the live run's bar missed and the memo weakness then open (fixed in v2); it stays off by default.
