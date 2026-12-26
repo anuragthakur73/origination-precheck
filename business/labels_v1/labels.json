@@ -1,0 +1,166 @@
+{
+ "about": "The decisions in the labelling sheet, and the ones Anurag adopted. NOT an independent banker set: see source.",
+ "source": {
+  "filled_in_by": "a friend of Anurag's; whether an AI tool was used is not known",
+  "adopted_by": "Anurag, 26 Dec 2026, without MSME lending experience",
+  "rules_in_view": true,
+  "changed_on_adoption": "BB03, BB04 and BB30, after seeing the rulebook's answers and Claude's recommendation"
+ },
+ "first_result": {
+  "agree": 27,
+  "of": 30,
+  "rulebook": "business-rulebook-v4"
+ },
+ "labels": {
+  "BB01": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "Debt / EBITDA >4"
+  },
+  "BB02": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "Outside liabilities / net worth 3.58"
+  },
+  "BB03": {
+   "as_entered": "refer",
+   "adopted": "sanction",
+   "reason_as_entered": "Net profit discrepancy"
+  },
+  "BB04": {
+   "as_entered": "refer",
+   "adopted": "decline",
+   "reason_as_entered": "Missing prior-year income computation"
+  },
+  "BB05": {
+   "as_entered": "sanction",
+   "adopted": "sanction",
+   "reason_as_entered": "Agreed limits met"
+  },
+  "BB06": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "Borrower type outside stated meets rule"
+  },
+  "BB07": {
+   "as_entered": "sanction",
+   "adopted": "sanction",
+   "reason_as_entered": "Agreed limits met"
+  },
+  "BB08": {
+   "as_entered": "decline",
+   "adopted": "decline",
+   "reason_as_entered": "DSCR below 1.20"
+  },
+  "BB09": {
+   "as_entered": "decline",
+   "adopted": "decline",
+   "reason_as_entered": "DSCR below 1.20"
+  },
+  "BB10": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "Repayment schedule missing"
+  },
+  "BB11": {
+   "as_entered": "sanction",
+   "adopted": "sanction",
+   "reason_as_entered": "Agreed limits met"
+  },
+  "BB12": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "Owner credit score 688"
+  },
+  "BB13": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "Turnover mismatch"
+  },
+  "BB14": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "No credit history"
+  },
+  "BB15": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "Term debt / net worth 2.27"
+  },
+  "BB16": {
+   "as_entered": "sanction",
+   "adopted": "sanction",
+   "reason_as_entered": "Agreed limits met"
+  },
+  "BB17": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "Sales fell 7.6%"
+  },
+  "BB18": {
+   "as_entered": "sanction",
+   "adopted": "sanction",
+   "reason_as_entered": "Agreed limits met"
+  },
+  "BB19": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "Liquidity, DSCR, liabilities and debtor days"
+  },
+  "BB20": {
+   "as_entered": "decline",
+   "adopted": "decline",
+   "reason_as_entered": "Owner credit score 646"
+  },
+  "BB21": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "Sales fall and debtor days"
+  },
+  "BB22": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "Debtor days 112"
+  },
+  "BB23": {
+   "as_entered": "decline",
+   "adopted": "decline",
+   "reason_as_entered": "DSCR below 1.20"
+  },
+  "BB24": {
+   "as_entered": "sanction",
+   "adopted": "sanction",
+   "reason_as_entered": "Agreed limits met"
+  },
+  "BB25": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "Requested facilities above ₹500 lakh"
+  },
+  "BB26": {
+   "as_entered": "decline",
+   "adopted": "decline",
+   "reason_as_entered": "Current ratio below 1.00"
+  },
+  "BB27": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "Current ratio 1.12"
+  },
+  "BB28": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "DSCR and interest coverage"
+  },
+  "BB29": {
+   "as_entered": "refer",
+   "adopted": "refer",
+   "reason_as_entered": "DSCR 1.34"
+  },
+  "BB30": {
+   "as_entered": "refer",
+   "adopted": "decline",
+   "reason_as_entered": "Guarantor NPA; policy not set"
+  }
+ }
+}

@@ -80,7 +80,7 @@
    "effective_to": null,
    "section": "process",
    "title": "Checks that the documents agree",
-   "text": "The case is referred when the documents do not agree: the officer does not confirm that every document is of the same borrower; the financial year and assessment year do not match; total assets differ from total liabilities plus capital by more than rounding; the net profit in the accounts and the starting profit in the computation differ by more than 1%; turnover in the return and the accounts differs by more than 1%; or a difference between book and tax depreciation is not explained in the computation.",
+   "text": "The case is referred when the documents do not agree: the officer does not confirm that every document is of the same borrower; the financial year and assessment year do not match; total assets differ from total liabilities plus capital by more than rounding; the net profit in the accounts and the starting profit in the computation differ by more than 1%; turnover in the return and the accounts differs by more than 1%; or a difference between book and tax depreciation is not explained in the computation. A difference no longer refers the case once an officer has recorded the reason for it.",
    "params": {
     "same_borrower_confirmed": true,
     "years_match": true,
@@ -97,7 +97,7 @@
    "review": "needs_review",
    "synthetic": true,
    "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-003",
-   "content_hash": "d4f078147d1a745512961ad46192a7aab97b5775c780745c476fdbf9e628c4b4"
+   "content_hash": "273daa4e61df49e87b5a527d6334c7f2a120a3b0119764a83badbcb3ab084b4a"
   },
   {
    "id": "DEMO-BANK-BUSINESS-LOAN-POLICY:DB-BL-004@0.1.0",

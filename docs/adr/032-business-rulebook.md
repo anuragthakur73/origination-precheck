@@ -22,10 +22,20 @@ a word. Three borrowers were worked by hand before this code existed (ADR-025).
    declines, no history refers. Two limits moved from the draft: term debt to net worth declines above 3, not 4, and a fall in sales of up to 5% meets.
 7. **One-off income is left out of DSCR** as well as EBITDA (Anurag, 26 Dec 2026). In case M04 that moves DSCR from 3.25 to 0.22. Other income nobody
    has sorted counts as regular only while no band depends on it; otherwise the case is referred for missing evidence.
-8. **The policy is read while still a draft, and the result says so** (`draft`). Nothing calls the module yet.
+8. **Decided by Anurag on three labelled cases, 26 Dec 2026**: a borrower or guarantor who is an NPA is declined (BB30, DB-BL-004); a ratio in its
+   decline band declines even when a document is missing (BB04, DB-BL-015); a difference an officer has explained in writing does not refer
+   (BB03, DB-BL-003, as decision 5).
+9. **The policy is read while still a draft, and the result says so** (`draft`). Nothing calls the module yet.
+
+## The 30 labelled cases
+`business/labels_v1`, scored by `eval/business_labels.py`: **27 of 30 as entered**, 30 of 30 after Anurag changed the three above. This is weak evidence.
+A friend of Anurag's filled in the sheet with the rules in view, and whether an AI tool was used is not known. Anurag adopted the decisions without
+MSME lending experience. The set shows that the rules are applied as written, not that they are right. Never call it banker-labelled.
 
 ## Limits
-- The policy is still a draft as a whole: DB-BL-002, 003, 004, 013, 014 and 016 are not confirmed. No banker has checked the hand-worked cases.
+- **The limits and rules are project decisions, not an MSME lender's.** Anurag's 14 years are in retail lending. An MSME credit officer should check
+  them before anyone relies on them.
+- The policy is still a draft as a whole: DB-BL-002, 013, 014, 016 and the rest of 003 and 004 are not confirmed. No banker has checked the hand-worked cases.
 - Loans from friends or relatives ("other borrowings") count in total outside liabilities and total debt, not in term debt.
 - The ratios count the new term loan but not a rise in the cash credit limit.
 - A balance sheet does not show how old the debtors are, so the working capital suggestion waits for that figure.

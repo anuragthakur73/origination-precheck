@@ -19,10 +19,11 @@ lines as they like, and code knows only the common names.
 
 ## Tested so far, with a scripted model and no API call
 13 synthetic cases, each with one thing changed, come to the outcome worked out beforehand. A wrong head, a wrong outcome and an instruction
-planted in a label change nothing. **There has been no live run, so how well it proposes heads and writes is not known.**
+planted in a label change nothing. `eval/memo_agent.py` runs them with the live model and counts the heads right first time, the mismatches asked
+about and the outcomes. **There has been no live run, so how well it proposes heads and writes is not known.**
 
 ## Limits
-- The cases were written by the author of the code. The plan asks for about 30 cases labelled by Anurag before any live run.
+- The cases were written by the author of the code. The 30 labelled cases test the rulebook, not the assistant, and are weak evidence (ADR-032).
 - A person's name inside a label ("Loan from ...") would reach the model. Synthetic cases only until that is masked.
 - It has no screen: the shared sign-off page is phase 4.
 - A loan whose name holds the word "capital" is taken by code as the owner's capital. The capital account then does not add up, so no figure is used

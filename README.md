@@ -257,6 +257,7 @@ after a change to `golden/build.py` ([list of golden files and how to review one
 | `precheck/judge.py`, `onea.py` | Judgement checks via 1A `/v1/answer`; the 1A client (fails closed) |
 | `financial_docs/`, `appraisal/financials.py` | Made-up profit and loss accounts, balance sheets and computations of income; the lines read, added up and set against the ITR by code ([ADR-026](docs/adr/026-financial-statements.md)) |
 | `business/` | Three made-up business borrowers worked by hand from the draft business-loan rules, before any calculator ([ADR-025](docs/adr/025-business-loan-cases.md)) |
+| `business/labels_v1/` | 30 made-up business loans with labels, scored by `python -m eval.business_labels`: 27 of 30 as entered; **not** an independent banker set ([results](business/labels_v1/RESULTS.md)) |
 | `appraisal/business_rulebook.py` | Business loans: eight ratios and one recommended outcome from confirmed figures, limits read from the draft policy; not connected to any screen yet ([ADR-032](docs/adr/032-business-rulebook.md)) |
 | `appraisal/memo_agent.py`, `memo.py` | The credit memo assistant for business loans: proposes heads for unusual account lines, asks the officer, drafts the memo; no live run yet ([ADR-033](docs/adr/033-credit-memo-assistant.md)) |
 | `precheck/rules.py`, `rules_snapshot/` | Rules by product and date: saved from 1A, or live |
