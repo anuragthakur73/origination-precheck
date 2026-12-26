@@ -69,16 +69,23 @@ class Reason(_V):
     reason: str = Field(max_length=300)
     without_agent: bool = False
 
+BALANCES = ("opening_balance", "closing_balance")           # of a bank statement: kept in paise, shown and typed in rupees
+
+def in_paise(fields: dict) -> dict:
+    """What an officer sent, with a statement's balances as the case keeps them. Anything that is not an amount goes on, to be refused there."""
+    return {f: round(v * 100) if f in BALANCES and isinstance(v, (int, float)) and not isinstance(v, bool) else v for f, v in fields.items()}
+
 def view(case: dict, w: dict) -> dict:
     """A case for a person. What the rules or an agent made of it is left out: the authority asks for that, after the facts (ADR-024)."""
     docs = []
     for d in case["docs"]:
         v = {f: x for f, x in d["values"].items() if f != "figures"}
-        for f in ("opening_balance", "closing_balance"):
+        for f in BALANCES:
             if v.get(f) is not None:
                 v[f] = v[f] / 100
+        said = {f: x / 100 if f in BALANCES and x is not None else x for f, x in d["confirmed"].items()}
         docs.append({"id": d["id"], "kind": d["kind"], "name": CM.NAME.get(d["kind"]), "pages": len(d["pages"]), "told": d["told"], "locked": d["locked"],
-                     "signature": d["signature"], "notes": d["notes"], "values": v, "figures": d["values"].get("figures"), "confirmed": d["confirmed"], "by": d["by"],
+                     "signature": d["signature"], "notes": d["notes"], "values": v, "figures": d["values"].get("figures"), "confirmed": said, "by": d["by"],
                      "why": {f: x for f, x in w["routes"].get(d["id"], {}).items() if x}, "deleted": d.get("deleted"),
                      "readers": [{"by": r["by"], "error": r["error"], "values": {f: x for f, x in r["values"].items() if d["agree"].get(f) == "differ"}} for r in d["reads"].values()]})
     runs = [{k: r[k] for k in ("agent", "purpose", "at", "version", "stop", "steps", "cost_usd")} for r in case["runs"]]
@@ -200,7 +207,7 @@ def add(api: FastAPI, *, gate, db, images, readers, bureau, rules, client=None) 
             return change(cid, body.version, lambda c: do(c, body, did, auth.by()), go)
         api.post(path, name=path.rsplit("/", 1)[-1])(route)
 
-    maker("/cases/{cid}/documents/{did}/confirm", Values, lambda c, b, did, by: CM.confirm(c, did, b.fields, by))
+    maker("/cases/{cid}/documents/{did}/confirm", Values, lambda c, b, did, by: CM.confirm(c, did, in_paise(b.fields), by))
     maker("/cases/{cid}/documents/{did}/kind", KindIs, lambda c, b, did, by: CM.reread(c, did, images, readers, by, b.kind))
     maker("/cases/{cid}/documents/{did}/read-again", _V, lambda c, b, did, by: CM.reread(c, did, images, readers, by))
     maker("/cases/{cid}/facts", Typed, lambda c, b, did, by: CM.type_facts(c, b.typed, by))
