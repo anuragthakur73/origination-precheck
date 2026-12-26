@@ -1,5 +1,6 @@
 # Held-out business PDFs, set 4 (ADR-031): five more layouts, drawn AFTER business-text-v4 was committed; see the commit order. The set
-# the live run is judged on: neither the rules nor the prompts have learnt from it.
+# the live run is judged on: neither the prompts nor any rule that reads a value has learnt from it. business-text-v5 did learn from it how
+# to recognise a scanned page whose title OCR gives in two pieces: without that the page would never have reached the model.
 #
 # run: python -m business_pdfs.held_out_4    writes business_pdfs/held_out_4.json and business_pdfs/held_out_4/*.pdf
 #

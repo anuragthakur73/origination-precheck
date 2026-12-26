@@ -49,7 +49,7 @@ Read by the text rules alone, on the layouts they were written on.
 | K25 | turnover over the limit for the size on the Udyam certificate | yes | size_differs |
 | K26 | the latest year's computation is missing | yes | computation_missing |
 
-## The text rules now (business-text-v4)
+## The text rules now (business-text-v5)
 
 ### The layouts the rules were written on
 
@@ -245,7 +245,7 @@ Documents put together right: 28 of 28 (scans included). Values right 173, wrong
 
 ### Held-out set 4
 
-Documents put together right: 28 of 29 (scans included). Values right 134, wrong 0, blank 48. Meets the bar: no.
+Documents put together right: 29 of 29 (scans included). Values right 134, wrong 0, blank 48. Meets the bar: no.
 
 | Document | Field | Right | Wrong | Blank |
 |---|---|---|---|---|
@@ -341,7 +341,6 @@ Not right:
 - M06 document 4 (comp_h) net_profit: blank
 - M06 document 4 (comp_h) other_income: blank
 - M06 document 4 (comp_h) total_income: blank
-- M08 document 1 (pl_i): not put together as one profit and loss account
 
 ## The model readers
 

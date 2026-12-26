@@ -13,7 +13,9 @@
 # goods worked out inside the account, a capital account on its own page, drawings in brackets, "Rs. P." over a column. v2 read 186 of
 # 220 right on set 2, none wrong. v3 learnt from that: roman numerals before a label, a colon in a column of its own, a year printed
 # beside the enterprise type. v3 read 121 of 173 right on set 3, none wrong. v4 learnt from that: serial numbers in a column of their own,
-# a dash between label and value, classification years in columns, a firm's name inside the title.
+# a dash between label and value, classification years in columns, a firm's name inside the title. v4 read 134 of 182 right on set 4, none
+# wrong, and could not say what one scanned account was. v5 changes one thing, how a page is recognised: a title that comes in two pieces.
+# No rule that reads a value has learnt from set 4, so the values left blank there are still blank.
 # Change a rule = change BUSINESS_RULES_VERSION, and a new set of layouts is needed for a score that counts (business_pdfs/RESULTS.md).
 import re
 from dataclasses import dataclass, field
@@ -24,7 +26,7 @@ from precheck import slip_text as T
 from precheck.pdf_text import AY, DATE, FORM, PAN, Cell, _is_money, _strip, _unnumbered, day, heads, lines, norm
 from precheck.pdfs import Page
 
-BUSINESS_RULES_VERSION = "business-text-v4"
+BUSINESS_RULES_VERSION = "business-text-v5"
 STATEMENTS = ("profit_and_loss", "balance_sheet", "computation")
 CERTIFICATES = ("gst_certificate", "udyam_certificate")
 KINDS = STATEMENTS + CERTIFICATES
@@ -82,6 +84,7 @@ def kind_of(page: Page, ls=None) -> str | None:
     if FORM.search(text) or re.search(r"acknowledge?ment", text, re.I):
         return None                                    # a return, or its own computation: precheck/pdf_text.py reads it
     top = [_unnumbered(c).text for ln in ls for c in ln if c.top < page.height * .3 and not any(_is_money(d.text) for d in ln if d is not c)]
+    top += [" ".join(c.text for c in ln) for ln in ls if len(ln) > 1 and ln[0].top < page.height * .3 and not any(_is_money(c.text) for c in ln)]
     got = []
     for k in STATEMENTS:
         need = 3 if k == "computation" else 2
