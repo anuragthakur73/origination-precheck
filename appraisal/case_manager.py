@@ -509,6 +509,8 @@ def _papers(case: dict, images, give) -> list[BD.Paper]:
                                 any(not r["error"] for r in d["reads"].values()) or bool(_officers(d))))
     return out
 
+OTHERS = "people_pan"
+
 def _extra(case: dict, images) -> list[BD.Finding]:
     """Checks on the files themselves, for either product: a signature that does not hold, and documents of more than one person."""
     out = [BD.Finding(f"signature_{d['id']}", False, f"{d['id']}: {R.SIGNATURE[d['signature']][1]}", None) for d in case["docs"]
@@ -516,7 +518,9 @@ def _extra(case: dict, images) -> list[BD.Finding]:
     if case["product"] == "home_loan" and images is not None:
         ws = [who(case, d, images) for d in case["docs"] if d["kind"] in ("salary_slip", "itr", "bank_statement")]
         people = {n for n in X.number_people([{k: w.get(k) for k in ("pan", "name", "account")} for w in ws]) if n} if ws else set()
-        if len(people) > 1:
+        if len({w["pan"] for w in ws if w.get("pan")}) > 1:            # two PANs are two people: no reason of an officer's makes them one
+            out.append(BD.Finding(OTHERS, False, f"the documents belong to {len(people)} different people: their PANs differ", None))
+        elif len(people) > 1:
             out.append(BD.Finding("people", False, f"the documents belong to {len(people)} different people", None))
     return out
 
@@ -735,7 +739,7 @@ def work(case: dict, images, rules=None) -> dict:
             add("bureau", f"decide {len(rep.loans())} open loan(s) on the bureau report", loans=[a.model_dump(mode="json") for a in rep.loans()])
         cc = ac.cross_check()
         from appraisal.conflicts import CHECK, CORRECT, UNUSABLE
-        mismatches += _grouped(case, extra["findings"], lambda f: True, None)
+        mismatches += _grouped(case, extra["findings"], lambda f: f.code != OTHERS, None)
         for c in cc.conflicts:
             if c.kind in UNUSABLE or c.kind in ("valuation_missing", "legal_missing", "legal_incomplete"):
                 continue
@@ -772,6 +776,8 @@ def work(case: dict, images, rules=None) -> dict:
         for m in mismatches:
             if m["clearable"] and not m["cleared"]:
                 add("check", m["text"], code=m["code"], rule=m["rule"], proposed=case["proposals"].get(m["code"]))
+            elif not m["clearable"] and not m["cleared"]:          # nothing the officer writes settles it: another paper does, or the case goes on and is referred
+                add("paper", m["text"] + ": bring the right paper, or send the case on as it is", code=m["code"], rule=m["rule"])
     if case["runs"] and (r := case["runs"][-1]) and r["agent"] == AGENT[case["product"]] and r["stop"] != "submitted" and r["purpose"] == "write" \
             and r["on"] == fingerprint(case) and not case["without_agent"]:
         add("agent", f"the assistant stopped ({r['stop'].replace('_', ' ')}): try it again, or go on without it", stop=r["stop"])

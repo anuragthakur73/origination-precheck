@@ -327,3 +327,11 @@ def test_retention_clears_peoples_words_and_keeps_who_did_what():
 def test_the_page_holds_no_data_and_runs_only_its_own_script(api):
     r = api.get("/closing/ui")
     assert r.status_code == 200 and "script-src 'self'" in r.headers["content-security-policy"] and "innerHTML" not in api.get("/closing/ui/app.js").text
+
+def test_the_live_run_is_scored_as_it_was_recorded():
+    from eval.closing import OUT
+    rec = json.loads(OUT.read_text(encoding="utf-8"))
+    s = {c["id"]: judge(c, rec["runs"][c["id"]]) for c in CASES}
+    assert rec["version"] == CA.VERSION == "closing-agent-v1" and all(r["stop"] == "submitted" for r in rec["runs"].values())
+    assert sum(x["right"] for x in s.values()) == sum(x["of"] for x in s.values()) == 19 and not any(x["wrongly_matched"] for x in s.values())
+    assert round(sum(r["cost_usd"] for r in rec["runs"].values()), 2) == .23 and rec["runs"]["E09"]["audit"]["matches"] == []

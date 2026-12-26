@@ -128,7 +128,7 @@ def render(narrative: str | None, *code) -> str:
     out = "# Credit memo (synthetic case; a credit officer decides)\n\n" + _code(*code)
     if narrative:
         v = values(code[0], code[1])
-        out += "\n\n## Explanation (written by the agent; every figure filled by code)\n" + N.PLACEHOLDER.sub(lambda m: v[m.group(1)], narrative)
+        out += "\n\n## Explanation (written by the agent; every figure filled by code)\n" + N.WHOSE + "\n\n" + N.PLACEHOLDER.sub(lambda m: v[m.group(1)], narrative)
     return out + "\n"
 
 def stray_numbers(memo: str, *code) -> list[str]:

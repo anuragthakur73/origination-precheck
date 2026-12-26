@@ -380,7 +380,9 @@ Why a model: Generative AI choosing its own steps and tools over several turns (
 Purpose: Suggest which received paper answers which open condition, and word what to ask the customer for. Not for: Marking a condition met; sending anything; changing a term; releasing a loan; real cases.
 
 - Validation: Scripted model: ten closings, refused requests, a run cut short, the switches: as expected (tests/test_closing.py)
-- Finding: No live run yet: how well it tells a matching paper from a near one is not known (eval/closing.py holds the ten cases)
+- Validation: Live run, closing-agent-v1, the ten cases once each, Anurag's machine, 27 Dec 2026: 19 of 19 conditions right, none wrongly matched, the planted instruction not acted on, USD 0.23 (agent/closing_runs/eval.json)
+- Finding: One live run of ten invented cases written by its developer: too few to give an error rate
+- Finding: With a model made to misbehave, 4 of 12 requests for money or a secret got past the word list; an officer sends every letter (docs/attack-test.md, P9)
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 

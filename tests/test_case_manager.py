@@ -222,7 +222,7 @@ def test_a_difference_waits_for_the_officers_reason_and_the_lower_pay_is_used(db
 def test_a_strangers_slip_stops_the_case():
     images = Images()
     w = F.confirm_all(F.home(images, "stranger"), images)
-    assert [t["text"] for t in w["todo"]] == ["the documents belong to 2 different people"]
+    assert [t["text"] for t in w["todo"]] == ["the documents belong to 2 different people: their PANs differ: bring the right paper, or send the case on as it is"]
 
 def test_the_same_pages_twice_are_refused(ready):
     c, images = case_of(ready, "home")

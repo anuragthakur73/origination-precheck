@@ -236,6 +236,8 @@ def cancel(c: dict, reason: str, by: str) -> None:
 def outstanding(c: dict, stage: str = BEFORE) -> list[dict]:
     return [x for x in c["conditions"] if x["stage"] == stage and not x["met"]]
 
+NEVER = "Pay only the charges in your Key Facts Statement, to the bank, against its receipt. We never ask for cash, gifts, a password, a PIN, an OTP or card details."
+
 def draft(c: dict) -> str | None:
     """The message to the customer about what is still open: the agent's words where it wrote some, else the condition's own. An officer sends it; nothing here does."""
     want = [x for x in outstanding(c) if x["who"] == CUSTOMER]
@@ -243,7 +245,7 @@ def draft(c: dict) -> str | None:
         return None
     said = {q["condition"]: q["text"] for q in c["requests"]}
     return "Before we can pay out your home loan, please give us:\n" + "\n".join(f"{i}. {said.get(x['id'], x['text'])}" for i, x in enumerate(want, 1)) \
-        + "\nIf you have already given us one of these, tell us when, and we will look for it.\n"
+        + "\nIf you have already given us one of these, tell us when, and we will look for it.\n" + NEVER + "\n"
 
 # ------------------------------------------------------------------ the gate
 def blocks(c: dict, ap: dict | None, rules, by: str | None = None) -> list[str]:

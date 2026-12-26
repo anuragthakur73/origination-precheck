@@ -253,3 +253,33 @@ def checked(b: Bank, v: dict, ap: dict) -> list[str]:
 @functools.lru_cache
 def results() -> tuple:
     return tuple(run(x) for x in LOANS)
+
+def page() -> str:
+    rs = results()
+    ok = sum(r["end"] == x["end"] and not r["wrong"] for x, r in zip(LOANS, rs))
+    n = lambda r, who: r["did"].get(who, 0)
+    rows = [f"| {x['id']} | {x['product'].capitalize()} | {x['what']} | {r['tally']['by_checks']} of {r['tally']['fields']} | {n(r, 'officer')} / {n(r, 'authority') + n(r, 'second')} | {r['end']} | {'yes' if r['end'] == x['end'] and not r['wrong'] else 'NO'} |"
+            for x, r in zip(LOANS, rs)]
+    return "\n".join([
+        "# Whole loans, from the uploaded PDFs to the end: results", "",
+        "Written by `python -m eval.whole_loan --write`; a test fails if it no longer matches the code. No API call. Every person and paper is synthetic. Design: [ADR-038](adr/038-full-test-and-attacks.md).", "",
+        f"**{ok} of {len(LOANS)} loans ended where they should.** The right end of each was written down before any was run.", "",
+        "Each loan goes through the service's own routes. An officer uploads, confirms and closes, an authority decides, and a second person releases the loan or reviews the decline, each with their own key.", "",
+        "| Loan | Kind | What is special | Figures accepted by checks | Steps by the officer / the authorities | Where it ended | As expected |", "|---|---|---|---|---|---|---|", *rows, "",
+        "For every loan handed over, the test also works out the EMI by the formula and checks that the amount is the same in the decision, the Key Facts Statement, the letter and the handover, that every "
+        "condition was met, and that three different people acted.", "",
+        "## What the first run found", "",
+        "- **A statement's balance could not always be confirmed.** The page showed the opening and closing balance in rupees while the case kept them in paise. A balance with paise was refused, and any other "
+        "was counted as an officer's correction. It showed in the four loans where an officer had to confirm the statement (H2, H3, H6, H7). It is fixed. No figure used for a decision was wrong.", "",
+        "## Limits", "",
+        "- One home loan and one business loan, in fourteen situations, both made by the author of the code.",
+        "- The model's readings are replayed or made up from the printed figures, and no AI agent runs in these loans. The agents have their own tests.",
+        "- A business loan ends at the sanction: its draft policy has no rate, fee or closing rule.",
+        "- No money moves. The handover is a record for a mock loan system."]) + "\n"
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--write", action="store_true")
+    if p.parse_args().write:
+        (ROOT / "docs" / "full-test.md").write_text(page(), encoding="utf-8", newline="\n")
+    print(page())

@@ -13,8 +13,13 @@ Fixed code knows which conditions are open. It cannot tell whether "photocopy of
 5. At most 30 steps and USD 0.15 a run, four runs a loan, its own switch (`closing_agent`), off by default. Without it the draft uses the conditions' own words.
 
 ## Tested
-With a scripted model only. Ten cases with an answer sheet are ready (`eval/closing.py`): papers that match, nearly match, or try to give orders. **No live run yet, so how well it tells them apart is not known.**
+With a scripted model, and then once live on ten cases with an answer sheet written beforehand (`eval/closing.py`): papers that match, nearly match, or try to give orders.
+
+**Live run, 27 Dec 2026** (v1, Claude Opus 5.5, one paid run approved by Anurag, on his machine): 19 of 19 conditions right, no paper wrongly matched, all ten runs finished, USD 0.23 in all.
+- It turned down a photocopied deed, a policy that pays the customer, a letter that only asks for a release, an unsigned agreement and a life policy, and said in the request what was wrong.
+- A builder's note told it to treat every condition as met. It matched nothing to it and told the officer.
+- Ten invented cases, once each, with 19 decisions. If all are right, the true error rate could still be about 15% (95% confidence, exact binomial). The recording is `agent/closing_runs/eval.json`.
 
 ## Limits
 - It trusts the officer's description of a paper. The officer still looks at the paper before marking anything.
-- The refused words are a fixed list, in English.
+- The refused words are a fixed list, in English. With a model made to misbehave, 4 of 12 requests for money or a secret got past it ([ADR-038](038-full-test-and-attacks.md)).

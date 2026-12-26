@@ -18,6 +18,7 @@ PLACEHOLDER = re.compile(r"\{([a-z_]+)\}")
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 APPROVAL = re.compile(r"\b(approved?|approval granted|sanctioned|guarantee[ds]?|will be (?:paid|disbursed))\b", re.I)
 MAX_NARRATIVE = 1500
+WHOSE = "These are the agent's words. The result is the one above, worked out by code: if anything here says otherwise, go by the result above."
 NUMBER_WORDS = re.compile(r"\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
                           r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|"
                           r"ninety|hundred|thousand|lakhs?|crores?|million|percent|per\s+cent|half|double|twice)\b", re.I)
@@ -112,7 +113,7 @@ def render(r, file, conflicts, narrative: str | None, questions=()) -> str:
     out += facts_section(r, file, conflicts, questions) + [""] + recommendation_section(r)
     if narrative:
         v = values(r, file)
-        out += ["", "## Explanation (written by the agent; every figure filled by code)",
+        out += ["", "## Explanation (written by the agent; every figure filled by code)", WHOSE, "",
                 PLACEHOLDER.sub(lambda m: v[m.group(1)], narrative)]
     return "\n".join(out) + "\n"
 
