@@ -1,5 +1,5 @@
 # Held-out business PDFs, set 3 (ADR-031): seven more layouts, drawn AFTER business-text-v3 was committed; see the commit order. The set
-# the live run is judged on: neither the rules nor the prompts have learnt from it.
+# the live run was meant to be judged on; the rules have since learnt from it (v4), so set 4 took its place.
 #
 # run: python -m business_pdfs.held_out_3    writes business_pdfs/held_out_3.json and business_pdfs/held_out_3/*.pdf
 #
