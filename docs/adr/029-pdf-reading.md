@@ -63,7 +63,7 @@ pypdfium2 (BSD-3-Clause or Apache-2.0) to open, draw and split; pyHanko (MIT) fo
 files. PyMuPDF was not used: it is AGPL or a paid licence.
 
 ## Results (synthetic, offline, 25 Dec 2026)
-Four rounds. Each time the rules were frozen in a commit, new layouts were drawn, and the first score was kept
+Four rounds, then set 5 (26 Dec 2026), drawn for the model's `statement-page-v2`. Each time the rules were frozen in a commit, new layouts were drawn, and the first score was kept
 (`pdf_docs/RESULTS.md`):
 
 | Rules | New layouts | Right | Wrong | Blank |
@@ -72,6 +72,7 @@ Four rounds. Each time the rules were frozen in a commit, new layouts were drawn
 | v2 | set 2 | 87 of 95 (92%) | 2 | 6 |
 | v3 | set 3 | 62 of 95 (65%) | 6 | 27 |
 | v5 | set 4 | 95 of 95 (100%) | 0 | 0 |
+| v5 | set 5 | 88 of 95 (93%) | 0 | 7 |
 
 - **The bar (0 wrong, at least 95% of every field, on layouts not seen before) was missed three times by the rules alone and met on set 4.**
   One pass on six layouts, drawn by the same author, is weak evidence: v4 and v5 had learnt from three sets by then, and real layouts vary more.

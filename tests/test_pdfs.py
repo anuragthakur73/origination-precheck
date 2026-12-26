@@ -619,7 +619,7 @@ def test_no_set_has_a_wrong_value_now_and_first_scores_are_kept():
     first = json.loads(E.FIRST.read_text(encoding="utf-8"))
     assert [(r["rules"], r["set"], r["right"], r["wrong"], r["blank"]) for r in first] == [
         ("pdf-text-v1", "held_out", 93, 0, 22), ("pdf-text-v2", "held_out_2", 87, 2, 6), ("pdf-text-v3", "held_out_3", 62, 6, 27),
-        ("pdf-text-v5", "held_out_4", 95, 0, 0)]
+        ("pdf-text-v5", "held_out_4", 95, 0, 0), ("pdf-text-v5", "held_out_5", 88, 0, 7)]
 
 def test_the_scorer_counts_a_wrong_value_as_wrong(monkeypatch):
     real = X.slip

@@ -163,5 +163,35 @@
    "X08 document 1 (itr_j) interest: blank",
    "X08 document 2 (itr_i) interest: blank"
   ]
+ },
+ {
+  "rules": "pdf-text-v5",
+  "set": "held_out_5",
+  "right": 88,
+  "wrong": 0,
+  "blank": 7,
+  "sorted": 21,
+  "documents": 21,
+  "meets": false,
+  "misses": [
+   "Y02 document 1 (slip_n) pay_month: blank",
+   "Y02 document 2 (slip_n) pay_month: blank",
+   "Y02 document 3 (slip_n) pay_month: blank",
+   "Y03 document 1 (itr_k) gross_total_income: blank",
+   "Y03 document 1 (itr_k) total_income: blank",
+   "Y03 document 1 (itr_k) turnover: blank",
+   "Y03 document 1 (itr_k) net_profit: blank",
+   "Y03 document 1 (itr_k) depreciation: blank",
+   "Y03 document 1 (itr_k) interest: blank",
+   "Y03 document 2 (itr_k) gross_total_income: blank",
+   "Y03 document 2 (itr_k) total_income: blank",
+   "Y03 document 2 (itr_k) turnover: blank",
+   "Y03 document 2 (itr_k) net_profit: blank",
+   "Y03 document 2 (itr_k) depreciation: blank",
+   "Y03 document 2 (itr_k) interest: blank",
+   "Y04 document 1 (itr_l) interest: blank",
+   "Y04 document 2 (itr_l) interest: blank",
+   "Y09 document 1 (itr_l) interest: blank"
+  ]
  }
 ]

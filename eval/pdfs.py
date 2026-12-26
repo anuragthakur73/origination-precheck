@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "pdf_docs"
 RECORDED, RESULTS, FIRST = DIR / "recorded_model.json", DIR / "RESULTS.md", DIR / "first_results.json"
 RUNS = DIR / "model_runs.json"                         # each live run's score as it was on the day, whatever the code does later
-SETS = {"expected": "the layouts the rules were written on", "held_out": "held-out set 1", "held_out_2": "held-out set 2", "held_out_3": "held-out set 3", "held_out_4": "held-out set 4"}
+SETS = {"expected": "the layouts the rules were written on", "held_out": "held-out set 1", "held_out_2": "held-out set 2", "held_out_3": "held-out set 3", "held_out_4": "held-out set 4", "held_out_5": "held-out set 5"}
 KIND = {"salary_slip": "salary slip", "itr": "income tax return", "bank_statement": "bank statement"}
 
 def files(name: str) -> dict:
@@ -81,9 +81,9 @@ def meets(fields: dict) -> bool:
 def total(fields: dict) -> dict:
     return {j: sum(c[j] for fs in fields.values() for c in fs.values()) for j in _empty()}
 
-def scans_unsorted(only: str | None = None) -> list[str]:
+def scans_unsorted(only: str | None = None, sets=None) -> list[str]:
     """Scanned files whose pages can't be sorted here, so that no reader would be asked about them. No paid call."""
-    return [fid for name in SETS for fid, f in files(name).items() if f["scan"] and (not only or fid in only.split(","))
+    return [fid for name in sets or SETS for fid, f in files(name).items() if f["scan"] and (not only or fid in only.split(","))
             and any(d.kind is None for d in R.read((DIR / f["file"]).read_bytes(), f["password"]).documents)]
 
 def run_scores(rec: dict) -> list[dict]:
@@ -94,16 +94,16 @@ def run_scores(rec: dict) -> list[dict]:
             out.append({"run": rec["source"], "versions": rec["versions"], "rules": rec["rules"], "set": name, **total(s["fields"]), "meets": meets(s["fields"]), "narrations": s["narrations"]})
     return out
 
-def record(repeat: int, only: str | None) -> dict:
+def record(repeat: int, only: str | None, sets=None) -> dict:
     from precheck.readers import ItrModelReader, ModelReader
     from appraisal.readers import StatementPageReader
     readers = {"salary_slip": {"model": ModelReader()}, "itr": {"model": ItrModelReader()}, "bank_statement": {"model": StatementPageReader()}}
-    if bad := scans_unsorted(only):
+    if bad := scans_unsorted(only, sets):
         raise SystemExit(f"nothing recorded and nothing spent: the scanned file(s) {', '.join(bad)} could not be sorted, so the model would never be shown them. "
                          "Sorting a scan needs Tesseract: install it, or set TESSERACT_CMD to tesseract.exe, and check that KILL_SWITCH_OCR_READER is not set.")
     versions = {k: r["model"].version for k, r in readers.items()}
     reads = {}
-    for name in SETS:
+    for name in sets or SETS:
         for fid, f in files(name).items():
             if only and fid not in only.split(","):
                 continue
@@ -203,10 +203,13 @@ def main():
     ap.add_argument("--record", action="store_true", help="read the pages with the model (needs a key; pages go to the provider)")
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--only", help="file ids to record, such as U01,U04 (prints, writes nothing)")
+    ap.add_argument("--sets", type=lambda s: s.split(","), help="record only these sets, such as held_out_4,held_out_5; the recording then holds no others")
     ap.add_argument("--env", help="a .env file holding ANTHROPIC_API_KEY")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--first", metavar="SET", help="add this set's score to the first scores, before any rule is changed for it")
     a = ap.parse_args()
+    if bad := set(a.sets or []) - set(SETS):
+        ap.error(f"no such set: {', '.join(sorted(bad))}")
     if a.env:
         from dotenv import load_dotenv
         load_dotenv(a.env)
@@ -216,7 +219,7 @@ def main():
             raise SystemExit(f"{a.first} already has its first score")
         FIRST.write_text(json.dumps(old + [first(a.first)], indent=1) + "\n", encoding="utf-8", newline="\n")
     if a.record:
-        rec = record(a.repeat, a.only)
+        rec = record(a.repeat, a.only, a.sets)
         if a.only:
             return
         if all(d.get("error") for runs in rec["reads"].values() for run in runs for d in run):
