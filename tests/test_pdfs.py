@@ -441,6 +441,16 @@ def test_nothing_is_moved_unless_every_balance_then_adds_up(second, closing):
     v = _three(second, closing)
     assert "moved" not in v and v["rows"][1]["credit"] and not SP.figures(v)["ready"]
 
+def test_a_balance_brought_forward_on_a_later_page_is_not_the_opening_balance():
+    row = lambda d, b: {"date": f"{d} Oct 2026", "narration": "UPI DR X", "debit": "10.00", "credit": None, "balance": b}
+    page = lambda opening, *rows: {"period_from": None, "period_to": None, "opening_balance": opening, "closing_balance": None, "rows": list(rows)}
+    a, b = (row("01", "90.00"), row("02", "80.00")), (row("03", "70.00"), row("04", "60.00"))
+    assert SP.join([page(None, *a), page("80.00", *b)])["opening_balance"] is None
+    assert SP.join([page("100.00", *a), page("80.00", *b)])["opening_balance"] == "100.00"
+    newest = [page(None, *b[::-1]), page("100.00", *a[::-1])]
+    assert SP.join(newest)["opening_balance"] == "100.00"
+    assert SP.join([page("80.00", *b[::-1]), page("100.00", *a[::-1])])["opening_balance"] == "100.00"
+
 def test_a_signed_amount_is_an_amount():
     assert X.paise("+71,980.00") == 7198000 and X.paise("-71,980.00") == -7198000 and X.paise("+-5") is None
 

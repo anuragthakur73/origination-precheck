@@ -40,7 +40,7 @@ sending anything out.
 12. **A bank statement is read and checked but not kept.** The application has no place for one until the case manager (phase 4).
 13. **Own switch.** `KILL_SWITCH_PDF_TEXT_READER` stops the rules and the sorting; the officer says what the file is and types the values.
 
-14. **A statement page has its own prompt** (`statement-page-v1`): the reader sees one page and is told so, gives the period and the
+14. **A statement page has its own prompt** (`statement-page-v2`): the reader sees one page and is told so, gives the period and the
     balances only where the page prints them as such, and leaves the cheque number out of the narration. The Appraisal copilot's
     `statement-v1` was measured on whole one-page statements and is unchanged. When the pages are joined, a page's own months
     or last balance never pass for the statement's.
@@ -52,6 +52,11 @@ sending anything out.
 16. **Narrations are scored apart from the bar** (Anurag, 26 Dec 2026). The bar, no wrong figure and 95% of every field, covers dates,
     amounts and balances; how many narrations are exactly as printed is shown beside it. Salary credits and EMIs are found by the words of a
     narration, so that score still matters. Scores kept from before the change are not rewritten.
+
+17. **`statement-page-v2` is not measured yet.** Set 4 showed v1 leaving out an opening balance printed as a line of the table (it was
+    told to skip lines that are not transactions), putting one amount in the wrong column, and dropping the number at the end of some
+    narrations. v2 speaks to all three. Prompts can't be tried offline and v2 has learnt from set 4, so it needs new layouts, drawn after
+    this commit, and one more paid run.
 
 ## Libraries
 pypdfium2 (BSD-3-Clause or Apache-2.0) to open, draw and split; pyHanko (MIT) for signatures; ReportLab (BSD) draws the synthetic
@@ -86,7 +91,7 @@ Four rounds. Each time the rules were frozen in a commit, new layouts were drawn
 | The cheque number copied into the narration, no figure affected | 6 wrong | the model's | the new prompt |
 | An amount overprinted by its narration (the drawing accident in set 3) | 6 wrong | the drawing's | nothing: the balance check refuses the statement, as it should |
 
-- **The fix is not measured live yet.** Prompt and code have now learnt from sets 1 to 3, so set 4, drawn after both were frozen, is the fair
+- **The second live run, 26 Dec 2026, missed the bar on set 4**: 305 of 315 right, 8 wrong, 2 blank, all on statements (decisions 15 to 17). Written before it: prompt and code have now learnt from sets 1 to 3, so set 4, drawn after both were frozen, is the fair
   test. Its pictures did show, before any paid call, that balances printed under their labels were still covered; the covering was corrected for
   that, so on this one point set 4 is no longer new: `python -m eval.pdfs --record --repeat 3 --env ..\bank-policy-qa\.env`. Phase 1 is not finished until that run meets the bar.
 

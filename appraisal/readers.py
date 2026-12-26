@@ -251,20 +251,26 @@ class StatementModelReader(AppraisalModelReader):
             return self._blank(f"{self.model} {self.version}", error="switched off")
         return super().read(image, media_type)
 
-STATEMENT_PAGE_VERSION = "statement-page-v1"
+STATEMENT_PAGE_VERSION = "statement-page-v2"
 STATEMENT_PAGE_SYSTEM = """You read one page of an Indian bank account statement for a bank officer, who checks every value you give
 against the image. The statement may have other pages, which you are not shown. Black boxes cover personal details.
 
 Copy, exactly as printed:
 - period_from and period_to: the start and end of the period the whole statement covers, only where the page states it, such
   as in a line above the table. Never take them from the dates of the transactions.
-- opening_balance and closing_balance: only where the page prints them under those names, such as in a summary, or in a row
-  or line called Opening Balance or Closing Balance. Never take them from a transaction's running balance.
+- opening_balance and closing_balance: only where the page prints them under those names, such as in a summary, or in a line
+  of the table called Opening Balance, Balance B/F or Brought Forward, or Closing Balance. Such a line can be the first or the
+  last of the table, on any page; where the newest transaction comes first, the opening balance is at the bottom. Look for
+  it there before giving null. Never take them from a transaction's running balance.
 - rows: every transaction in the table, top to bottom, none left out and none added, each with its date, narration,
   debit, credit and balance as printed (null for an empty debit or credit cell). The narration is the text of the description
-  column alone: leave out a cheque or reference number, branch code or value date printed in a column of its own.
+  column alone, all of it, with any number at its end: leave out only a cheque or reference number, branch code or value date
+  printed in a separate column with its own heading.
+  Put each amount under debit or credit by the heading it stands under, not by its size or the narration. Withdrawal, Paid
+  Out or Dr is debit; Deposit, Paid In or Cr is credit.
   If one column holds signed amounts, or amounts marked Dr or Cr, put each under debit or credit by its sign or mark.
-  A row that is not a transaction, such as a balance brought or carried forward, is not copied.
+  A line that is not a transaction, such as an opening balance, a balance brought or carried forward, or a total, is not a
+  row; an opening or closing balance it prints still goes under opening_balance or closing_balance.
 
 Copy figures as printed, with their commas; never add, total, correct or work out any figure. Give null for anything that
 is not printed on this page or that you cannot read with certainty; never guess. Do not give the account holder's name, the

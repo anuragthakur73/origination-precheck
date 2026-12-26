@@ -64,7 +64,13 @@ def join(pages: list[dict]) -> dict:
             closings.append((closing, paise(closing), paise(mine[0 if back else -1].get("balance")) if mine else None))
         last = closing                                 # of the page the statement ends on, None if it gives none
     a, b = _said(periods) or (None, None)
-    return {"period_from": a, "period_to": b, "opening_balance": next((p["opening_balance"] for p in pages if p.get("opening_balance")), None) or opening,
+    openings = []                                      # as printed; one equal to the balance the page before it in time ended on is
+    for i, p in enumerate(pages):                      # only brought forward to this page, not the statement's
+        before = own[i + 1:] if back else own[:i][::-1]
+        ended = next((mine[0 if back else -1].get("balance") for mine, _ in before if mine), None)
+        if p.get("opening_balance") and (ended is None or paise(p["opening_balance"]) != paise(ended)):
+            openings.append(p["opening_balance"])
+    return {"period_from": a, "period_to": b, "opening_balance": (openings[0] if openings else None) or opening,
             "closing_balance": _said(closings, last) if last or any(v != o for _, v, o in closings) else None, "rows": rows or None}
 
 def values(printed: dict) -> dict:

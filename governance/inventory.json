@@ -694,7 +694,7 @@
    "kind": "generative AI, image to a transactions table, structured output",
    "source": "third-party",
    "engine": "Anthropic Claude Haiku 5.5 (claude-haiku-5-5)",
-   "version": "statement-v1, statement-page-v1 (PDF pages)",
+   "version": "statement-v1, statement-page-v2 (PDF pages)",
    "code": [
     "appraisal/readers.py",
     "appraisal/statement.py"
