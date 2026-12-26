@@ -372,6 +372,11 @@ def _recommend(case, args: dict, out: Run) -> None:
     else:
         out.stop, out.outcome, out.amount = "submitted", case.last_eval[1].outcome, case.last_eval[1].amount
 
+def live_client():
+    """The paid client, with one timeout and retry rule for every agent of appraisal/."""
+    import anthropic
+    return anthropic.Anthropic(timeout=120, max_retries=2)
+
 def run(case: Case, client=None, model: str = MODEL, max_steps: int = MAX_STEPS, cost_cap: float = COST_CAP_USD, spec: Spec = HOME) -> Run:
     """One run on one case. `client` is an anthropic.Anthropic (a scripted fake in tests)."""
     out = Run(case_id=case.case_id, model=model, version=spec.version)
@@ -379,8 +384,7 @@ def run(case: Case, client=None, model: str = MODEL, max_steps: int = MAX_STEPS,
         out.stop, out.detail = "switched_off", f"{spec.name} is switched off"
         return _end(case, out, spec)
     if client is None:
-        import anthropic
-        client = anthropic.Anthropic(timeout=120, max_retries=2)
+        client = live_client()
     messages = [{"role": "user", "content": f"Case {case.case_id}. {spec.opening}"}]
     seen, fails, version = set(), {}, case.version
 

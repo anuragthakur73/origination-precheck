@@ -46,6 +46,8 @@ def sampled(case_id: str) -> bool:
     return int(hashlib.sha256(b"sample:" + case_id.encode()).hexdigest(), 16) % SAMPLE == 0
 
 def switched_off() -> str | None:
+    if killswitch.off("accept_by_checks"):
+        return "accept_by_checks"
     return next((s for s in SWITCHES if killswitch.off(s)), None)
 
 def _no_words(rows) -> list:

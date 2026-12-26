@@ -279,8 +279,8 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
     if case_client is None and (wanted := os.environ.get("LOANPRECHECK_CASE_AGENTS", "").strip()):      # off unless asked for: they cost money
         if wanted != "on":
             raise SystemExit(f"LOANPRECHECK_CASE_AGENTS: {wanted!r} is not known (known: on)")
-        import anthropic
-        case_client = anthropic.Anthropic(timeout=120, max_retries=2)
+        from appraisal.agent import live_client
+        case_client = live_client()
     bureau = bureau or B.MockBureau()
     rules = rules or SnapshotRules()
     graph = G.build(rules, checkpointer, onea)

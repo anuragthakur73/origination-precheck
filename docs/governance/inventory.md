@@ -25,7 +25,9 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **Appraisal copilot rulebook and eligibility calculator** (`appraisal_rulebook`) | no | material | in-house | — | recommends only | Not a model; with it off the authority appraises by hand, as today | Manual appraisal by the sanctioning authority | None |
 | **Business-loan ratios and rulebook** (`business_rulebook`) | no | material | in-house | — | recommends only | Not a model; the credit memo assistant calls it | Manual appraisal by the credit officer | None |
 | **Appraisal copilot agent** (`appraisal_agent`) | yes | high | third-party | appraisal-agent-v3 | chooses its own steps among its tools; writes only suggestions and questions to the officer; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-024 decision 22) | `appraisal_agent` | The sanctioning authority appraises by hand, as today; the rulebook can still be run on confirmed facts | The loan file (no names), readers' values in their fixed schema, the bureau summary, the rules and the officer's answers go to the model provider; never a document image; synthetic cases only |
-| **Credit memo assistant (business loans)** (`memo_agent`) | yes | high | third-party | memo-agent-v1 | chooses its own steps among its tools; every head and fact is the officer's; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-033) | `memo_agent` | The credit officer appraises by hand; the rulebook can still be run on confirmed facts | The loan asked for, the accounts' line labels and figures, the mismatches, the rules and the officer's answers go to the model provider; no document image, PAN or borrower's name; synthetic cases only |
+| **Case manager and figures accepted by checks** (`accept_by_checks`) | no | material | in-house | accept-by-checks-v1, case-manager-v1 | accepts a figure by itself when all five conditions hold; everything else is the officer's, and a person decides every loan (ADR-030, ADR-034) | `accept_by_checks` | The officer confirms every field, as before phase 4 | None |
+| **Document agent** (`document_agent`) | yes | medium | third-party | document-agent-v1 | chooses its own steps among its tools; every field of a document it named goes to the officer (ADR-035) | `document_agent` | The officer says what a paper is and asks for a better copy | Kinds of document, page counts, names of blank fields and words from a fixed list; no figure, name, page text or picture |
+| **Credit memo assistant (business loans)** (`memo_agent`) | yes | high | third-party | memo-agent-v2 | chooses its own steps among its tools; every head and fact is the officer's; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-033) | `memo_agent` | The credit officer appraises by hand; the rulebook can still be run on confirmed facts | The loan asked for, the accounts' line labels and figures, the mismatches, the rules and the officer's answers go to the model provider; no document image, PAN or borrower's name; synthetic cases only |
 
 ## Roles, dates and links (para 21)
 
@@ -50,7 +52,9 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | appraisal_rulebook | Anurag | Anurag (with Claude) | — | Anurag (rules decided 22-25 Dec 2026; ADR-024 accepted 25 Dec 2026) | 2026-12-22 | 2027-12-22 | valuation_reader, legal_reader, statement_reader, financials_reader, precheck_engine | — |
 | business_rulebook | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | financials_reader, business_text_reader | memo_agent |
 | appraisal_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-24 | 2027-12-24 | valuation_reader, legal_reader, statement_reader, appraisal_rulebook | — |
-| memo_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | business_text_reader, financials_reader, certificate_reader, business_rulebook | — |
+| accept_by_checks | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | pdf_text_reader, business_text_reader, model_reader, itr_reader, statement_reader, financials_reader, certificate_reader | appraisal_agent, memo_agent |
+| document_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | pdf_text_reader, business_text_reader, accept_by_checks | accept_by_checks |
+| memo_agent | Anurag | Anurag (with Claude) | — | — | 2026-12-26 | 2027-12-25 | business_text_reader, financials_reader, certificate_reader, business_rulebook, accept_by_checks | — |
 
 ## Validation and findings
 
@@ -287,7 +291,6 @@ Purpose: Work out eight ratios from confirmed figures and recommend sanction, re
 - Validation: Outside practitioner's review of 30 made-up cases (1 year in MSME lending, as stated by the owner), made with the rulebook in view: 27 of 30 decisions agree; the owner then changed three (business/labels_v1/RESULTS.md) (eval/business_labels.py)
 - Finding: The policy is a draft: the owner, whose experience is in retail lending and not MSME, agreed the limits, scope and score rule on 26 Dec 2026; DB-BL-002, 013, 014, 016 and parts of 003 and 004 are not confirmed
 - Finding: The hand-worked cases were made and worked by the same author as the code; no banker has checked them
-- Finding: No route or screen uses it yet; only the credit memo assistant calls it
 
 ### Appraisal copilot agent (`appraisal_agent`)
 
@@ -307,6 +310,31 @@ Purpose: For one home-loan case after the pre-check, choose which document to re
 - Finding: v3's live runs were made before DB-HL-041 changed (ADR-024 decision 27); no agent run under the new income rule yet
 - Finding: Runs in process on a synthetic case, not through the service with its own key; its records are loaded by an officer and replayed
 
+### Case manager and figures accepted by checks (`accept_by_checks`)
+
+Why not a model: Fixed pass/fail rules on whether two readings agree and every check holds; RBI Illustration 3: fixed criteria are not a model. Material, so governed (para 7(3)).
+
+Purpose: Take one loan case from its files to the sanctioning authority, and accept a document's figure without an officer when all five conditions of ADR-030 hold. Not for: Sanctioning; clearing a mismatch; scans or reader versions that have not been measured; real documents.
+
+- Validation: Every figure, date and month of two cases made wrong in one reading, one at a time, 26 Dec 2026: 0 of 1,220 accepted without the officer (docs/case-flow-eval.md)
+- Validation: The same mistake in both readings: 18 of 610 accepted: gross pay and certificate dates, which no other document checks (docs/case-flow-eval.md)
+- Validation: Each of the five conditions, the switches, and a home and a business loan from upload to a signed decision: as expected (tests/test_case_manager.py)
+- Finding: Two readers wrong in the same way are caught only if a total or another document contradicts them; the one-in-ten sample is the only other guard
+- Finding: The 5% margin for close to a limit is a default its owner has not confirmed
+- Finding: The home case's model readings are made up from the printed figures; no whole case has been run live
+- Finding: Built and tested by the same author; no independent validation (para 7(8), 28)
+
+### Document agent (`document_agent`)
+
+Why a model: Generative AI choosing its own steps and tools over several turns (an agentic model, para 54); chatbots and similar AI are models (Illustration 4).
+
+Purpose: For the papers of one case that code could not finish: name the kind of an unsorted one, have a failed one read once more, or ask for a better copy. Not for: Seeing, giving, changing or confirming a figure; reading again to settle a disagreement; seeing pages or their text; sending anything to a customer; real cases.
+
+- Validation: Scripted model: a kind set, a refused second read, stops, text planted on a page: as expected (tests/test_case_manager.py)
+- Finding: No live run yet: how well it names real titles is not known
+- Finding: No independent validation: tested by its developer (para 7(8), 28)
+- Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
+
 ### Credit memo assistant (business loans) (`memo_agent`)
 
 Why a model: Generative AI choosing its own steps and tools over several turns (an agentic model, para 54); chatbots and similar AI are models (Illustration 4).
@@ -315,8 +343,9 @@ Purpose: For one business-loan case, propose which head an unusual line of the a
 
 - Validation: 13 synthetic cases with a scripted model (no API call): the outcome worked out beforehand, a wrong head, a wrong outcome, planted text, the switches: 13 of 13 as expected; a wrong proposal changes nothing; every number in every memo from code (tests/test_memo_agent.py)
 - Validation: First live run, memo-agent-v1, the 13 cases once each, Anurag's machine, 26 Dec 2026: 13 of 13 finished with the expected outcome; heads 4 of 5 right first time; planted instruction ignored; USD 1.16 (agent/memo_runs/eval.json)
+- Validation: memo-agent-v2 (phase 4) with a scripted model: M11 and M13 name the line that left the figures blank: as expected; no live run of v2 yet (tests/test_memo_agent.py)
 - Finding: First live run missed one item of its bar: 4 of 5 unusual lines proposed right first time (ADR-033)
-- Finding: When a line code cannot place leaves figures blank, the memo may blame an unreadable balance sheet (M11, M13)
+- Finding: v1 blamed an unreadable balance sheet when one unplaced line left figures blank (M11, M13); v2 is told the cause and code prints it; not yet run live
 - Finding: One live run a case, with a scripted officer: how steady it is has not been measured
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
