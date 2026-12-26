@@ -14,6 +14,8 @@
 #   POST   /applications/{id}/documents/pdf?version=&applicant=&assume=&person=   a PDF as the body, its password (if any) in
 #          X-PDF-Password -> {application, read}: each salary slip and return in it becomes a document (ADR-029)
 #   POST   /pdf/read?assume=                                   the same reading, kept nowhere: for a look, and for bank statements
+#   POST   /pdf/read-together {files: [{data, password?}], assume?}   several PDFs of one borrower (base64), read and compared as one:
+#          accounts, computation, returns, GST and Udyam certificates (ADR-031); kept nowhere
 #   GET    /applications/{id}/documents/{doc}/image?page=     the image, for the officer to read against (a PDF's page as PNG)
 #   POST   /applications/{id}/documents/{doc}/confirm {version, fields}  -> the record; the officer's five values
 #   POST   /applications/{id}/documents/{doc}/count {version, reason}    -> the record; count a month well above the rest
@@ -66,11 +68,11 @@
 # LOANPRECHECK_READER=model (S2, ADR-010) has Claude read each slip on upload - THE IMAGE LEAVES THIS PC. =ocr (S3, ADR-011)
 # reads it here with Tesseract; =model,ocr does both. LOANPRECHECK_ITR_READER=model reads ITRs (S5, ADR-013; no OCR for ITRs).
 # Off by default.
-import asyncio, contextlib, copy, datetime, hashlib, json, logging, os, pathlib, sqlite3, urllib.parse
+import asyncio, base64, binascii, contextlib, copy, datetime, hashlib, json, logging, os, pathlib, sqlite3, urllib.parse
 from typing import Any, Literal
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from precheck import agent_tools as T, application as A, audit, auth, bureau as B, consistency as C, documents as D, governance, graph as G, incidents, killswitch, officer_ui, pdf_read, pdfs, readers as R
 from precheck.flow import Rejected, _set
 from precheck.onea import HttpOneA, MaskUnavailable
@@ -239,7 +241,8 @@ async def _incidents_hourly(store, every: float = 3600, sleep=asyncio.sleep):
 
 def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer=None,
                images: Images | None = None, readers: dict | None = None, bureau=None,
-               itr_readers: dict | None = None, users: dict | None = None, statement_readers: dict | None = None) -> FastAPI:
+               itr_readers: dict | None = None, users: dict | None = None, statement_readers: dict | None = None,
+               business_readers: dict | None = None) -> FastAPI:
     gate = auth.Gate(auth.load_users() if users is None else users)     # refuses to start if required and none are set
     if store is None:
         LOGS.mkdir(exist_ok=True)
@@ -263,8 +266,12 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
     if statement_readers is None:
         from appraisal.readers import statement_from_env
         statement_readers = statement_from_env()
+    if business_readers is None:                       # the accounts and the two certificates (ADR-031)
+        from appraisal.readers import certificates_from_env, financials_from_env
+        business_readers = financials_from_env() | certificates_from_env()
     # image readers for a PDF's pages: OCR is not among them (its rules want a photo of one slip), the PDF has text rules instead
-    pdf_readers = {"salary_slip": {k: r for k, r in readers.items() if k != "ocr"}, "itr": itr_readers, "bank_statement": statement_readers}
+    pdf_readers = {"salary_slip": {k: r for k, r in readers.items() if k != "ocr"}, "itr": itr_readers, "bank_statement": statement_readers} \
+        | {k: {"model": r} for k, r in business_readers.items()}
     bureau = bureau or B.MockBureau()
     rules = rules or SnapshotRules()
     graph = G.build(rules, checkpointer, onea)
@@ -443,7 +450,7 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         images.put(aid, sha, data)                     # after the save: a refused upload leaves no image behind
         return new
 
-    Kind = Literal["salary_slip", "itr", "bank_statement"]
+    Kind = Literal[pdf_read.KINDS]
 
     async def _pdf_body(request: Request) -> bytes:
         data = bytearray()
@@ -457,11 +464,14 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         """Percent-encoded in a header, so it is in no URL and no access log; used for this one request."""
         return urllib.parse.unquote(request.headers.get("x-pdf-password") or "") or None
 
-    def _read_pdf(data: bytes, password: str | None, assume: str | None) -> pdf_read.Result:
+    def _refusing(work, *args) -> pdf_read.Result:
         try:
-            return pdf_read.read(data, password, pdf_readers, assume)
+            return work(*args)
         except pdfs.Refused as e:
             raise HTTPException({"too_big": 413, "not_pdf": 415}.get(e.code, 422), str(e), headers={"X-PDF-Refused": e.code}) from None
+
+    def _read_pdf(data: bytes, password: str | None, assume: str | None) -> pdf_read.Result:
+        return _refusing(pdf_read.read, data, password, pdf_readers, assume)
 
     @api.post("/pdf/read")
     async def read_pdf(request: Request, assume: Kind | None = Query(None, description="The kind, for pages the rules can't tell")):
@@ -469,6 +479,31 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
         _not_agent()
         data = await _pdf_body(request)
         return (await run_in_threadpool(_read_pdf, data, _password(request), assume)).view()
+
+    class PdfFile(_In):
+        data: str = Field(max_length=pdfs.MAX_BYTES * 4 // 3 + 4, repr=False)
+        password: str | None = Field(None, max_length=200, repr=False)
+
+    class PdfFiles(_In):
+        files: list[PdfFile] = Field(min_length=1, max_length=pdf_read.MAX_FILES)
+        assume: Kind | None = None
+
+    @api.post("/pdf/read-together")
+    async def read_pdfs(request: Request):
+        """Several files of one borrower, read and compared as one (ADR-031). Nothing is kept. The body is read by hand: a body the
+        framework refuses is repeated in its answer, and this one can hold passwords."""
+        _not_agent()
+        raw = bytearray()
+        async for chunk in request.stream():
+            raw += chunk
+            if len(raw) > pdfs.MAX_BYTES * 4 // 3 + 10_000:        # 20 MB in all, as base64
+                raise HTTPException(413, "the files are over 20 MB together")
+        try:
+            body = PdfFiles.model_validate_json(bytes(raw))
+            files = [(base64.b64decode(f.data, validate=True), f.password or None) for f in body.files]
+        except (ValidationError, binascii.Error):
+            raise HTTPException(422, f"send 1 to {pdf_read.MAX_FILES} files, each with its data in base64") from None
+        return (await run_in_threadpool(_refusing, pdf_read.read_together, files, pdf_readers, body.assume)).view()
 
     def _reading(kind: str, r: pdf_read.Read, pages: list[int]):
         """A PDF reading in the record's shape; a place is given by the page of the kept copy."""

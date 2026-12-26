@@ -454,7 +454,9 @@ function setButtons() {
   $("#close").disabled = APP.state === "closed";
 }
 // ------------------------------------------------------------------ a PDF (ADR-029): read and shown, never kept
-const DOC = { salary_slip: "Salary slip", itr: "Income tax return", bank_statement: "Bank statement" };
+const DOC = { salary_slip: "Salary slip", itr: "Income tax return", bank_statement: "Bank statement",
+  profit_and_loss: "Profit and loss account", balance_sheet: "Balance sheet", computation: "Computation of income",
+  gst_certificate: "GST certificate", udyam_certificate: "Udyam certificate" };
 const READER = { text: "Read by rules", model: "Read by the model" };
 const AGREE = { same: "both agree", differ: "they differ: check", one: "one reading", none: "not read: type it" };
 const NOTE = { hidden_text: "The page holds text that can't be seen on it, so its text was not read.",
@@ -462,7 +464,12 @@ const NOTE = { hidden_text: "The page holds text that can't be seen on it, so it
   pay_does_not_tie: "Gross less deductions is not the net pay, so neither was taken.", pay_not_checked: "No total of deductions was found to check the pay against.",
   income_does_not_tie: "The return's income figures don't tie, so neither was taken.", income_not_checked: "No total of deductions was found to check the income against.",
   years_disagree: "The years printed on the return don't agree.", tax_year_label: "The return uses \"tax year\": check which year it is.",
-  page_break_does_not_tie: "The balance carried between two pages doesn't match: is a page missing?", no_table: "No transactions table was found." };
+  page_break_does_not_tie: "The balance carried between two pages doesn't match: is a page missing?", no_table: "No transactions table was found.",
+  net_loss: "The account shows a net loss, which the rules don't read." };
+const note = (n) => n.startsWith("does_not_add_up: ") ? `It does not add up, so no figure was taken: ${n.slice(17)}.` : NOTE[n] || words(n);
+const HEAD = { sales: "Sales or receipts" };             // a standard head is shown in words; only this one reads oddly
+const lined = (rows) => rows.length ? rows.map((r) => `${r.label}: ${rupees(r.amount)}`).join("; ") : "none";
+const MARK = (ok) => ok === null ? ["Not compared", "quietline"] : ok ? ["Agrees", "msg ok"] : ["Look at this", "msg err"];
 const words = (s) => s.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
 const rupees = (v) => typeof v === "number" ? v.toLocaleString("en-IN") : v === null || v === undefined ? "—" : String(v);
 function line(box, text, cls = "quietline") { const p = document.createElement("p"); p.className = cls; p.textContent = text; box.append(p); }
@@ -470,13 +477,15 @@ function line(box, text, cls = "quietline") { const p = document.createElement("
 function drawPdf(r) {
   const box = $("#pdf-out");
   box.replaceChildren();
+  if (r.refer) line(box, "These papers would be referred: something below does not agree, or could not be read.", "msg err");
   line(box, `${r.pages.length} page(s)${r.locked ? ", opened with its password" : ""}; ${r.pages.filter((p) => p.kind === "scanned").length} scanned.`);
-  for (const c of r.checks) line(box, `${c.ok ? "Agrees" : "Look at this"}: ${c.text}.`, c.ok ? "msg ok" : "msg err");
+  for (const c of r.checks) { const [w, cls] = MARK(c.ok); line(box, `${w}: ${c.text}.`, cls); }
+  const files = new Set(r.documents.map((d) => d.file)).size > 1 || r.pages.some((p) => p.file > 1);
   for (const d of r.documents) {
     const h = document.createElement("h2");
-    h.textContent = `${DOC[d.kind] || "Not sorted"}, page ${d.pages.join(", ")}${d.person ? ` (person ${d.person})` : ""}`;
+    h.textContent = `${DOC[d.kind] || "Not sorted"}, ${files ? `file ${d.file}, ` : ""}page ${d.pages.join(", ")}${d.person ? ` (person ${d.person})` : ""}`;
     box.append(h);
-    for (const n of d.notes) line(box, NOTE[n] || words(n));
+    for (const n of d.notes) line(box, note(n));
     const names = Object.keys(d.reads);
     for (const n of names) if (d.reads[n].error) line(box, `${READER[n] || n}: ${d.reads[n].error}.`);
     if (!names.length) continue;
@@ -485,7 +494,10 @@ function drawPdf(r) {
     for (const [f, how] of Object.entries(d.agree)) {
       const tr = body.insertRow();
       tr.insertCell().textContent = words(f);
-      for (const n of names) tr.insertCell().textContent = rupees(d.reads[n].values[f === "transactions" ? "rows_read" : f]);
+      for (const n of names) {
+        const v = d.reads[n].values[f === "transactions" ? "rows_read" : f];
+        tr.insertCell().textContent = !Array.isArray(v) ? rupees(v) : d.lines ? `${v.length} line(s)` : lined(v);
+      }
       tr.insertCell().textContent = AGREE[how];
     }
     const extra = d.figures ? (d.figures.ready ? Object.entries(d.figures) : [["problems", d.figures.problems.join("; ")]]) : Object.entries(d.business || {});
@@ -499,11 +511,23 @@ function drawPdf(r) {
         : Array.isArray(v) ? v.join(", ") : v && typeof v === "object" ? Object.entries(v).map(([a, b]) => `${a}: ${rupees(b)}`).join(", ") || "none" : rupees(v);
     }
     box.append(t);
+    if (d.lines) drawLines(box, d);
   }
 }
+function drawLines(box, d) {                             // each line of the accounts under its standard head
+  const t = document.createElement("table"), head = t.createTHead().insertRow(), body = t.createTBody();
+  for (const x of ["Side", "Line as printed", "Standard head", "This year", "Last year"]) { const th = document.createElement("th"); th.textContent = x; head.append(th); }
+  for (const [side, rows] of Object.entries(d.lines)) for (const r of rows) {
+    const tr = body.insertRow();
+    for (const x of [words(side), r.label, r.head ? HEAD[r.head] || words(r.head) : "Not sorted: choose one", rupees(r.amount), rupees(r.previous)]) tr.insertCell().textContent = x;
+  }
+  box.append(t);
+}
+const base64 = (f) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(",") + 1)); r.onerror = () => no(new Error(`${f.name} could not be opened.`)); r.readAsDataURL(f); });
 async function readPdf() {
-  const f = $("#pdf-file").files[0];
+  const chosen = [...$("#pdf-file").files], f = chosen[0];
   if (!f) { show("Choose a PDF file first."); return; }
+  if (chosen.length > 1) { await readPdfs(chosen); return; }
   const headers = { "X-API-Key": KEY, "Content-Type": "application/pdf" };
   if ($("#pdf-password").value) headers["X-PDF-Password"] = encodeURIComponent($("#pdf-password").value);
   $("#pdf-password").value = "";
@@ -515,6 +539,14 @@ async function readPdf() {
   if (r.status === 401) { signOut(); throw new Error("Your key was not accepted. Sign in again."); }
   if (!r.ok) throw new Error(detail(out, r.status));
   drawPdf(out);
+}
+async function readPdfs(files) {                         // several files of one borrower, compared as one
+  if (files.length > 10) { show("Choose at most 10 files."); return; }
+  const password = $("#pdf-password").value || null;
+  $("#pdf-password").value = "";
+  $("#pdf-out").replaceChildren();
+  const data = await Promise.all(files.map(base64));
+  drawPdf(await api("POST", "/pdf/read-together", { files: data.map((d) => ({ data: d, password })), assume: $("#pdf-assume").value || null }));
 }
 on("#pdf-read", readPdf);
 on("#signin-btn", signIn);

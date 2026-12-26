@@ -14,6 +14,7 @@ from precheck import documents as D, killswitch, pdf_business as Z, pdf_text as 
 from precheck.slip_text import itr_values, values as slip_values
 
 KINDS = ("salary_slip", "itr", "bank_statement") + Z.KINDS
+MAX_FILES = 10                                         # read together; Claude's default
 FIELDS = {"salary_slip": D.FIELDS, "itr": D.ITR_FIELDS, "bank_statement": SP.HEAD + ("rows",)} | Z.FIELDS
 
 @dataclass
@@ -254,7 +255,12 @@ def read(data: bytes, password: str | None = None, readers: dict | None = None, 
 def read_together(files: list[tuple[bytes, str | None]], readers: dict | None = None, assume: str | None = None, today: datetime.date | None = None) -> Result:
     """Several files of one borrower as if they were one: each document says which file it came in, and all are compared. Nothing is read
     unless every file opens."""
-    got = [_documents(data, pw, None, assume) for data, pw in files] if readers else []      # no paid call before every file has opened
+    for i, (data, pw) in enumerate(files, 1):          # no paid call before every file has opened
+        try:
+            P.open_pdf(data, pw)
+        except P.Refused as e:
+            e.args = (f"file {i}: {e}",)
+            raise
     got = [_documents(data, pw, readers, assume) for data, pw in files]
     docs, signed, pages = [], [], []
     for i, (pdf, ds) in enumerate(got, 1):

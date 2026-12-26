@@ -91,14 +91,18 @@
 
     <section id="pdf">
       <h2>Read a PDF</h2>
-      <p class="quietline">Salary slips, income tax returns and bank statements, alone or mixed in one file. Synthetic documents
-        only. Every value is a proposal to check against the page. Nothing is kept here: not the file, not its password.</p>
+      <p class="quietline">Salary slips, income tax returns, bank statements and a business borrower's papers: profit and loss
+        account, balance sheet, computation of income, GST and Udyam certificates. Choose all of one borrower's files together
+        and they are compared with each other. Synthetic documents only. Every value is a proposal to check against the page. Nothing is kept here: not the file, not its password.</p>
       <div class="row">
-        <div><label for="pdf-file">PDF file</label><input id="pdf-file" type="file" accept="application/pdf,.pdf"></div>
-        <div><label for="pdf-password">Password, if it is locked</label><input id="pdf-password" type="password" autocomplete="off" spellcheck="false"></div>
+        <div><label for="pdf-file">PDF files (up to 10)</label><input id="pdf-file" type="file" multiple accept="application/pdf,.pdf"></div>
+        <div><label for="pdf-password">Password, if locked (tried on each file)</label><input id="pdf-password" type="password" autocomplete="off" spellcheck="false"></div>
         <div><label for="pdf-assume">If the kind can't be told, treat it as</label>
           <select id="pdf-assume"><option value="">Leave it unread</option><option value="salary_slip">Salary slip</option>
-            <option value="itr">Income tax return</option><option value="bank_statement">Bank statement</option></select></div>
+            <option value="itr">Income tax return</option><option value="bank_statement">Bank statement</option>
+            <option value="profit_and_loss">Profit and loss account</option><option value="balance_sheet">Balance sheet</option>
+            <option value="computation">Computation of income</option><option value="gst_certificate">GST certificate</option>
+            <option value="udyam_certificate">Udyam certificate</option></select></div>
         <div><button id="pdf-read">Read it</button></div>
       </div>
       <div id="pdf-out"></div>
