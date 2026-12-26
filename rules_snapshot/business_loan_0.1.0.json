@@ -18,28 +18,26 @@
    "effective_to": null,
    "section": "eligibility",
    "title": "Borrowers and loans covered",
-   "text": "This policy covers term loans and working capital limits to Indian non-financial businesses: sole proprietors, partnership firms, LLPs and companies. Banks, NBFCs and other financial businesses are not covered. No maximum loan amount has been set.",
+   "text": "This policy covers term loans and cash credit limits to Indian non-financial businesses run by a sole proprietor. The term loan and the cash credit limit asked for may not exceed Rs 5 crore in total. Partnership firms, LLPs, companies, and banks, NBFCs and other financial businesses are not covered: such a case is referred.",
    "params": {
     "borrowers": [
-     "sole_proprietor",
-     "partnership_firm",
-     "llp",
-     "company"
+     "sole_proprietor"
     ],
     "loan_types": [
      "term_loan",
-     "working_capital"
+     "cash_credit"
     ],
     "financial_businesses": false,
-    "max_amount_inr": null
+    "max_amount_inr": 50000000,
+    "on_fail": "refer"
    },
    "bank_discretion": true,
    "vs_rbi": "not_applicable",
    "rbi_ref": null,
-   "review": "needs_review",
+   "review": "ok",
    "synthetic": true,
    "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-001",
-   "content_hash": "5087258bab802b42717c715762857840e81f33ba132d56a47fd88c6e9465b0e7"
+   "content_hash": "c927b349d950e8483c99ad4181105c268c1ae1daea1e69462f6722c1317b5063"
   },
   {
    "id": "DEMO-BANK-BUSINESS-LOAN-POLICY:DB-BL-002@0.1.0",
@@ -150,7 +148,7 @@
    "bank_discretion": true,
    "vs_rbi": "not_applicable",
    "rbi_ref": null,
-   "review": "needs_review",
+   "review": "ok",
    "synthetic": true,
    "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-005",
    "content_hash": "4a3fb242c620e59e1ce6b5401fed6220f2d084454f0f7ea510f80853c3e530ab"
@@ -180,7 +178,7 @@
    "bank_discretion": true,
    "vs_rbi": "not_applicable",
    "rbi_ref": null,
-   "review": "needs_review",
+   "review": "ok",
    "synthetic": true,
    "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-006",
    "content_hash": "304ef938a5c5a3493865d2d94d8978140bc42af2d8a51a427d1f67525427db6a"
@@ -206,7 +204,7 @@
    "bank_discretion": true,
    "vs_rbi": "not_applicable",
    "rbi_ref": null,
-   "review": "needs_review",
+   "review": "ok",
    "synthetic": true,
    "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-007",
    "content_hash": "0017c37c0449783ad8e550b87ddd9c2cd87f55b3db4610486decbf79033af2fe"
@@ -232,7 +230,7 @@
    "bank_discretion": true,
    "vs_rbi": "not_applicable",
    "rbi_ref": null,
-   "review": "needs_review",
+   "review": "ok",
    "synthetic": true,
    "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-008",
    "content_hash": "45fcd9dcacee529849eb293584d7e0a56bb985809925a4de34eb1a63e7171f7f"
@@ -247,21 +245,21 @@
    "effective_to": null,
    "section": "financials",
    "title": "Term debt to tangible net worth",
-   "text": "This ratio is all long-term loans, including the part due within 12 months and the new term loan but not cash credit, divided by tangible net worth. A ratio up to 2.00 meets policy; above 2.00 and up to 4.00 the case is referred; above 4.00 it is declined.",
+   "text": "This ratio is all long-term loans, including the part due within 12 months and the new term loan but not cash credit, divided by tangible net worth. A ratio up to 2.00 meets policy; above 2.00 and up to 3.00 the case is referred; above 3.00 it is declined.",
    "params": {
     "ratio": "term_debt_tnw",
     "op": "<=",
     "meets": 2.0,
-    "refer": 4.0,
+    "refer": 3.0,
     "on_fail": "decline"
    },
    "bank_discretion": true,
    "vs_rbi": "not_applicable",
    "rbi_ref": null,
-   "review": "needs_review",
+   "review": "ok",
    "synthetic": true,
    "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-009",
-   "content_hash": "ed43845b05b292bb181c8985cc797dbd1334b4c0867d0bb69d994e3d86990320"
+   "content_hash": "3e1c515d6872ba4e6ccdee687504dd6ae0fa17d89cd0c6956fac56b5fcaaec7a"
   },
   {
    "id": "DEMO-BANK-BUSINESS-LOAN-POLICY:DB-BL-010@0.1.0",
@@ -284,7 +282,7 @@
    "bank_discretion": true,
    "vs_rbi": "not_applicable",
    "rbi_ref": null,
-   "review": "needs_review",
+   "review": "ok",
    "synthetic": true,
    "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-010",
    "content_hash": "0e567690601adf959d15589411f083b7bf21a2a68962d2145aed779e1be7db5a"
@@ -310,7 +308,7 @@
    "bank_discretion": true,
    "vs_rbi": "not_applicable",
    "rbi_ref": null,
-   "review": "needs_review",
+   "review": "ok",
    "synthetic": true,
    "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-011",
    "content_hash": "805d22a191d405a42bdd12599e961cf2f5f5e08f2605f17b224b427aecff77a4"
@@ -325,11 +323,11 @@
    "effective_to": null,
    "section": "financials",
    "title": "Change in sales",
-   "text": "The change in sales is this year's sales against last year's, as a percentage. No fall meets policy; any fall refers the case, and a fall of more than 10% is flagged to the officer. A fall in sales never declines a case by itself.",
+   "text": "The change in sales is this year's sales against last year's, as a percentage. Growth, or a fall of up to 5%, meets policy; a fall of more than 5% refers the case, and a fall of more than 10% is also flagged to the officer. A fall in sales never declines a case by itself.",
    "params": {
     "ratio": "sales_change_pct",
     "op": ">=",
-    "meets": 0,
+    "meets": -5,
     "refer": null,
     "on_fail": "refer",
     "flag_below": -10
@@ -337,10 +335,10 @@
    "bank_discretion": true,
    "vs_rbi": "not_applicable",
    "rbi_ref": null,
-   "review": "needs_review",
+   "review": "ok",
    "synthetic": true,
    "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-012",
-   "content_hash": "3f7be96db8bfaf38e7b923c1e6f5a8617ed63304d3c75609ef015efbe19058f7"
+   "content_hash": "296f4612c3d14171a95a28f4c0f0054cf685467a55305f978404ba47d7701e5e"
   },
   {
    "id": "DEMO-BANK-BUSINESS-LOAN-POLICY:DB-BL-013@0.1.0",
@@ -410,7 +408,7 @@
    "effective_to": null,
    "section": "governance",
    "title": "Recommended outcome and who decides",
-   "text": "The recommendation is the first that applies: decline, when a hard stop is confirmed or a ratio is in its decline band; refer for missing evidence, when a needed document or figure is missing; refer, when a ratio is in its refer band or the documents disagree; otherwise sanction. A credit officer makes every decision and can override a recommendation only with a written reason.",
+   "text": "The recommendation is the first that applies: decline, when a hard stop is confirmed, or one ratio or the owner's credit score is in its decline band; refer for missing evidence, when a needed document or figure is missing; refer, when a ratio or the score is in its refer band, the documents disagree or the case is outside DB-BL-001; otherwise sanction. A credit officer makes every decision and can override a recommendation only with a written reason.",
    "params": {
     "order": [
      "decline",
@@ -425,10 +423,10 @@
    "bank_discretion": true,
    "vs_rbi": "not_applicable",
    "rbi_ref": null,
-   "review": "needs_review",
+   "review": "ok",
    "synthetic": true,
    "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-015",
-   "content_hash": "c26f898d15fc19d94c726cb8ca82f9e11c13155fd3dda3bbacc402614fe8117c"
+   "content_hash": "ac677d38f6b119868f5dd168b2ac85a5547e91b7ee1df93ccdd6dc9b1af9aa3d"
   },
   {
    "id": "DEMO-BANK-BUSINESS-LOAN-POLICY:DB-BL-016@0.1.0",
@@ -456,6 +454,33 @@
    "synthetic": true,
    "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-016",
    "content_hash": "05162190689992c778611b434f0b763c52f6e4d59c6c81390390be662904c5eb"
+  },
+  {
+   "id": "DEMO-BANK-BUSINESS-LOAN-POLICY:DB-BL-017@0.1.0",
+   "rule_id": "DB-BL-017",
+   "product": "business_loan",
+   "policy_version": "0.1.0",
+   "policy_status": "draft",
+   "effective_from": "2027-04-01",
+   "effective_to": null,
+   "section": "eligibility",
+   "title": "Owner's credit score",
+   "text": "The proprietor's credit bureau score must be 700 or more. A score from 680 to 699 refers the case; below 680 it is declined. A proprietor with no credit history is referred. Until an officer records the bureau report, the case is referred for missing evidence.",
+   "params": {
+    "op": ">=",
+    "meets": 700,
+    "refer": 680,
+    "on_fail": "decline",
+    "no_history": "refer",
+    "not_recorded": "refer"
+   },
+   "bank_discretion": true,
+   "vs_rbi": "not_applicable",
+   "rbi_ref": null,
+   "review": "ok",
+   "synthetic": true,
+   "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-017",
+   "content_hash": "f8fbe79be53f47be113aafe803fed3e5ef8ff30e7d0dd75587dc061d81de128f"
   }
  ]
 }

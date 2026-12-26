@@ -1,11 +1,11 @@
 {
- "about": "Three made-up business borrowers worked by hand from the DRAFT business-loan policy v0.1 (ADR-025), before any calculator exists. Figures are whole rupees; workings are in Rs lakh. Every case assumes complete, agreeing documents and no hard stop unless a variant says otherwise. The limits are not confirmed by Anurag: change one, and the bands here must be worked again.",
+ "about": "Three made-up business borrowers worked by hand from the DRAFT business-loan policy v0.1 (ADR-025), before any calculator existed, and checked again on 26 Dec 2026 against the limits Anurag agreed that day. Figures are whole rupees; workings are in Rs lakh. Every case assumes complete, agreeing documents, no hard stop and an owner's credit score of 750 unless a variant says otherwise. Change a limit, and the bands here must be worked again.",
  "policy": {
   "product": "business_loan",
   "version": "0.1.0",
   "status": "draft"
  },
- "worked_by": "Claude, 25 Dec 2026",
+ "worked_by": "Claude, 25 Dec 2026; limits of 26 Dec 2026",
  "checked_by": null,
  "cases": [
   {
@@ -94,10 +94,11 @@
    "outcome": "refer",
    "declines": [],
    "refers": [
+    "DB-BL-001",
     "DB-BL-005",
     "DB-BL-006"
    ],
-   "note": "The worked example of the sample rulebook."
+   "note": "The worked example of the sample rulebook. A company is outside the policy as agreed on 26 Dec 2026 (sole proprietors only), so it is referred for that too."
   },
   {
    "id": "BC2",
@@ -309,6 +310,80 @@
    "outcome": "decline",
    "cause": "ratio",
    "rule": "DB-BL-015"
+  },
+  {
+   "id": "BC2-B",
+   "case": "BC2",
+   "change": "last year's sales were Rs 312 lakh: (300 - 312) / 312 * 100 = -3.846%, a fall within 5%",
+   "figures": {
+    "previous_sales": 31200000
+   },
+   "outcome": "sanction",
+   "cause": null,
+   "rule": "DB-BL-012"
+  },
+  {
+   "id": "BC2-C",
+   "case": "BC2",
+   "change": "last year's sales were Rs 320 lakh: (300 - 320) / 320 * 100 = -6.25%, a fall above 5%",
+   "figures": {
+    "previous_sales": 32000000
+   },
+   "outcome": "refer",
+   "cause": "ratio",
+   "rule": "DB-BL-012"
+  },
+  {
+   "id": "BC2-D",
+   "case": "BC2",
+   "change": "long-term loans are Rs 113 lakh: term debt (3 + 113 + 10) / 50 = 2.52, all liabilities (62 + 113 + 10) / 50 = 3.7",
+   "figures": {
+    "long_term_loans": 11300000
+   },
+   "outcome": "refer",
+   "cause": "ratio",
+   "rule": "DB-BL-009"
+  },
+  {
+   "id": "BC2-E",
+   "case": "BC2",
+   "change": "no cash credit, current liabilities Rs 25 lakh, long-term loans Rs 140 lakh: term debt (3 + 140 + 10) / 50 = 3.06, all liabilities (25 + 140 + 10) / 50 = 3.5",
+   "figures": {
+    "cash_credit": 0,
+    "cash_credit_interest": 0,
+    "current_liabilities": 2500000,
+    "long_term_loans": 14000000
+   },
+   "outcome": "decline",
+   "cause": "ratio",
+   "rule": "DB-BL-009"
+  },
+  {
+   "id": "BC2-F",
+   "case": "BC2",
+   "change": "the owner's credit score is 690",
+   "score": 690,
+   "outcome": "refer",
+   "cause": "credit_score",
+   "rule": "DB-BL-017"
+  },
+  {
+   "id": "BC2-G",
+   "case": "BC2",
+   "change": "the owner's credit score is 679",
+   "score": 679,
+   "outcome": "decline",
+   "cause": "credit_score",
+   "rule": "DB-BL-017"
+  },
+  {
+   "id": "BC2-H",
+   "case": "BC2",
+   "change": "the owner has no credit history",
+   "score": "none",
+   "outcome": "refer",
+   "cause": "credit_score",
+   "rule": "DB-BL-017"
   }
  ]
 }

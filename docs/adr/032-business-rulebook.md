@@ -17,10 +17,14 @@ a word. Three borrowers were worked by hand before this code existed (ADR-025).
 4. **Not known is never zero.** A figure nobody could read refers the case for missing evidence. "Does not apply" (no term loan, no interest) is said
    as such and does not refer.
 5. **A disagreement between documents refers until an officer writes a reason.** A missing document cannot be cleared that way.
-6. **The policy is read while still a draft, and the result says so** (`draft`). Nothing calls the module yet.
+6. **Agreed by Anurag, 26 Dec 2026**: the eight limits; one ratio in its decline band is enough to recommend a decline; sole proprietors only, up to
+   Rs 5 crore of term loan and cash credit asked for in total; and the owner's credit score (DB-BL-017): 700 meets, 680 to 699 refers, below 680
+   declines, no history refers. Two limits moved from the draft: term debt to net worth declines above 3, not 4, and a fall in sales of up to 5% meets.
+7. **The policy is read while still a draft, and the result says so** (`draft`). Nothing calls the module yet.
 
 ## Limits
-- The limits are not confirmed by Anurag, and no banker has checked the hand-worked cases.
+- The policy is still a draft as a whole: DB-BL-002, 003, 004, 013, 014 and 016 are not confirmed. No banker has checked the hand-worked cases.
+- The ratios count the new term loan but not a rise in the cash credit limit.
 - A balance sheet does not show how old the debtors are, so the working capital suggestion waits for that figure.
 - EBITDA should leave out one-off income (DB-BL-007). The accounts reader doesn't know which income is one-off: an officer must say.
 - Term loan principal due next year is taken from the balance sheet's "due within 12 months" line; the existing loans' schedules are not read.

@@ -281,8 +281,8 @@ Why not a model: Fixed pass/fail rules and arithmetic over Demo Bank's draft bus
 
 Purpose: Work out eight ratios from confirmed figures and recommend sanction, refer or decline, with every reason tied to a rule, for the credit officer. Not for: Any real decision; and sanctioning: a person decides every loan (ADR-032). The policy it reads is a draft.
 
-- Validation: Three borrowers and three variants worked by hand before the code existed; every edge of every limit: all match exactly (tests/test_business_rulebook.py)
-- Finding: The policy is a draft: the limits are not confirmed by the owner
+- Validation: Three borrowers and ten variants worked by hand (the borrowers and three variants before the code existed); the edges of the limits: all match exactly (tests/test_business_rulebook.py)
+- Finding: The policy is a draft: the owner agreed the limits, scope and score rule on 26 Dec 2026, not the other six rules
 - Finding: The hand-worked cases were made and worked by the same author as the code; no banker has checked them
 - Finding: No route or screen uses it yet
 

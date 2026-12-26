@@ -109,7 +109,7 @@ def test_check_writes_nothing(tmp_path):
 
 def test_cli_exit_codes(capsys):
     assert S.main(["--check"], live()) == 0
-    assert capsys.readouterr().out.startswith("no drift: 6 policy versions, 164 rules match")
+    assert capsys.readouterr().out.startswith("no drift: 6 policy versions, 165 rules match")
     def c(s):
         rule(s, "home_loan_1.1.0", "DB-HL-030")["params"]["max_deviations_per_loan"] = 3
     assert S.main(["--check"], live(c)) == 1

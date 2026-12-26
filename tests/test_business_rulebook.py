@@ -15,7 +15,7 @@ def facts(cid="BC2", **over):
     c = CASES[cid]
     fig = c["figures"] | {"previous_net_profit": 100000} | over.pop("figures", {})
     return replace(B.Facts("officer-1", c["borrower"], {k: v for k, v in fig.items() if v is not None}, B.NewLoan(**c["new_term_loan"]),
-                           findings=(), npa=False, wilful_defaulter=False), **over)
+                           findings=(), npa=False, wilful_defaulter=False, owner_score=750), **over)
 
 def limits(rule, **params):
     p = copy.deepcopy(POL)
@@ -28,7 +28,7 @@ def test_the_hand_worked_borrowers_match_exactly(cid):
     assert {k: (round(float(v.value), 3), v.band) for k, v in r.ratios.items()} == {k: (v["value"], v["band"]) for k, v in c["ratios"].items()}
     assert r.outcome == c["outcome"]
     for effect, want in (("decline", c["declines"]), ("refer", c["refers"])):
-        assert [x.rule_id for x in r.reasons if x.effect == effect] == want
+        assert sorted(x.rule_id for x in r.reasons if x.effect == effect) == want
     w = c["working_capital"]
     assert (r.working_capital["turnover_method"], r.working_capital["drawing_power"], r.working_capital["suggested_limit"]) == (
         w["turnover_method"]["value"], w["drawing_power"]["value"], w["suggested_limit"])
@@ -37,11 +37,16 @@ def test_the_hand_worked_borrowers_match_exactly(cid):
 @pytest.mark.parametrize("v", DOC["variants"], ids=lambda v: v["id"])
 def test_the_hand_worked_variants(v):
     x = facts(v["case"])
-    x = replace(x, npa=None, wilful_defaulter=None) if v["id"] != "BC1-A" else replace(x, new_term_loan=B.NewLoan(x.new_term_loan.amount))
+    if v["id"].endswith("-A"):
+        x = replace(x, npa=None, wilful_defaulter=None, owner_score=None) if v["id"] != "BC1-A" else replace(x, new_term_loan=B.NewLoan(x.new_term_loan.amount))
+    x = replace(x, figures=x.figures | v.get("figures", {}))
+    if s := v.get("score"):
+        x = replace(x, owner_score=None, no_credit_history=True) if s == "none" else replace(x, owner_score=s)
     r = B.recommend(x, POL)
     assert (r.outcome, r.cause) == (v["outcome"], v["cause"])
-    if v["cause"] == "missing_evidence":
-        assert v["rule"] in [z.rule_id for z in r.reasons if z.effect == "refer_missing_evidence"]
+    effect = "refer_missing_evidence" if v["cause"] == "missing_evidence" else v["outcome"]
+    if v["outcome"] != "sanction" and v["rule"] != "DB-BL-015":
+        assert v["rule"] in [z.rule_id for z in r.reasons if z.effect == effect]
 
 @pytest.mark.parametrize("assets, band", [(1_250_000, "meets"), (1_249_999, "refer"), (1_000_000, "refer"), (999_999, "decline")])
 def test_a_value_on_a_limit_is_on_it_and_one_rupee_off_is_not(assets, band):
@@ -49,15 +54,16 @@ def test_a_value_on_a_limit_is_on_it_and_one_rupee_off_is_not(assets, band):
 
 def test_limits_come_from_the_policy():
     x = facts(figures={"previous_sales": 30_300_000})                       # a fall of just under 1%
-    assert B.recommend(x, POL).ratios["DB-BL-012"].band == "refer"
-    assert B.recommend(x, limits("DB-BL-012", meets=-5)).ratios["DB-BL-012"].band == "meets"
+    assert B.recommend(x, POL).ratios["DB-BL-012"].band == "meets"
+    assert B.recommend(x, limits("DB-BL-012", meets=0)).ratios["DB-BL-012"].band == "refer"
     y = facts(figures={"previous_sales": 34_000_000})
     assert "more than 10%" in B.recommend(y, POL).ratios["DB-BL-012"].note
 
-def test_in_the_draft_a_case_over_the_term_debt_limit_is_always_over_the_outside_liabilities_limit():
+def test_term_debt_is_never_more_than_all_liabilities_so_its_decline_limit_must_be_the_lower_one():
     for long in range(0, 40_000_001, 2_500_000):
         r = B.recommend(facts(figures={"long_term_loans": long}), POL).ratios
         assert r["DB-BL-009"].value <= r["DB-BL-008"].value
+    assert POL.params("DB-BL-009")["refer"] < POL.params("DB-BL-008")["refer"]
 
 @pytest.mark.parametrize("name", [n for n in B.FIGURES if n not in ("previous_net_profit", "stock", "debtors_within_90_days", "trade_creditors")])
 def test_a_figure_not_known_refers_the_case_and_is_never_taken_as_zero(name):
@@ -111,9 +117,13 @@ def test_missing_evidence_comes_before_a_disagreement():
 
 def test_scope_and_maximum_amount():
     assert B.recommend(facts(financial_business=True), POL).cause == "policy"
-    assert B.recommend(facts(borrower="trust"), POL).outcome == "refer"
-    assert B.recommend(facts(), limits("DB-BL-001", max_amount_inr=999_999)).cause == "policy"
-    assert B.recommend(facts(), limits("DB-BL-001", max_amount_inr=1_000_000)).outcome == "sanction"
+    assert {B.recommend(facts(borrower=b), POL).cause for b in ("company", "partnership_firm", "trust")} == {"policy"}
+    assert B.recommend(facts(cash_credit_asked=49_000_000), POL).outcome == "sanction"          # with the Rs 10 lakh term loan: 5 crore
+    assert B.recommend(facts(cash_credit_asked=49_000_001), POL).cause == "policy"
+
+@pytest.mark.parametrize("score, outcome", [(700, "sanction"), (699, "refer"), (680, "refer"), (679, "decline")])
+def test_the_owners_credit_score(score, outcome):
+    assert B.recommend(facts(owner_score=score), POL).outcome == outcome
 
 def test_the_working_capital_limit_is_only_a_suggestion():
     r = B.recommend(facts(figures={"debtors_within_90_days": None}), POL)

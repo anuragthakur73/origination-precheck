@@ -10,7 +10,7 @@ from appraisal.business_docs import Finding
 from precheck.engine import _rupees as _rs
 from precheck.rules import Policy, SnapshotRules
 
-RULEBOOK_VERSION = "business-rulebook-v1"
+RULEBOOK_VERSION = "business-rulebook-v2"
 MISSING_RULE = "DB-BL-002"                       # a finding under this rule is a missing document, not a disagreement
 HARD_STOPS = (("npa", "currently a non-performing asset"), ("wilful_defaulter", "on a wilful defaulter list"))
 FIGURES = ("sales", "previous_sales", "ebitda", "depreciation", "cash_credit_interest", "term_loan_interest", "net_profit",
@@ -30,10 +30,13 @@ class Facts:
     borrower: str                                # DB-BL-001's words: sole_proprietor, partnership_firm, llp, company
     figures: dict                                # whole rupees, names as in FIGURES; a name left out is not known
     new_term_loan: NewLoan | None = None
+    cash_credit_asked: int = 0                   # the cash credit limit asked for, in full, new or renewed
     findings: tuple[Finding, ...] | None = None  # appraisal/business_docs.compare; None = the documents were not compared
     cleared: dict = field(default_factory=dict)  # finding code -> the officer's reason, for a disagreement looked into
     npa: bool | None = None                      # borrower or guarantor, from the bureau report; None = not recorded
     wilful_defaulter: bool | None = None         # from the list search; None = not recorded
+    owner_score: int | None = None               # the proprietor's bureau score; None = not recorded
+    no_credit_history: bool = False              # the bureau report is there and shows no history
     confirmed_forged: bool = False               # a person has confirmed it, never code
     financial_business: bool = False
     enterprise_size: str | None = None           # micro, small, medium, from the Udyam certificate
@@ -56,7 +59,7 @@ class Reason:
 @dataclass
 class Recommendation:
     outcome: str                                 # sanction | refer | decline
-    cause: str | None                            # hard_stop | ratio | missing_evidence | documents_disagree | policy
+    cause: str | None                            # hard_stop | ratio | credit_score | missing_evidence | documents_disagree | policy
     ratios: dict
     reasons: list
     working_capital: dict
@@ -211,7 +214,16 @@ def recommend(x: Facts, policy: Policy) -> Recommendation:
         elif r.band == "missing":
             add(r.rule_id, "refer_missing_evidence", f"{r.name}: {r.note}", "missing_evidence")
 
-    # 3. The documents (DB-BL-002, DB-BL-003)
+    # 3. The owner's credit score (DB-BL-017)
+    p = P("DB-BL-017")
+    if x.no_credit_history:
+        add("DB-BL-017", p["no_history"], "the owner has no credit history", "credit_score")
+    elif x.owner_score is None:
+        add("DB-BL-017", "refer_missing_evidence", "no officer has recorded the owner's credit score", "missing_evidence")
+    elif (b := _band(p, Fraction(x.owner_score))) != "meets":
+        add("DB-BL-017", b, f"the owner's credit score is {x.owner_score}; {p['meets']} meets policy", "credit_score")
+
+    # 4. The documents (DB-BL-002, DB-BL-003)
     if x.findings is None:
         add("DB-BL-002", "refer_missing_evidence", "the documents have not been read and compared", "missing_evidence")
     for n in x.findings or ():
@@ -220,12 +232,12 @@ def recommend(x: Facts, policy: Policy) -> Recommendation:
         elif n.ok is False and not (x.cleared.get(n.code) or "").strip():
             add(n.rule or "DB-BL-003", "refer", n.text, "documents_disagree")
 
-    # 4. Scope (DB-BL-001)
+    # 5. Scope (DB-BL-001)
     p = P("DB-BL-001")
     if x.borrower not in p["borrowers"] or x.financial_business and not p["financial_businesses"]:
         add("DB-BL-001", "refer", "this policy does not cover this kind of borrower", "policy")
-    if p["max_amount_inr"] is not None and _amount(x) > p["max_amount_inr"]:
-        add("DB-BL-001", "refer", f"the loan is over the policy's maximum of {_rs(p['max_amount_inr'])}", "policy")
+    if p["max_amount_inr"] is not None and (asked := _amount(x) + x.cash_credit_asked) > p["max_amount_inr"]:
+        add("DB-BL-001", "refer", f"the {_rs(asked)} asked for is over the policy's maximum of {_rs(p['max_amount_inr'])}", "policy")
 
     notes, p = [], P("DB-BL-014")
     if x.new_term_loan and x.enterprise_size in p["enterprise_sizes"] and _amount(x) <= p["collateral_free_up_to_inr"]:

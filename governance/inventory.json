@@ -1023,13 +1023,13 @@
    "next_review": "2027-12-25",
    "validation": [
     {
-     "what": "Three borrowers and three variants worked by hand before the code existed; every edge of every limit",
+     "what": "Three borrowers and ten variants worked by hand (the borrowers and three variants before the code existed); the edges of the limits",
      "result": "all match exactly",
      "ref": "tests/test_business_rulebook.py"
     }
    ],
    "findings": [
-    "The policy is a draft: the limits are not confirmed by the owner",
+    "The policy is a draft: the owner agreed the limits, scope and score rule on 26 Dec 2026, not the other six rules",
     "The hand-worked cases were made and worked by the same author as the code; no banker has checked them",
     "No route or screen uses it yet"
    ]

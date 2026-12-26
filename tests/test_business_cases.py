@@ -27,6 +27,8 @@ def band(p: dict, v: float) -> str:
 def test_the_policy_is_still_a_draft_and_the_cases_unchecked_by_a_banker():
     assert SNAP["status"] == DOC["policy"]["status"] == "draft" and SNAP["version"] == DOC["policy"]["version"]
     assert DOC["checked_by"] is None
+    agreed = {r["rule_id"] for r in SNAP["rules"] if r["review"] == "ok"}                  # by Anurag, 26 Dec 2026
+    assert agreed == {"DB-BL-001", *RATIOS, "DB-BL-015", "DB-BL-017"}
 
 @pytest.mark.parametrize("cid", CASES)
 def test_the_figures_hang_together(cid):
@@ -62,12 +64,16 @@ def test_the_working_capital_limit(cid):
 def test_the_outcome_follows_the_bands(cid):
     c = CASES[cid]
     by = lambda b: [r for r, x in c["ratios"].items() if x["band"] == b]
-    assert (c["declines"], c["refers"]) == (by("decline"), by("refer"))
+    scope = [] if c["borrower"] in P["DB-BL-001"]["borrowers"] else ["DB-BL-001"]
+    assert (c["declines"], c["refers"]) == (by("decline"), scope + by("refer"))
     assert c["outcome"] == ("decline" if c["declines"] else "refer" if c["refers"] else "sanction")
 
 def test_all_three_outcomes_are_covered_and_a_decline_comes_before_missing_evidence():
     assert {c["outcome"] for c in CASES.values()} == {"sanction", "refer", "decline"}
     assert P["DB-BL-015"]["order"][:2] == ["decline", "refer_missing_evidence"]
     for v in DOC["variants"]:
+        if "figures" in v or "score" in v:                 # worked in words; the calculator's test runs them
+            assert v["rule"] in P
+            continue
         want = ("decline", "ratio") if CASES[v["case"]]["declines"] else ("refer", "missing_evidence")
         assert (v["outcome"], v["cause"]) == want and v["rule"] in P, v["id"]
