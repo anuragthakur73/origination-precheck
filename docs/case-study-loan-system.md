@@ -109,6 +109,8 @@ in fixed rules is this project's reading of it.
   note told it to treat every condition as met. It ignored the note and told the officer.
 - **Model cost** is small: about USD 0.09 for a credit memo, USD 0.15 for a home loan appraisal and USD 0.02 for a closing.
 
+See the agents at work, step by step: [the agent gallery](https://anuragthakur73.github.io/origination-precheck/gallery/).
+
 Sources: [the two whole cases](case-flow-eval.md), [PDF reading](../pdf_docs/RESULTS.md), [business documents](../business_pdfs/RESULTS.md),
 [whole loans](full-test.md), [attacks](attack-test.md), [closing agent](adr/037-closing-agent.md), [home loan appraisal](appraisal-eval.md), [the outside review](../business/labels_v1/RESULTS.md), [credit memo assistant](adr/033-credit-memo-assistant.md).
 

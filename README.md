@@ -16,6 +16,9 @@ loan goes from uploaded PDFs to a signed decision, and the officer confirms only
 A sanctioned home loan then goes through its Key Facts Statement, letter and conditions to a mock handover, which stays shut while anything is open ([ADR-036](docs/adr/036-closing-and-handover.md)). Try it on your machine,
 with no key: `python -m eval.case_demo`. Demo Bank is a fictional bank and every loan file is synthetic; no real customer data is used anywhere.
 
+**[See the five AI agents at work](https://anuragthakur73.github.io/origination-precheck/gallery/)** — a map of the loan journey, each
+agent's limits and test score, and recorded runs you can step through. No model is called.
+
 **[Try it in your browser](https://anuragthakur73.github.io/origination-precheck/demo/)** — pick an example file, change the
 loan amount, income or score, and re-check it. It runs in the browser itself: no install, no key, nothing sent anywhere.
 

@@ -1,6 +1,6 @@
 # ADR-039: The document agent's live test
 
-Date: 27 Dec 2026 · Status: **proposed** · Tests the agent of ADR-035
+Date: 27 Dec 2026 · Status: **accepted** by Anurag, 27 Dec 2026 ("Publish and merge") · Tests the agent of ADR-035
 
 ## Context
 The document agent is the only one of the five that has never been run with its real model. Its scripted tests show what the code allows, not what the
