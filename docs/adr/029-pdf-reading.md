@@ -49,6 +49,9 @@ sending anything out.
     are then right as proposals, but a page altered to say credit for debit looks the same, so the officer must look at the row;
     another reading that adds up by itself still gives the figures. Nothing else is ever worked out: a blank opening balance stays
     blank, because one computed from the first row would hide a missing row.
+16. **Narrations are scored apart from the bar** (Anurag, 26 Dec 2026). The bar, no wrong figure and 95% of every field, covers dates,
+    amounts and balances; how many narrations are exactly as printed is shown beside it. Salary credits and EMIs are found by the words of a
+    narration, so that score still matters. Scores kept from before the change are not rewritten.
 
 ## Libraries
 pypdfium2 (BSD-3-Clause or Apache-2.0) to open, draw and split; pyHanko (MIT) for signatures; ReportLab (BSD) draws the synthetic

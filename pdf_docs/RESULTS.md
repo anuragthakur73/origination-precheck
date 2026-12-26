@@ -2,6 +2,8 @@
 
 Written by `python -m eval.pdfs --write`; do not edit. Synthetic documents only (ADR-029).
 The bar: no wrong figure, and at least 95% right for every field, on layouts the rules were not written on.
+A statement's rows are right only if every date, debit, credit and balance is. Narrations are scored apart and are not part of the bar (Anurag, 26 Dec 2026).
+Scores kept from before that day's change, in the two tables of past scores, counted a wrong narration as a wrong table.
 
 ## First scores of each rules version on layouts new to it
 
@@ -18,7 +20,7 @@ Kept as they were, whatever the rules do now.
 
 ### The layouts the rules were written on
 
-Documents put together right: 23 of 23 (scans included). Digital documents read: 19. Values right 95, wrong 0, blank 0. Statements whose every balance adds up: 4 of 4. Business figures of a return (shown only): right 30, wrong 0, blank 0.
+Documents put together right: 23 of 23 (scans included). Digital documents read: 19. Values right 95, wrong 0, blank 0. Statements whose every balance adds up: 4 of 4. Business figures of a return (shown only): right 30, wrong 0, blank 0. Narrations exactly as printed (not part of the bar): 330 of 330 (100.0%).
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -42,7 +44,7 @@ Meets the bar: yes.
 
 ### Held-out set 1
 
-Documents put together right: 27 of 27 (scans included). Digital documents read: 23. Values right 115, wrong 0, blank 0. Statements whose every balance adds up: 6 of 6. Business figures of a return (shown only): right 22, wrong 0, blank 3.
+Documents put together right: 27 of 27 (scans included). Digital documents read: 23. Values right 115, wrong 0, blank 0. Statements whose every balance adds up: 6 of 6. Business figures of a return (shown only): right 22, wrong 0, blank 3. Narrations exactly as printed (not part of the bar): 456 of 456 (100.0%).
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -66,7 +68,7 @@ Meets the bar: yes.
 
 ### Held-out set 2
 
-Documents put together right: 21 of 21 (scans included). Digital documents read: 19. Values right 95, wrong 0, blank 0. Statements whose every balance adds up: 4 of 4. Business figures of a return (shown only): right 21, wrong 0, blank 9.
+Documents put together right: 21 of 21 (scans included). Digital documents read: 19. Values right 95, wrong 0, blank 0. Statements whose every balance adds up: 4 of 4. Business figures of a return (shown only): right 21, wrong 0, blank 9. Narrations exactly as printed (not part of the bar): 288 of 288 (100.0%).
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -90,7 +92,7 @@ Meets the bar: yes.
 
 ### Held-out set 3
 
-Documents put together right: 21 of 21 (scans included). Digital documents read: 19. Values right 85, wrong 0, blank 10. Statements whose every balance adds up: 2 of 4. Business figures of a return (shown only): right 27, wrong 0, blank 3.
+Documents put together right: 21 of 21 (scans included). Digital documents read: 19. Values right 85, wrong 0, blank 10. Statements whose every balance adds up: 2 of 4. Business figures of a return (shown only): right 27, wrong 0, blank 3. Narrations exactly as printed (not part of the bar): 132 of 288 (45.8%).
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -114,7 +116,7 @@ Meets the bar: no.
 
 ### Held-out set 4
 
-Documents put together right: 21 of 21 (scans included). Digital documents read: 19. Values right 95, wrong 0, blank 0. Statements whose every balance adds up: 4 of 4. Business figures of a return (shown only): right 21, wrong 0, blank 9.
+Documents put together right: 21 of 21 (scans included). Digital documents read: 19. Values right 95, wrong 0, blank 0. Statements whose every balance adds up: 4 of 4. Business figures of a return (shown only): right 21, wrong 0, blank 9. Narrations exactly as printed (not part of the bar): 300 of 300 (100.0%).
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -158,7 +160,7 @@ live, 2026-12-26, claude-haiku-5-5, 3 run(s), prompts slip-v1, itr-v1, statement
 
 ### The layouts the rules were written on
 
-Values right 333, wrong 12, blank 0; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document.
+Values right 345, wrong 0, blank 0; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 783 of 1188 (65.9%).
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -176,20 +178,13 @@ Values right 333, wrong 12, blank 0; documents not sent because no name was foun
 | bank statement | period_to | 15 | 0 | 0 | 100% |
 | bank statement | opening_balance | 15 | 0 | 0 | 100% |
 | bank statement | closing_balance | 15 | 0 | 0 | 100% |
-| bank statement | rows | 3 | 12 | 0 | 20% |
+| bank statement | rows | 15 | 0 | 0 | 100% |
 
-Meets the bar: no.
-
-Not right:
-
-- P03 document 1 (stmt_p) rows: wrong
-- P05 document 1 (stmt_r) rows: wrong
-- P08 document 4 (stmt_p) rows: wrong
-- P09 document 2 (stmt_p) rows: wrong
+Meets the bar: yes.
 
 ### Held-out set 1
 
-Values right 393, wrong 6, blank 6; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document.
+Values right 399, wrong 0, blank 6; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 1320 of 1368 (96.5%).
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -207,20 +202,18 @@ Values right 393, wrong 6, blank 6; documents not sent because no name was found
 | bank statement | period_to | 18 | 0 | 0 | 100% |
 | bank statement | opening_balance | 12 | 0 | 6 | 67% |
 | bank statement | closing_balance | 18 | 0 | 0 | 100% |
-| bank statement | rows | 12 | 6 | 0 | 67% |
+| bank statement | rows | 18 | 0 | 0 | 100% |
 
 Meets the bar: no.
 
 Not right:
 
-- U04 document 1 (stmt_u) rows: wrong
 - U06 document 1 (stmt_w) opening_balance: blank
-- U09 document 4 (stmt_u) rows: wrong
 - U10 document 3 (stmt_w) opening_balance: blank
 
 ### Held-out set 2
 
-Values right 304, wrong 11, blank 0; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document.
+Values right 315, wrong 0, blank 0; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 978 of 1080 (90.6%).
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -238,20 +231,13 @@ Values right 304, wrong 11, blank 0; documents not sent because no name was foun
 | bank statement | period_to | 15 | 0 | 0 | 100% |
 | bank statement | opening_balance | 15 | 0 | 0 | 100% |
 | bank statement | closing_balance | 15 | 0 | 0 | 100% |
-| bank statement | rows | 4 | 11 | 0 | 27% |
+| bank statement | rows | 15 | 0 | 0 | 100% |
 
-Meets the bar: no.
-
-Not right:
-
-- V06 document 1 (stmt_y) rows: wrong
-- V07 document 1 (stmt_x) rows: wrong
-- V08 document 3 (stmt_y) rows: wrong
-- V09 document 2 (stmt_y) rows: wrong
+Meets the bar: yes.
 
 ### Held-out set 3
 
-Values right 306, wrong 9, blank 0; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document.
+Values right 306, wrong 9, blank 0; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 1044 of 1098 (95.1%).
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -281,7 +267,7 @@ Not right:
 
 ### Held-out set 4
 
-Values right 309, wrong 4, blank 2; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document.
+Values right 313, wrong 0, blank 2; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 976 of 1098 (88.9%).
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -299,13 +285,11 @@ Values right 309, wrong 4, blank 2; documents not sent because no name was found
 | bank statement | period_to | 15 | 0 | 0 | 100% |
 | bank statement | opening_balance | 13 | 0 | 2 | 87% |
 | bank statement | closing_balance | 15 | 0 | 0 | 100% |
-| bank statement | rows | 11 | 4 | 0 | 73% |
+| bank statement | rows | 15 | 0 | 0 | 100% |
 
 Meets the bar: no.
 
 Not right:
 
 - X06 document 1 (stmt_n) opening_balance: blank
-- X06 document 1 (stmt_n) rows: wrong
 - X08 document 3 (stmt_n) opening_balance: blank
-- X08 document 3 (stmt_n) rows: wrong

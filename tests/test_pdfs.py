@@ -597,6 +597,14 @@ def test_retention_deletes_the_kept_pages(c):
 def test_the_results_page_is_current():
     assert E.RESULTS.read_text(encoding="utf-8") == E.page(), "run python -m eval.pdfs --write"
 
+def test_a_narration_is_scored_apart_and_an_amount_is_not():
+    want = [{"date": "2026-10-01", "narration": "UPI DR FUEL 12", "debit": 5, "credit": 0, "balance": 95}] * 2
+    cut = [{**want[0], "narration": "UPI DR FUEL"}, want[1]]
+    assert E.judge("bank_statement", "rows", cut, want) == "right" and E.narrations(cut, want) == [1, 2]
+    for bad in ([{**want[0], "debit": 0, "credit": 5}, want[1]], want[:1], [None, want[1]]):
+        assert E.judge("bank_statement", "rows", bad, want) == "wrong"
+    assert E.narrations(want[:1], want) == [0, 2] and E.narrations(None, want) == [0, 2] and E.narrations([None, want[1]], want) == [1, 2]
+
 def test_no_set_has_a_wrong_value_now_and_first_scores_are_kept():
     first = json.loads(E.FIRST.read_text(encoding="utf-8"))
     assert [(r["rules"], r["set"], r["right"], r["wrong"], r["blank"]) for r in first] == [

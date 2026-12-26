@@ -6,7 +6,8 @@
 #
 # The bar (Anurag, 24 Dec 2026): no wrong figure, and at least 95% right for every field, on layouts the rules were not
 # written on. A blank is not wrong: the officer types it. A document put in the wrong place counts as blank throughout.
-# Rows of a statement are one field: right only if every row is.
+# Rows of a statement are one field: right only if every row's date, debit, credit and balance are. Narrations are scored apart,
+# transaction by transaction, and are not part of the bar (Anurag, 26 Dec 2026); before that they were part of the rows.
 import argparse, datetime, json, pathlib, statistics
 from precheck import documents as D, pdf_read as R, pdf_text as X
 
@@ -21,11 +22,21 @@ def files(name: str) -> dict:
     p = DIR / f"{name}.json"
     return json.loads(p.read_text(encoding="utf-8"))["files"] if p.exists() else {}
 
+def _no_text(rows) -> list:
+    return [r and {k: v for k, v in r.items() if k != "narration"} for r in rows or []]
+
+def narrations(got, want) -> list[int]:
+    """[transactions whose narration is exactly as printed, transactions]; none are if rows are missing or added."""
+    got = got or []
+    return [sum(bool(g) and g["narration"] == w["narration"] for g, w in zip(got, want)) if len(got) == len(want) else 0, len(want)]
+
 def judge(kind, f, got, want) -> str:
     if got is None:
         return "blank" if want is not None else "right"
     if f == "employer":
         return "right" if D._firm(got) == D._firm(want) else "wrong"
+    if f == "rows":
+        return "right" if _no_text(got) == _no_text(want) else "wrong"
     return "right" if got == want else "wrong"
 
 def _empty() -> dict:
@@ -34,7 +45,7 @@ def _empty() -> dict:
 def score_text(name: str) -> dict:
     """{fields: {kind: {field: counts}}, business, sorted, documents, figures, misses}; scans are only sorted here."""
     out = {"fields": {k: {f: _empty() for f in fs} for k, fs in R.FIELDS.items()}, "business": _empty(), "documents": 0, "sorted": 0,
-           "digital": 0, "statements": 0, "add_up": 0, "misses": []}
+           "digital": 0, "statements": 0, "add_up": 0, "narrations": [0, 0], "misses": []}
     for fid, f in files(name).items():
         res = R.read((DIR / f["file"]).read_bytes(), f["password"])
         by = {(d.kind, tuple(d.pages)): d for d in res.documents}
@@ -59,6 +70,7 @@ def score_text(name: str) -> dict:
                 if j != "right":
                     out["misses"].append(f"{fid} document {i} ({w['layout']}) {k}: {j}")
             if w["kind"] == "bank_statement":
+                out["narrations"] = [a + b for a, b in zip(out["narrations"], narrations(v["rows"], w["fields"]["rows"]))]
                 out["statements"] += 1; out["add_up"] += bool(got and got.figures["ready"])
     return out
 
@@ -79,7 +91,7 @@ def run_scores(rec: dict) -> list[dict]:
     out = []
     for name in SETS:
         if (s := score_model(rec, name))["documents"]:
-            out.append({"run": rec["source"], "versions": rec["versions"], "rules": rec["rules"], "set": name, **total(s["fields"]), "meets": meets(s["fields"])})
+            out.append({"run": rec["source"], "versions": rec["versions"], "rules": rec["rules"], "set": name, **total(s["fields"]), "meets": meets(s["fields"]), "narrations": s["narrations"]})
     return out
 
 def record(repeat: int, only: str | None) -> dict:
@@ -108,7 +120,7 @@ def record(repeat: int, only: str | None) -> dict:
     return {"source": f"live, {datetime.date.today()}", "model": ModelReader.model, "versions": versions, "rules": X.RULES_VERSION, "repeat": repeat, "reads": reads}
 
 def score_model(rec: dict, name: str) -> dict:
-    out = {"fields": {k: {f: _empty() for f in fs} for k, fs in R.FIELDS.items()}, "misses": [], "cost": [], "not_sent": 0, "documents": 0}
+    out = {"fields": {k: {f: _empty() for f in fs} for k, fs in R.FIELDS.items()}, "misses": [], "cost": [], "not_sent": 0, "documents": 0, "narrations": [0, 0]}
     for fid, f in files(name).items():
         for run in rec["reads"].get(f["sha256"], []):
             by = {(d["kind"], tuple(d["pages"])): d for d in run}
@@ -119,6 +131,8 @@ def score_model(rec: dict, name: str) -> dict:
                     out["cost"].append(d["cost_usd"])
                 out["not_sent"] += bool(d and (d.get("error") or "").startswith("not sent"))
                 v = R.from_printed(w["kind"], d["printed"]) if d and not d.get("error") else dict.fromkeys(R.FIELDS[w["kind"]])
+                if w["kind"] == "bank_statement":
+                    out["narrations"] = [a + b for a, b in zip(out["narrations"], narrations(v["rows"], w["fields"]["rows"]))]
                 for k in R.FIELDS[w["kind"]]:
                     j = judge(w["kind"], k, v[k], w["fields"][k])
                     out["fields"][w["kind"]][k][j] += 1
@@ -134,9 +148,14 @@ def _table(fields: dict) -> list[str]:
                 out.append(f"| {KIND[k]} | {f} | {c['right']} | {c['wrong']} | {c['blank']} | {100 * c['right'] / n:.0f}% |")
     return out
 
+def _said(n: list[int]) -> str:
+    return f"Narrations exactly as printed (not part of the bar): {n[0]} of {n[1]} ({100 * n[0] / n[1]:.1f}%)." if n[1] else ""
+
 def page() -> str:
     out = ["# Reading PDFs: results", "", "Written by `python -m eval.pdfs --write`; do not edit. Synthetic documents only (ADR-029).",
-           "The bar: no wrong figure, and at least 95% right for every field, on layouts the rules were not written on.", ""]
+           "The bar: no wrong figure, and at least 95% right for every field, on layouts the rules were not written on.",
+           "A statement's rows are right only if every date, debit, credit and balance is. Narrations are scored apart and are not part of the bar (Anurag, 26 Dec 2026).",
+           "Scores kept from before that day's change, in the two tables of past scores, counted a wrong narration as a wrong table.", ""]
     if FIRST.exists():
         out += ["## First scores of each rules version on layouts new to it", "", "Kept as they were, whatever the rules do now.", "",
                 "| Rules | Set | Right | Wrong | Blank | Documents put together right | Met the bar |", "|---|---|---|---|---|---|---|"]
@@ -151,7 +170,7 @@ def page() -> str:
         s = score_text(name); t = total(s["fields"])
         out += [f"### {what[0].upper() + what[1:]}", "", f"Documents put together right: {s['sorted']} of {s['documents']} (scans included). Digital documents read: {s['digital']}. "
                 f"Values right {t['right']}, wrong {t['wrong']}, blank {t['blank']}. Statements whose every balance adds up: {s['add_up']} of {s['statements']}. "
-                f"Business figures of a return (shown only): right {s['business']['right']}, wrong {s['business']['wrong']}, blank {s['business']['blank']}.", ""]
+                f"Business figures of a return (shown only): right {s['business']['right']}, wrong {s['business']['wrong']}, blank {s['business']['blank']}. {_said(s['narrations'])}".rstrip(), ""]
         out += _table(s["fields"]) + ["", f"Meets the bar: {'yes' if meets(s['fields']) else 'no'}.", ""]
     out += ["## The model readers on PDF pages", ""]
     if not RECORDED.exists():
@@ -170,7 +189,7 @@ def page() -> str:
         if s["documents"]:
             t = total(s["fields"])
             cost = f" Median cost USD {statistics.median(s['cost']):.5f} a document." if s["cost"] else ""
-            out += [f"### {what[0].upper() + what[1:]}", "", f"Values right {t['right']}, wrong {t['wrong']}, blank {t['blank']}; documents not sent because no name was found to hide: {s['not_sent']}.{cost}", ""]
+            out += [f"### {what[0].upper() + what[1:]}", "", f"Values right {t['right']}, wrong {t['wrong']}, blank {t['blank']}; documents not sent because no name was found to hide: {s['not_sent']}.{cost} {_said(s['narrations'])}".rstrip(), ""]
             out += _table(s["fields"]) + ["", f"Meets the bar: {'yes' if meets(s['fields']) else 'no'}.", ""]
             out += (["Not right:", ""] + [f"- {x}" for x in sorted(set(s["misses"]))] + [""]) if s["misses"] else []
     return "\n".join(out)
