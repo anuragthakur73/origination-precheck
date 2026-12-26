@@ -1,5 +1,5 @@
 # Held-out business PDFs, set 5 (ADR-031): six more layouts, drawn AFTER business-text-v6 was committed; see the commit order. The set the
-# second live run is judged on: neither the prompts nor the rules have learnt from it. Set 4 showed that two pages of one document could be
+# second live run was drawn for. The rules have since learnt from it (v7), so set 6 took its place. Set 4 showed that two pages of one document could be
 # joined wrongly, so three of these layouts run over two pages and print the year or the unit differently on each.
 #
 # run: python -m business_pdfs.held_out_5    writes business_pdfs/held_out_5.json and business_pdfs/held_out_5/*.pdf
