@@ -548,3 +548,12 @@ def test_the_demo_starts_with_its_two_cases_and_takes_the_same_file_twice():
         v = c.get(f"/cases/{cid}", headers=H["priya"]).json()
         v = post(c, f"/cases/{cid}/files", {"version": v["version"], "files": [{"data": b64(F.BUSINESS.read_bytes())}]})
         assert v["tally"]["fields"] == 60 and (v["sample"] or v["tally"]["by_checks"] == 50)
+
+def test_the_case_study_quotes_the_results_as_they_are():
+    text = " ".join((F.ROOT / "docs" / "case-study-loan-system.md").read_text(encoding="utf-8").split())
+    h, b = F.planted("home"), F.planted("business")
+    one, both = [[h[k][i] + b[k][i] for i in (1, 0)] for k in ("one", "both")]
+    assert f"{one[0]} of {one[1]:,}" in text and f"{both[0]} of {both[1]}" in text
+    for which, name in (("home", "Home loan"), ("business", "Business loan")):
+        r = F.flow(which, {})
+        assert f"{name}, upload to decision | {r['by_checks']} of {r['fields']}" in text and f"{r['by_officer']} of {r['fields']}" in text

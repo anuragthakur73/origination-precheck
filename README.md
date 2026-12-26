@@ -11,7 +11,7 @@ The pre-check does **not** approve loans or predict the credit decision. A separ
 (Project 2C, [ADR-024](docs/adr/024-appraisal-copilot.md), [evaluation](docs/appraisal-eval.md); built and accepted as
 the project's decision, its AI parts off by default), recommends sanction,
 decline or refer to the sanctioning authority from fixed rules, and a person decides every loan. Nothing here
-disburses. The **loan system** ([ADR-034](docs/adr/034-case-manager.md), [results](docs/case-flow-eval.md)) joins these parts: a home or business
+disburses. The **loan system** ([ADR-034](docs/adr/034-case-manager.md), [case study](docs/case-study-loan-system.md), [results](docs/case-flow-eval.md)) joins these parts: a home or business
 loan goes from uploaded PDFs to a signed decision, and the officer confirms only what two readers and the checks don't settle. Try it on your machine,
 with no key: `python -m eval.case_demo`. Demo Bank is a fictional bank and every loan file is synthetic; no real customer data is used anywhere.
 
@@ -30,7 +30,7 @@ against the policy of their day (`python -m review --sample --out out`). Both on
 **701 / 701** rule checks right on 54 hand-checked files · **0 of 59** files wrongly passed (a gate on every push) ·
 **0 of 9** verdicts called wrong by 3 branch officers ([re-test notes](docs/discovery/officer-retest-2026-12-09.md))
 
-**[Case study](docs/case-study.md)** (the problem, what changed it, results and what is still untested) · [90-second demo video](docs/demo/loan-precheck-demo.mp4) · [hosted service, 87 s](docs/demo/origination-precheck-demo.mp4) ([from this live run](docs/demo/live-run-20261219-2003.json)) · [how it decides](#3-how-it-decides) · [how well it works](#4-how-well-it-works) · [run it](#5-run-it)
+**[Case study: from uploaded PDFs to a signed decision](docs/case-study-loan-system.md)** · **[Case study](docs/case-study.md)** of the pre-check (the problem, what changed it, results and what is still untested) · [90-second demo video](docs/demo/loan-precheck-demo.mp4) · [hosted service, 87 s](docs/demo/origination-precheck-demo.mp4) ([from this live run](docs/demo/live-run-20261219-2003.json)) · [how it decides](#3-how-it-decides) · [how well it works](#4-how-well-it-works) · [run it](#5-run-it)
 
 https://github.com/user-attachments/assets/870a312a-105b-460d-a617-9364de1fe629
 

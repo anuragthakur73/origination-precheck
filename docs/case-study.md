@@ -1,5 +1,7 @@
 # Case study: a pre-submission loan-file check built with a banker
 
+*The loan system built on this, from uploaded PDFs to a signed decision, has [its own case study](case-study-loan-system.md).*
+
 *Updated 20 Dec 2026 (Project 2, Weeks 14–17: [section 10](#10-project-2-weeks-1417-from-a-file-to-a-hosted-governed-service)).
 The officer test (A1), the buyer conversations (A2) and the "explain it back" test (A4) have not been run yet; their
 results will be added to [section 8](#8-tests-still-to-run) when they are, whatever they show.*
