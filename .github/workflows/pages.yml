@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - "docs/reports/**"
+      - "gallery/**"
       - "web/**"
       - "precheck/**"
       - "rules_snapshot/**"
@@ -76,6 +77,7 @@ jobs:
           .venv/bin/python -m scripts.fetch_demo_deps --out build/wheels
           mkdir -p _site
           cp -r docs/reports/. _site/
+          mkdir -p _site/gallery && cp gallery/index.html _site/gallery/
           .venv/bin/python -m scripts.build_demo --pyodide web/node_modules/pyodide --wheels build/wheels --out _site/demo
 
       - name: Gate - golden runs in the demo = CPython

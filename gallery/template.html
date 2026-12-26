@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan agent gallery</title>
+<meta name="claude:search" content="A gallery of the five AI agents in a demo loan system. A map shows where each agent works between upload and payout. Pick an agent to see its job, limits and test score, then replay a recorded case step by step beside the answer the fixed rules gave.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#f1f3f6);--soft:light-dark(#4d545e,#aeb6c2);--line:light-dark(#d5d9df,#333a45);--field:light-dark(#f1f3f5,#191e26);
+--red:light-dark(#e6261f,#ff5a52);--blue:light-dark(#0a5cff,#6ea0ff);--amber:light-dark(#ffb400,#ffc233);--green:light-dark(#00824a,#3ccf8a);--on:light-dark(#fff,#0e1116)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800;margin:0;letter-spacing:-.01em}h3{font-size:18px;margin:0 0 8px;font-weight:800}
+p{margin:0 0 12px;max-width:70ch}a{color:var(--blue)}ul{margin:0;padding-left:20px}li{margin-bottom:4px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.soft{color:var(--soft)}
+/* the journey: one thick line, a stop for each stage, the agents hanging from their stops */
+.map{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.map>li{position:relative;padding:44px 12px 0 0;margin:0}
+.map>li::before{content:"";position:absolute;left:0;right:0;top:12px;height:12px;background:var(--ink)}
+.map>li:first-child::before{border-radius:6px 0 0 6px}.map>li:last-child::before{right:auto;width:30px;border-radius:0 6px 6px 0}
+.map>li::after{content:"";position:absolute;left:0;top:3px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:7px solid var(--ink)}
+.map>li.human::after{border-color:var(--amber)}
+.map b{display:block;font-weight:800;line-height:1.25}.map span.d{display:block;font-size:14px;line-height:1.4;color:var(--soft);margin:4px 0 12px}
+.ag{display:block;width:100%;text-align:left;border:0;background:var(--blue);color:var(--on);border-radius:8px;padding:9px 12px;font-weight:600;line-height:1.25;margin-bottom:8px}
+.ag small{display:block;font-weight:400;font-size:13px}.ag:hover{filter:brightness(1.12)}.ag[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ag.wait{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.ag.wait[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.who{font-size:14px;font-weight:600;color:light-dark(#7a5200,#ffc233)}
+#agent{background:var(--field)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px;margin-bottom:28px}
+.job{font-size:19px;line-height:1.45;margin:12px 0 18px}
+.big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.big.no{font-size:32px}
+.miss{border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
+.cases{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.cases button{border:2px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 14px;text-align:left;font-weight:600;line-height:1.3}
+.cases button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.play{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 18px;padding-block:10px;position:sticky;top:0;z-index:1;background:var(--bg)}.bar button{border:0;border-radius:8px;padding:8px 18px;background:var(--field);font-weight:600}.bar .go{background:var(--blue);color:var(--on)}.bar button:disabled{opacity:.45;cursor:default}
+.bar output{font-variant-numeric:tabular-nums;color:var(--soft)}
+#log{list-style:none;margin:0;padding:0}
+#log li{position:relative;padding:0 0 22px 40px;margin:0}
+#log li::before{content:"";position:absolute;left:9px;top:8px;bottom:-8px;width:6px;background:var(--c)}#log li:last-child::before{display:none}
+#log li::after{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:6px solid var(--c)}
+#log .k{font-size:14px;font-weight:600;color:var(--t)}#log b{display:block;line-height:1.35}#log p{margin:4px 0 0;overflow-wrap:anywhere}
+.agent{--c:var(--blue);--t:var(--blue)}.code{--c:var(--ink);--t:var(--ink)}.person{--c:var(--amber);--t:light-dark(#7a5200,#ffc233)}.reader{--c:var(--green);--t:var(--green)}
+.said{color:var(--soft);font-size:15px}
+.side{position:sticky;top:84px;display:grid;gap:14px}.side>div{border-radius:10px;padding:16px 18px;background:var(--field)}.side p{margin:0;overflow-wrap:anywhere}
+.side .rule{background:var(--ink);color:var(--bg)}.side .man{background:var(--amber);color:#111418}
+@media(max-width:900px){.map{display:block;margin-top:28px}.map>li{padding:0 0 26px 48px}.map>li::before,.map>li:last-child::before{left:9px;right:auto;top:0;bottom:0;width:12px;height:auto}.map>li:last-child::before{bottom:auto;height:16px}.map>li::after{top:0}
+.map>li:last-child{padding-bottom:0}.top,.play{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(prefers-reduced-motion:no-preference){#log li.new{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Five AI agents work on a loan. None of them decides it.</h1>
+<p>This is a demo loan system for a made-up bank. Fixed code works out every figure the decision rests on, and people sanction the loan and release the money. Pick an agent on the map to see its job, its limits and its test score, then replay a recorded case.</p>
+<ol class="map" id="map"></ol>
+</div></header>
+<main>
+<section class="band" id="agent" aria-live="polite"></section>
+<section class="band" id="replay"></section>
+</main>
+<footer class="band"><div class="in">
+<h3>What you are looking at</h3>
+<p>These are recordings, not a live service. Nothing here calls an AI model. Each step and each reason is what the agent did and wrote in a real run with Claude Opus 5.5; the short headings around them were added for this page.</p>
+<p>The bank, customers and documents are invented. In these test runs the officer's answers came from a script, and the appraisal runs used recorded readings of the documents. The tests were written and run by the people who built the system, and nobody independent has checked them.</p>
+<p><a href="https://github.com/anuragthakur73/origination-precheck/blob/main/docs/case-study-loan-system.md">Read the case study</a> · <a href="https://github.com/anuragthakur73/origination-precheck/blob/main/docs/attack-test.md">See which attacks got through</a> · <a href="https://github.com/anuragthakur73/origination-precheck">Code</a></p>
+</div></footer>
+<script>{
+const D=/*DATA*/null;
+const STOPS=[["file","Loan file","The officer opens a file and collects papers."],["read","Upload and read","PDFs are sorted and each figure is read twice where it can be."],["appraise","Appraise","Code compares the papers and applies the bank's policy."],
+["decide","Sanction","A person decides every loan.",1],["close","Close","Key facts, letter and conditions, for a home loan."],["release","Release","A third person releases the loan. The payout itself is a mock record.",1]];
+const WHO={agent:"Agent",code:"Fixed code",person:"Officer",reader:"Document reader"};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let a=0,r=0,n=1,timer=0;
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+function map(){$("#map").innerHTML=STOPS.map(([id,t,d,h])=>`<li class="${h?"human":""}"><b>${t}</b><span class="d">${d}</span>${h?'<span class="who">No agent here</span>':""}${D.agents.map((x,i)=>x.at===id?`<button class="ag ${x.score?"":"wait"}" id="ag-${x.id}" data-a="${i}" aria-pressed="${i===a}">${esc(x.name)}<small>${x.score?esc(x.score)+" in tests":"Not yet run live"}</small></button>`:"").join("")}</li>`).join("")}
+function agent(){const x=D.agents[a];
+$("#agent").innerHTML=`<div class="in"><div class="top"><div><h2>${esc(x.name)}</h2><p class="job">${esc(x.job)}</p><h3>What it can't do</h3><ul>${x.never.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${x.note?`<p class="soft" style="margin-top:14px">${esc(x.note)}</p>`:""}</div>
+<div><div class="big ${x.score?"":"no"}">${esc(x.score||x.of)}</div><p>${x.score?esc(x.of):""}</p><p>${esc(x.more)}</p>${x.misses?`<p class="miss"><b>What it missed, and the limits.</b> ${esc(x.misses)}</p>`:""}<p><a href="${esc(x.link)}">${x.score?"See the full test":"See how it works"}</a></p></div></div>
+${x.replays.length?`<h3>Replay a recorded case</h3><div class="cases">${x.replays.map((c,i)=>`<button id="case-${i}" data-r="${i}" aria-pressed="${i===r}">${esc(c.title)}</button>`).join("")}</div>`:`<h3>No recording to replay yet</h3>`}</div>`}
+function replay(){const c=D.agents[a].replays[r],el=$("#replay");stop();el.hidden=!c;if(!c)return;n=1;
+el.innerHTML=`<div class="in"><h2>${esc(c.title)}</h2><p style="margin-top:12px">${esc(c.about)}</p>${c.old?`<p class="soft">${esc(c.old)}</p>`:""}
+<div class="bar"><button class="go" id="next">Next step</button><button id="back">Back</button><button id="auto">Play</button><button id="all">Show all</button><output id="count"></output></div>
+<div class="play"><ol id="log"></ol><div class="side"><div class="rule"><h3>What the fixed code says</h3><p>${esc(c.code)}</p></div><div><h3>Watch for</h3><p>${esc(c.watch)}</p></div><div class="man"><h3>Who decides</h3><p>${esc(c.person)}</p></div></div></div></div>`;log()}
+function log(fresh){const c=D.agents[a].replays[r],end=n>=c.steps.length;
+$("#log").innerHTML=c.steps.slice(0,n).map((s,i)=>`<li class="${s.who}${fresh&&i===n-1?" new":""}"><span class="k">${i+1}. ${WHO[s.who]}</span><b>${esc(s.what)}</b>${s.got?`<p>${esc(s.got)}</p>`:""}${s.why?`<p class="said">The agent's reason: “${esc(s.why)}”</p>`:""}</li>`).join("")+(end?`<li class="agent"><span class="k">End of the run</span><b>The agent's closing summary</b><p>${esc(c.summary)}</p><p class="said">Recorded with ${esc(c.version)}. This run cost about USD ${c.cost.toFixed(2)}.</p></li>`:"");
+$("#count").textContent=`Step ${n} of ${c.steps.length}`;$("#next").disabled=$("#all").disabled=$("#auto").disabled=end;$("#back").disabled=n<2;if(end)stop()}
+function stop(){clearInterval(timer);timer=0;const b=$("#auto");if(b)b.textContent="Play"}
+function go(d,follow){const c=D.agents[a].replays[r];n=Math.max(1,Math.min(c.steps.length,n+d));log(d>0);if(follow&&d>0){const e=$("#log").children[n-1],b=e.getBoundingClientRect();if(b.bottom>innerHeight-24||b.top<0)e.scrollIntoView({block:"center",behavior:still.matches?"auto":"smooth"})}}
+function link(){history.replaceState(null,"","#"+D.agents[a].id+(r?"-"+(r+1):""))}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.a){a=+b.dataset.a;r=0;draw();link();$("#ag-"+D.agents[a].id).focus({preventScroll:true});$("#agent").scrollIntoView({behavior:still.matches?"auto":"smooth"})}
+else if(b.dataset.r){r=+b.dataset.r;agent();replay();link();$("#case-"+r).focus({preventScroll:true});$("#replay").scrollIntoView({behavior:still.matches?"auto":"smooth"})}
+else if(b.id==="next"){stop();go(1,1)}else if(b.id==="back"){stop();go(-1)}else if(b.id==="all"){stop();go(1e3)}
+else if(b.id==="auto"){if(timer)stop();else{b.textContent="Pause";timer=setInterval(()=>go(1,1),2600)}}});
+function draw(){map();agent();replay()}
+const h=location.hash.slice(1).split("-"),i=D.agents.findIndex(x=>x.id===h[0]);
+a=i>=0?i:D.agents.findIndex(x=>x.id==="appraisal");r=Math.min(Math.max(0,(+h[1]||1)-1),Math.max(0,D.agents[a].replays.length-1));draw();
+}</script>
+</body>
+</html>
