@@ -163,7 +163,7 @@
    "effective_to": null,
    "section": "financials",
    "title": "Debt service coverage ratio (DSCR)",
-   "text": "DSCR, counting the new loan, is net profit plus depreciation plus term loan interest, divided by one year's principal and interest on all term loans including the new one. For a sole proprietor or partnership firm, drawings are first deducted from net profit. It does not apply when there is no term loan, old or new. If the repayment schedule is missing, the case is referred for missing evidence. A DSCR of 1.50 or more meets policy; from 1.20 to below 1.50 the case is referred; below 1.20 it is declined.",
+   "text": "DSCR, counting the new loan, is net profit plus depreciation plus term loan interest, divided by one year's principal and interest on all term loans including the new one. One-off income, such as profit on the sale of a machine, is first taken out of net profit, and for a sole proprietor or partnership firm drawings are deducted from it too. It does not apply when there is no term loan, old or new. If the repayment schedule is missing, the case is referred for missing evidence. A DSCR of 1.50 or more meets policy; from 1.20 to below 1.50 the case is referred; below 1.20 it is declined.",
    "params": {
     "ratio": "dscr",
     "op": ">=",
@@ -173,7 +173,8 @@
     "deduct_drawings_for": [
      "sole_proprietor",
      "partnership_firm"
-    ]
+    ],
+    "leave_out_one_off_income": true
    },
    "bank_discretion": true,
    "vs_rbi": "not_applicable",
@@ -181,7 +182,7 @@
    "review": "ok",
    "synthetic": true,
    "link": "policy/demo_bank/business_loan_v0_1.yaml#DB-BL-006",
-   "content_hash": "304ef938a5c5a3493865d2d94d8978140bc42af2d8a51a427d1f67525427db6a"
+   "content_hash": "6f59f52d2d7aefe24063d229786e48961e369bc98b7a829b5b8d99eed573a5ea"
   },
   {
    "id": "DEMO-BANK-BUSINESS-LOAN-POLICY:DB-BL-007@0.1.0",

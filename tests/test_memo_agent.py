@@ -84,7 +84,12 @@ def test_the_heads_and_figures_reach_the_ratios():
     with_gain.heads = {"income: Profit on sale of machinery": "regular_other_income"}
     assert with_gain.figures()["ebitda"] - f.figures()["ebitda"] == 1500000
     y = M.sorted_figures(f.pl, f.bs, f.heads)
-    assert y[0].figures["net_profit"] == f.pl["net_profit"]                               # DSCR's rule starts from the profit as it stands
+    assert y[0].figures["net_profit"] == f.pl["net_profit"] and y[0].figures["one_off_income"] == 1500000
+    r = f.last_eval[1].ratios["DB-BL-006"]
+    assert round(float(r.value), 3) == .216                                               # (27.16 - 15 - 12.8 + 1.06 + .65) / 4.95, by hand
+    unsorted = G.synthetic_case("M04")
+    unsorted.facts = dict(CASES["M04"]["facts"])
+    assert B.recommend(unsorted.confirmed(), unsorted.policy).ratios["DB-BL-006"].band == "missing"
 
 def test_accounts_still_add_up_when_a_line_is_sorted_as_other():
     case = G.synthetic_case("M02")

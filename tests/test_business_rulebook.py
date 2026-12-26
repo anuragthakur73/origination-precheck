@@ -13,7 +13,7 @@ POL = B.policy(DOC["policy"]["version"])
 
 def facts(cid="BC2", **over):
     c = CASES[cid]
-    fig = c["figures"] | {"previous_net_profit": 100000, "other_interest": 0} | over.pop("figures", {})
+    fig = c["figures"] | {"previous_net_profit": 100000, "other_interest": 0, "one_off_income": 0} | over.pop("figures", {})
     return replace(B.Facts("officer-1", c["borrower"], {k: v for k, v in fig.items() if v is not None}, B.NewLoan(**c["new_term_loan"]),
                            findings=(), npa=False, wilful_defaulter=False, owner_score=750), **over)
 
@@ -65,7 +65,7 @@ def test_term_debt_is_never_more_than_all_liabilities_so_its_decline_limit_must_
         assert r["DB-BL-009"].value <= r["DB-BL-008"].value
     assert POL.params("DB-BL-009")["refer"] < POL.params("DB-BL-008")["refer"]
 
-@pytest.mark.parametrize("name", [n for n in B.FIGURES if n not in ("previous_net_profit", "stock", "debtors_within_90_days", "trade_creditors")])
+@pytest.mark.parametrize("name", [n for n in B.FIGURES if n not in ("previous_net_profit", "stock", "debtors_within_90_days", "trade_creditors", "unsorted_income")])
 def test_a_figure_not_known_refers_the_case_and_is_never_taken_as_zero(name):
     r = B.recommend(facts(figures={name: None}), POL)
     assert (r.outcome, r.cause) == ("refer", "missing_evidence")
@@ -80,6 +80,15 @@ def test_drawings_are_taken_from_a_proprietors_profit_only():
     assert b - a == Fraction(900_000, 710_000)
     r = B.recommend(facts(borrower="company", figures={"drawings": None}), POL)
     assert r.ratios["DB-BL-006"].value == b
+
+def test_one_off_income_is_left_out_of_dscr():
+    a, b = B.recommend(facts(), POL).ratios["DB-BL-006"].value, B.recommend(facts(figures={"one_off_income": 710_000}), POL).ratios["DB-BL-006"].value
+    assert a - b == 1
+
+def test_other_income_nobody_sorted_matters_only_if_it_could_change_a_band():
+    assert B.recommend(facts(figures={"unsorted_income": 100_000}), POL).outcome == "sanction"
+    r = B.recommend(facts(figures={"unsorted_income": 1_000_000}), POL)                    # DSCR 2.82 or 1.41
+    assert (r.outcome, r.cause, r.ratios["DB-BL-006"].band) == ("refer", "missing_evidence", "missing")
 
 def test_no_term_loan_and_no_interest_do_not_apply():
     none = {"term_loan_due_12_months": 0, "long_term_loans": 0, "term_loan_interest": 0, "cash_credit_interest": 0}

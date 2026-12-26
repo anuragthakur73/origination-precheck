@@ -136,8 +136,8 @@
     "income: Profit on sale of machinery": "one_off_income",
     "income: Miscellaneous income": "regular_other_income"
    },
-   "outcome": "sanction",
-   "cause": null
+   "outcome": "decline",
+   "cause": "ratio"
   },
   {
    "id": "M05",

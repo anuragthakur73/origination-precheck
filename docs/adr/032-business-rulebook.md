@@ -20,14 +20,14 @@ a word. Three borrowers were worked by hand before this code existed (ADR-025).
 6. **Agreed by Anurag, 26 Dec 2026**: the eight limits; one ratio in its decline band is enough to recommend a decline; sole proprietors only, up to
    Rs 5 crore of term loan and cash credit asked for in total; and the owner's credit score (DB-BL-017): 700 meets, 680 to 699 refers, below 680
    declines, no history refers. Two limits moved from the draft: term debt to net worth declines above 3, not 4, and a fall in sales of up to 5% meets.
-7. **The policy is read while still a draft, and the result says so** (`draft`). Nothing calls the module yet.
+7. **One-off income is left out of DSCR** as well as EBITDA (Anurag, 26 Dec 2026). In case M04 that moves DSCR from 3.25 to 0.22. Other income nobody
+   has sorted counts as regular only while no band depends on it; otherwise the case is referred for missing evidence.
+8. **The policy is read while still a draft, and the result says so** (`draft`). Nothing calls the module yet.
 
 ## Limits
 - The policy is still a draft as a whole: DB-BL-002, 003, 004, 013, 014 and 016 are not confirmed. No banker has checked the hand-worked cases.
-- DSCR starts from net profit as the rule says, so a one-off gain is left out of EBITDA but not out of DSCR. In case M04 that
-  is the difference between a DSCR of 3.25 (sanction) and 0.22 (decline). Open for Anurag.
 - Loans from friends or relatives ("other borrowings") count in total outside liabilities and total debt, not in term debt.
 - The ratios count the new term loan but not a rise in the cash credit limit.
 - A balance sheet does not show how old the debtors are, so the working capital suggestion waits for that figure.
-- EBITDA should leave out one-off income (DB-BL-007). The accounts reader doesn't know which income is one-off: an officer must say.
+- The accounts reader doesn't know which income is one-off: an officer must say.
 - Term loan principal due next year is taken from the balance sheet's "due within 12 months" line; the existing loans' schedules are not read.

@@ -54,14 +54,15 @@ def sorted_figures(pl: dict, bs: dict, heads: dict) -> list[FN.Year]:
         f["ebitda"] += x("other_interest") - x("one_off_income")
         f["current_assets"] += x("other_current_assets")
         f["current_liabilities"] += x("other_current_liabilities")
-        f["other_borrowings"], f["other_interest"] = x("other_borrowings"), x("other_interest")
+        f["other_borrowings"], f["other_interest"], f["one_off_income"] = x("other_borrowings"), x("other_interest"), x("one_off_income")
+        f["unsorted_income"] = sum(r[cell] for r in pl["income"] if not FN.name_of(r["label"], FN.INCOME))
     return years
 
 def ledger(pl: dict, bs: dict, heads: dict) -> dict:
     years = sorted_figures(pl, bs, heads)
     out = B.from_accounts(years)
     if not years[0].unnamed:
-        out |= {k: years[0].figures[k] for k in ("other_borrowings", "other_interest")}
+        out |= {k: years[0].figures[k] for k in ("other_borrowings", "other_interest", "one_off_income", "unsorted_income")}
     return out
 
 RATIO_KEYS = {"DB-BL-005": "current_ratio", "DB-BL-006": "dscr", "DB-BL-007": "interest_coverage", "DB-BL-008": "tol_tnw", "DB-BL-009": "term_debt_tnw",

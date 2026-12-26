@@ -3,19 +3,19 @@
 #   decline > refer for missing evidence > refer > sanction          (the first that applies; every reason is listed)
 # Every limit is read from the policy, never written here. It recommends only: a credit officer decides.
 # A figure that is not known stays None and refers the case; nothing is estimated. Ratios are exact fractions, so a value on a limit is on it.
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from fractions import Fraction
 
 from appraisal.business_docs import Finding
 from precheck.engine import _rupees as _rs
 from precheck.rules import Policy, SnapshotRules
 
-RULEBOOK_VERSION = "business-rulebook-v3"
+RULEBOOK_VERSION = "business-rulebook-v4"
 MISSING_RULE = "DB-BL-002"                       # a finding under this rule is a missing document, not a disagreement
 HARD_STOPS = (("npa", "currently a non-performing asset"), ("wilful_defaulter", "on a wilful defaulter list"))
 FIGURES = ("sales", "previous_sales", "ebitda", "depreciation", "cash_credit_interest", "term_loan_interest", "net_profit",
            "previous_net_profit", "drawings", "current_assets", "stock", "debtors", "debtors_within_90_days", "current_liabilities",
-           "trade_creditors", "cash_credit", "term_loan_due_12_months", "other_borrowings", "other_interest", "long_term_loans", "tangible_net_worth")
+           "trade_creditors", "cash_credit", "term_loan_due_12_months", "other_borrowings", "other_interest", "long_term_loans", "tangible_net_worth", "one_off_income", "unsorted_income")
 
 @dataclass(frozen=True)
 class NewLoan:
@@ -108,6 +108,8 @@ def _dscr(x, p):
         return "there is no term loan, old or new"
     _, principal, new_interest = _schedule(x)
     profit, dep = _need(f, "net_profit", "depreciation")
+    if p.get("leave_out_one_off_income"):
+        profit -= _need(f, "one_off_income")[0]
     if x.borrower in p["deduct_drawings_for"]:
         profit -= _need(f, "drawings")[0]
     bottom = due + interest + principal + new_interest
@@ -148,6 +150,15 @@ RATIOS = (("DB-BL-005", _current), ("DB-BL-006", _dscr), ("DB-BL-007", _cover), 
           ("DB-BL-010", _debt_ebitda), ("DB-BL-011", _debtor_days), ("DB-BL-012", _sales_change))
 
 def ratio(rule_id: str, work, x: Facts, policy: Policy) -> Ratio:
+    """One ratio. Other income nobody has said is regular or one-off is counted as regular, but only while its band is the same either way."""
+    got, u = _ratio(rule_id, work, x, policy), x.figures.get("unsorted_income")
+    if u and rule_id in ("DB-BL-006", "DB-BL-007", "DB-BL-010") and None not in (e := x.figures.get("ebitda"), o := x.figures.get("one_off_income")):
+        other = _ratio(rule_id, work, replace(x, figures=x.figures | {"ebitda": e - u, "one_off_income": o + u}), policy)
+        if other.band != got.band:
+            return Ratio(rule_id, got.name, "missing", note=f"not known: whether other income of {_rs(u)} is one-off")
+    return got
+
+def _ratio(rule_id: str, work, x: Facts, policy: Policy) -> Ratio:
     p, name = policy.params(rule_id), policy.rule(rule_id)["title"]
     try:
         got = work(x, p)
