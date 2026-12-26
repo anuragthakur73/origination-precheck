@@ -45,7 +45,7 @@ def _empty() -> dict:
 def score_text(name: str) -> dict:
     """{fields: {kind: {field: counts}}, business, sorted, documents, figures, misses}; scans are only sorted here."""
     out = {"fields": {k: {f: _empty() for f in fs} for k, fs in R.FIELDS.items()}, "business": _empty(), "documents": 0, "sorted": 0,
-           "digital": 0, "statements": 0, "add_up": 0, "narrations": [0, 0], "misses": []}
+           "digital": 0, "statements": 0, "add_up": 0, "narrations": [0, 0], "misses": [], "reads": {}}
     for fid, f in files(name).items():
         res = R.read((DIR / f["file"]).read_bytes(), f["password"])
         by = {(d.kind, tuple(d.pages)): d for d in res.documents}
@@ -58,6 +58,7 @@ def score_text(name: str) -> dict:
                 continue
             out["digital"] += 1
             v = got.reads["text"].values if got else dict.fromkeys(R.FIELDS[w["kind"]])
+            out["reads"][fid, i] = v
             for k in R.FIELDS[w["kind"]]:
                 j = judge(w["kind"], k, v[k], w["fields"][k])
                 out["fields"][w["kind"]][k][j] += 1
@@ -140,6 +141,29 @@ def score_model(rec: dict, name: str) -> dict:
                         out["misses"].append(f"{fid} document {i} ({w['layout']}) {k}: {j}")
     return out
 
+def score_both(rec: dict, name: str, text: dict) -> dict:
+    """What the officer is shown: the rules' value and the model's, for each run. Right or wrong only where they agree or only one
+    of them has a value; where they differ nothing is settled, so it counts as blank. A scan has the model's reading alone.
+    text: score_text(name)["reads"]."""
+    out = {"fields": {k: {f: _empty() for f in fs} for k, fs in R.FIELDS.items()}, "differ": 0, "misses": [], "scans": _empty(), "digital": _empty()}
+    for fid, f in files(name).items():
+        for run in rec["reads"].get(f["sha256"], []):
+            by = {(d["kind"], tuple(d["pages"])): d for d in run}
+            for i, w in enumerate(f["documents"], 1):
+                d = by.get((w["kind"], tuple(w["pages"])))
+                reads = [R.from_printed(w["kind"], d["printed"])] if d and not d.get("error") else []
+                reads += [text[fid, i]] if (fid, i) in text else []
+                for k in R.FIELDS[w["kind"]]:
+                    got = [v[k] for v in reads if v[k] is not None]
+                    differ = len(got) == 2 and judge(w["kind"], k, got[0], got[1]) != "right"
+                    j = "blank" if differ else judge(w["kind"], k, got[0] if got else None, w["fields"][k])
+                    out["differ"] += differ
+                    out["fields"][w["kind"]][k][j] += 1
+                    out["scans" if f["scan"] else "digital"][j] += 1
+                    if j != "right":
+                        out["misses"].append(f"{fid} document {i} ({w['layout']}) {k}: {'the readings differ' if differ else j}")
+    return out
+
 def _table(fields: dict) -> list[str]:
     out = ["| Document | Field | Right | Wrong | Blank | Right % |", "|---|---|---|---|---|---|"]
     for k, fs in fields.items():
@@ -164,15 +188,17 @@ def page() -> str:
             out.append(f"| {r['rules']} | {SETS[r['set']]} | {r['right']} of {n} ({100 * r['right'] / n:.0f}%) | {r['wrong']} | {r['blank']} | {r['sorted']} of {r['documents']} | {'yes' if r['meets'] else 'no'} |")
         out.append("")
     out += [f"## The text rules now ({X.RULES_VERSION})", ""]
+    texts = {}
     for name, what in SETS.items():
         if not files(name):
             continue
-        s = score_text(name); t = total(s["fields"])
+        s = score_text(name); t = total(s["fields"]); texts[name] = s["reads"]
         out += [f"### {what[0].upper() + what[1:]}", "", f"Documents put together right: {s['sorted']} of {s['documents']} (scans included). Digital documents read: {s['digital']}. "
                 f"Values right {t['right']}, wrong {t['wrong']}, blank {t['blank']}. Statements whose every balance adds up: {s['add_up']} of {s['statements']}. "
                 f"Business figures of a return (shown only): right {s['business']['right']}, wrong {s['business']['wrong']}, blank {s['business']['blank']}. {_said(s['narrations'])}".rstrip(), ""]
         out += _table(s["fields"]) + ["", f"Meets the bar: {'yes' if meets(s['fields']) else 'no'}.", ""]
-    out += ["## The model readers on PDF pages", ""]
+    at = len(out)                                      # the two readers together go first, once both are scored
+    out += ["## The model readers on PDF pages, alone", ""]
     if not RECORDED.exists():
         out += ["Not measured yet: this needs a live run with an API key (`python -m eval.pdfs --record --repeat 3 --env ..\\bank-policy-qa\\.env`).", ""]
         return "\n".join(out)
@@ -192,6 +218,19 @@ def page() -> str:
             out += [f"### {what[0].upper() + what[1:]}", "", f"Values right {t['right']}, wrong {t['wrong']}, blank {t['blank']}; documents not sent because no name was found to hide: {s['not_sent']}.{cost} {_said(s['narrations'])}".rstrip(), ""]
             out += _table(s["fields"]) + ["", f"Meets the bar: {'yes' if meets(s['fields']) else 'no'}.", ""]
             out += (["Not right:", ""] + [f"- {x}" for x in sorted(set(s["misses"]))] + [""]) if s["misses"] else []
+    both = ["## Both readers together", "", "The bar is judged on this (Anurag, 26 Dec 2026, after the model alone had missed it on set 5). It is what the officer is shown: the fixed rules' value and",
+            "the model's, from the last recording. Where the two differ nothing is settled, and it counts as blank here.",
+            "**A scan has only the model's reading**, so there the model stands alone: a value it misses is left for the officer to type.", "",
+            "| Set | Model alone | Both together: right | Wrong | Blank | Of the blank, readings differ | Digital pages | Scans (model only) | Model alone met the bar | Both met the bar |", "|---|---|---|---|---|---|---|---|---|---|"]
+    part = lambda c: f"{c['right']} of {sum(c.values())}"
+    missed = []
+    for name, what in SETS.items():
+        m = score_model(rec, name)
+        if m["documents"]:
+            b = score_both(rec, name, texts[name]); t = total(b["fields"])
+            both.append(f"| {what} | {part(total(m['fields']))} | {part(t)} | {t['wrong']} | {t['blank']} | {b['differ']} | {part(b['digital'])} | {part(b['scans'])} | {'yes' if meets(m['fields']) else 'no'} | {'yes' if meets(b['fields']) else 'no'} |")
+            missed += sorted(set(b["misses"]))
+    out[at:at] = both + [""] + (["Not right:", ""] + [f"- {x}" for x in missed] + [""] if missed else [])
     return "\n".join(out)
 
 def first(name: str) -> dict:

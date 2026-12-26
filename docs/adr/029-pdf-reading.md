@@ -1,7 +1,6 @@
 # ADR-029: Reading PDFs: salary slips, returns and bank statements
 
-Date: 25 Dec 2026 · Status: **proposed** (Anurag asked for PDF reading on 25 Dec 2026; choices marked "Claude's default" are
-not confirmed) · Builds on ADR-009 (the officer confirms), ADR-010 and ADR-013 (model readers), ADR-011 (OCR), ADR-024
+Date: 25 Dec 2026 · Status: **accepted** by Anurag, 26 Dec 2026 (see Acceptance, at the end) · Builds on ADR-009 (the officer confirms), ADR-010 and ADR-013 (model readers), ADR-011 (OCR), ADR-024
 decision 20 (bank statements) · Phase 1 of the multi-agent plan
 
 ## Context
@@ -60,6 +59,10 @@ sending anything out.
     column in any set. Narrations exactly as printed: 1,040 of 1,296 (80%), the number at the end still dropped. Set 3 and the first
     layouts were not in this run. The text rules read that opening balance on the digital pages; a scan has the model alone.
 
+18. **The bar is judged on the two readings together** (Anurag, 26 Dec 2026: "score both readers together"), because the officer is shown both.
+    Where they differ nothing is settled, and that counts as blank. This was decided after the model alone had missed the bar on set 5, so
+    the results show both scores. A scan has only the model's reading.
+
 ## Libraries
 pypdfium2 (BSD-3-Clause or Apache-2.0) to open, draw and split; pyHanko (MIT) for signatures; ReportLab (BSD) draws the synthetic
 files. PyMuPDF was not used: it is AGPL or a paid licence.
@@ -96,7 +99,9 @@ Four rounds, then set 5 (26 Dec 2026), drawn for the model's `statement-page-v2`
 
 - **The second live run, 26 Dec 2026, missed the bar on set 4**: 305 of 315 right, 8 wrong, 2 blank, all on statements (decisions 15 to 17). Written before it: prompt and code have now learnt from sets 1 to 3, so set 4, drawn after both were frozen, is the fair
   test. Its pictures did show, before any paid call, that balances printed under their labels were still covered; the covering was corrected for
-  that, so on this one point set 4 is no longer new: `python -m eval.pdfs --record --repeat 3 --env ..\bank-policy-qa\.env`. Phase 1 is not finished until that run meets the bar.
+  that, so on this one point set 4 is no longer new: `python -m eval.pdfs --record --repeat 3 --env ..\bank-policy-qa\.env`.
+- **The third live run, 26 Dec 2026**, read sets 1, 2, 4 and 5 with `statement-page-v2` (USD 0.37). The model alone: 0 wrong in any of them, and the bar
+  missed on sets 4 and 5 by blank opening balances (decision 17). Both readers together (decision 18): every value right on sets 4 and 5.
 
 ## Limits
 - All layouts are Claude's own and tidier than real ones, and one author wrote the rules and drew the tests.
@@ -104,3 +109,13 @@ Four rounds, then set 5 (26 Dec 2026), drawn for the model's `statement-page-v2`
 - "Tax year" (Income-tax Act 2025) is flagged, not converted: the assessment year is left for the officer.
 - The turnover, profit, depreciation and interest of a return are shown, not stored. Balance sheets are phase 2.
 - An unlocked copy loses the digital signature; the original file is not kept unless it was one unlocked document.
+- On a scanned statement that prints its opening balance as the last line, newest transaction first, the model will probably leave it blank. No
+  such scan is in the sets.
+
+## Acceptance
+**Decision: accepted** (Anurag, 26 Dec 2026: "score both readers together and close the PDF test. Accept the two design records"). Phase 1's test is
+closed on the two readings together. The defaults marked as Claude's (20 MB, 100 pages) are accepted with the record.
+
+**Nothing is switched on by this.** The model readers stay off by default and the officer confirms every field.
+
+**Not settled by accepting:** the model alone has not met the bar on statements; every document is synthetic; no independent validation.

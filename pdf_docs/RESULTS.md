@@ -163,7 +163,20 @@ Documents put together right: 21 of 21 (scans included). Digital documents read:
 
 Meets the bar: no.
 
-## The model readers on PDF pages
+## Both readers together
+
+The bar is judged on this (Anurag, 26 Dec 2026, after the model alone had missed it on set 5). It is what the officer is shown: the fixed rules' value and
+the model's, from the last recording. Where the two differ nothing is settled, and it counts as blank here.
+**A scan has only the model's reading**, so there the model stands alone: a value it misses is left for the officer to type.
+
+| Set | Model alone | Both together: right | Wrong | Blank | Of the blank, readings differ | Digital pages | Scans (model only) | Model alone met the bar | Both met the bar |
+|---|---|---|---|---|---|---|---|---|---|
+| held-out set 1 | 405 of 405 | 405 of 405 | 0 | 0 | 0 | 345 of 345 | 60 of 60 | yes | yes |
+| held-out set 2 | 315 of 315 | 315 of 315 | 0 | 0 | 0 | 285 of 285 | 30 of 30 | yes | yes |
+| held-out set 4 | 311 of 315 | 315 of 315 | 0 | 0 | 0 | 285 of 285 | 30 of 30 | no | yes |
+| held-out set 5 | 309 of 315 | 315 of 315 | 0 | 0 | 0 | 285 of 285 | 30 of 30 | no | yes |
+
+## The model readers on PDF pages, alone
 
 ### Each live run, as scored on the day
 

@@ -56,7 +56,7 @@
     "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
     "Synthetic slips only; accuracy on real slips unknown",
     "Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)",
-    "On PDF pages: the first live run (26 Dec 2026) missed the bar, mostly through this service's own blacking-out and joining, and never reached the scanned files; fixed, and not measured since (ADR-029)"
+    "On PDF pages: every value right on held-out sets 1, 2, 4 and 5 in the live run of 26 Dec 2026; synthetic only (ADR-029)"
    ]
   },
   {
@@ -108,7 +108,7 @@
     "No approver: generative AI is approved by the MRMC (para 12)",
     "No held-out layouts yet, unlike the slip reader (para 49(4))",
     "Personal data in the image reaches a third party; no redaction before the model",
-    "On PDF pages: the first live run (26 Dec 2026) missed the bar, mostly through this service's own blacking-out and joining, and never reached the scanned files; fixed, and not measured since (ADR-029)"
+    "On PDF pages: every value right on held-out sets 1, 2, 4 and 5 in the live run of 26 Dec 2026; synthetic only (ADR-029)"
    ]
   },
   {
@@ -208,8 +208,8 @@
    "next_review": "2027-12-24",
    "validation": [
     {
-     "what": "First score on layouts new to the rules, four rounds (v1, v2, v3, v5)",
-     "result": "93/115, 87/95, 62/95 and 95/95 fields right; wrong 0, 2, 6 and 0 (none a pay, income or balance figure that reached a result); the rest blank",
+     "what": "First score on layouts new to the rules, five sets (v1, v2, v3, v5, v5)",
+     "result": "93/115, 87/95, 62/95, 95/95 and 88/95 fields right; wrong 0, 2, 6, 0 and 0 (none a pay, income or balance figure that reached a result); the rest blank",
      "ref": "pdf_docs/RESULTS.md"
     }
    ],
@@ -740,7 +740,7 @@
     "Field-accuracy bar (0 wrong, >=95% right per field, owner 24 Dec 2026) met on the first live run",
     "Synthetic statements from one bank in two layouts; narration patterns (salary, EMI, bounce) untested on real banks' statements",
     "Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)",
-    "On PDF pages: the first live run (26 Dec 2026) missed the bar, mostly through this service's own blacking-out and joining, and never reached the scanned files; fixed, and not measured since (ADR-029)"
+    "On PDF pages: 0 wrong on held-out sets 1, 2, 4 and 5 in the live run of 26 Dec 2026, but the model alone misses the bar on opening balances (12 of 18 on set 5); the bar is judged with the text rules, which a scan does not have (ADR-029 decision 18)"
    ]
   },
   {

@@ -58,7 +58,7 @@ Purpose: Propose five fields from a salary slip (employer, pay month, net pay, g
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 - Finding: Synthetic slips only; accuracy on real slips unknown
 - Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
-- Finding: On PDF pages: the first live run (26 Dec 2026) missed the bar, mostly through this service's own blacking-out and joining, and never reached the scanned files; fixed, and not measured since (ADR-029)
+- Finding: On PDF pages: every value right on held-out sets 1, 2, 4 and 5 in the live run of 26 Dec 2026; synthetic only (ADR-029)
 
 ### ITR model reader (`itr_reader`)
 
@@ -71,7 +71,7 @@ Purpose: Propose five fields from an ITR (assessment year, form, gross total inc
 - Finding: No approver: generative AI is approved by the MRMC (para 12)
 - Finding: No held-out layouts yet, unlike the slip reader (para 49(4))
 - Finding: Personal data in the image reaches a third party; no redaction before the model
-- Finding: On PDF pages: the first live run (26 Dec 2026) missed the bar, mostly through this service's own blacking-out and joining, and never reached the scanned files; fixed, and not measured since (ADR-029)
+- Finding: On PDF pages: every value right on held-out sets 1, 2, 4 and 5 in the live run of 26 Dec 2026; synthetic only (ADR-029)
 
 ### Salary-slip OCR reader (`ocr_reader`)
 
@@ -91,7 +91,7 @@ Why not a model: Fixed rules a person wrote: open the file, sort its pages, copy
 
 Purpose: Open a PDF safely, sort its pages into salary slips, returns and bank statements, read their fields from the page's own text, and compare them with the model's reading. Not for: Any value entering the file unconfirmed; reading a scan; saying who signed a document.
 
-- Validation: First score on layouts new to the rules, four rounds (v1, v2, v3, v5): 93/115, 87/95, 62/95 and 95/95 fields right; wrong 0, 2, 6 and 0 (none a pay, income or balance figure that reached a result); the rest blank (pdf_docs/RESULTS.md)
+- Validation: First score on layouts new to the rules, five sets (v1, v2, v3, v5, v5): 93/115, 87/95, 62/95, 95/95 and 88/95 fields right; wrong 0, 2, 6, 0 and 0 (none a pay, income or balance figure that reached a result); the rest blank (pdf_docs/RESULTS.md)
 - Finding: Missed the bar on new layouts in three rounds of four (81%, 92%, 65%, then 100% on six layouts by the same author)
 - Finding: The current version (v5: v4 with + amounts) is scored on layouts new to it in pdf_docs/RESULTS.md, held-out set 4
 - Finding: No independent validation: the same author wrote the rules and drew the tests
@@ -214,7 +214,7 @@ Purpose: Copy a bank statement's transactions table (date, narration, debit, cre
 - Finding: Field-accuracy bar (0 wrong, >=95% right per field, owner 24 Dec 2026) met on the first live run
 - Finding: Synthetic statements from one bank in two layouts; narration patterns (salary, EMI, bounce) untested on real banks' statements
 - Finding: Personal data in the image reaches a third party; no redaction before the model (RAAI 154, 157)
-- Finding: On PDF pages: the first live run (26 Dec 2026) missed the bar, mostly through this service's own blacking-out and joining, and never reached the scanned files; fixed, and not measured since (ADR-029)
+- Finding: On PDF pages: 0 wrong on held-out sets 1, 2, 4 and 5 in the live run of 26 Dec 2026, but the model alone misses the bar on opening balances (12 of 18 on set 5); the bar is judged with the text rules, which a scan does not have (ADR-029 decision 18)
 
 ### Financial statements model reader (Appraisal copilot) (`financials_reader`)
 

@@ -607,6 +607,19 @@ def test_retention_deletes_the_kept_pages(c):
 def test_the_results_page_is_current():
     assert E.RESULTS.read_text(encoding="utf-8") == E.page(), "run python -m eval.pdfs --write"
 
+def test_the_two_readings_together_settle_nothing_where_they_differ(monkeypatch):
+    want = {"assessment_year": "2026-27", "itr_form": "ITR-3", "gross_total_income": 900, "total_income": 800, "filed_on": "2026-10-08"}
+    doc = {"kind": "itr", "pages": [1], "layout": "x", "fields": want}
+    monkeypatch.setattr(E, "files", lambda name: {"A": {"sha256": "a", "scan": False, "documents": [doc]}, "B": {"sha256": "b", "scan": True, "documents": [doc]}})
+    monkeypatch.setattr(R, "from_printed", lambda kind, printed: {**want, "total_income": None, "gross_total_income": 901})
+    one = [[{"kind": "itr", "pages": [1], "printed": []}]]
+    s = E.score_both({"reads": {"a": one, "b": one}}, "x", {("A", 1): {**want, "itr_form": None}})
+    f = s["fields"]["itr"]
+    assert f["itr_form"] == {"right": 2, "wrong": 0, "blank": 0}               # the rules left it blank: the model's stands
+    assert f["total_income"] == {"right": 1, "wrong": 0, "blank": 1}           # the model left it blank: a scan has nothing else
+    assert f["gross_total_income"] == {"right": 0, "wrong": 1, "blank": 1} and s["differ"] == 1        # wrong alone on the scan; differs on the digital page
+    assert s["scans"] == {"right": 3, "wrong": 1, "blank": 1} and s["digital"] == {"right": 4, "wrong": 0, "blank": 1}
+
 def test_a_narration_is_scored_apart_and_an_amount_is_not():
     want = [{"date": "2026-10-01", "narration": "UPI DR FUEL 12", "debit": 5, "credit": 0, "balance": 95}] * 2
     cut = [{**want[0], "narration": "UPI DR FUEL"}, want[1]]
