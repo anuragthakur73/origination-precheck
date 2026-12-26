@@ -51,14 +51,22 @@ As in phase 1, the rules were frozen in a commit, new layouts were drawn, and th
 | v2 | set 2 | 186 of 220 (85%) | 0 | 34 |
 | v3 | set 3 | 121 of 173 (70%) | 0 | 52 |
 | v4 | set 4 | 134 of 182 (74%) | 0 | 48 |
+| v6 | set 5 | 126 of 182 (69%) | 0 | 56 |
+| v7 | set 6 | 128 of 182 (70%) | 0 | 54 |
 
 - **The rules alone have not met the bar** (0 wrong, at least 95% of every field) on any set. They were never wrong; they leave blank a
-  wording they don't know, and because a statement must add up, one line missed blanks the whole statement. In set 4 four of five layouts were read in full and
-  every blank is in the computation of income.
-- **The bar is judged on both readings together** (ADR-029 decision 18), and that needs a live run of the model on set 4. It has not been made, so
-  **whether phase 2 meets the bar is not known**.
-- Set 4 is kept for that run. One thing was learnt from it before the run (v5): how to recognise a scanned page whose title OCR gives in two pieces. No
-  rule that reads a value was changed.
+  wording they don't know, and because a statement must add up, one line missed blanks the whole statement. In set 6 every value on a page
+  the rules recognised was right, and every blank is on a computation over two pages, which they did not know as one.
+- **The bar is judged on both readings together** (ADR-029 decision 18). **The first live run missed it** (Anurag, 26 Dec 2026, set 4, three times, USD 0.049):
+  both readers together 711 of 732 right (97%), 0 wrong, 21 blank; the model alone 615 of 732 (84%), 0 wrong, 117 blank. Four of the five kinds were 100% right.
+  The balance sheet's two year fields were right 12 times of 18, and nine more of its fields 17 of 18, all on scans of one layout of two pages.
+- **The cause was the code that joins pages, not the model's reading.** The model copied "As at 31.03.2026" from one page and "31.03.2026" from the next, or
+  "(Rupees)" and "Rupees", and the code took them to disagree. v6 compares what the pages mean. On the recorded answers this gives every one of the 117 back,
+  which is a diagnosis and not a score.
+- Set 5 was drawn to prove that fix. Before any paid run it showed that accounts over two pages were often not put together or not sent, so the rules
+  learnt from it (v7) and set 6 was drawn. **Set 6 is kept for the second live run, which has not been made: whether phase 2 meets the bar is not known.**
+- Two things were learnt from set 6 before that run (v8): how to recognise a page of a computation, and to leave one heading uncovered. Set 4 taught v5 one such
+  thing before the first run. No rule that reads a value was changed in either case.
 - **Planted mismatches: 23 of 23 refer the case for the reason planted; none of the 4 files with nothing wrong refers.** These files use
   the layouts the rules were written on, so they test the checks and not the reading.
 

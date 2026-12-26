@@ -10,7 +10,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **ITR model reader** (`itr_reader`) | yes | medium | third-party | itr-v1 | proposes only; the officer accepts or corrects every field (ADR-013) | `itr_reader` | The return is kept with the reason; the officer types the five fields | The whole image, name and PAN included, goes to the model provider; synthetic returns only. On a digital PDF page the name, PAN and account number are blacked out first; a scanned page goes whole (ADR-029) |
 | **Salary-slip OCR reader** (`ocr_reader`) | yes | low | open-source | ocr-v1 | proposes only; the officer accepts or corrects every field | `ocr_reader` | The officer types the five fields | None: runs on the machine |
 | **PDF opening, sorting and text rules** (`pdf_text_reader`) | no | material | in-house, on open-source PDF libraries | pdf-text-v5 | proposes only; the officer accepts or corrects every field (ADR-009, ADR-029) | `pdf_text_reader` | The officer says what the file is and types the fields | None: runs on the machine. It blacks out name, PAN and account number on digital pages before a model reader sees them |
-| **Business document rules and mismatch checks** (`business_text_reader`) | no | material | in-house | business-text-v7 | proposes and flags only; any disagreement refers the case to an officer (ADR-031) | `business_text_reader` | The officer reads the documents and types the lines | None: runs on the machine. It blacks out names, PAN, registration numbers, address, social category and gender on digital pages before a model reader sees them |
+| **Business document rules and mismatch checks** (`business_text_reader`) | no | material | in-house | business-text-v8 | proposes and flags only; any disagreement refers the case to an officer (ADR-031) | `business_text_reader` | The officer reads the documents and types the lines | None: runs on the machine. It blacks out names, PAN, registration numbers, address, social category and gender on digital pages before a model reader sees them |
 | **Judgement checks through 1A /v1/answer** (`judgement_checks`) | yes | medium | other service (1A) | — | can fail or pass one check; doubt, refusal or no citation = officer to confirm (ADR-005) | `judgement_checks` | needs_judgement: the notes checks go to the officer (Query, officer to confirm); the switch is recorded on the pre-check event | Masked notes only (masking runs first and fails closed) |
 | **Masking of the officer's notes through 1A /v1/mask** (`masking`) | yes | high | other service (1A) | — | automatic; fails closed (MaskUnavailable: the notes go nowhere) | `masking` | Notes withheld: every check that reads the notes goes to the officer (a file with no notes would pass DB-HL-002, so the notes are replaced, not removed) | None itself; it is the control on what leaves |
 | **Mock credit bureau** (`bureau`) | no | material | in-house | — | none: every open loan is decided by the officer (ADR-012) | `bureau` | The officer types the score and EMIs from the bureau report; the refused pull is recorded as an event | None |
@@ -107,9 +107,9 @@ Why not a model: Fixed rules a person wrote: copy what is printed in a statement
 
 Purpose: Read a profit and loss account, balance sheet, computation of income, GST certificate and Udyam certificate from a digital PDF's own text, put each line of the accounts under a standard head, and compare the borrower's documents with each other. Not for: Any value entering a file unconfirmed; reading a scan; saying a registration is live (a certificate doesn't show a cancellation); deciding a loan.
 
-- Validation: First score on layouts new to the rules, four sets (v1, v2, v3, v4): 135/211, 186/220, 121/173 and 134/182 values right; none wrong in any; the rest blank (business_pdfs/RESULTS.md)
+- Validation: First score on layouts new to the rules, six sets (v1, v2, v3, v4, v6, v7): 135/211, 186/220, 121/173, 134/182, 126/182 and 128/182 values right; none wrong in any; the rest blank (business_pdfs/RESULTS.md)
 - Validation: Planted mismatches, one in each of 23 borrower files, and 4 files with nothing wrong: 23 of 23 refer for the reason planted; 0 of 4 refer (business_pdfs/RESULTS.md)
-- Finding: Misses the bar on new layouts by itself in all four rounds (64%, 85%, 70%, 74% right): it leaves blank what it doesn't recognise
+- Finding: Misses the bar on new layouts by itself in all six rounds (64%, 85%, 70%, 74%, 69%, 70% right): it leaves blank what it doesn't recognise
 - Finding: The planted files use the layouts the rules were written on, so they test the checks, not the reading
 - Finding: No independent validation: the same author wrote the rules and drew the tests
 - Finding: No real accountant's statement or issued certificate has been tried: synthetic documents only
@@ -252,8 +252,8 @@ Why a model: Generative AI turning an image into values (para 7(3)).
 
 Purpose: Copy six fields from a GST registration certificate or a Udyam registration certificate for the officer to confirm. Not for: Registration numbers, names, addresses, social category or gender, none of which it is asked for; any value used without the officer's confirmation.
 
-- Validation: Conversion, switch and black-out tests with a stand-in model: no live accuracy figure yet: first live run pending (eval.business_pdfs --record) (tests/test_business_pdfs.py)
-- Finding: No live run yet: accuracy is unknown, and the reader is not to be used until the bar (0 wrong, >=95% right per field, owner 24 Dec 2026) is met
+- Validation: Conversion, switch and black-out tests with a stand-in model: live run, 26 Dec 2026, set 4, three times: every value right on GST and Udyam certificates, none wrong or blank (business_pdfs/model_runs.json) (tests/test_business_pdfs.py)
+- Finding: One live run on two synthetic layouts; the bar for all business documents together was missed in that run and a second run on set 6 is pending
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 - Finding: A scanned certificate shows the owner's social category and gender to a third party; no redaction before the model on scans (RAAI 154, 157)

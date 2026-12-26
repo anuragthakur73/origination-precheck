@@ -1,5 +1,6 @@
 # Held-out business PDFs, set 6 (ADR-031): six more layouts, drawn AFTER business-text-v7 was committed; see the commit order. The set the
-# second live run is judged on: neither the prompts nor the rules have learnt from it.
+# second live run is judged on: neither the prompts nor any rule that reads a value has learnt from it. business-text-v8 did learn
+# from it to recognise a computation that runs over two pages: without that those pages would never have reached the model.
 #
 # run: python -m business_pdfs.held_out_6    writes business_pdfs/held_out_6.json and business_pdfs/held_out_6/*.pdf
 #

@@ -230,7 +230,7 @@
    "kind": "fixed rules on a PDF's own text",
    "source": "in-house",
    "engine": "None",
-   "version": "business-text-v7",
+   "version": "business-text-v8",
    "code": [
     "precheck/pdf_business.py",
     "appraisal/business_docs.py"
@@ -263,8 +263,8 @@
    "next_review": "2027-12-25",
    "validation": [
     {
-     "what": "First score on layouts new to the rules, four sets (v1, v2, v3, v4)",
-     "result": "135/211, 186/220, 121/173 and 134/182 values right; none wrong in any; the rest blank",
+     "what": "First score on layouts new to the rules, six sets (v1, v2, v3, v4, v6, v7)",
+     "result": "135/211, 186/220, 121/173, 134/182, 126/182 and 128/182 values right; none wrong in any; the rest blank",
      "ref": "business_pdfs/RESULTS.md"
     },
     {
@@ -274,7 +274,7 @@
     }
    ],
    "findings": [
-    "Misses the bar on new layouts by itself in all four rounds (64%, 85%, 70%, 74% right): it leaves blank what it doesn't recognise",
+    "Misses the bar on new layouts by itself in all six rounds (64%, 85%, 70%, 74%, 69%, 70% right): it leaves blank what it doesn't recognise",
     "The planted files use the layouts the rules were written on, so they test the checks, not the reading",
     "No independent validation: the same author wrote the rules and drew the tests",
     "No real accountant's statement or issued certificate has been tried: synthetic documents only"
@@ -894,12 +894,12 @@
    "validation": [
     {
      "what": "Conversion, switch and black-out tests with a stand-in model",
-     "result": "no live accuracy figure yet: first live run pending (eval.business_pdfs --record)",
+     "result": "live run, 26 Dec 2026, set 4, three times: every value right on GST and Udyam certificates, none wrong or blank (business_pdfs/model_runs.json)",
      "ref": "tests/test_business_pdfs.py"
     }
    ],
    "findings": [
-    "No live run yet: accuracy is unknown, and the reader is not to be used until the bar (0 wrong, >=95% right per field, owner 24 Dec 2026) is met",
+    "One live run on two synthetic layouts; the bar for all business documents together was missed in that run and a second run on set 6 is pending",
     "No independent validation: tested by its developer (para 7(8), 28)",
     "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
     "A scanned certificate shows the owner's social category and gender to a third party; no redaction before the model on scans (RAAI 154, 157)"

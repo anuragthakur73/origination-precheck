@@ -20,7 +20,10 @@
 # and two pages that print one thing in two ways were taken to disagree. v6 mends both (heading_year, join), and
 # learns one wording from set 4: "Income chargeable under the head Business". v6 read 126 of 182 right on set 5,
 # none wrong, and five accounts over two pages were not put together. v7 learnt from that: a page that holds one side of an account, a side's
-# name in the line of the years ("Capital and Liabilities"), "Valid from" and "Valid upto" on lines of their own.
+# name in the line of the years ("Capital and Liabilities"), "Valid from" and "Valid upto" on lines of their own. v7
+# read every value of set 6 it was given, but knew no page of a computation over two pages. v8 changes how a page is
+# recognised, and leaves the heading "Income from Other Sources" uncovered at the top of a page;
+# no rule that reads a value has learnt from set 6.
 # Change a rule = change BUSINESS_RULES_VERSION, and a new set of layouts is needed for a score that counts (business_pdfs/RESULTS.md).
 import re
 from dataclasses import dataclass, field
@@ -31,7 +34,7 @@ from precheck import slip_text as T
 from precheck.pdf_text import AY, DATE, FORM, PAN, Cell, _is_money, _strip, _unnumbered, day, heads, lines, norm
 from precheck.pdfs import Page
 
-BUSINESS_RULES_VERSION = "business-text-v7"
+BUSINESS_RULES_VERSION = "business-text-v8"
 STATEMENTS = ("profit_and_loss", "balance_sheet", "computation")
 CERTIFICATES = ("gst_certificate", "udyam_certificate")
 KINDS = STATEMENTS + CERTIFICATES
@@ -90,9 +93,12 @@ def kind_of(page: Page, ls=None) -> str | None:
         return None                                    # a return, or its own computation: precheck/pdf_text.py reads it
     top = [_unnumbered(c).text for ln in ls for c in ln if c.top < page.height * .3 and not any(_is_money(d.text) for d in ln if d is not c)]
     top += [" ".join(c.text for c in ln) for ln in ls if len(ln) > 1 and ln[0].top < page.height * .3 and not any(_is_money(c.text) for c in ln)]
+    top = [t for t in top if not re.search(r"\bper\b", t, re.I)]          # 'Net profit as per Profit & Loss A/c' names another document
     columns, got = any(_year_line(ln) for ln in ls), []
     for k in STATEMENTS:
-        need = 3 if k == "computation" else 1 if columns else 2          # a page can hold one side of an account and no more
+        # one page can hold half of an account or of a computation and no more; one that speaks of a salary, or of turnover as the
+        # page that comes with a return does, must show more
+        need = (3 if re.search(r"\bsalar(y|ies)\b|\bturnover\b|gross receipts", text, re.I) else 1) if k == "computation" else 1 if columns else 2
         if any(_TITLE[k].search(t) for t in top) and sum(bool(re.search(p, text, re.I)) for p in _SEEN[k]) >= need:
             got.append(k)
     return got[0] if len(got) == 1 else None
@@ -778,7 +784,7 @@ _HEAD_WORDS = re.compile(r"particulars|amounts?|note|no\.?|sch(edule)?\.?|liabil
 
 def _head_word(s: str) -> bool:
     """Part of a statement's own heading: its title, its year, its unit, a column's name."""
-    return bool(any(x.search(s) for x in _TITLE.values()) or re.fullmatch(r"\s*a\.?\s?y\.?\s*:?|.*\b(income|gains)\b.*\b(business|profession)\b.*", s, re.I) or _YEAR.search(s) or AY.search(s) or FN.unit(s) or re.search(r"\byear\b|\bschedule\b", s, re.I)
+    return bool(any(x.search(s) for x in _TITLE.values()) or re.fullmatch(r"\s*a\.?\s?y\.?\s*:?|.*\b(income|gains)\b.*\b(business|profession|other sources|house property)\b.*", s, re.I) or _YEAR.search(s) or AY.search(s) or FN.unit(s) or re.search(r"\byear\b|\bschedule\b", s, re.I)
                 or all(_HEAD_WORDS.fullmatch(w) for w in re.findall(r"[A-Za-z.]+", s)))
 
 _WANTED = re.compile(rf".*(?:{DATE}).*|.*\b(micro|small|medium|manufacturing|services|trading)\b.*|.*\b(proprietorship|partnership|private limited|public limited|hindu undivided).*|.*\b(regular|composition|casual|non-resident)\b.*|(from|to)\b.*|not applicable|n\.?/?a\.?|.*20\d\d\s?-\s?\d\d.*", re.I)

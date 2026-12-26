@@ -50,7 +50,7 @@ def test_no_set_has_a_wrong_value_and_first_scores_are_kept():
         assert s.total["wrong"] == 0 and (s.sorted == s.documents or not slip_ocr.command()), name
         assert s.meets, name
     first = json.loads(E.FIRST.read_text(encoding="utf-8"))
-    assert [(r["set"], r["right"], r["wrong"], r["blank"]) for r in first] == [("held_out", 135, 0, 76), ("held_out_2", 186, 0, 34), ("held_out_3", 121, 0, 52), ("held_out_4", 134, 0, 48), ("held_out_5", 126, 0, 56)]
+    assert [(r["set"], r["right"], r["wrong"], r["blank"]) for r in first] == [("held_out", 135, 0, 76), ("held_out_2", 186, 0, 34), ("held_out_3", 121, 0, 52), ("held_out_4", 134, 0, 48), ("held_out_5", 126, 0, 56), ("held_out_6", 128, 0, 54)]
 
 def test_a_statement_that_does_not_add_up_gives_no_figure_only_the_reason():
     d = copy.deepcopy(B.books("F04", 1)["balance_sheet"])
@@ -65,6 +65,11 @@ def test_an_account_over_two_pages_is_one_document_and_a_side_named_in_the_line_
     r = R.read(data_of("held_out_5", "N01"), f["password"], today=DAY)
     assert [(d.kind, d.pages) for d in r.documents][:2] == [("profit_and_loss", [1, 2]), ("balance_sheet", [3, 4])]
     assert all(d.lines and not d.notes for d in r.documents[:2])
+
+def test_a_computation_over_two_pages_is_one_document_and_a_returns_own_is_not_taken_for_one():
+    f = SETS["held_out_6"]["Q06"]
+    got = [(d.kind, d.pages) for d in R.read(data_of("held_out_6", "Q06"), f["password"], today=DAY).documents]
+    assert got == [(d["kind"], d["pages"]) for d in f["documents"]]
 
 def test_a_sentence_that_names_two_years_is_not_two_columns():
     line = lambda s: PB.pdf([lambda sh: (sh.at(40, 60, s), sh.end())])
