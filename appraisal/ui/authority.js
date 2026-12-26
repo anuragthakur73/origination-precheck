@@ -27,7 +27,7 @@ async function list() {
   const body = $("#rows"); body.textContent = "";
   for (const a of data.appraisals) {
     const tr = document.createElement("tr");
-    cell(tr, a.id); cell(tr, a.set); cell(tr, a.status.replaceAll("_", " ")); cell(tr, a.source);
+    cell(tr, a.id); cell(tr, (a.product === "business_loan" ? "Business loan, " : "Home loan, ") + a.set); cell(tr, a.status.replaceAll("_", " ")); cell(tr, a.source);
     const b = document.createElement("button"); b.textContent = "Open"; b.className = "quiet";
     b.addEventListener("click", () => open(a.id).catch((e) => show(e.message)));
     cell(tr, "").appendChild(b);
@@ -40,7 +40,7 @@ async function open(id) {
   clear();
   const a = await call("GET", `/appraisals/${encodeURIComponent(id)}`);
   CUR = a;
-  $("#title").textContent = `${a.id} · ${a.set} · ${a.status.replaceAll("_", " ")}`;
+  $("#title").textContent = `${a.id} · ${a.product === "business_loan" ? "Business loan" : "Home loan"} ${a.set} · ${a.status.replaceAll("_", " ")}`;
   $("#blindline").textContent = a.blind ? "Blind sample: decide from the facts; the recommendation shows after you decide." : "";
   $("#facts").textContent = a.facts.join("\n");
   $("#note").classList.add("hidden"); $("#note").textContent = "";

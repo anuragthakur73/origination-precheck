@@ -44,10 +44,14 @@ memo-agent-v1, each case once, USD 1.16 in all (median 0.085 a run, 25 s). Recor
   assistant which line is the cause. To fix in phase 4, as a new version with its own live run.
 - One run a case, a scripted officer and cases by the author of the code: this does not show how steady it is, or how it does on real accounts.
 
+## memo-agent-v2, phase 4
+When figures are blank, code now works out which line of the accounts is the cause, tells the assistant, and prints it in the memo under its own heading, so the memo
+is right even if the assistant words it badly. The eval checks that the assistant names the cause in M11 and M13. **Tested with a scripted model only; the live run is still to come.**
+
 ## Limits
 - The cases were written by the author of the code. The 30 cases an outside practitioner reviewed test the rulebook, not the assistant (ADR-032).
 - A person's name inside a label ("Loan from ...") would reach the model. Synthetic cases only until that is masked.
-- It has no screen: the shared sign-off page is phase 4.
+- Its screen is the case page and the shared sign-off page of phase 4 ([ADR-034](034-case-manager.md)).
 - A loan whose name holds the word "capital" is taken by code as the owner's capital. The capital account then does not add up, so no figure is used
   and the case is referred.
 

@@ -26,7 +26,8 @@ from fastapi import HTTPException, Request
 ACTOR: contextvars.ContextVar[str] = contextvars.ContextVar("actor", default="officer")
 PUBLIC = {"/health", "/docs", "/openapi.json", "/docs/oauth2-redirect", "/redoc",
           "/ui", "/ui/app.js",               # the officer page and its script hold no data (ADR-019)
-          "/appraisal/ui", "/appraisal/ui/app.js"}   # the sanctioning authority's page, the same (Project 2C S10)
+          "/appraisal/ui", "/appraisal/ui/app.js",   # the sanctioning authority's page, the same (Project 2C S10)
+          "/case/ui", "/case/ui/app.js"}             # and the case page (ADR-034)
 # authority: the sanctioning authority (Project 2C S10, ADR-024 decision 23): decides appraisals; only it and admin may
 ROLES = {"officer", "admin", "agent", "authority"}
 AGENT_PREFIX = "agent-"                 # agent ids start with it, and only agent ids do
@@ -113,7 +114,7 @@ class Window:
 def costly(request: Request) -> bool:
     """Requests that may call a model (or the bureau): uploads, pre-checks, answers, bureau pulls."""
     p, m = request.url.path, request.method
-    return m == "POST" and (p.endswith("/documents") or p.endswith("/documents/pdf") or p == "/pdf/read" or p.endswith("/precheck") or p.endswith("/precheck/answers")
+    return m == "POST" and (p.endswith("/documents") or p.endswith("/documents/pdf") or p == "/pdf/read" or p.startswith("/cases/") and p.rsplit("/", 1)[1] in ("files", "kind", "read-again", "try-agent", "bureau") or p.endswith("/precheck") or p.endswith("/precheck/answers")
                             or p.startswith("/agent/") and (p.endswith("/read") or p.endswith("/preview") or p.endswith("/policy/ask"))
                             or "/bureau/" in p and p.count("/") == 4)
 

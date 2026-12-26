@@ -12,7 +12,7 @@
 #   - A bank statement's rows are not kept either, only the figures worked out from them.
 #   - An agent proposes heads, questions and words. It confirms, clears and decides nothing. If it stops early, an officer says whether to go on.
 # One applicant or proprietor per case. Home loans under policy v1.2 and later, the first with the appraisal rules.
-import copy, dataclasses, datetime, hashlib, json, uuid
+import copy, dataclasses, datetime, hashlib, json, re, uuid
 from types import SimpleNamespace
 
 from appraisal import accept as K, agent as A, business_docs as BD, business_rulebook as B, financials as FN, memo as M, memo_agent as MA, note as N
@@ -265,6 +265,10 @@ def type_facts(case: dict, typed: dict, by: str) -> None:
         for part, v in typed.items():
             if part == BUREAU_CONSENT:
                 f[part] = v is True
+            elif part == "bureau_case":                     # which report the mock bureau gives; a real bureau has no such choice
+                if v is not None and not re.fullmatch(r"[a-z_]{1,30}", str(v)):
+                    raise CaseError("bureau case: the name of a mock report")
+                f[part] = v
             elif part not in HOME_TYPED:
                 raise CaseError(f"unknown part {part[:20]!r}")
             elif part == "documents":
@@ -359,7 +363,10 @@ def pull_bureau(case: dict, bureau, by: str, name: str | None = None) -> None:
     _open(case)
     if case["product"] != "home_loan" or not case["facts"].get(BUREAU_CONSENT):
         raise Refused("record the customer's consent to a bureau check first")
-    rep = bureau.pull("A-" + case["id"][2:], 0, datetime.date.fromisoformat(case["as_on"]), name)
+    try:
+        rep = bureau.pull("A-" + case["id"][2:], 0, datetime.date.fromisoformat(case["as_on"]), name)
+    except KeyError:
+        raise CaseError("the mock bureau has no report of that name") from None
     rec = BU.Record(report=rep, pulled_at=datetime.datetime.now(datetime.timezone.utc))
     if not rep.loans():
         rec = rec.model_copy(update={"confirmed_by": CHECKS, "confirmed_at": rec.pulled_at})
@@ -390,12 +397,14 @@ def request(case: dict, kind: str | None, why: str, by: str, document: str | Non
     case["requests"].append({"kind": kind, "document": document, "why": why, "by": by, "at": _now(), "sent": None})
     event(case, by, "copy asked for", document=document, kind=kind, why=why)
 
+OURS = ("valuation_report", "legal_report")              # the bank gets these from its own valuer and advocate, not from the customer
+
 def letter(case: dict, w: dict) -> str | None:
     """The words an officer can send the customer: what is missing and what is needed again. Fixed text, no name and no figure."""
     docs = {d["id"]: d for d in case["docs"]}
-    wants = [f"- {NAME[t['document_kind']]}" + (f" ({t['more']} more)" if t["more"] > 1 else "") for t in w["todo"] if t["kind"] == "upload"]
+    wants = [f"- {NAME[t['document_kind']]}" + (f" ({t['more']} more)" if t["more"] > 1 else "") for t in w["todo"] if t["kind"] == "upload" and t["document_kind"] not in OURS]
     wants += [f"- {'the document you sent as ' + q['document'] if q['kind'] is None else NAME[q['kind']]}: a better copy, because {q['why']}"
-              for q in case["requests"] if q["document"] in docs and not q["sent"]]
+              for q in case["requests"] if q["document"] in docs and not q["sent"] and q["kind"] not in OURS]
     if not wants:
         return None
     return "\n".join([f"Reference: {case['id']}", "", "To go on with your loan application we need:", *wants, "",
@@ -406,6 +415,50 @@ def letter_sent(case: dict, by: str) -> None:
     for q in case["requests"]:
         q["sent"] = q["sent"] or {"by": by, "at": _now()}
     event(case, by, "letter to the customer sent")
+
+def try_agent_again(case: dict, by: str) -> None:
+    """One more run on the same facts, because an officer asks for it."""
+    _open(case)
+    r = case["runs"][-1] if case["runs"] else None
+    if r is None or r["stop"] == "submitted" or r["on"] is None:
+        raise Refused("no run of the assistant has stopped early")
+    if sum(x["agent"] == r["agent"] for x in case["runs"]) >= MAX_RUNS:
+        raise Refused(f"the assistant has run {MAX_RUNS} times on this case: go on without it")
+    r["on"] = None
+    event(case, by, "to try the assistant again")
+
+CLOSED = ("sanctioned", "sanctioned_modified", "declined")
+_TEXT = ("employer", "date_of_joining", "certified_by", "valuer", "advocate", "opinion", "documents_to_deposit")
+
+def ended(case: dict, db) -> datetime.date | None:
+    """The day the case ended: decided, with a decline's review, or withdrawn. None while it is open."""
+    if case["status"] == "withdrawn":
+        return datetime.datetime.fromisoformat(case["events"][-1]["at"]).date()
+    ap = db.appraisal_get(case["appraisal"]) if case["appraisal"] else None
+    return datetime.datetime.fromisoformat(ap["events"][-1]["at"]).date() if ap and ap["status"] in CLOSED else None
+
+def withdraw(case: dict, reason: str, by: str) -> None:
+    case["status"] = "withdrawn"
+    event(case, by, "withdrawn", reason=reason)
+
+def forget(case: dict, images, by: str = "system") -> None:
+    """Retention (ADR-016): the pages go, and with them every word read from them. Kept: the figures, who confirmed each, the pages' SHA-256."""
+    at = _now()
+    for d in case["docs"]:
+        images.drop(case["id"], d["sha"])
+        _WHO.pop((d["sha"], d["kind"]), None)
+        d["reads"] = {k: r | {"values": {}} for k, r in d["reads"].items()}
+        for v in (d["values"], d["confirmed"]):
+            v.update({f: None for f in _TEXT if f in v})
+        if fig := d["values"].get("figures"):
+            for part in ("emi_debits", "bounces"):
+                fig[part] = [{k: x for k, x in r.items() if k != "narration"} for r in fig.get(part, [])]
+        d["deleted"] = at
+    for c in case["cleared"].values():
+        c["reason"] = "(cleared by the retention rule)"
+    for r in case["runs"]:
+        r["summary"], r["narrative"] = "", None
+    event(case, by, "pages deleted", documents=len(case["docs"]))
 
 def go_on(case: dict, reason: str, by: str, without_agent: bool = False) -> None:
     """An officer sends the case on with points still open (the rules then refer it), or without the agent that stopped."""
@@ -481,7 +534,15 @@ def business_case(case: dict, images, give=settled, officer=None, heads=None) ->
 
 def _same(case: dict, code: str, findings) -> bool:
     """A clearance holds for the difference it was given for: if the figures change, the text does, and the officer looks again."""
-    return any(f.code == code and f.text == case["cleared"][code]["text"] for f in findings)
+    return _text(findings, code) == case["cleared"][code]["text"]
+
+def _text(findings, code: str) -> str:
+    """Every failed check of one code, in words: they are looked into together, because the rulebook clears by code."""
+    return "; ".join(f.text for f in findings if f.code == code and f.ok is False)
+
+def _grouped(case: dict, findings, clearable, cleared) -> list[dict]:
+    out = {f.code: {"code": f.code, "text": _text(findings, f.code), "rule": f.rule, "clearable": clearable(f)} for f in findings if f.ok is False}
+    return [m | {"cleared": m["code"] in cleared if cleared is not None else m["code"] in case["cleared"] and _same(case, m["code"], findings)} for m in out.values()]
 
 def _slips(case: dict, give) -> list[tuple[dict, dict]]:
     return [(d, give(d)) for d in case["docs"] if d["kind"] == "salary_slip"]
@@ -606,8 +667,12 @@ def _pay_checks(case: dict) -> dict[str, str]:
     """Each slip's net pay against the statement's salary credit of that month (DB-HL-040), on the values as read: document id -> what differs.
     It involves that slip and the statement, not the other months' slips."""
     s, out = _one(case, "bank_statement", _as_read), {}
+    slips = _slips(case, _as_read)
+    for f in ("employer", "date_of_joining"):          # the same on every slip of one job
+        if len({D._firm(v[f]) if f == "employer" else v[f] for _, v in slips if v.get(f)}) > 1:
+            out |= {d["id"]: f"the slips do not give the same {f.replace('_', ' ')}" for d, _ in slips}
     if s and s.get("ready"):
-        for d, v in _slips(case, _as_read):
+        for d, v in slips:
             m, net = v.get("pay_month"), v.get("net_pay")
             if m in s["months"] and net is not None and s["salary_credits"].get(m) != net:
                 out |= {k: f"{m}: the slip's net pay is not the statement's salary credit" for k in [d["id"]] + [x["id"] for x in case["docs"] if x["kind"] == "bank_statement"]}
@@ -669,13 +734,13 @@ def work(case: dict, images, rules=None) -> dict:
             add("bureau", f"decide {len(rep.loans())} open loan(s) on the bureau report", loans=[a.model_dump(mode="json") for a in rep.loans()])
         cc = ac.cross_check()
         from appraisal.conflicts import CHECK, CORRECT, UNUSABLE
-        for f in extra["findings"]:
-            mismatches.append({"code": f.code, "text": f.text, "rule": f.rule, "clearable": True, "cleared": f.code in case["cleared"] and _same(case, f.code, extra["findings"])})
+        mismatches += _grouped(case, extra["findings"], lambda f: True, None)
         for c in cc.conflicts:
             if c.kind in UNUSABLE or c.kind in ("valuation_missing", "legal_missing", "legal_incomplete"):
                 continue
             clearable = c.effect in (CHECK, CORRECT) or c.kind == "salary_credit_differs"
-            refers = clearable and c.cleared_by is None or c.kind == "salary_credit_missing"
+            open_ = c.note[:7] not in ac.resolved if c.kind == "salary_credit_differs" else c.cleared_by is None
+            refers = clearable and open_ or c.kind == "salary_credit_missing"
             if clearable or refers:
                 mismatches.append({"code": c.note.split("; resolved by ")[0], "text": c.note, "rule": c.rule, "clearable": clearable, "cleared": not refers})
         inc = extra["income"]
@@ -696,9 +761,7 @@ def work(case: dict, images, rules=None) -> dict:
             if r["needed"] or p and p["head"] != "leave":
                 (add if r["needed"] else lambda *a, **k: None)("head", f"say what this line of the accounts is: {r['line']}", line=r["line"], section=r["section"],
                                                                  heads=list(M.HEADS[r["section"]]), proposed=p)
-        for f in bc.findings:
-            if f.ok is False:
-                mismatches.append({"code": f.code, "text": f.text, "rule": f.rule, "clearable": f.rule != B.MISSING_RULE, "cleared": f.code in bc.cleared})
+        mismatches += _grouped(case, bc.findings, lambda f: f.rule != B.MISSING_RULE, bc.cleared)
     for k, n in need.items():
         if counts[k] < n:
             add("upload", f"{NAME[k]}: {counts[k]} of {n} in the case", document_kind=k, more=n - counts[k])
@@ -786,6 +849,10 @@ def tally(case: dict) -> dict:
     by = [w for d in case["docs"] for w in d["by"].values()]
     return {"fields": sum(len(fields_of(d)) for d in case["docs"]), "by_checks": by.count(CHECKS), "by_officer": len(by) - by.count(CHECKS)}
 
+def makers(case: dict) -> set[str]:
+    """Everybody who worked on the case. None of them may decide it."""
+    return {e["by"] for e in case["events"]} - {CHECKS, "document_agent", *AGENT.values()}
+
 def _trail(case: dict) -> list[str]:
     t = tally(case)
     out = ["## Who confirmed the figures", f"- {t['by_checks']} of {t['fields']} document fields accepted by checks ({K.VERSION}), {t['by_officer']} confirmed by an officer"
@@ -824,7 +891,7 @@ def hand_over(case: dict, subject, db, narrative: str | None, run: dict | None) 
     source = f"case {case['id']}, " + (f"agent run ({run['version']}, {run['model']})" if narrative else "no agent")
     def make(aid):
         ap = {"id": aid, "set": case["id"], "case": case["id"], "product": case["product"], "status": "awaiting_sanction", "blind": blind(aid), "source": source,
-              "facts": shown + _trail(case), "recommendation": rec | {"lines": lines}, "note": note + "\n" + "\n".join(_trail(case)) + "\n",
+              "facts": shown + _trail(case), "makers": sorted(makers(case)), "recommendation": rec | {"lines": lines}, "note": note + "\n" + "\n".join(_trail(case)) + "\n",
               "events": [], "decision": None, "review": None}
         event(ap, CHECKS, "created", source=source)
         return ap

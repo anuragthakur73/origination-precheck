@@ -242,7 +242,7 @@ async def _incidents_hourly(store, every: float = 3600, sleep=asyncio.sleep):
 def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer=None,
                images: Images | None = None, readers: dict | None = None, bureau=None,
                itr_readers: dict | None = None, users: dict | None = None, statement_readers: dict | None = None,
-               business_readers: dict | None = None) -> FastAPI:
+               business_readers: dict | None = None, report_readers: dict | None = None, case_client=None) -> FastAPI:
     gate = auth.Gate(auth.load_users() if users is None else users)     # refuses to start if required and none are set
     if store is None:
         LOGS.mkdir(exist_ok=True)
@@ -272,6 +272,15 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
     # image readers for a PDF's pages: OCR is not among them (its rules want a photo of one slip), the PDF has text rules instead
     pdf_readers = {"salary_slip": {k: r for k, r in readers.items() if k != "ocr"}, "itr": itr_readers, "bank_statement": statement_readers} \
         | {k: {"model": r} for k, r in business_readers.items()}
+    if report_readers is None:                         # the valuer's and the advocate's reports, in a case's PDFs (ADR-034)
+        from appraisal.readers import legal_from_env, valuation_from_env
+        report_readers = {"valuation_report": valuation_from_env(), "legal_report": legal_from_env()}
+    pdf_readers |= report_readers
+    if case_client is None and (wanted := os.environ.get("LOANPRECHECK_CASE_AGENTS", "").strip()):      # off unless asked for: they cost money
+        if wanted != "on":
+            raise SystemExit(f"LOANPRECHECK_CASE_AGENTS: {wanted!r} is not known (known: on)")
+        import anthropic
+        case_client = anthropic.Anthropic(timeout=120, max_retries=2)
     bureau = bureau or B.MockBureau()
     rules = rules or SnapshotRules()
     graph = G.build(rules, checkpointer, onea)
@@ -957,4 +966,6 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
     officer_ui.add(api, rules=rules, get_application=_get)     # the officer page (Week 18 S1, ADR-019)
     from appraisal import service as appraisal_service
     appraisal_service.add(api, gate=gate, db=store)   # the sanctioning authority's routes and page (Project 2C S10-12)
+    from appraisal import case_service
+    case_service.add(api, gate=gate, db=store, images=images, readers=pdf_readers, bureau=bureau, rules=rules, client=case_client)     # ADR-034
     return api

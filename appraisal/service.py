@@ -144,7 +144,7 @@ def add(api: FastAPI, *, gate, db) -> None:
 
     @api.get("/appraisals")
     def listing():
-        return {"appraisals": [{k: ap[k] for k in ("id", "set", "status", "blind", "source")} for ap in db.appraisal_all()]}
+        return {"appraisals": [{k: ap[k] for k in ("id", "set", "status", "blind", "source")} | {"product": ap.get("product", "home_loan")} for ap in db.appraisal_all()]}
 
     @api.get("/appraisals/stats")
     def stats():
@@ -167,7 +167,7 @@ def add(api: FastAPI, *, gate, db) -> None:
         ap = get(aid)
         shown = bool(ap["decision"]) or (not ap["blind"] and any(e["what"] == "revealed" for e in ap["events"]))
         return {k: ap[k] for k in ("id", "set", "case", "status", "blind", "source", "facts", "decision", "review",
-                                   "events")} | {"recommendation_shown": shown,
+                                   "events")} | {"product": ap.get("product", "home_loan"), "recommendation_shown": shown,
                                                  "reasons": {k: v for k, v in OVERRIDE_REASONS.items()}}
 
     @api.post("/appraisals/{aid}/reveal")
@@ -188,6 +188,10 @@ def add(api: FastAPI, *, gate, db) -> None:
             raise HTTPException(409, "already decided")
         if not ap["blind"] and not any(e["what"] == "revealed" for e in ap["events"]):
             raise HTTPException(409, "read the facts, then ask for the recommendation (reveal) before you decide")
+        if ap["status"] != "awaiting_sanction":
+            raise HTTPException(409, f"this appraisal is {ap['status'].replace('_', ' ')}")
+        if gate.on and auth.by() in ap.get("makers", ()):
+            raise HTTPException(409, "whoever worked on a case does not decide it: another person signs it off")
         rec = ap["recommendation"]
         cap = rec["eligible"]
         amount = body.amount
@@ -201,7 +205,7 @@ def add(api: FastAPI, *, gate, db) -> None:
             if amount is None or not 0 < amount:
                 raise HTTPException(422, "modify needs the amount")
         if amount is not None and cap is not None and amount > cap:
-            raise HTTPException(422, f"{_rupees(amount)} is more than the calculator allows ({_rupees(cap)})")
+            raise HTTPException(422, f"{_rupees(amount)} is more than {'was asked for' if ap.get('product') == 'business_loan' else 'the calculator allows'} ({_rupees(cap)})")
         agrees = ((body.decision == "sanction" and rec["outcome"] in SANCTION and amount == rec["amount"])
                   or (body.decision == "decline" and rec["outcome"] == "decline"))
         text = (body.text or "").strip()

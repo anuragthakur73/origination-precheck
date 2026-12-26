@@ -1,6 +1,6 @@
 # ADR-009: Salary slips and the officer-confirm step (Project 2)
 
-Date: 17 Dec 2026 · Status: accepted (Week 15 S1); the readers (S2 model, S3 OCR) will add to it · Builds on ADR-008
+Date: 17 Dec 2026 · Status: accepted (Week 15 S1); the readers (S2 model, S3 OCR) will add to it · Builds on ADR-008 · In a loan case, decision 1 is changed by [ADR-030](030-confirm-exceptions.md): the officer confirms only the exceptions
 
 ## Context
 An officer types the customer's income today. Project 2 reads it from salary slips, with two readers to be compared

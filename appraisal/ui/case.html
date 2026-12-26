@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Bank cases · officer</title>
+<style>
+  :root { --ink:#1d1d1b; --quiet:#5f5e5a; --line:#d8d6cf; --bg:#faf9f6; --card:#fff; --accent:#1f5f99; --bad:#a32d2d; --good:#2f6b2f; --warn:#8a5a00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:16px 24px; background:var(--card); border-bottom:1px solid var(--line); }
+  h1 { margin:0; font-size:20px; } h2 { font-size:16px; margin:0 0 12px; } h3 { font-size:15px; margin:16px 0 4px; }
+  .quiet { color:var(--quiet); font-size:13px; } .banner { margin:8px 0 0; }
+  main { max-width:1180px; margin:0 auto; padding:16px 24px 64px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin:16px 0; }
+  label { font-size:13px; color:var(--quiet); }
+  input, select, textarea, button { font:inherit; }
+  input, select, textarea { padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; max-width:100%; }
+  input:focus, select:focus, textarea:focus, button:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  button { padding:6px 12px; border:1px solid var(--accent); border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; }
+  button.plain { background:#fff; color:var(--accent); } button:disabled { opacity:.5; cursor:wait; }
+  .row { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:end; margin:8px 0; }
+  .field { display:flex; flex-direction:column; gap:2px; min-width:200px; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.num, input.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .msg { padding:8px 12px; border-radius:6px; white-space:pre-wrap; position:fixed; left:16px; bottom:16px; max-width:calc(100vw - 32px); z-index:2; box-shadow:0 2px 8px rgba(0,0,0,.2); }
+  .msg.err { background:#fbebeb; color:var(--bad); } .msg.ok { background:#e5f4e4; color:var(--good); }
+  .hidden { display:none !important; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; background:#f0eee8; color:var(--quiet); }
+  .tag.bad { background:#fbebeb; color:var(--bad); } .tag.good { background:#e5f4e4; color:var(--good); } .tag.warn { background:#fdf3dc; color:var(--warn); }
+  .numbers { display:flex; flex-wrap:wrap; gap:8px 32px; margin:0; } .numbers div { display:flex; flex-direction:column; } .numbers dt { font-size:13px; color:var(--quiet); } .numbers dd { margin:0; font-size:20px; }
+  .todo { border-top:1px solid var(--line); padding:12px 0; } .todo:first-of-type { border-top:0; }
+  .doc { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:16px; margin-top:8px; }
+  .doc img { width:100%; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  details { border-top:1px solid var(--line); padding:8px 0; } summary { cursor:pointer; }
+  pre { background:#f4f3ef; padding:12px; border-radius:6px; overflow:auto; white-space:pre-wrap; font-size:13px; }
+  @media (max-width:800px) { .doc { grid-template-columns:minmax(0, 1fr); } main { padding:8px 12px 48px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cases: officer</h1>
+  <p class="banner quiet">Demo Bank is fictional; use synthetic documents only. Figures that two readers and every check agree on are accepted without you. You settle the rest. A sanctioning authority decides every loan.</p>
+</header>
+<main>
+  <section id="signin">
+    <h2>Sign in</h2>
+    <div class="row"><div class="field"><label for="key">Your API key (kept in this page only)</label><input id="key" type="password" autocomplete="off" size="44"></div><button id="go">Sign in</button></div>
+  </section>
+  <section id="list" class="hidden">
+    <h2>Cases</h2>
+    <div class="row">
+      <div class="field"><label for="product">New case</label><select id="product"><option value="home_loan">Home loan</option><option value="business_loan">Business loan</option></select></div>
+      <div class="field"><label for="ason">Date of the case</label><input id="ason" type="date"></div>
+      <button id="new">Start</button>
+    </div>
+    <p class="quiet">Home loans need a date from 1 April 2027, when the policy with the appraisal rules starts.</p>
+    <div class="scroll"><table><thead><tr><th>Case</th><th>Loan</th><th>Status</th><th>Documents</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+  <div id="case" class="hidden">
+    <section>
+      <div class="row"><h2 id="title"></h2><span id="status" class="tag"></span><span id="sample" class="tag warn hidden">Sample: you check every field</span><button class="plain" id="back">All cases</button></div>
+      <dl class="numbers" id="numbers"></dl>
+    </section>
+    <section id="uploadbox">
+      <h2>Add files</h2>
+      <div class="row">
+        <div class="field"><label for="files">PDFs, up to ten together</label><input id="files" type="file" accept="application/pdf" multiple></div>
+        <div class="field"><label for="password">Password, if they have one</label><input id="password" type="password" autocomplete="off"></div>
+        <button id="upload">Read them</button>
+      </div>
+    </section>
+    <section id="todobox"><h2 id="todohead">For you to settle</h2><div id="todo"></div></section>
+    <section id="formbox"><h2>Application form</h2><div id="form" class="row"></div><button id="save">Save the form</button></section>
+    <section id="letterbox" class="hidden"><h2>Letter to the customer, for you to send</h2><pre id="letter"></pre><button class="plain" id="sent">I have sent it</button></section>
+    <section><h2>Documents</h2><div id="docs"></div></section>
+    <section id="onbox"><h2>Send it on as it is</h2><p class="quiet">With points still open the rules refer the case, and the authority appraises it by hand.</p>
+      <div class="row"><div class="field" style="flex:1"><label for="onreason">Why</label><input id="onreason" maxlength="300"></div><button class="plain" id="on">Send on</button></div></section>
+    <section id="backbox" class="hidden"><h2>Take it back</h2><p class="quiet">Possible until the authority decides.</p>
+      <div class="row"><div class="field" style="flex:1"><label for="backreason">Why</label><input id="backreason" maxlength="300"></div><button class="plain" id="reopen">Reopen</button></div></section>
+    <section><details><summary>Record</summary><pre id="events"></pre></details></section>
+  </div>
+</main>
+<div id="msg" class="msg hidden" role="status"></div>
+<script src="/case/ui/app.js"></script>
+</body>
+</html>

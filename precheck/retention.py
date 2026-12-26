@@ -87,6 +87,29 @@ def run(store: A.Store, images, today: datetime.date, dry_run: bool = False, now
             store.save(new, app.version)
         if "clear_agent_text" in steps:                # after the record: a failed save leaves both for the next run
             store.clear_call_reasons(app.application_id)
+    return done + _cases(store, images, today, dry_run)
+
+def _cases(store: A.Store, images, today: datetime.date, dry_run: bool) -> list[dict]:
+    """The same rules for the case manager's cases (ADR-034): the clock starts at the decision, or after 90 days without a change."""
+    from appraisal import case_manager as CM
+    done = []
+    for case in store.case_all():
+        steps, last = [], datetime.datetime.fromisoformat(case["events"][-1]["at"]).date()
+        if case["status"] == "open" and today >= last + datetime.timedelta(days=INACTIVE_DAYS):
+            steps.append("withdraw")
+        end = today if steps else CM.ended(case, store)
+        if end and today >= end + datetime.timedelta(days=KEEP_DAYS) and any(not d.get("deleted") for d in case["docs"]):
+            steps.append("delete_images")
+        if not steps:
+            continue
+        done.append({"application_id": case["id"], "steps": steps})
+        if dry_run:
+            continue
+        if "withdraw" in steps:
+            CM.withdraw(case, REASON, "system")
+        if "delete_images" in steps:
+            CM.forget(case, images)
+        store.case_put(case)
     return done
 
 if __name__ == "__main__":
