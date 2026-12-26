@@ -1,6 +1,6 @@
 # ADR-035: The document agent (Agent 4)
 
-Date: 26 Dec 2026 · Status: **proposed** · Uses the loop of ADR-024 · Called by the case manager (ADR-034) · Phase 4
+Date: 26 Dec 2026 · Status: **accepted** by Anurag, 26 Dec 2026 ("Accept and merge") · Uses the loop of ADR-024 · Called by the case manager (ADR-034) · Phase 4
 
 ## Context
 Fixed rules sort almost every document and read it. A few papers are left: a page whose title the rules do not know, or one a reader failed on.

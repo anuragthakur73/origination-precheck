@@ -27,6 +27,6 @@ Anything else goes to the officer, with the reason.
 ## Where it stands
 - Built in phase 4 by [ADR-034](034-case-manager.md); [results](../case-flow-eval.md).
 - Condition 1: Anurag agreed on 26 Dec 2026 that the pair counts, the fixed rules and the model reading the same figure. A scan has one reading and goes to the officer.
-- Condition 4: "close" is 5%, a default Anurag has not yet confirmed (ADR-034 decision 6).
+- Condition 4: "close" is 5%, agreed by Anurag on 26 Dec 2026 (ADR-034 decision 6).
 - Basis: RBI's model-risk guidance (final, 3 Dec 2026), para 54 (limits on agents, traceability), para 56 (a person in or
   on the loop, a kill switch) and para 57 (automation bias): the sample in condition 5 is there for the last one.

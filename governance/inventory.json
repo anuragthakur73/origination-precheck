@@ -1183,7 +1183,7 @@
    ],
    "findings": [
     "Two readers wrong in the same way are caught only if a total or another document contradicts them; the one-in-ten sample is the only other guard",
-    "The 5% margin for close to a limit is a default its owner has not confirmed",
+    "The 5% margin for close to a limit was agreed by the owner (26 Dec 2026) without a measurement behind it",
     "The home case's model readings are made up from the printed figures; no whole case has been run live",
     "Built and tested by the same author; no independent validation (para 7(8), 28)"
    ]

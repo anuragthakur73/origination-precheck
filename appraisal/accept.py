@@ -15,7 +15,7 @@ from appraisal import business_rulebook as B, financials as FN, statement_pdf as
 from appraisal.rulebook import recommend
 
 VERSION = "accept-by-checks-v1"
-CLOSE_PCT = 5                                          # Claude's default (ADR-034, decision 6), to be agreed by Anurag
+CLOSE_PCT = 5                                          # agreed by Anurag, 26 Dec 2026 (ADR-034, decision 6)
 SAMPLE = 10                                            # one case in ten (ADR-030, condition 5)
 
 

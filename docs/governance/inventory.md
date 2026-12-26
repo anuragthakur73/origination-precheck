@@ -320,7 +320,7 @@ Purpose: Take one loan case from its files to the sanctioning authority, and acc
 - Validation: The same mistake in both readings: 18 of 610 accepted: gross pay and certificate dates, which no other document checks (docs/case-flow-eval.md)
 - Validation: Each of the five conditions, the switches, and a home and a business loan from upload to a signed decision: as expected (tests/test_case_manager.py)
 - Finding: Two readers wrong in the same way are caught only if a total or another document contradicts them; the one-in-ten sample is the only other guard
-- Finding: The 5% margin for close to a limit is a default its owner has not confirmed
+- Finding: The 5% margin for close to a limit was agreed by the owner (26 Dec 2026) without a measurement behind it
 - Finding: The home case's model readings are made up from the printed figures; no whole case has been run live
 - Finding: Built and tested by the same author; no independent validation (para 7(8), 28)
 

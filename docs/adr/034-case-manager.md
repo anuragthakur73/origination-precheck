@@ -1,6 +1,6 @@
 # ADR-034: The case manager, and figures accepted by checks
 
-Date: 26 Dec 2026 · Status: **proposed** · Builds [ADR-030](030-confirm-exceptions.md) · Joins ADR-024, ADR-029, ADR-031, ADR-033 · Phase 4
+Date: 26 Dec 2026 · Status: **accepted** by Anurag, 26 Dec 2026 ("Accept and merge") · Builds [ADR-030](030-confirm-exceptions.md) · Joins ADR-024, ADR-029, ADR-031, ADR-033 · Phase 4
 
 ## Context
 The readers, the checks, the rulebooks and the two appraisal agents each worked on their own. A loan could not go from a PDF to a decision.
@@ -16,8 +16,8 @@ rules and the model read the same figure and ADR-030's other conditions hold.
 4. **Condition 1 is met by the pair of readers**, for the kinds and reader versions listed in the code (`MET`). A new prompt or rule set is not on
    the list, so nothing it reads is accepted until it is measured. A scan has one reading and goes to the officer; so do valuation and legal reports.
 5. **It is worked out again on every change.** A later paper that contradicts an accepted figure sends it back to the officer.
-6. **"Close to a limit" is 5%.** With one figure at a time 5% higher or lower, no rule's result and no recommended amount may change. This is Claude's default,
-   **for Anurag to agree or change.**
+6. **"Close to a limit" is 5%.** With one figure at a time 5% higher or lower, no rule's result and no recommended amount may change. Claude's default,
+   agreed by Anurag with this record.
 7. **The sample** is drawn from a hash of the case's random id: one in ten, chosen by nobody, and checkable afterwards.
 8. **Any reader or agent switched off:** the officer confirms everything. The step has its own switch, `accept_by_checks`.
 9. **An agent that stops, fails or disagrees with the rulebook** leaves the case with the officer, who may let it try again or go on without it. It is not run
