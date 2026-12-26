@@ -10,6 +10,7 @@ Kept as they were, whatever the rules do now.
 | Rules | Set | Right | Wrong | Blank | Documents put together right | Met the bar |
 |---|---|---|---|---|---|---|
 | business-text-v1 | held-out set 1 | 135 of 211 (64%) | 0 | 76 | 29 of 29 | no |
+| business-text-v2 | held-out set 2 | 186 of 220 (85%) | 0 | 34 | 31 of 31 | no |
 
 ## Planted mismatches
 
@@ -46,7 +47,7 @@ Read by the text rules alone, on the layouts they were written on.
 | K25 | turnover over the limit for the size on the Udyam certificate | yes | size_differs |
 | K26 | the latest year's computation is missing | yes | computation_missing |
 
-## The text rules now (business-text-v1)
+## The text rules now (business-text-v2)
 
 ### The layouts the rules were written on
 
@@ -98,30 +99,30 @@ Documents put together right: 33 of 33 (scans included). Values right 238, wrong
 
 ### Held-out set 1
 
-Documents put together right: 29 of 29 (scans included). Values right 135, wrong 0, blank 76. Meets the bar: no.
+Documents put together right: 29 of 29 (scans included). Values right 211, wrong 0, blank 0. Meets the bar: yes.
 
 | Document | Field | Right | Wrong | Blank |
 |---|---|---|---|---|
-| profit and loss account | unit | 3 | 0 | 2 |
+| profit and loss account | unit | 5 | 0 | 0 |
 | profit and loss account | year_ended | 5 | 0 | 0 |
 | profit and loss account | previous_year_ended | 5 | 0 | 0 |
-| profit and loss account | certified_by | 3 | 0 | 2 |
-| profit and loss account | income | 0 | 0 | 5 |
-| profit and loss account | expenses | 0 | 0 | 5 |
-| profit and loss account | net_profit | 0 | 0 | 5 |
-| profit and loss account | net_profit_previous | 0 | 0 | 5 |
+| profit and loss account | certified_by | 5 | 0 | 0 |
+| profit and loss account | income | 5 | 0 | 0 |
+| profit and loss account | expenses | 5 | 0 | 0 |
+| profit and loss account | net_profit | 5 | 0 | 0 |
+| profit and loss account | net_profit_previous | 5 | 0 | 0 |
 | balance sheet | unit | 5 | 0 | 0 |
 | balance sheet | year_ended | 5 | 0 | 0 |
 | balance sheet | previous_year_ended | 5 | 0 | 0 |
 | balance sheet | certified_by | 5 | 0 | 0 |
-| balance sheet | liabilities | 0 | 0 | 5 |
-| balance sheet | assets | 0 | 0 | 5 |
-| balance sheet | opening_capital | 0 | 0 | 5 |
-| balance sheet | opening_capital_previous | 0 | 0 | 5 |
-| balance sheet | profit_to_capital | 0 | 0 | 5 |
-| balance sheet | profit_to_capital_previous | 0 | 0 | 5 |
-| balance sheet | drawings | 0 | 0 | 5 |
-| balance sheet | drawings_previous | 0 | 0 | 5 |
+| balance sheet | liabilities | 5 | 0 | 0 |
+| balance sheet | assets | 5 | 0 | 0 |
+| balance sheet | opening_capital | 5 | 0 | 0 |
+| balance sheet | opening_capital_previous | 5 | 0 | 0 |
+| balance sheet | profit_to_capital | 5 | 0 | 0 |
+| balance sheet | profit_to_capital_previous | 5 | 0 | 0 |
+| balance sheet | drawings | 5 | 0 | 0 |
+| balance sheet | drawings_previous | 5 | 0 | 0 |
 | computation of income | assessment_year | 7 | 0 | 0 |
 | computation of income | added | 7 | 0 | 0 |
 | computation of income | deducted | 7 | 0 | 0 |
@@ -132,11 +133,11 @@ Documents put together right: 29 of 29 (scans included). Values right 135, wrong
 | computation of income | deductions | 7 | 0 | 0 |
 | computation of income | total_income | 7 | 0 | 0 |
 | GST certificate | constitution | 5 | 0 | 0 |
-| GST certificate | registration_type | 2 | 0 | 3 |
+| GST certificate | registration_type | 5 | 0 | 0 |
 | GST certificate | liability_from | 5 | 0 | 0 |
-| GST certificate | valid_from | 2 | 0 | 3 |
-| GST certificate | valid_to | 2 | 0 | 3 |
-| GST certificate | issued_on | 2 | 0 | 3 |
+| GST certificate | valid_from | 5 | 0 | 0 |
+| GST certificate | valid_to | 5 | 0 | 0 |
+| GST certificate | issued_on | 5 | 0 | 0 |
 | Udyam certificate | enterprise_type | 3 | 0 | 0 |
 | Udyam certificate | classification_year | 3 | 0 | 0 |
 | Udyam certificate | major_activity | 3 | 0 | 0 |
@@ -144,84 +145,90 @@ Documents put together right: 29 of 29 (scans included). Values right 135, wrong
 | Udyam certificate | commenced_on | 3 | 0 | 0 |
 | Udyam certificate | registered_on | 3 | 0 | 0 |
 
+### Held-out set 2
+
+Documents put together right: 31 of 31 (scans included). Values right 186, wrong 0, blank 34. Meets the bar: no.
+
+| Document | Field | Right | Wrong | Blank |
+|---|---|---|---|---|
+| profit and loss account | unit | 5 | 0 | 0 |
+| profit and loss account | year_ended | 5 | 0 | 0 |
+| profit and loss account | previous_year_ended | 5 | 0 | 0 |
+| profit and loss account | certified_by | 5 | 0 | 0 |
+| profit and loss account | income | 2 | 0 | 3 |
+| profit and loss account | expenses | 2 | 0 | 3 |
+| profit and loss account | net_profit | 2 | 0 | 3 |
+| profit and loss account | net_profit_previous | 2 | 0 | 3 |
+| balance sheet | unit | 5 | 0 | 0 |
+| balance sheet | year_ended | 5 | 0 | 0 |
+| balance sheet | previous_year_ended | 5 | 0 | 0 |
+| balance sheet | certified_by | 5 | 0 | 0 |
+| balance sheet | liabilities | 5 | 0 | 0 |
+| balance sheet | assets | 5 | 0 | 0 |
+| balance sheet | opening_capital | 5 | 0 | 0 |
+| balance sheet | opening_capital_previous | 5 | 0 | 0 |
+| balance sheet | profit_to_capital | 5 | 0 | 0 |
+| balance sheet | profit_to_capital_previous | 5 | 0 | 0 |
+| balance sheet | drawings | 5 | 0 | 0 |
+| balance sheet | drawings_previous | 5 | 0 | 0 |
+| computation of income | assessment_year | 8 | 0 | 0 |
+| computation of income | added | 8 | 0 | 0 |
+| computation of income | deducted | 8 | 0 | 0 |
+| computation of income | other_income | 8 | 0 | 0 |
+| computation of income | net_profit | 8 | 0 | 0 |
+| computation of income | business_income | 8 | 0 | 0 |
+| computation of income | gross_total_income | 8 | 0 | 0 |
+| computation of income | deductions | 8 | 0 | 0 |
+| computation of income | total_income | 8 | 0 | 0 |
+| GST certificate | constitution | 2 | 0 | 2 |
+| GST certificate | registration_type | 2 | 0 | 2 |
+| GST certificate | liability_from | 2 | 0 | 2 |
+| GST certificate | valid_from | 4 | 0 | 0 |
+| GST certificate | valid_to | 4 | 0 | 0 |
+| GST certificate | issued_on | 2 | 0 | 2 |
+| Udyam certificate | enterprise_type | 2 | 0 | 2 |
+| Udyam certificate | classification_year | 2 | 0 | 2 |
+| Udyam certificate | major_activity | 2 | 0 | 2 |
+| Udyam certificate | incorporated_on | 2 | 0 | 2 |
+| Udyam certificate | commenced_on | 2 | 0 | 2 |
+| Udyam certificate | registered_on | 0 | 0 | 4 |
+
 Not right:
 
-- H01 document 1 (pl_c) expenses: blank
-- H01 document 1 (pl_c) income: blank
-- H01 document 1 (pl_c) net_profit: blank
-- H01 document 1 (pl_c) net_profit_previous: blank
-- H01 document 2 (bs_c) assets: blank
-- H01 document 2 (bs_c) drawings: blank
-- H01 document 2 (bs_c) drawings_previous: blank
-- H01 document 2 (bs_c) liabilities: blank
-- H01 document 2 (bs_c) opening_capital: blank
-- H01 document 2 (bs_c) opening_capital_previous: blank
-- H01 document 2 (bs_c) profit_to_capital: blank
-- H01 document 2 (bs_c) profit_to_capital_previous: blank
-- H02 document 1 (pl_d) certified_by: blank
-- H02 document 1 (pl_d) expenses: blank
-- H02 document 1 (pl_d) income: blank
-- H02 document 1 (pl_d) net_profit: blank
-- H02 document 1 (pl_d) net_profit_previous: blank
-- H02 document 1 (pl_d) unit: blank
-- H02 document 2 (bs_d) assets: blank
-- H02 document 2 (bs_d) drawings: blank
-- H02 document 2 (bs_d) drawings_previous: blank
-- H02 document 2 (bs_d) liabilities: blank
-- H02 document 2 (bs_d) opening_capital: blank
-- H02 document 2 (bs_d) opening_capital_previous: blank
-- H02 document 2 (bs_d) profit_to_capital: blank
-- H02 document 2 (bs_d) profit_to_capital_previous: blank
-- H03 document 1 (pl_c) expenses: blank
-- H03 document 1 (pl_c) income: blank
-- H03 document 1 (pl_c) net_profit: blank
-- H03 document 1 (pl_c) net_profit_previous: blank
-- H03 document 2 (bs_c) assets: blank
-- H03 document 2 (bs_c) drawings: blank
-- H03 document 2 (bs_c) drawings_previous: blank
-- H03 document 2 (bs_c) liabilities: blank
-- H03 document 2 (bs_c) opening_capital: blank
-- H03 document 2 (bs_c) opening_capital_previous: blank
-- H03 document 2 (bs_c) profit_to_capital: blank
-- H03 document 2 (bs_c) profit_to_capital_previous: blank
-- H05 document 1 (gst_d) issued_on: blank
-- H05 document 1 (gst_d) registration_type: blank
-- H05 document 1 (gst_d) valid_from: blank
-- H05 document 1 (gst_d) valid_to: blank
-- H06 document 1 (pl_c) expenses: blank
-- H06 document 1 (pl_c) income: blank
-- H06 document 1 (pl_c) net_profit: blank
-- H06 document 1 (pl_c) net_profit_previous: blank
-- H06 document 2 (bs_c) assets: blank
-- H06 document 2 (bs_c) drawings: blank
-- H06 document 2 (bs_c) drawings_previous: blank
-- H06 document 2 (bs_c) liabilities: blank
-- H06 document 2 (bs_c) opening_capital: blank
-- H06 document 2 (bs_c) opening_capital_previous: blank
-- H06 document 2 (bs_c) profit_to_capital: blank
-- H06 document 2 (bs_c) profit_to_capital_previous: blank
-- H06 document 7 (gst_d) issued_on: blank
-- H06 document 7 (gst_d) registration_type: blank
-- H06 document 7 (gst_d) valid_from: blank
-- H06 document 7 (gst_d) valid_to: blank
-- H07 document 2 (gst_d) issued_on: blank
-- H07 document 2 (gst_d) registration_type: blank
-- H07 document 2 (gst_d) valid_from: blank
-- H07 document 2 (gst_d) valid_to: blank
-- H08 document 1 (pl_d) certified_by: blank
-- H08 document 1 (pl_d) expenses: blank
-- H08 document 1 (pl_d) income: blank
-- H08 document 1 (pl_d) net_profit: blank
-- H08 document 1 (pl_d) net_profit_previous: blank
-- H08 document 1 (pl_d) unit: blank
-- H08 document 2 (bs_d) assets: blank
-- H08 document 2 (bs_d) drawings: blank
-- H08 document 2 (bs_d) drawings_previous: blank
-- H08 document 2 (bs_d) liabilities: blank
-- H08 document 2 (bs_d) opening_capital: blank
-- H08 document 2 (bs_d) opening_capital_previous: blank
-- H08 document 2 (bs_d) profit_to_capital: blank
-- H08 document 2 (bs_d) profit_to_capital_previous: blank
+- J01 document 1 (pl_e) expenses: blank
+- J01 document 1 (pl_e) income: blank
+- J01 document 1 (pl_e) net_profit: blank
+- J01 document 1 (pl_e) net_profit_previous: blank
+- J03 document 1 (pl_e) expenses: blank
+- J03 document 1 (pl_e) income: blank
+- J03 document 1 (pl_e) net_profit: blank
+- J03 document 1 (pl_e) net_profit_previous: blank
+- J04 document 1 (gst_e) constitution: blank
+- J04 document 1 (gst_e) issued_on: blank
+- J04 document 1 (gst_e) liability_from: blank
+- J04 document 1 (gst_e) registration_type: blank
+- J04 document 2 (udy_e) registered_on: blank
+- J05 document 2 (udy_f) classification_year: blank
+- J05 document 2 (udy_f) commenced_on: blank
+- J05 document 2 (udy_f) enterprise_type: blank
+- J05 document 2 (udy_f) incorporated_on: blank
+- J05 document 2 (udy_f) major_activity: blank
+- J05 document 2 (udy_f) registered_on: blank
+- J06 document 1 (pl_e) expenses: blank
+- J06 document 1 (pl_e) income: blank
+- J06 document 1 (pl_e) net_profit: blank
+- J06 document 1 (pl_e) net_profit_previous: blank
+- J06 document 7 (gst_e) constitution: blank
+- J06 document 7 (gst_e) issued_on: blank
+- J06 document 7 (gst_e) liability_from: blank
+- J06 document 7 (gst_e) registration_type: blank
+- J06 document 8 (udy_f) classification_year: blank
+- J06 document 8 (udy_f) commenced_on: blank
+- J06 document 8 (udy_f) enterprise_type: blank
+- J06 document 8 (udy_f) incorporated_on: blank
+- J06 document 8 (udy_f) major_activity: blank
+- J06 document 8 (udy_f) registered_on: blank
+- J07 document 6 (udy_e) registered_on: blank
 
 ## The model readers
 
