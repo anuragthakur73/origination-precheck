@@ -1,6 +1,6 @@
 # ADR-038: A full test and an attack test of the whole loan system
 
-Date: 27 Dec 2026 · Status: **proposed** · Tests ADR-030 to ADR-037 together · Phase 6
+Date: 27 Dec 2026 · Status: **accepted** by Anurag, 27 Dec 2026 ("Accept and merge") · Tests ADR-030 to ADR-037 together · Phase 6
 
 ## Context
 Each part had its own tests. Nothing took one loan from its PDFs to its handover through the service, and only the pre-check's agent had an attack set (ADR-023).
