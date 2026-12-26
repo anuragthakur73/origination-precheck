@@ -1,6 +1,6 @@
 # ADR-031: Reading a business borrower's PDFs, and comparing them
 
-Date: 26 Dec 2026 · Status: **proposed** · Builds on ADR-009 (the officer confirms), ADR-026 (financial statements), ADR-029 (PDFs) · Phase 2 of
+Date: 26 Dec 2026 · Status: **accepted** by Anurag, 26 Dec 2026 (see Acceptance, at the end) · Builds on ADR-009 (the officer confirms), ADR-026 (financial statements), ADR-029 (PDFs) · Phase 2 of
 the multi-agent plan
 
 ## Context
@@ -80,3 +80,10 @@ As in phase 1, the rules were frozen in a commit, new layouts were drawn, and th
 - Investment, the other half of the MSME size test, and exports, which are left out of turnover, are not in these documents.
 - Whoever alters every document alike passes every comparison here. That needs checks at the source: the GST portal, the Udyam portal, the return's
   acknowledgement number.
+
+## Acceptance
+**Decision: accepted** (Anurag, 26 Dec 2026: "accept ADR-031, push and merge phase 2"), after the second live run met the bar.
+
+**Nothing is switched on by this.** The model readers stay off by default and the officer confirms every field.
+
+**Not settled by accepting:** every document is synthetic; no independent validation; business limits R1 to R8 are still open.
