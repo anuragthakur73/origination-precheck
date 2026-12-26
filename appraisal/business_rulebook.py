@@ -156,7 +156,8 @@ def ratio(rule_id: str, work, x: Facts, policy: Policy) -> Ratio:
     if isinstance(got, str):
         return Ratio(rule_id, name, "not_applicable", note=got)
     top, bottom = got
-    working = f"{_rs(top)} / {_rs(bottom)}"
+    scale = {"DB-BL-011": 365, "DB-BL-012": 100}.get(rule_id, 1)
+    working = f"{_rs(top // scale)} / {_rs(bottom)}" + (f" x {scale}" if scale > 1 else "")
     if rule_id == "DB-BL-010" and bottom <= 0:   # the rule's own words: EBITDA zero or negative refers the case
         return Ratio(rule_id, name, "refer", working=working, note="EBITDA is zero or negative") if top else \
             Ratio(rule_id, name, "not_applicable", note="there is no debt")

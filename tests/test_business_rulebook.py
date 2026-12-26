@@ -71,6 +71,10 @@ def test_a_figure_not_known_refers_the_case_and_is_never_taken_as_zero(name):
     assert (r.outcome, r.cause) == ("refer", "missing_evidence")
     assert any(name.replace("_", " ") in z.text or "last year's sales" in z.text for z in r.reasons)
 
+def test_the_working_shown_uses_the_accounts_own_figures():
+    r = B.recommend(facts(), POL).ratios
+    assert r["DB-BL-011"].working == "Rs 35,00,000 / Rs 3,00,00,000 x 365" and r["DB-BL-012"].working == "Rs 30,00,000 / Rs 2,70,00,000 x 100"
+
 def test_drawings_are_taken_from_a_proprietors_profit_only():
     a, b = B.recommend(facts(), POL).ratios["DB-BL-006"].value, B.recommend(facts(borrower="company"), POL).ratios["DB-BL-006"].value
     assert b - a == Fraction(900_000, 710_000)

@@ -24,7 +24,8 @@ a word. Three borrowers were worked by hand before this code existed (ADR-025).
 
 ## Limits
 - The policy is still a draft as a whole: DB-BL-002, 003, 004, 013, 014 and 016 are not confirmed. No banker has checked the hand-worked cases.
-- DSCR starts from net profit as the rule says, so a one-off gain is left out of EBITDA but not out of DSCR. Open for Anurag.
+- DSCR starts from net profit as the rule says, so a one-off gain is left out of EBITDA but not out of DSCR. In case M04 that
+  is the difference between a DSCR of 3.25 (sanction) and 0.22 (decline). Open for Anurag.
 - Loans from friends or relatives ("other borrowings") count in total outside liabilities and total debt, not in term debt.
 - The ratios count the new term loan but not a rise in the cash credit limit.
 - A balance sheet does not show how old the debtors are, so the working capital suggestion waits for that figure.

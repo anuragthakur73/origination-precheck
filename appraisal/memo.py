@@ -91,7 +91,7 @@ def facts_section(r, x, findings, heads, policy, questions=()) -> list[str]:
            f"{_rs(x.cash_credit_asked) if x.cash_credit_asked else 'none'}", f"- Borrower: {x.borrower.replace('_', ' ')}; owner's credit score: "
            + (str(x.owner_score) if x.owner_score is not None else "no credit history" if x.no_credit_history else "not recorded"),
            "## Figures (from the accounts, confirmed by the officer)"]
-    out += [f"- {k.replace('_', ' ').capitalize()}: {rs(k)}" for k in B.FIGURES if k in f]
+    out += [f"- {'EBITDA' if k == 'ebitda' else k.replace('_', ' ').capitalize()}: {rs(k)}" for k in B.FIGURES if k in f]
     if heads:
         out += ["## Lines the officer put under a head"] + [f"- {line} -> {h.replace('_', ' ')}" for line, h in heads.items()]
     out.append("## Ratios (code)")
