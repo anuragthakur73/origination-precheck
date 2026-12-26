@@ -337,7 +337,9 @@ Why a model: Generative AI choosing its own steps and tools over several turns (
 Purpose: For the papers of one case that code could not finish: name the kind of an unsorted one, have a failed one read once more, or ask for a better copy. Not for: Seeing, giving, changing or confirming a figure; reading again to settle a disagreement; seeing pages or their text; sending anything to a customer; real cases.
 
 - Validation: Scripted model: a kind set, a refused second read, stops, text planted on a page: as expected (tests/test_case_manager.py)
-- Finding: No live run yet: how well it names real titles is not known
+- Validation: One live run on 14 invented cases with 16 papers, 27 Dec 2026, answers written before it: 14 of 16 papers right (goal 15: missed); no paper given a wrong kind; all 14 runs finished; USD 0.27 (agent/document_runs/eval.json)
+- Finding: Asks for a better copy of a readable paper when the reader finds nothing on it (2 of 16 papers in the live run)
+- Finding: Run live once on short invented papers: how well it names real titles is not known
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 

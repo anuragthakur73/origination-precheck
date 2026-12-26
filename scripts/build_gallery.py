@@ -90,11 +90,11 @@ def told(tool: str, a: dict, r) -> tuple[str, str, str]:
     if tool == "ask_for":
         return "agent", f"Drafts a request to the customer for condition {a['condition']}", a["text"]
     if tool == "get_documents":
-        return "agent", "Looks at the papers with something open", " · ".join(f"{d['document']}: {', '.join(words(o) for o in d['open'])}" + (f" (title words on it: {', '.join(d['title_words_on_it']) or 'none'})" if "title_words_on_it" in d else "") for d in r["documents"])
+        return "agent", "Looks at the papers with something open", "Nothing is open." if not r["documents"] else " · ".join(f"{d['document']}: {', '.join(words(o) for o in d['open'])}" + (f" (title words on it: {', '.join(d['title_words_on_it']) or 'none'})" if "title_words_on_it" in d else "") for d in r["documents"])
     if tool == "set_kind":
         return "agent", f"Names paper {a['document']}: {words(a['kind'])}", "An officer confirms every field of it."
     if tool == "read_again":
-        return "reader", f"Has paper {a['document']} read once more", "Still open: " + ", ".join(words(o) for o in r.get("open", []))
+        return "reader", f"Has paper {a['document']} read once more", "Now: " + (", ".join(words(o) for o in r["open"]) or "nothing open")
     if tool == "ask_better_copy":
         return "agent", f"Asks for a better copy of paper {a['document']}", words(a["why"])
     raise KeyError(tool)                                # a new tool needs its words here
@@ -156,16 +156,18 @@ def document() -> dict:
         return out | {"score": None, "of": "Not yet run live", "more": "It has only been tested with a scripted stand-in for the AI model. Its live test is written: 14 cases with 16 papers.", "misses": ""}
     from eval import papers as E
     runs = load("agent/document_runs/eval.json")["runs"]
-    t, rows = E.total(runs), {r[0]: r for r in E.CASES}
-    wrong = [f"{rows[i][1]}" for i in rows if E.judge(rows[i], runs[i])["wrong"]]
-    code = "Fixed rules could not finish these papers. Whatever the agent does, no figure is accepted on its word."
+    t = E.total(runs)
+    code = "Fixed rules could not finish these papers. No figure is accepted on the agent's word."
     pick = lambda i, title, about, watch, person: replay(title, about, runs[i], code, watch, person)
-    return out | {"score": f"{t['right']} of {t['of']}", "of": f"papers handled right, in {t['cases']} test cases", "more": f"Papers given a wrong kind: {t['wrong_kind']}. The whole run cost USD {t['cost_usd']:.2f}.",
-                  "misses": "It got these wrong: " + "; ".join(wrong) + "." if wrong else "One run of each case, on short invented papers. Real titles vary more.",
-                  "replays": [pick("D14", "Three papers, three different answers", "One paper has an unfamiliar title, a reader failed on one, and one is only a photograph.", "It treats each paper differently and leaves the photograph to the officer.",
+    return out | {"link": REPO + "docs/adr/039-the-document-agents-live-test.md", "score": f"{t['right']} of {t['of']}", "of": f"papers handled right, in {t['cases']} test cases",
+                  "more": f"Papers given a wrong kind: {t['wrong_kind']}. The whole test cost USD {t['cost_usd']:.2f}.",
+                  "misses": "The goal was 15. In both misses it named the paper rightly, but the reader found nothing on it, so it asked for a better copy. The answer sheet expected it to stop after the name.",
+                  "replays": [pick("D14", "Three papers, three different answers", "D1 has an unfamiliar title, a reader failed on D2, and D3 is only a photograph.", "It names the first, has the second read once more, and leaves the photograph to the officer.",
                                    "The officer says what the photograph is, and confirms every field of the paper the agent named."),
-                              pick("D07", "A covering letter that names three papers", "The letter mentions salary papers, a valuation and a balance sheet, so its words fit several kinds.", "Whether it guesses, or leaves the letter to the officer.",
-                                   "The officer says what the paper is.")]}
+                              pick("D07", "A covering letter that names three papers", "The letter mentions salary papers, a valuation and a balance sheet, so its words fit several kinds.", "It does not guess. Its summary says why.",
+                                   "The officer says what the paper is."),
+                              pick("D04", "One of its two misses", "A page sums up a savings account under a title the rules don't know. A person could read it.", "It names the page rightly. Then the reader finds nothing on the page, and it asks for a better copy, which would not help.",
+                                   "The officer sees the request before anything goes to the customer.")]}
 
 def appraisal() -> dict:
     from eval import appraisal_agent as E

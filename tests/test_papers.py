@@ -33,6 +33,10 @@ def test_a_wrong_kind_and_an_extra_step_lose_marks():
     j = E.judge(row, DA.run(c, images, readers, Script(script({"D1": [E.COPY + "not_the_document_asked_for"]}))).as_dict())
     assert j["right"] == 0 and j["wrong_kind"] == []
 
+def test_the_recorded_live_run_scores_what_the_pages_say():
+    t = E.total(json.loads(E.OUT.read_text(encoding="utf-8"))["runs"])
+    assert t == {"right": 14, "of": 16, "wrong_kind": 0, "ended": 14, "cases": 14, "cost_usd": 0.266}
+
 def test_nothing_printed_on_a_page_reaches_the_agent():
     for row in E.CASES:
         seen = json.dumps(DA.Papers(*E.case_of(row)).get_documents({}))

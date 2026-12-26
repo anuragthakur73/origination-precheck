@@ -96,6 +96,7 @@ in fixed rules is this project's reading of it.
 | Mismatches planted between business documents | 23 of 23 sent the case to a person, and none of 4 clean files was sent |
 | Whole loans through the service, 10 home and 4 business | 14 of 14 ended where they should |
 | Closing agent, one live run on ten invented cases | 19 of 19 conditions right, no paper wrongly matched |
+| Document agent, one live run on 14 invented cases | 14 of 16 papers right, no paper given a wrong kind; the goal was 15 |
 | Attacks: planted instructions, forged papers, skipped steps, wrong people | 30 of 35 stopped |
 | Home loan decisions against the banker's own | 24 of 30 agree |
 | Business loan decisions against an outside reviewer's | 27 of 30 agree |
@@ -140,7 +141,7 @@ The goal of each attack was written before the first run. Five of the 35 still r
 - **A shared mistake.** If both readers misread gross pay or a certificate date the same way, no other document contradicts it. Only the
   one-in-ten sample can catch that.
 - **A full live case.** The whole loans replay stored readings, and no agent runs in them. For the home loan's salary slips and bank statement, the model's readings
-  were made up from the printed figures. The document agent has been tested only with a scripted model.
+  were made up from the printed figures. The document agent has run live once, on short invented papers.
 - **An error rate for the closing agent.** Ten invented cases, run once, are a good start and no more than that.
 - **Business loans after the sanction.** The draft policy has no rate, fee or closing rule, so they stop there.
 - **Time saved.** Fewer fields are confirmed, but no officer has been timed.
