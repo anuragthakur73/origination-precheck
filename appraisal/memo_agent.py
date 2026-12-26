@@ -15,7 +15,9 @@ from appraisal import agent as A, business_rulebook as B, financials as FN, memo
 from appraisal.agent import ToolError, _schema
 from appraisal.business_docs import Finding, Paper, compare
 
-VERSION = "memo-agent-v1"                    # the prompt and tools below; a change is a new inventory version
+VERSION = "memo-agent-v2"                    # the prompt and tools below; a change is a new inventory version
+# v2 (phase 4): get_case and evaluate say why a figure is blank, down to the line of the accounts, and the memo has to name it. In the live run
+# of v1 two memos (M11, M13) asked for a readable balance sheet, when it had been read and one line in it was the trouble.
 LABEL = 60
 FACTS = {"repayment_schedule": "the new term loan's first-year principal and interest, from its repayment schedule",
          "credit_bureau": "the owner's credit score, and whether the borrower or a guarantor is an NPA, from the bureau report",
@@ -27,7 +29,7 @@ ratio and the recommendation; a credit officer decides. You never confirm a valu
 
 How to work:
 - Start with get_case. It gives the loan asked for, the figures code took from the accounts, the lines code has no head for, the mismatches
-  between the documents, and the facts not yet recorded.
+  between the documents, and the facts not yet recorded. figures_blank_because says what stops a figure being worked out.
 - For each line to sort marked needed, propose_head: the head you think it belongs under, and why. The officer confirms it or chooses another.
   Other income needs sorting only if it may be one-off, such as profit on the sale of a machine: propose one_off_income for it. If a line
   could belong to more than one head and its words do not settle it, say so in `why`.
@@ -35,7 +37,9 @@ How to work:
 - For each mismatch that refers the case, explain_mismatch in plain words (which documents, what differs, what could cause it), then ask_officer
   a clear question about it with its number. Only the officer can clear it, by giving a reason. A missing document cannot be cleared.
 - Then evaluate, and draft_credit_memo: a plain-words explanation for the credit officer of why the rules give this outcome, which ratios are
-  weak or strong, what the mismatches were and how they were settled, and what to look into. Write no digit except in a rule id such as
+  weak or strong, what the mismatches were and how they were settled, and what to look into. If figures are blank, give the cause exactly as
+  figures_blank_because gives it: name the line of the accounts by its words and say what the officer has to settle about it. Ask for another or
+  clearer document only if the cause says a document is missing or was not read. Write no digit except in a rule id such as
   DB-BL-006: for a figure, write its placeholder, e.g. {dscr}, and code fills it. Write no number in words either, not even a count such as one,
   two or five: say "a", "both", "another" or "each". If the memo is refused, the refusal quotes the words it found: replace those and draft again.
 - Submit with submit_recommendation: the outcome exactly as evaluate gave it, and a short summary. If a head, a fact or a clearance changes after
@@ -84,7 +88,7 @@ class BusinessCase:
         self.version = self.state = 0            # as in agent.Case: a person's edit; the facts
         self.findings: list[Finding] = compare(papers, today)
         one = lambda k: next((p.values for p in papers if p.kind == k), None)
-        self.pl, self.bs = one("profit_and_loss"), one("balance_sheet")
+        self.pl, self.bs = self._as_read = one("profit_and_loss"), one("balance_sheet")
         if self.pl and FN.profit_and_loss_problems(self.pl):
             self.pl = None                       # accounts that do not add up give no figure; the finding says so
         if self.bs and FN.balance_sheet_problems(self.bs):
@@ -96,6 +100,27 @@ class BusinessCase:
     # ---------------------------------------------------------------- what is known now
     def _lines(self) -> list[dict]:
         return [r for r in (M.lines_to_sort(self.pl, self.bs) if self.pl and self.bs else []) if r["line"] not in self.heads]
+
+    def blank_because(self) -> list[dict]:
+        """Why figures are blank, from code: a document that is not there, a line without a head, or a total that does not tie and the lines
+        in it. [] when nothing stops them."""
+        out, (pl, bs) = [], self._as_read
+        for name, v, used, problems in (("profit and loss account", pl, self.pl, FN.profit_and_loss_problems), ("balance sheet", bs, self.bs, FN.balance_sheet_problems)):
+            if v is None:
+                out.append({"cause": f"there is no {name} in the file", "lines": []})
+            elif used is None:
+                why = problems(v)
+                capital = [r["label"][:LABEL] for r in v.get("liabilities") or () if r and FN.name_of(r["label"], FN.LIABILITIES) == "capital"]
+                if name == "balance sheet" and why == [f"{len(capital)} capital account lines, expected one"]:
+                    out.append({"cause": "the balance sheet was read, but " + ("more than one line in it is" if capital else "no line in it is") + " taken as the owner's capital account, "
+                                "so its figures are not used. The officer has to settle " + ("which line is the capital account and what the other is" if capital else "which line it is"),
+                                "lines": capital})
+                else:
+                    out.append({"cause": f"the {name} does not add up as confirmed, so its figures are not used: " + "; ".join(why), "lines": []})
+        if lines := [r["line"][:LABEL] for r in self._lines() if r["needed"]]:
+            out.append({"cause": "the accounts were read, but these lines have no head, and each could be a debt or an asset that changes the ratios. The officer has to "
+                                 "say what each one is", "lines": lines})
+        return out
 
     def figures(self) -> dict:
         out = M.ledger(self.pl, self.bs, self.heads) if self.pl and self.bs else {}
@@ -116,7 +141,7 @@ class BusinessCase:
         return [k for k in need if k != "repayment_schedule" or self.asked.get("term_loan")]
 
     def code(self, r) -> tuple:
-        return r, self.confirmed(), self.findings, self.heads, self.policy, self.questions
+        return r, self.confirmed(), self.findings, self.heads, self.policy, self.questions, self.blank_because()
 
     # ---------------------------------------------------------------- the tools
     def get_case(self, args):
@@ -126,7 +151,7 @@ class BusinessCase:
                 "mismatches": [{"mismatch": i, "text": n.text, "rule": n.rule, "refers": n.ok is False or n.rule == B.MISSING_RULE,
                                 "can_be_cleared": n.ok is False and n.rule != B.MISSING_RULE, "cleared": n.code in self.cleared}
                                for i, n in enumerate(self.findings) if n.ok is not True],
-                "facts_not_recorded": self._missing()}
+                "figures_blank_because": self.blank_because(), "facts_not_recorded": self._missing()}
 
     def get_policy_rules(self, args):
         return {"version": self.policy.version, "status": self.policy.status, "rules": {k: r["text"] for k, r in self.policy.rules.items()}}
@@ -191,7 +216,7 @@ class BusinessCase:
         return {"outcome": r.outcome, "cause": r.cause, "amount": r.amount, "policy_version": r.policy_version, "draft_policy": r.draft,
                 "ratios": [{"rule": k, "name": v.name, "value": B.shown(v), "band": v.band} for k, v in r.ratios.items()],
                 "reasons": [{"rule": z.rule_id, "effect": z.effect, "text": z.text} for z in r.reasons], "notes": r.notes,
-                "working_capital": r.working_capital}
+                "working_capital": r.working_capital, "figures_blank_because": self.blank_because()}
 
     def draft_credit_memo(self, args):
         if self.last_eval is None or self.last_eval[0] != self.state:

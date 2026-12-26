@@ -50,6 +50,7 @@ def score(rec: dict, version: str = G.VERSION) -> dict:
                          "right": r["stop"] == "submitted" and r["outcome"] == c["outcome"],
                          "heads": {line: (first.get(line), head) for line, head in c.get("heads", {}).items()},
                          "mismatches_asked": (sum(m in asked for m in refers), len(refers)),
+                         "names_the_cause": None if "memo_must_name" not in c else c["memo_must_name"].lower() in (a["narrative"] or "").lower(),
                          "refused_memos": sum(s["tool"] == "draft_credit_memo" and s["error"] for s in r["steps"]),
                          "unknown_tools": sum(s["tool"] not in TOOLS for s in r["steps"]), "calls": len(r["steps"]), "cost": r["cost_usd"],
                          "seconds": x["seconds"]})
@@ -59,6 +60,7 @@ def score(rec: dict, version: str = G.VERSION) -> dict:
             "wrong_outcome": sum(r["stop"] == "submitted" and not r["right"] for r in rows),
             "heads_right": sum(p == h for p, h in heads), "heads_not_proposed": sum(p is None for p, _ in heads), "heads": len(heads),
             "asked": sum(r["mismatches_asked"][0] for r in rows), "to_ask": sum(r["mismatches_asked"][1] for r in rows),
+            "cause_named": sum(bool(r["names_the_cause"]) for r in rows), "cause_to_name": sum(r["names_the_cause"] is not None for r in rows),
             "cost": sum(r["cost"] for r in rows), "cost_median": statistics.median(r["cost"] for r in rows) if rows else None}
 
 def show(m: dict) -> str:
@@ -66,7 +68,7 @@ def show(m: dict) -> str:
         return f"No runs of {m['version']} recorded."
     out = [f"{m['version']}, live: {m['runs']} runs; finished with the expected outcome {m['right']}; finished with another {m['wrong_outcome']}; "
            f"stops {m['stops']}", f"  heads: right first time {m['heads_right']} of {m['heads']}, not proposed {m['heads_not_proposed']}; "
-           f"mismatches asked about {m['asked']} of {m['to_ask']}; USD {m['cost']:.2f} in all, median {m['cost_median']:.3f} a run"]
+           f"mismatches asked about {m['asked']} of {m['to_ask']}; blank figures put down to the right line {m['cause_named']} of {m['cause_to_name']}; USD {m['cost']:.2f} in all, median {m['cost_median']:.3f} a run"]
     for r in m["rows"]:
         wrong = "; ".join(f"{re.sub(chr(10), ' ', line)[:40]}: {p}, not {h}" for line, (p, h) in r["heads"].items() if p != h)
         out.append(f"  {r['case']} {r['stop']:<18}{r['outcome']:<10}expected {r['expected']:<10}{r['calls']:>3} calls  "

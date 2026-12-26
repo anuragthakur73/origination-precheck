@@ -6,16 +6,21 @@
 #           account number blacked out, or not sent at all if no name was found to black out. A SCANNED PAGE IS SENT WHOLE:
 #           synthetic documents only, and off unless the readers are switched on.
 # A page whose text is not what a reader would see on it (hidden or overprinted words) is not read by the text rules.
-import copy, datetime
+import copy, datetime, re
 from dataclasses import asdict, dataclass, field
 
-from appraisal import business_docs as BD, statement_pdf as SP
+from appraisal import business_docs as BD, readers as AR, statement_pdf as SP
 from precheck import documents as D, killswitch, pdf_business as Z, pdf_text as X, pdfs as P, slip_ocr
 from precheck.slip_text import itr_values, values as slip_values
 
-KINDS = ("salary_slip", "itr", "bank_statement") + Z.KINDS
+# The valuer's and the advocate's reports (ADR-034): sorted by their titles, and read by the model alone. There are no text rules for them, so
+# there is never a second reading and the officer always confirms them.
+REPORTS = {"valuation_report": (AR.valuation_values, AR.VALUES), "legal_report": (AR.legal_values, AR.LEGAL_VALUES)}
+KINDS = ("salary_slip", "itr", "bank_statement") + Z.KINDS + tuple(REPORTS)
 MAX_FILES = 10                                         # read together; Claude's default
-FIELDS = {"salary_slip": D.FIELDS, "itr": D.ITR_FIELDS, "bank_statement": SP.HEAD + ("rows",)} | Z.FIELDS
+FIELDS = {"salary_slip": D.FIELDS, "itr": D.ITR_FIELDS, "bank_statement": SP.HEAD + ("rows",)} | Z.FIELDS | {k: f for k, (_, f) in REPORTS.items()}
+_REPORT = {"valuation_report": (re.compile(r"\bvaluation\s+report\b|\breport\s+on\s+the\s+(fair\s+)?market\s+value\b", re.I), re.compile(r"\b(market|realisable|distress(ed)?)\s+(sale\s+)?value\b", re.I)),
+           "legal_report": (re.compile(r"\b(legal|title)\s+(scrutiny|search|opinion|report)\b|\breport\s+on\s+title\b", re.I), re.compile(r"\b(opinion|encumbrance|title\s+deeds?)\b", re.I))}
 
 @dataclass
 class Read:
@@ -76,6 +81,8 @@ def _text_read(kind: str, pages: list[P.Page]) -> tuple[Read, list[str], dict | 
     by = Z.BUSINESS_RULES_VERSION if kind in Z.KINDS else X.RULES_VERSION
     if killswitch.off("business_text_reader") if kind in Z.KINDS else killswitch.off("pdf_text_reader"):
         return _blank(kind, by, "switched off"), [], None
+    if kind in REPORTS:
+        return _blank(kind, by, "there are no text rules for this document"), [], None
     if any(p.kind == "scanned" for p in pages):
         return _blank(kind, by, "a scanned page has no text to read"), [], None
     if any(p.notes for p in pages):
@@ -104,7 +111,8 @@ def from_printed(kind: str, printed: list[dict]) -> dict:
         return SP.sides(SP.values(SP.join(printed)))
     if kind in Z.KINDS:
         return Z.values(kind, Z.join(kind, printed))
-    vals = [(slip_values if kind == "salary_slip" else itr_values)(p) for p in printed]
+    convert = REPORTS[kind][0] if kind in REPORTS else slip_values if kind == "salary_slip" else itr_values
+    vals = [convert(p) for p in printed]
     return {f: _one([v[f] for v in vals]) for f in FIELDS[kind]}
 
 def _model_read(kind: str, reader, pages: list[P.Page], pdf: P.Pdf) -> Read:
@@ -219,12 +227,19 @@ def _about(pdf: P.Pdf, assume: str | None) -> list[X.About]:
         if p.kind == "digital" and p.notes:
             a.pan = a.name = a.account = None
             a.who = {}
-        if (k := Z.kind_of(view)) or a.kind is None and assume in Z.KINDS:
+        if (k := _report_kind(view)) or a.kind is None and assume in REPORTS:
+            a.kind, a.titled = k or assume, False
+        elif (k := Z.kind_of(view)) or a.kind is None and assume in Z.KINDS:
             _business_page(a, k or assume, p, view)
         elif a.kind is None and assume:
             a.kind, a.titled = assume, assume == "salary_slip"
         out.append(a)
     return out
+
+def _report_kind(page: P.Page) -> str | None:
+    text = X.text(page)
+    got = [k for k, (title, inside) in _REPORT.items() if title.search(text) and inside.search(text)]
+    return got[0] if len(got) == 1 else None
 
 def _business_page(a: X.About, kind: str, p: P.Page, view: P.Page):
     """A page of the accounts or a certificate. Its names are compared apart: a firm's name is not a second person."""
@@ -252,16 +267,20 @@ def read(data: bytes, password: str | None = None, readers: dict | None = None, 
     pdf, docs = _documents(data, password, readers, assume)
     return Result(pdf.locked, pdf.signature, [{"n": p.n, "kind": p.kind, "notes": p.notes} for p in pdf.pages], docs, *_checks(_signed(pdf.signature), docs, today))
 
-def read_together(files: list[tuple[bytes, str | None]], readers: dict | None = None, assume: str | None = None, today: datetime.date | None = None) -> Result:
-    """Several files of one borrower as if they were one: each document says which file it came in, and all are compared. Nothing is read
-    unless every file opens."""
+def open_together(files: list[tuple[bytes, str | None]], readers: dict | None = None, assume: str | None = None) -> list[tuple[P.Pdf, list[Doc]]]:
+    """Each file opened, sorted and read; nothing is read unless every file opens."""
     for i, (data, pw) in enumerate(files, 1):          # no paid call before every file has opened
         try:
             P.open_pdf(data, pw)
         except P.Refused as e:
             e.args = (f"file {i}: {e}",)
             raise
-    got = [_documents(data, pw, readers, assume) for data, pw in files]
+    return [_documents(data, pw, readers, assume) for data, pw in files]
+
+def read_together(files: list[tuple[bytes, str | None]], readers: dict | None = None, assume: str | None = None, today: datetime.date | None = None) -> Result:
+    """Several files of one borrower as if they were one: each document says which file it came in, and all are compared. Nothing is read
+    unless every file opens."""
+    got = open_together(files, readers, assume)
     docs, signed, pages = [], [], []
     for i, (pdf, ds) in enumerate(got, 1):
         for d in ds:

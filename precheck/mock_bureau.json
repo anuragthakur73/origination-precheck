@@ -28,5 +28,14 @@
     {"ref": "AC-CAR03", "kind": "car", "holder": "single", "status": "open", "emi": 9000, "outstanding": 240000}]},
   "joint_wife": {"says": "the same joint home loan, weak score", "score": 688, "accounts": [
     {"ref": "AC-JNT01", "kind": "home", "holder": "joint", "status": "open", "emi": 18000, "outstanding": 1650000}]}
+ },
+ "named": {
+  "home_flow": {"says": "good score, one small loan and a card, twelve clean months (the home loan of ADR-034's demo)", "score": 821, "accounts": [
+    {"ref": "AC-PER90", "kind": "personal", "holder": "single", "status": "open", "emi": 600, "outstanding": 11000, "worst_dpd_12m": 0},
+    {"ref": "AC-CRD90", "kind": "credit_card", "holder": "single", "status": "open", "emi": null, "outstanding": 0, "worst_dpd_12m": 0}]},
+  "home_flow_clean": {"says": "good score, no loans, a card with twelve clean months", "score": 805, "accounts": [
+    {"ref": "AC-CRD91", "kind": "credit_card", "holder": "single", "status": "open", "emi": null, "outstanding": 0, "worst_dpd_12m": 0}]},
+  "home_flow_late": {"says": "a payment 45 days late within the last twelve months", "score": 760, "accounts": [
+    {"ref": "AC-CRD92", "kind": "credit_card", "holder": "single", "status": "open", "emi": null, "outstanding": 0, "worst_dpd_12m": 45}]}
  }
 }

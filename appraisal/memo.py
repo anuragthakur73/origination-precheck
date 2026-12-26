@@ -85,14 +85,16 @@ def _limit(p: dict) -> str:
     end = f"; {p['on_fail']} beyond {p['refer']}" if p["refer"] is not None else ""
     return f"meets: {word} {p['meets']}{end}"
 
-def facts_section(r, x, findings, heads, policy, questions=()) -> list[str]:
+def facts_section(r, x, findings, heads, policy, questions=(), causes=()) -> list[str]:
     f = x.figures
     rs = lambda k: _rs(f[k]) if f.get(k) is not None else "not known"
     out = ["## Request", f"- Term loan: {_rs(x.new_term_loan.amount) if x.new_term_loan else 'none'}; cash credit limit: "
            f"{_rs(x.cash_credit_asked) if x.cash_credit_asked else 'none'}", f"- Borrower: {x.borrower.replace('_', ' ')}; owner's credit score: "
            + (str(x.owner_score) if x.owner_score is not None else "no credit history" if x.no_credit_history else "not recorded"),
-           "## Figures (from the accounts, confirmed by the officer)"]
+           "## Figures (from the confirmed accounts)"]
     out += [f"- {'EBITDA' if k == 'ebitda' else k.replace('_', ' ').capitalize()}: {rs(k)}" for k in B.FIGURES if k in f]
+    if causes:
+        out += ["## Why some figures are not known (code)"] + [f"- {c['cause']}" + (": " + "; ".join(c["lines"]) if c["lines"] else "") for c in causes]
     if heads:
         out += ["## Lines the officer put under a head"] + [f"- {line} -> {h.replace('_', ' ')}" for line, h in heads.items()]
     out.append("## Ratios (code)")
@@ -112,8 +114,8 @@ def recommendation_section(r) -> list[str]:
     out += [f"- {z.rule_id}, {z.effect.replace('_', ' ')}: {z.text}" for z in r.reasons]
     return out + [f"- Note: {n}" for n in r.notes]
 
-def _code(r, x, findings, heads, policy, questions) -> str:
-    return "\n".join(facts_section(r, x, findings, heads, policy, questions) + [""] + recommendation_section(r))
+def _code(r, x, findings, heads, policy, questions, causes=()) -> str:
+    return "\n".join(facts_section(r, x, findings, heads, policy, questions, causes) + [""] + recommendation_section(r))
 
 def rule_ids(*code) -> tuple[str, ...]:
     return tuple(sorted(set(N.RULE_ID.findall(_code(*code)))))
@@ -122,7 +124,7 @@ def problems(narrative: str, *code) -> list[str]:
     return N.problems(narrative, PLACEHOLDERS, rule_ids(*code))
 
 def render(narrative: str | None, *code) -> str:
-    """The whole memo. *code: recommendation, facts, findings, heads, policy, questions."""
+    """The whole memo. *code: recommendation, facts, findings, heads, policy, questions, why figures are blank."""
     out = "# Credit memo (synthetic case; a credit officer decides)\n\n" + _code(*code)
     if narrative:
         v = values(code[0], code[1])

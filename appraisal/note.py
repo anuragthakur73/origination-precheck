@@ -81,7 +81,7 @@ def facts_section(r, file, conflicts, questions=(), cleared=None, resolved=None)
     el, L, pr = r.eligibility, file.loan, file.property
     out = ["## Facts and calculations (code)",
            f"- Loan asked: {_rupees(L.amount)} for {L.tenure_months} months at {L.rate_pa:g}%; property cost "
-           f"{_rupees(pr.cost)}, valuer's market value {_rupees(pr.market_value)}"]
+           f"{_rupees(pr.cost)}, valuer's market value {'not known' if pr.market_value is None else _rupees(pr.market_value)}"]
     out += [f"- {s.name}: {s.working}" + (f" = {s.value:g}%" if s.name == "foir" else "")
             + (f" ({s.rule_id})" if s.rule_id else "") for s in (el.steps if el else [])]
     out.append("## Conflicts between the documents (code)")

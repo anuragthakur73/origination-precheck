@@ -23,7 +23,7 @@ from precheck.schema import LoanFile
 from appraisal.eligibility import SlipMonth
 from precheck.engine import _rupees as _rs
 from appraisal.rulebook import _SUBJECT_TO, LegalReport
-from appraisal.statement import summarise
+from appraisal.statement import Summary, summarise
 from appraisal import financials as FN
 
 REFER, LOWER, LISTED, CONDITION, CORRECT, CHECK = (
@@ -81,6 +81,10 @@ def check_financials(docs: dict, returns: list[dict], cleared: dict[str, str] | 
         out.conflicts.append(c)
     return out
 
+def _from_figures(v: dict) -> Summary:
+    """A PDF statement's figures (appraisal/statement_pdf.figures, already in rupees): its rows are not kept, so there is nothing to add up again."""
+    return Summary(**{k: v[k] for k in Summary.__dataclass_fields__ if k in v})
+
 def check(f: LoanFile, *, valuation: dict | None, legal: dict | None, statement: dict | None,
           slips: list[tuple[str, int]] = (), resolved: dict[str, str] | None = None,
           cleared: dict[str, str] | None = None, financials: dict | None = None,
@@ -99,7 +103,7 @@ def check(f: LoanFile, *, valuation: dict | None, legal: dict | None, statement:
     a0, pr = f.applicants[0], f.property
 
     # the bank statement: usable at all?
-    s = summarise(statement) if statement else None
+    s = None if not statement else _from_figures(statement) if "ready" in statement else summarise(statement)
     if s is None:
         add(Conflict("statement_missing", None, ("bank_statement", None), ("file", "bank_statement_6m"),
                      "no confirmed bank statement", REFER))
@@ -146,7 +150,7 @@ def check(f: LoanFile, *, valuation: dict | None, legal: dict | None, statement:
                     add(Conflict("emi_not_in_bureau", "DB-HL-039", ("bank_statement", e["monthly"]), ("bureau", None),
                                  f"{e['narration']}: {_rs(e['monthly'])} a month in the statement, not in the bureau",
                                  LISTED))
-        span = sorted({r["date"][:7] for r in statement["rows"]})
+        span = s.months
         for e in lines:
             if len(e["months"]) < len(span):
                 add(Conflict("emi_not_every_month", None, ("bank_statement", len(e["months"])),

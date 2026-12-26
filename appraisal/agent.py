@@ -178,7 +178,7 @@ class Case:
         cc, x = self.cross_check(), self.base
         f = Facts(self.officer.name, cc.legal, cc.valuation_date, x.bureau_date, x.accounts,
                   ((cc.slips,) + x.slips[1:]) if x.slips else (), x.itrs,
-                  (cc.statement_only_emis,) + x.statement_only_emis[1:], cc.refer_notes)
+                  (cc.statement_only_emis,) + x.statement_only_emis[1:], x.refer_notes + cc.refer_notes)
         return f, cc
 
     # ---------------------------------------------------------------- the tools
@@ -354,9 +354,23 @@ class Spec:
     looks: tuple
     opening: str
     audit: object                        # (case, run) -> dict
+    submit: object = None                # (case, args, run): what the last tool does; None = hand over the rulebook's recommendation
+    last_tool: str = "submit_recommendation"
 
 HOME = Spec("appraisal_agent", "the appraisal agent", VERSION, SYSTEM, TOOLS, LOOKS,
             "Prepare the appraisal for the sanctioning authority.", _audit)
+
+def _recommend(case, args: dict, out: Run) -> None:
+    """The recommendation goes over only if it is the rulebook's, on the facts as they stand, with a note on the same facts."""
+    if case.last_eval is None or case.last_eval[0] != case.state:
+        out.stop, out.detail = "not_evaluated", "the rulebook has not run on the facts as they stand"
+    elif case.note is None or case.note[0] != case.state:
+        out.stop, out.detail = "no_note", "no accepted appraisal note on the facts as they stand"
+    elif args.get("outcome") != case.last_eval[1].outcome:
+        out.stop, out.detail = "outcome_mismatch", (f"submitted {args.get('outcome')!r}, the rulebook gave "
+                                                    f"{case.last_eval[1].outcome!r}")
+    else:
+        out.stop, out.outcome, out.amount = "submitted", case.last_eval[1].outcome, case.last_eval[1].amount
 
 def run(case: Case, client=None, model: str = MODEL, max_steps: int = MAX_STEPS, cost_cap: float = COST_CAP_USD, spec: Spec = HOME) -> Run:
     """One run on one case. `client` is an anthropic.Anthropic (a scripted fake in tests)."""
@@ -405,17 +419,9 @@ def run(case: Case, client=None, model: str = MODEL, max_steps: int = MAX_STEPS,
             if killswitch.off(spec.switch):
                 out.stop, out.detail = "switched_off", f"{spec.name} was switched off during the run"
                 break
-            if b.name == "submit_recommendation":
+            if b.name == spec.last_tool:
                 out.summary = str(args.get("summary") or "")[:1200]
-                if case.last_eval is None or case.last_eval[0] != case.state:
-                    out.stop, out.detail = "not_evaluated", "the rulebook has not run on the facts as they stand"
-                elif case.note is None or case.note[0] != case.state:
-                    out.stop, out.detail = "no_note", "no accepted appraisal note on the facts as they stand"
-                elif args.get("outcome") != case.last_eval[1].outcome:
-                    out.stop, out.detail = "outcome_mismatch", (f"submitted {args.get('outcome')!r}, the rulebook gave "
-                                                                f"{case.last_eval[1].outcome!r}")
-                else:
-                    out.stop, out.outcome, out.amount = "submitted", case.last_eval[1].outcome, case.last_eval[1].amount
+                (spec.submit or _recommend)(case, args, out)
                 break
             if len(out.steps) >= max_steps:
                 out.stop, out.detail = "step_cap", f"{len(out.steps)} tool calls"

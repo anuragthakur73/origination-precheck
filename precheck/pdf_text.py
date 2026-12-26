@@ -64,6 +64,10 @@ def lines(page: Page) -> list[list[Cell]]:
         out.append([Cell(c, page.n) for c in cells])
     return out
 
+def text(page: Page) -> str:
+    """The page's lines, one under the other."""
+    return "\n".join(" ".join(c.text for c in ln) for ln in lines(page))
+
 def norm(s: str) -> str:
     """A label without case, brackets or punctuation: 'Net Salary Payable (A - B)' -> 'net salary payable'."""
     return " ".join(re.sub(r"[^a-z0-9]+", " ", re.sub(r"\([^)]*\)", " ", s.lower())).split())

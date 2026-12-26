@@ -807,7 +807,31 @@ class Store:
         # decision and review inside it with who and when; kept like the applications, never deleted by the service
         self._db.execute("CREATE TABLE IF NOT EXISTS appraisals (id TEXT PRIMARY KEY, n INTEGER NOT NULL UNIQUE, "
                          "updated_at TEXT NOT NULL, doc TEXT NOT NULL)")
+        # the case manager's cases (ADR-034): one JSON document each
+        self._db.execute("CREATE TABLE IF NOT EXISTS cases (id TEXT PRIMARY KEY, version INTEGER NOT NULL, updated_at TEXT NOT NULL, doc TEXT NOT NULL)")
         self._db.commit()
+
+    # ---- cases (ADR-034)
+    def case_put(self, case: dict) -> dict:
+        """Store a case as its next version. Refused if somebody saved it since it was read (two officers at once)."""
+        doc = case | {"version": case["version"] + 1}
+        row = (doc["version"], _now().isoformat(), json.dumps(doc, ensure_ascii=False))
+        with self._lock:
+            if case["version"] == 0:
+                self._db.execute("INSERT INTO cases (version, updated_at, doc, id) VALUES (?, ?, ?, ?)", (*row, doc["id"]))
+            elif self._db.execute("UPDATE cases SET version = ?, updated_at = ?, doc = ? WHERE id = ? AND version = ?", (*row, doc["id"], case["version"])).rowcount != 1:
+                raise Refused("the case was changed by someone else meanwhile; load it again")
+            self._db.commit()
+        return doc
+
+    def case_get(self, cid: str) -> dict | None:
+        with self._lock:
+            row = self._db.execute("SELECT doc FROM cases WHERE id = ?", (cid,)).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def case_all(self) -> list[dict]:
+        with self._lock:
+            return [json.loads(r[0]) for r in self._db.execute("SELECT doc FROM cases ORDER BY updated_at DESC, id").fetchall()]
 
     # ---- appraisals (Project 2C S12)
     def appraisal_new(self, make) -> dict:

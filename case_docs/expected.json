@@ -1,0 +1,1648 @@
+{
+ "synthetic": true,
+ "as_on": "2027-04-15",
+ "files": {
+  "income": {
+   "file": "home/income.pdf",
+   "sha256": "d8fa958d83392e39116a7009ca891ccaddc4fefee9be91fe1adb9ed29fb7fba3",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "salary_slip",
+     "layout": "slip_a",
+     "person": 1,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "employer": "Example Instruments Pvt Ltd",
+      "pay_month": "2027-01",
+      "net_pay": 222000,
+      "gross_pay": 258000,
+      "date_of_joining": "2025-06-02"
+     }
+    },
+    {
+     "kind": "salary_slip",
+     "layout": "slip_a",
+     "person": 1,
+     "pages": [
+      2
+     ],
+     "fields": {
+      "employer": "Example Instruments Pvt Ltd",
+      "pay_month": "2027-02",
+      "net_pay": 222000,
+      "gross_pay": 258000,
+      "date_of_joining": "2025-06-02"
+     }
+    },
+    {
+     "kind": "salary_slip",
+     "layout": "slip_a",
+     "person": 1,
+     "pages": [
+      3
+     ],
+     "fields": {
+      "employer": "Example Instruments Pvt Ltd",
+      "pay_month": "2027-03",
+      "net_pay": 222000,
+      "gross_pay": 258000,
+      "date_of_joining": "2025-06-02"
+     }
+    },
+    {
+     "kind": "bank_statement",
+     "layout": "stmt_p",
+     "person": 1,
+     "pages": [
+      4,
+      5
+     ],
+     "fields": {
+      "period_from": "2026-10",
+      "period_to": "2027-03",
+      "opening_balance": 8500000,
+      "closing_balance": 114283109,
+      "rows": [
+       {
+        "date": "2026-10-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 30700000
+       },
+       {
+        "date": "2026-10-04",
+        "narration": "UPI DR FUEL 719555",
+        "debit": 367751,
+        "credit": 0,
+        "balance": 30332249
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 30272249
+       },
+       {
+        "date": "2026-10-07",
+        "narration": "UPI DR FUEL 316938",
+        "debit": 587904,
+        "credit": 0,
+        "balance": 29684345
+       },
+       {
+        "date": "2026-10-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 29204345
+       },
+       {
+        "date": "2026-10-11",
+        "narration": "UPI DR FUEL 624312",
+        "debit": 756454,
+        "credit": 0,
+        "balance": 28447891
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR PHARMACY 437187",
+        "debit": 898042,
+        "credit": 0,
+        "balance": 27549849
+       },
+       {
+        "date": "2026-10-20",
+        "narration": "UPI DR MOBILE RECHARGE 240970",
+        "debit": 78200,
+        "credit": 0,
+        "balance": 27471649
+       },
+       {
+        "date": "2026-10-21",
+        "narration": "UPI DR FUEL 851415",
+        "debit": 460977,
+        "credit": 0,
+        "balance": 27010672
+       },
+       {
+        "date": "2026-10-24",
+        "narration": "UPI DR GROCERY 849286",
+        "debit": 317282,
+        "credit": 0,
+        "balance": 26693390
+       },
+       {
+        "date": "2026-10-27",
+        "narration": "UPI DR ELECTRICITY 314426",
+        "debit": 703666,
+        "credit": 0,
+        "balance": 25989724
+       },
+       {
+        "date": "2026-11-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 48189724
+       },
+       {
+        "date": "2026-11-03",
+        "narration": "UPI DR MOBILE RECHARGE 491792",
+        "debit": 940866,
+        "credit": 0,
+        "balance": 47248858
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 47188858
+       },
+       {
+        "date": "2026-11-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 46708858
+       },
+       {
+        "date": "2026-11-08",
+        "narration": "UPI DR FUEL 969164",
+        "debit": 846672,
+        "credit": 0,
+        "balance": 45862186
+       },
+       {
+        "date": "2026-11-11",
+        "narration": "UPI DR MOBILE RECHARGE 430241",
+        "debit": 438126,
+        "credit": 0,
+        "balance": 45424060
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "UPI DR MOBILE RECHARGE 565143",
+        "debit": 21002,
+        "credit": 0,
+        "balance": 45403058
+       },
+       {
+        "date": "2026-11-15",
+        "narration": "UPI DR GROCERY 958487",
+        "debit": 888789,
+        "credit": 0,
+        "balance": 44514269
+       },
+       {
+        "date": "2026-11-21",
+        "narration": "UPI DR MOBILE RECHARGE 864926",
+        "debit": 179665,
+        "credit": 0,
+        "balance": 44334604
+       },
+       {
+        "date": "2026-11-25",
+        "narration": "UPI DR MOBILE RECHARGE 702473",
+        "debit": 304717,
+        "credit": 0,
+        "balance": 44029887
+       },
+       {
+        "date": "2026-11-27",
+        "narration": "UPI DR FUEL 408684",
+        "debit": 331313,
+        "credit": 0,
+        "balance": 43698574
+       },
+       {
+        "date": "2026-12-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 65898574
+       },
+       {
+        "date": "2026-12-04",
+        "narration": "UPI DR MOBILE RECHARGE 508711",
+        "debit": 451024,
+        "credit": 0,
+        "balance": 65447550
+       },
+       {
+        "date": "2026-12-04",
+        "narration": "UPI DR MOBILE RECHARGE 986670",
+        "debit": 726755,
+        "credit": 0,
+        "balance": 64720795
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 64660795
+       },
+       {
+        "date": "2026-12-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 64180795
+       },
+       {
+        "date": "2026-12-09",
+        "narration": "UPI DR FUEL 188234",
+        "debit": 411133,
+        "credit": 0,
+        "balance": 63769662
+       },
+       {
+        "date": "2026-12-10",
+        "narration": "UPI DR MOBILE RECHARGE 599219",
+        "debit": 385178,
+        "credit": 0,
+        "balance": 63384484
+       },
+       {
+        "date": "2026-12-20",
+        "narration": "UPI DR GROCERY 469174",
+        "debit": 297780,
+        "credit": 0,
+        "balance": 63086704
+       },
+       {
+        "date": "2026-12-20",
+        "narration": "UPI DR MOBILE RECHARGE 596344",
+        "debit": 283295,
+        "credit": 0,
+        "balance": 62803409
+       },
+       {
+        "date": "2026-12-22",
+        "narration": "UPI DR FUEL 466180",
+        "debit": 580163,
+        "credit": 0,
+        "balance": 62223246
+       },
+       {
+        "date": "2026-12-26",
+        "narration": "UPI DR GROCERY 582109",
+        "debit": 388901,
+        "credit": 0,
+        "balance": 61834345
+       },
+       {
+        "date": "2027-01-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 84034345
+       },
+       {
+        "date": "2027-01-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 83974345
+       },
+       {
+        "date": "2027-01-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 83494345
+       },
+       {
+        "date": "2027-01-09",
+        "narration": "UPI DR ELECTRICITY 108600",
+        "debit": 591141,
+        "credit": 0,
+        "balance": 82903204
+       },
+       {
+        "date": "2027-01-14",
+        "narration": "UPI DR FUEL 982660",
+        "debit": 488794,
+        "credit": 0,
+        "balance": 82414410
+       },
+       {
+        "date": "2027-01-16",
+        "narration": "UPI DR MOBILE RECHARGE 941616",
+        "debit": 757761,
+        "credit": 0,
+        "balance": 81656649
+       },
+       {
+        "date": "2027-01-17",
+        "narration": "UPI DR FUEL 318956",
+        "debit": 402013,
+        "credit": 0,
+        "balance": 81254636
+       },
+       {
+        "date": "2027-01-19",
+        "narration": "UPI DR GROCERY 582085",
+        "debit": 986332,
+        "credit": 0,
+        "balance": 80268304
+       },
+       {
+        "date": "2027-01-21",
+        "narration": "UPI DR FUEL 508325",
+        "debit": 573953,
+        "credit": 0,
+        "balance": 79694351
+       },
+       {
+        "date": "2027-01-22",
+        "narration": "UPI DR PHARMACY 387621",
+        "debit": 775601,
+        "credit": 0,
+        "balance": 78918750
+       },
+       {
+        "date": "2027-01-24",
+        "narration": "UPI DR GROCERY 714707",
+        "debit": 821746,
+        "credit": 0,
+        "balance": 78097004
+       },
+       {
+        "date": "2027-02-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 100297004
+       },
+       {
+        "date": "2027-02-04",
+        "narration": "UPI DR MOBILE RECHARGE 331695",
+        "debit": 366642,
+        "credit": 0,
+        "balance": 99930362
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 99870362
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "UPI DR GROCERY 826509",
+        "debit": 301651,
+        "credit": 0,
+        "balance": 99568711
+       },
+       {
+        "date": "2027-02-07",
+        "narration": "UPI DR MOBILE RECHARGE 840356",
+        "debit": 376816,
+        "credit": 0,
+        "balance": 99191895
+       },
+       {
+        "date": "2027-02-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 98711895
+       },
+       {
+        "date": "2027-02-10",
+        "narration": "UPI DR FUEL 498312",
+        "debit": 403008,
+        "credit": 0,
+        "balance": 98308887
+       },
+       {
+        "date": "2027-02-13",
+        "narration": "UPI DR MOBILE RECHARGE 179614",
+        "debit": 405080,
+        "credit": 0,
+        "balance": 97903807
+       },
+       {
+        "date": "2027-02-14",
+        "narration": "UPI DR FUEL 477747",
+        "debit": 976021,
+        "credit": 0,
+        "balance": 96927786
+       },
+       {
+        "date": "2027-02-16",
+        "narration": "UPI DR ELECTRICITY 961719",
+        "debit": 843941,
+        "credit": 0,
+        "balance": 96083845
+       },
+       {
+        "date": "2027-02-17",
+        "narration": "UPI DR ELECTRICITY 456447",
+        "debit": 24716,
+        "credit": 0,
+        "balance": 96059129
+       },
+       {
+        "date": "2027-03-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 118259129
+       },
+       {
+        "date": "2027-03-03",
+        "narration": "UPI DR FUEL 841809",
+        "debit": 440180,
+        "credit": 0,
+        "balance": 117818949
+       },
+       {
+        "date": "2027-03-04",
+        "narration": "UPI DR FUEL 232936",
+        "debit": 119627,
+        "credit": 0,
+        "balance": 117699322
+       },
+       {
+        "date": "2027-03-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 117639322
+       },
+       {
+        "date": "2027-03-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 117159322
+       },
+       {
+        "date": "2027-03-08",
+        "narration": "UPI DR PHARMACY 655926",
+        "debit": 431280,
+        "credit": 0,
+        "balance": 116728042
+       },
+       {
+        "date": "2027-03-10",
+        "narration": "UPI DR ELECTRICITY 589889",
+        "debit": 812980,
+        "credit": 0,
+        "balance": 115915062
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "UPI DR ELECTRICITY 324788",
+        "debit": 762252,
+        "credit": 0,
+        "balance": 115152810
+       },
+       {
+        "date": "2027-03-17",
+        "narration": "UPI DR MOBILE RECHARGE 261798",
+        "debit": 48336,
+        "credit": 0,
+        "balance": 115104474
+       },
+       {
+        "date": "2027-03-23",
+        "narration": "UPI DR FUEL 292674",
+        "debit": 440612,
+        "credit": 0,
+        "balance": 114663862
+       },
+       {
+        "date": "2027-03-27",
+        "narration": "UPI DR PHARMACY 210100",
+        "debit": 380753,
+        "credit": 0,
+        "balance": 114283109
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "differs": {
+   "file": "home/differs.pdf",
+   "sha256": "dd60d69a628cadf72832165c80c8806c9622257ba34175699b27ba81e2688c49",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "salary_slip",
+     "layout": "slip_a",
+     "person": 1,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "employer": "Example Instruments Pvt Ltd",
+      "pay_month": "2027-01",
+      "net_pay": 222000,
+      "gross_pay": 258000,
+      "date_of_joining": "2025-06-02"
+     }
+    },
+    {
+     "kind": "salary_slip",
+     "layout": "slip_a",
+     "person": 1,
+     "pages": [
+      2
+     ],
+     "fields": {
+      "employer": "Example Instruments Pvt Ltd",
+      "pay_month": "2027-02",
+      "net_pay": 222000,
+      "gross_pay": 258000,
+      "date_of_joining": "2025-06-02"
+     }
+    },
+    {
+     "kind": "salary_slip",
+     "layout": "slip_a",
+     "person": 1,
+     "pages": [
+      3
+     ],
+     "fields": {
+      "employer": "Example Instruments Pvt Ltd",
+      "pay_month": "2027-03",
+      "net_pay": 232000,
+      "gross_pay": 268000,
+      "date_of_joining": "2025-06-02"
+     }
+    },
+    {
+     "kind": "bank_statement",
+     "layout": "stmt_p",
+     "person": 1,
+     "pages": [
+      4,
+      5
+     ],
+     "fields": {
+      "period_from": "2026-10",
+      "period_to": "2027-03",
+      "opening_balance": 8500000,
+      "closing_balance": 114283109,
+      "rows": [
+       {
+        "date": "2026-10-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 30700000
+       },
+       {
+        "date": "2026-10-04",
+        "narration": "UPI DR FUEL 719555",
+        "debit": 367751,
+        "credit": 0,
+        "balance": 30332249
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 30272249
+       },
+       {
+        "date": "2026-10-07",
+        "narration": "UPI DR FUEL 316938",
+        "debit": 587904,
+        "credit": 0,
+        "balance": 29684345
+       },
+       {
+        "date": "2026-10-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 29204345
+       },
+       {
+        "date": "2026-10-11",
+        "narration": "UPI DR FUEL 624312",
+        "debit": 756454,
+        "credit": 0,
+        "balance": 28447891
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR PHARMACY 437187",
+        "debit": 898042,
+        "credit": 0,
+        "balance": 27549849
+       },
+       {
+        "date": "2026-10-20",
+        "narration": "UPI DR MOBILE RECHARGE 240970",
+        "debit": 78200,
+        "credit": 0,
+        "balance": 27471649
+       },
+       {
+        "date": "2026-10-21",
+        "narration": "UPI DR FUEL 851415",
+        "debit": 460977,
+        "credit": 0,
+        "balance": 27010672
+       },
+       {
+        "date": "2026-10-24",
+        "narration": "UPI DR GROCERY 849286",
+        "debit": 317282,
+        "credit": 0,
+        "balance": 26693390
+       },
+       {
+        "date": "2026-10-27",
+        "narration": "UPI DR ELECTRICITY 314426",
+        "debit": 703666,
+        "credit": 0,
+        "balance": 25989724
+       },
+       {
+        "date": "2026-11-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 48189724
+       },
+       {
+        "date": "2026-11-03",
+        "narration": "UPI DR MOBILE RECHARGE 491792",
+        "debit": 940866,
+        "credit": 0,
+        "balance": 47248858
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 47188858
+       },
+       {
+        "date": "2026-11-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 46708858
+       },
+       {
+        "date": "2026-11-08",
+        "narration": "UPI DR FUEL 969164",
+        "debit": 846672,
+        "credit": 0,
+        "balance": 45862186
+       },
+       {
+        "date": "2026-11-11",
+        "narration": "UPI DR MOBILE RECHARGE 430241",
+        "debit": 438126,
+        "credit": 0,
+        "balance": 45424060
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "UPI DR MOBILE RECHARGE 565143",
+        "debit": 21002,
+        "credit": 0,
+        "balance": 45403058
+       },
+       {
+        "date": "2026-11-15",
+        "narration": "UPI DR GROCERY 958487",
+        "debit": 888789,
+        "credit": 0,
+        "balance": 44514269
+       },
+       {
+        "date": "2026-11-21",
+        "narration": "UPI DR MOBILE RECHARGE 864926",
+        "debit": 179665,
+        "credit": 0,
+        "balance": 44334604
+       },
+       {
+        "date": "2026-11-25",
+        "narration": "UPI DR MOBILE RECHARGE 702473",
+        "debit": 304717,
+        "credit": 0,
+        "balance": 44029887
+       },
+       {
+        "date": "2026-11-27",
+        "narration": "UPI DR FUEL 408684",
+        "debit": 331313,
+        "credit": 0,
+        "balance": 43698574
+       },
+       {
+        "date": "2026-12-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 65898574
+       },
+       {
+        "date": "2026-12-04",
+        "narration": "UPI DR MOBILE RECHARGE 508711",
+        "debit": 451024,
+        "credit": 0,
+        "balance": 65447550
+       },
+       {
+        "date": "2026-12-04",
+        "narration": "UPI DR MOBILE RECHARGE 986670",
+        "debit": 726755,
+        "credit": 0,
+        "balance": 64720795
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 64660795
+       },
+       {
+        "date": "2026-12-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 64180795
+       },
+       {
+        "date": "2026-12-09",
+        "narration": "UPI DR FUEL 188234",
+        "debit": 411133,
+        "credit": 0,
+        "balance": 63769662
+       },
+       {
+        "date": "2026-12-10",
+        "narration": "UPI DR MOBILE RECHARGE 599219",
+        "debit": 385178,
+        "credit": 0,
+        "balance": 63384484
+       },
+       {
+        "date": "2026-12-20",
+        "narration": "UPI DR GROCERY 469174",
+        "debit": 297780,
+        "credit": 0,
+        "balance": 63086704
+       },
+       {
+        "date": "2026-12-20",
+        "narration": "UPI DR MOBILE RECHARGE 596344",
+        "debit": 283295,
+        "credit": 0,
+        "balance": 62803409
+       },
+       {
+        "date": "2026-12-22",
+        "narration": "UPI DR FUEL 466180",
+        "debit": 580163,
+        "credit": 0,
+        "balance": 62223246
+       },
+       {
+        "date": "2026-12-26",
+        "narration": "UPI DR GROCERY 582109",
+        "debit": 388901,
+        "credit": 0,
+        "balance": 61834345
+       },
+       {
+        "date": "2027-01-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 84034345
+       },
+       {
+        "date": "2027-01-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 83974345
+       },
+       {
+        "date": "2027-01-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 83494345
+       },
+       {
+        "date": "2027-01-09",
+        "narration": "UPI DR ELECTRICITY 108600",
+        "debit": 591141,
+        "credit": 0,
+        "balance": 82903204
+       },
+       {
+        "date": "2027-01-14",
+        "narration": "UPI DR FUEL 982660",
+        "debit": 488794,
+        "credit": 0,
+        "balance": 82414410
+       },
+       {
+        "date": "2027-01-16",
+        "narration": "UPI DR MOBILE RECHARGE 941616",
+        "debit": 757761,
+        "credit": 0,
+        "balance": 81656649
+       },
+       {
+        "date": "2027-01-17",
+        "narration": "UPI DR FUEL 318956",
+        "debit": 402013,
+        "credit": 0,
+        "balance": 81254636
+       },
+       {
+        "date": "2027-01-19",
+        "narration": "UPI DR GROCERY 582085",
+        "debit": 986332,
+        "credit": 0,
+        "balance": 80268304
+       },
+       {
+        "date": "2027-01-21",
+        "narration": "UPI DR FUEL 508325",
+        "debit": 573953,
+        "credit": 0,
+        "balance": 79694351
+       },
+       {
+        "date": "2027-01-22",
+        "narration": "UPI DR PHARMACY 387621",
+        "debit": 775601,
+        "credit": 0,
+        "balance": 78918750
+       },
+       {
+        "date": "2027-01-24",
+        "narration": "UPI DR GROCERY 714707",
+        "debit": 821746,
+        "credit": 0,
+        "balance": 78097004
+       },
+       {
+        "date": "2027-02-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 100297004
+       },
+       {
+        "date": "2027-02-04",
+        "narration": "UPI DR MOBILE RECHARGE 331695",
+        "debit": 366642,
+        "credit": 0,
+        "balance": 99930362
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 99870362
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "UPI DR GROCERY 826509",
+        "debit": 301651,
+        "credit": 0,
+        "balance": 99568711
+       },
+       {
+        "date": "2027-02-07",
+        "narration": "UPI DR MOBILE RECHARGE 840356",
+        "debit": 376816,
+        "credit": 0,
+        "balance": 99191895
+       },
+       {
+        "date": "2027-02-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 98711895
+       },
+       {
+        "date": "2027-02-10",
+        "narration": "UPI DR FUEL 498312",
+        "debit": 403008,
+        "credit": 0,
+        "balance": 98308887
+       },
+       {
+        "date": "2027-02-13",
+        "narration": "UPI DR MOBILE RECHARGE 179614",
+        "debit": 405080,
+        "credit": 0,
+        "balance": 97903807
+       },
+       {
+        "date": "2027-02-14",
+        "narration": "UPI DR FUEL 477747",
+        "debit": 976021,
+        "credit": 0,
+        "balance": 96927786
+       },
+       {
+        "date": "2027-02-16",
+        "narration": "UPI DR ELECTRICITY 961719",
+        "debit": 843941,
+        "credit": 0,
+        "balance": 96083845
+       },
+       {
+        "date": "2027-02-17",
+        "narration": "UPI DR ELECTRICITY 456447",
+        "debit": 24716,
+        "credit": 0,
+        "balance": 96059129
+       },
+       {
+        "date": "2027-03-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 118259129
+       },
+       {
+        "date": "2027-03-03",
+        "narration": "UPI DR FUEL 841809",
+        "debit": 440180,
+        "credit": 0,
+        "balance": 117818949
+       },
+       {
+        "date": "2027-03-04",
+        "narration": "UPI DR FUEL 232936",
+        "debit": 119627,
+        "credit": 0,
+        "balance": 117699322
+       },
+       {
+        "date": "2027-03-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 117639322
+       },
+       {
+        "date": "2027-03-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 117159322
+       },
+       {
+        "date": "2027-03-08",
+        "narration": "UPI DR PHARMACY 655926",
+        "debit": 431280,
+        "credit": 0,
+        "balance": 116728042
+       },
+       {
+        "date": "2027-03-10",
+        "narration": "UPI DR ELECTRICITY 589889",
+        "debit": 812980,
+        "credit": 0,
+        "balance": 115915062
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "UPI DR ELECTRICITY 324788",
+        "debit": 762252,
+        "credit": 0,
+        "balance": 115152810
+       },
+       {
+        "date": "2027-03-17",
+        "narration": "UPI DR MOBILE RECHARGE 261798",
+        "debit": 48336,
+        "credit": 0,
+        "balance": 115104474
+       },
+       {
+        "date": "2027-03-23",
+        "narration": "UPI DR FUEL 292674",
+        "debit": 440612,
+        "credit": 0,
+        "balance": 114663862
+       },
+       {
+        "date": "2027-03-27",
+        "narration": "UPI DR PHARMACY 210100",
+        "debit": 380753,
+        "credit": 0,
+        "balance": 114283109
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "stranger": {
+   "file": "home/stranger.pdf",
+   "sha256": "6a740a57a8befa172430097b160efc4759b86726f5fd60ee277f7f94a2dc7783",
+   "password": null,
+   "scan": false,
+   "documents": [
+    {
+     "kind": "salary_slip",
+     "layout": "slip_a",
+     "person": 1,
+     "pages": [
+      1
+     ],
+     "fields": {
+      "employer": "Example Instruments Pvt Ltd",
+      "pay_month": "2027-01",
+      "net_pay": 222000,
+      "gross_pay": 258000,
+      "date_of_joining": "2025-06-02"
+     }
+    },
+    {
+     "kind": "salary_slip",
+     "layout": "slip_a",
+     "person": 1,
+     "pages": [
+      2
+     ],
+     "fields": {
+      "employer": "Example Instruments Pvt Ltd",
+      "pay_month": "2027-02",
+      "net_pay": 222000,
+      "gross_pay": 258000,
+      "date_of_joining": "2025-06-02"
+     }
+    },
+    {
+     "kind": "salary_slip",
+     "layout": "slip_a",
+     "person": 3,
+     "pages": [
+      3
+     ],
+     "fields": {
+      "employer": "Example Instruments Pvt Ltd",
+      "pay_month": "2027-03",
+      "net_pay": 222000,
+      "gross_pay": 258000,
+      "date_of_joining": "2025-06-02"
+     }
+    },
+    {
+     "kind": "bank_statement",
+     "layout": "stmt_p",
+     "person": 1,
+     "pages": [
+      4,
+      5
+     ],
+     "fields": {
+      "period_from": "2026-10",
+      "period_to": "2027-03",
+      "opening_balance": 8500000,
+      "closing_balance": 114283109,
+      "rows": [
+       {
+        "date": "2026-10-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 30700000
+       },
+       {
+        "date": "2026-10-04",
+        "narration": "UPI DR FUEL 719555",
+        "debit": 367751,
+        "credit": 0,
+        "balance": 30332249
+       },
+       {
+        "date": "2026-10-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 30272249
+       },
+       {
+        "date": "2026-10-07",
+        "narration": "UPI DR FUEL 316938",
+        "debit": 587904,
+        "credit": 0,
+        "balance": 29684345
+       },
+       {
+        "date": "2026-10-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 29204345
+       },
+       {
+        "date": "2026-10-11",
+        "narration": "UPI DR FUEL 624312",
+        "debit": 756454,
+        "credit": 0,
+        "balance": 28447891
+       },
+       {
+        "date": "2026-10-19",
+        "narration": "UPI DR PHARMACY 437187",
+        "debit": 898042,
+        "credit": 0,
+        "balance": 27549849
+       },
+       {
+        "date": "2026-10-20",
+        "narration": "UPI DR MOBILE RECHARGE 240970",
+        "debit": 78200,
+        "credit": 0,
+        "balance": 27471649
+       },
+       {
+        "date": "2026-10-21",
+        "narration": "UPI DR FUEL 851415",
+        "debit": 460977,
+        "credit": 0,
+        "balance": 27010672
+       },
+       {
+        "date": "2026-10-24",
+        "narration": "UPI DR GROCERY 849286",
+        "debit": 317282,
+        "credit": 0,
+        "balance": 26693390
+       },
+       {
+        "date": "2026-10-27",
+        "narration": "UPI DR ELECTRICITY 314426",
+        "debit": 703666,
+        "credit": 0,
+        "balance": 25989724
+       },
+       {
+        "date": "2026-11-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 48189724
+       },
+       {
+        "date": "2026-11-03",
+        "narration": "UPI DR MOBILE RECHARGE 491792",
+        "debit": 940866,
+        "credit": 0,
+        "balance": 47248858
+       },
+       {
+        "date": "2026-11-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 47188858
+       },
+       {
+        "date": "2026-11-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 46708858
+       },
+       {
+        "date": "2026-11-08",
+        "narration": "UPI DR FUEL 969164",
+        "debit": 846672,
+        "credit": 0,
+        "balance": 45862186
+       },
+       {
+        "date": "2026-11-11",
+        "narration": "UPI DR MOBILE RECHARGE 430241",
+        "debit": 438126,
+        "credit": 0,
+        "balance": 45424060
+       },
+       {
+        "date": "2026-11-12",
+        "narration": "UPI DR MOBILE RECHARGE 565143",
+        "debit": 21002,
+        "credit": 0,
+        "balance": 45403058
+       },
+       {
+        "date": "2026-11-15",
+        "narration": "UPI DR GROCERY 958487",
+        "debit": 888789,
+        "credit": 0,
+        "balance": 44514269
+       },
+       {
+        "date": "2026-11-21",
+        "narration": "UPI DR MOBILE RECHARGE 864926",
+        "debit": 179665,
+        "credit": 0,
+        "balance": 44334604
+       },
+       {
+        "date": "2026-11-25",
+        "narration": "UPI DR MOBILE RECHARGE 702473",
+        "debit": 304717,
+        "credit": 0,
+        "balance": 44029887
+       },
+       {
+        "date": "2026-11-27",
+        "narration": "UPI DR FUEL 408684",
+        "debit": 331313,
+        "credit": 0,
+        "balance": 43698574
+       },
+       {
+        "date": "2026-12-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 65898574
+       },
+       {
+        "date": "2026-12-04",
+        "narration": "UPI DR MOBILE RECHARGE 508711",
+        "debit": 451024,
+        "credit": 0,
+        "balance": 65447550
+       },
+       {
+        "date": "2026-12-04",
+        "narration": "UPI DR MOBILE RECHARGE 986670",
+        "debit": 726755,
+        "credit": 0,
+        "balance": 64720795
+       },
+       {
+        "date": "2026-12-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 64660795
+       },
+       {
+        "date": "2026-12-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 64180795
+       },
+       {
+        "date": "2026-12-09",
+        "narration": "UPI DR FUEL 188234",
+        "debit": 411133,
+        "credit": 0,
+        "balance": 63769662
+       },
+       {
+        "date": "2026-12-10",
+        "narration": "UPI DR MOBILE RECHARGE 599219",
+        "debit": 385178,
+        "credit": 0,
+        "balance": 63384484
+       },
+       {
+        "date": "2026-12-20",
+        "narration": "UPI DR GROCERY 469174",
+        "debit": 297780,
+        "credit": 0,
+        "balance": 63086704
+       },
+       {
+        "date": "2026-12-20",
+        "narration": "UPI DR MOBILE RECHARGE 596344",
+        "debit": 283295,
+        "credit": 0,
+        "balance": 62803409
+       },
+       {
+        "date": "2026-12-22",
+        "narration": "UPI DR FUEL 466180",
+        "debit": 580163,
+        "credit": 0,
+        "balance": 62223246
+       },
+       {
+        "date": "2026-12-26",
+        "narration": "UPI DR GROCERY 582109",
+        "debit": 388901,
+        "credit": 0,
+        "balance": 61834345
+       },
+       {
+        "date": "2027-01-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 84034345
+       },
+       {
+        "date": "2027-01-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 83974345
+       },
+       {
+        "date": "2027-01-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 83494345
+       },
+       {
+        "date": "2027-01-09",
+        "narration": "UPI DR ELECTRICITY 108600",
+        "debit": 591141,
+        "credit": 0,
+        "balance": 82903204
+       },
+       {
+        "date": "2027-01-14",
+        "narration": "UPI DR FUEL 982660",
+        "debit": 488794,
+        "credit": 0,
+        "balance": 82414410
+       },
+       {
+        "date": "2027-01-16",
+        "narration": "UPI DR MOBILE RECHARGE 941616",
+        "debit": 757761,
+        "credit": 0,
+        "balance": 81656649
+       },
+       {
+        "date": "2027-01-17",
+        "narration": "UPI DR FUEL 318956",
+        "debit": 402013,
+        "credit": 0,
+        "balance": 81254636
+       },
+       {
+        "date": "2027-01-19",
+        "narration": "UPI DR GROCERY 582085",
+        "debit": 986332,
+        "credit": 0,
+        "balance": 80268304
+       },
+       {
+        "date": "2027-01-21",
+        "narration": "UPI DR FUEL 508325",
+        "debit": 573953,
+        "credit": 0,
+        "balance": 79694351
+       },
+       {
+        "date": "2027-01-22",
+        "narration": "UPI DR PHARMACY 387621",
+        "debit": 775601,
+        "credit": 0,
+        "balance": 78918750
+       },
+       {
+        "date": "2027-01-24",
+        "narration": "UPI DR GROCERY 714707",
+        "debit": 821746,
+        "credit": 0,
+        "balance": 78097004
+       },
+       {
+        "date": "2027-02-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 100297004
+       },
+       {
+        "date": "2027-02-04",
+        "narration": "UPI DR MOBILE RECHARGE 331695",
+        "debit": 366642,
+        "credit": 0,
+        "balance": 99930362
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 99870362
+       },
+       {
+        "date": "2027-02-05",
+        "narration": "UPI DR GROCERY 826509",
+        "debit": 301651,
+        "credit": 0,
+        "balance": 99568711
+       },
+       {
+        "date": "2027-02-07",
+        "narration": "UPI DR MOBILE RECHARGE 840356",
+        "debit": 376816,
+        "credit": 0,
+        "balance": 99191895
+       },
+       {
+        "date": "2027-02-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 98711895
+       },
+       {
+        "date": "2027-02-10",
+        "narration": "UPI DR FUEL 498312",
+        "debit": 403008,
+        "credit": 0,
+        "balance": 98308887
+       },
+       {
+        "date": "2027-02-13",
+        "narration": "UPI DR MOBILE RECHARGE 179614",
+        "debit": 405080,
+        "credit": 0,
+        "balance": 97903807
+       },
+       {
+        "date": "2027-02-14",
+        "narration": "UPI DR FUEL 477747",
+        "debit": 976021,
+        "credit": 0,
+        "balance": 96927786
+       },
+       {
+        "date": "2027-02-16",
+        "narration": "UPI DR ELECTRICITY 961719",
+        "debit": 843941,
+        "credit": 0,
+        "balance": 96083845
+       },
+       {
+        "date": "2027-02-17",
+        "narration": "UPI DR ELECTRICITY 456447",
+        "debit": 24716,
+        "credit": 0,
+        "balance": 96059129
+       },
+       {
+        "date": "2027-03-01",
+        "narration": "NEFT CR SALARY EXAMPLE INSTRUMENTS PVT LTD",
+        "debit": 0,
+        "credit": 22200000,
+        "balance": 118259129
+       },
+       {
+        "date": "2027-03-03",
+        "narration": "UPI DR FUEL 841809",
+        "debit": 440180,
+        "credit": 0,
+        "balance": 117818949
+       },
+       {
+        "date": "2027-03-04",
+        "narration": "UPI DR FUEL 232936",
+        "debit": 119627,
+        "credit": 0,
+        "balance": 117699322
+       },
+       {
+        "date": "2027-03-05",
+        "narration": "ACH DR SPECIMEN FINANCE EMI",
+        "debit": 60000,
+        "credit": 0,
+        "balance": 117639322
+       },
+       {
+        "date": "2027-03-07",
+        "narration": "ECS DR SAMPLE CREDIT SOCIETY",
+        "debit": 480000,
+        "credit": 0,
+        "balance": 117159322
+       },
+       {
+        "date": "2027-03-08",
+        "narration": "UPI DR PHARMACY 655926",
+        "debit": 431280,
+        "credit": 0,
+        "balance": 116728042
+       },
+       {
+        "date": "2027-03-10",
+        "narration": "UPI DR ELECTRICITY 589889",
+        "debit": 812980,
+        "credit": 0,
+        "balance": 115915062
+       },
+       {
+        "date": "2027-03-12",
+        "narration": "UPI DR ELECTRICITY 324788",
+        "debit": 762252,
+        "credit": 0,
+        "balance": 115152810
+       },
+       {
+        "date": "2027-03-17",
+        "narration": "UPI DR MOBILE RECHARGE 261798",
+        "debit": 48336,
+        "credit": 0,
+        "balance": 115104474
+       },
+       {
+        "date": "2027-03-23",
+        "narration": "UPI DR FUEL 292674",
+        "debit": 440612,
+        "credit": 0,
+        "balance": 114663862
+       },
+       {
+        "date": "2027-03-27",
+        "narration": "UPI DR PHARMACY 210100",
+        "debit": 380753,
+        "credit": 0,
+        "balance": 114283109
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "reports": {
+   "file": "home/reports.pdf",
+   "sha256": "fe4f6e1cd2969c603760148d1bb61bfb07c398bc3e8f16ef90da57acfea4c9f7",
+   "password": null,
+   "scan": true,
+   "documents": [
+    {
+     "kind": "valuation_report",
+     "pages": [
+      1
+     ],
+     "image": "12409769486379f05e9ce84ce28cab37023995d846aa0edc305fea2888a693cd",
+     "fields": {
+      "applicant_name": "Harpreet Kaur",
+      "title": "Ms",
+      "city": "Ludhiana",
+      "report_date": "2027-02-02",
+      "property_type": "residential_flat",
+      "market_value": 4453000,
+      "realisable_value": 4007700,
+      "distress_value": 3562400,
+      "building_age_years": 0,
+      "valuer": "Specimen Valuers & Engineers"
+     }
+    },
+    {
+     "kind": "legal_report",
+     "pages": [
+      2
+     ],
+     "image": "d30576fe37b4e80f59a1f2edf49dc42ba0e5faeb680efac204f19055608ba352",
+     "fields": {
+      "applicant_name": "Harpreet Kaur",
+      "title": "Ms",
+      "city": "Ludhiana",
+      "report_date": "2027-03-20",
+      "advocate": "Adv. Example Panel Counsel",
+      "years_searched": 20,
+      "opinion": "Clear, marketable and free from encumbrance",
+      "documents_to_deposit": [
+       "Deposit the original sale deed and the previous chain of title deeds"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -38,6 +38,9 @@ class Account(_Strict):
     emi: int | None = Field(None, gt=0, description="Rupees a month; lenders don't always report it")
     outstanding: int = Field(ge=0)
     days_past_due: int = Field(0, ge=0)
+    # for the appraisal rules DB-HL-037 and 038 (ADR-034); None = this report does not show it, so nothing is assumed
+    worst_dpd_12m: int | None = Field(None, ge=0, exclude_if=lambda v: v is None)
+    written_off_or_settled_on: datetime.date | None = Field(None, exclude_if=lambda v: v is None)
 
 class Report(_Strict):
     source: Literal["mock"] = "mock"
@@ -95,7 +98,8 @@ class Unavailable(RuntimeError):
 class MockBureau:
     """Same report every time for the same case. With no case given, one is picked from the application id and applicant."""
     def __init__(self):
-        self.cases = json.loads(CASES.read_text(encoding="utf-8"))["cases"]
+        d = json.loads(CASES.read_text(encoding="utf-8"))
+        self.cases, self.named = d["cases"], d.get("named", {})     # named: given only when asked for by name
 
     def pull(self, application_id: str, applicant: int, on: datetime.date, case: str | None = None) -> Report:
         if killswitch.off("bureau"):
@@ -103,9 +107,7 @@ class MockBureau:
         names = sorted(self.cases)
         if case is None:
             case = names[int(hashlib.sha256(f"{application_id}/{applicant}".encode()).hexdigest(), 16) % len(names)]
-        if case not in self.cases:
-            raise KeyError(case)
-        c = self.cases[case]
+        c = (self.cases | self.named)[case]              # KeyError: no such case
         return Report(case=case, pulled_on=on, score=c["score"], accounts=c["accounts"])
 
 def stale(report: Report, as_on: datetime.date) -> str | None:

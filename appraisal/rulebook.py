@@ -189,8 +189,12 @@ def recommend(f: LoanFile, x: Facts, rules=None) -> Recommendation:
                        f"none in {p38['lookback_months']} months", f"bureau:{i}", acc.name); hit("decline")
 
     # 5. Eligibility (DB-HL-039 to 041 and the amount)
-    el = E.calculate(_inputs(f, x), rules)
-    rec.eligibility, rec.listed = el, list(el.listed)
+    blank = [n for n, v in (("loan amount", f.loan.amount), ("tenure", f.loan.tenure_months), ("interest rate", f.loan.rate_pa),
+                            ("applicant's age", f.applicants[0].age), ("property cost", f.property and f.property.cost),
+                            ("valuer's market value", f.property and f.property.market_value)) if v is None]
+    # a file sent on with one of these still blank (ADR-034): no amount can be worked out, and a person appraises it
+    el = E.Result("refer", pol.version, refer=[f"the eligible amount is not worked out: {', '.join(blank)} not known"]) if blank else E.calculate(_inputs(f, x), rules)
+    rec.eligibility, rec.listed = None if blank else el, list(el.listed)
     for s in el.listed:
         reason("DB-HL-039", s, "not counted", "bank_statement", "emis")
     if el.status == "refer":

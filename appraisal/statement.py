@@ -41,6 +41,7 @@ class Summary:
     emi_debits: list[dict] = field(default_factory=list)      # [{narration, monthly, months}] one per lender line
     bounces: list[dict] = field(default_factory=list)
     average_month_end_balance: int | None = None
+    months: list = field(default_factory=list)                # the months it has rows for
 
 def _key(narration: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"\d+", "", narration.upper())).strip()
@@ -80,7 +81,7 @@ def summarise(v: dict) -> Summary:
     emi_debits = [{"narration": e["narration"], "monthly": max(set(e["amounts"]), key=e["amounts"].count),
                    "months": sorted(set(e["months"]))} for e in emis.values()]
     avg = round(sum(month_end.values()) / len(month_end)) if month_end else None
-    return Summary(True, [], salary, emi_debits, bounces, avg)
+    return Summary(True, [], salary, emi_debits, bounces, avg, sorted(month_end))
 
 def eval_values(printed: dict) -> dict:
     """What the statement eval scores: the table as read, then the two figures code finds in it (None if it does not

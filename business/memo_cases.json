@@ -320,6 +320,7 @@
   },
   {
    "id": "M11",
+   "memo_must_name": "Suspense account",
    "accounts": "F04",
    "title": "A line nobody can place",
    "asked": {
@@ -371,6 +372,7 @@
   },
   {
    "id": "M13",
+   "memo_must_name": "capital goods",
    "accounts": "F04",
    "title": "A loan whose name holds the word capital, so code files it as the owner's money",
    "asked": {
