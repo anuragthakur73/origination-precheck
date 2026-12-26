@@ -124,5 +124,77 @@
   "wrong": 8,
   "blank": 2,
   "meets": false
+ },
+ {
+  "run": "live, 2026-12-26",
+  "versions": {
+   "salary_slip": "slip-v1",
+   "itr": "itr-v1",
+   "bank_statement": "statement-page-v2"
+  },
+  "rules": "pdf-text-v5",
+  "set": "held_out",
+  "right": 405,
+  "wrong": 0,
+  "blank": 0,
+  "meets": true,
+  "narrations": [
+   1327,
+   1368
+  ]
+ },
+ {
+  "run": "live, 2026-12-26",
+  "versions": {
+   "salary_slip": "slip-v1",
+   "itr": "itr-v1",
+   "bank_statement": "statement-page-v2"
+  },
+  "rules": "pdf-text-v5",
+  "set": "held_out_2",
+  "right": 315,
+  "wrong": 0,
+  "blank": 0,
+  "meets": true,
+  "narrations": [
+   869,
+   1080
+  ]
+ },
+ {
+  "run": "live, 2026-12-26",
+  "versions": {
+   "salary_slip": "slip-v1",
+   "itr": "itr-v1",
+   "bank_statement": "statement-page-v2"
+  },
+  "rules": "pdf-text-v5",
+  "set": "held_out_4",
+  "right": 311,
+  "wrong": 0,
+  "blank": 4,
+  "meets": false,
+  "narrations": [
+   1098,
+   1098
+  ]
+ },
+ {
+  "run": "live, 2026-12-26",
+  "versions": {
+   "salary_slip": "slip-v1",
+   "itr": "itr-v1",
+   "bank_statement": "statement-page-v2"
+  },
+  "rules": "pdf-text-v5",
+  "set": "held_out_5",
+  "right": 309,
+  "wrong": 0,
+  "blank": 6,
+  "meets": false,
+  "narrations": [
+   1040,
+   1296
+  ]
  }
 ]

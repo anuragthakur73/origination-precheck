@@ -178,38 +178,18 @@ Meets the bar: no.
 | live, 2026-12-26 | slip-v1, itr-v1, statement-page-v1 | held-out set 2 | 304 of 315 (97%) | 11 | 0 | no |
 | live, 2026-12-26 | slip-v1, itr-v1, statement-page-v1 | held-out set 3 | 306 of 315 (97%) | 9 | 0 | no |
 | live, 2026-12-26 | slip-v1, itr-v1, statement-page-v1 | held-out set 4 | 305 of 315 (97%) | 8 | 2 | no |
+| live, 2026-12-26 | slip-v1, itr-v1, statement-page-v2 | held-out set 1 | 405 of 405 (100%) | 0 | 0 | yes |
+| live, 2026-12-26 | slip-v1, itr-v1, statement-page-v2 | held-out set 2 | 315 of 315 (100%) | 0 | 0 | yes |
+| live, 2026-12-26 | slip-v1, itr-v1, statement-page-v2 | held-out set 4 | 311 of 315 (99%) | 0 | 4 | no |
+| live, 2026-12-26 | slip-v1, itr-v1, statement-page-v2 | held-out set 5 | 309 of 315 (98%) | 0 | 6 | no |
 
 Below, the last recording scored by the code as it is now.
 
-live, 2026-12-26, claude-haiku-5-5, 3 run(s), prompts slip-v1, itr-v1, statement-page-v1; names, PAN and account numbers blacked out on digital pages.
-
-### The layouts the rules were written on
-
-Values right 345, wrong 0, blank 0; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 783 of 1188 (65.9%).
-
-| Document | Field | Right | Wrong | Blank | Right % |
-|---|---|---|---|---|---|
-| salary slip | employer | 36 | 0 | 0 | 100% |
-| salary slip | pay_month | 36 | 0 | 0 | 100% |
-| salary slip | net_pay | 36 | 0 | 0 | 100% |
-| salary slip | gross_pay | 36 | 0 | 0 | 100% |
-| salary slip | date_of_joining | 36 | 0 | 0 | 100% |
-| income tax return | assessment_year | 18 | 0 | 0 | 100% |
-| income tax return | itr_form | 18 | 0 | 0 | 100% |
-| income tax return | gross_total_income | 18 | 0 | 0 | 100% |
-| income tax return | total_income | 18 | 0 | 0 | 100% |
-| income tax return | filed_on | 18 | 0 | 0 | 100% |
-| bank statement | period_from | 15 | 0 | 0 | 100% |
-| bank statement | period_to | 15 | 0 | 0 | 100% |
-| bank statement | opening_balance | 15 | 0 | 0 | 100% |
-| bank statement | closing_balance | 15 | 0 | 0 | 100% |
-| bank statement | rows | 15 | 0 | 0 | 100% |
-
-Meets the bar: yes.
+live, 2026-12-26, claude-haiku-5-5, 3 run(s), prompts slip-v1, itr-v1, statement-page-v2; names, PAN and account numbers blacked out on digital pages.
 
 ### Held-out set 1
 
-Values right 399, wrong 0, blank 6; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 1320 of 1368 (96.5%).
+Values right 405, wrong 0, blank 0; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 1327 of 1368 (97.0%).
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -225,20 +205,15 @@ Values right 399, wrong 0, blank 6; documents not sent because no name was found
 | income tax return | filed_on | 18 | 0 | 0 | 100% |
 | bank statement | period_from | 18 | 0 | 0 | 100% |
 | bank statement | period_to | 18 | 0 | 0 | 100% |
-| bank statement | opening_balance | 12 | 0 | 6 | 67% |
+| bank statement | opening_balance | 18 | 0 | 0 | 100% |
 | bank statement | closing_balance | 18 | 0 | 0 | 100% |
 | bank statement | rows | 18 | 0 | 0 | 100% |
 
-Meets the bar: no.
-
-Not right:
-
-- U06 document 1 (stmt_w) opening_balance: blank
-- U10 document 3 (stmt_w) opening_balance: blank
+Meets the bar: yes.
 
 ### Held-out set 2
 
-Values right 315, wrong 0, blank 0; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 978 of 1080 (90.6%).
+Values right 315, wrong 0, blank 0; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 869 of 1080 (80.5%).
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -260,39 +235,9 @@ Values right 315, wrong 0, blank 0; documents not sent because no name was found
 
 Meets the bar: yes.
 
-### Held-out set 3
-
-Values right 306, wrong 9, blank 0; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 1044 of 1098 (95.1%).
-
-| Document | Field | Right | Wrong | Blank | Right % |
-|---|---|---|---|---|---|
-| salary slip | employer | 30 | 0 | 0 | 100% |
-| salary slip | pay_month | 30 | 0 | 0 | 100% |
-| salary slip | net_pay | 30 | 0 | 0 | 100% |
-| salary slip | gross_pay | 30 | 0 | 0 | 100% |
-| salary slip | date_of_joining | 30 | 0 | 0 | 100% |
-| income tax return | assessment_year | 18 | 0 | 0 | 100% |
-| income tax return | itr_form | 18 | 0 | 0 | 100% |
-| income tax return | gross_total_income | 18 | 0 | 0 | 100% |
-| income tax return | total_income | 18 | 0 | 0 | 100% |
-| income tax return | filed_on | 18 | 0 | 0 | 100% |
-| bank statement | period_from | 15 | 0 | 0 | 100% |
-| bank statement | period_to | 15 | 0 | 0 | 100% |
-| bank statement | opening_balance | 15 | 0 | 0 | 100% |
-| bank statement | closing_balance | 15 | 0 | 0 | 100% |
-| bank statement | rows | 6 | 9 | 0 | 40% |
-
-Meets the bar: no.
-
-Not right:
-
-- W06 document 1 (stmt_t) rows: wrong
-- W08 document 3 (stmt_t) rows: wrong
-- W09 document 2 (stmt_t) rows: wrong
-
 ### Held-out set 4
 
-Values right 313, wrong 0, blank 2; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 976 of 1098 (88.9%).
+Values right 311, wrong 0, blank 4; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 1098 of 1098 (100.0%).
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -308,7 +253,7 @@ Values right 313, wrong 0, blank 2; documents not sent because no name was found
 | income tax return | filed_on | 18 | 0 | 0 | 100% |
 | bank statement | period_from | 15 | 0 | 0 | 100% |
 | bank statement | period_to | 15 | 0 | 0 | 100% |
-| bank statement | opening_balance | 13 | 0 | 2 | 87% |
+| bank statement | opening_balance | 11 | 0 | 4 | 73% |
 | bank statement | closing_balance | 15 | 0 | 0 | 100% |
 | bank statement | rows | 15 | 0 | 0 | 100% |
 
@@ -318,3 +263,32 @@ Not right:
 
 - X06 document 1 (stmt_n) opening_balance: blank
 - X08 document 3 (stmt_n) opening_balance: blank
+
+### Held-out set 5
+
+Values right 309, wrong 0, blank 6; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document. Narrations exactly as printed (not part of the bar): 1040 of 1296 (80.2%).
+
+| Document | Field | Right | Wrong | Blank | Right % |
+|---|---|---|---|---|---|
+| salary slip | employer | 30 | 0 | 0 | 100% |
+| salary slip | pay_month | 30 | 0 | 0 | 100% |
+| salary slip | net_pay | 30 | 0 | 0 | 100% |
+| salary slip | gross_pay | 30 | 0 | 0 | 100% |
+| salary slip | date_of_joining | 30 | 0 | 0 | 100% |
+| income tax return | assessment_year | 15 | 0 | 0 | 100% |
+| income tax return | itr_form | 15 | 0 | 0 | 100% |
+| income tax return | gross_total_income | 15 | 0 | 0 | 100% |
+| income tax return | total_income | 15 | 0 | 0 | 100% |
+| income tax return | filed_on | 15 | 0 | 0 | 100% |
+| bank statement | period_from | 18 | 0 | 0 | 100% |
+| bank statement | period_to | 18 | 0 | 0 | 100% |
+| bank statement | opening_balance | 12 | 0 | 6 | 67% |
+| bank statement | closing_balance | 18 | 0 | 0 | 100% |
+| bank statement | rows | 18 | 0 | 0 | 100% |
+
+Meets the bar: no.
+
+Not right:
+
+- Y06 document 1 (stmt_j) opening_balance: blank
+- Y09 document 2 (stmt_j) opening_balance: blank

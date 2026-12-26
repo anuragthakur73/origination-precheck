@@ -53,10 +53,12 @@ sending anything out.
     amounts and balances; how many narrations are exactly as printed is shown beside it. Salary credits and EMIs are found by the words of a
     narration, so that score still matters. Scores kept from before the change are not rewritten.
 
-17. **`statement-page-v2` is not measured yet.** Set 4 showed v1 leaving out an opening balance printed as a line of the table (it was
-    told to skip lines that are not transactions), putting one amount in the wrong column, and dropping the number at the end of some
-    narrations. v2 speaks to all three. Prompts can't be tried offline and v2 has learnt from set 4, so it needs new layouts, drawn after
-    this commit, and one more paid run.
+17. **`statement-page-v2`, measured live on 26 Dec 2026, misses the bar on set 5 by one field.** Set 4 had shown v1 leaving out an
+    opening balance printed as a line of the table, putting one amount in the wrong column, and dropping the number at the end of some
+    narrations. v2 speaks to all three. On set 5, drawn after v2 was committed: 309 of 315 right, 0 wrong, 6 blank, all six the opening
+    balance of the one layout that prints it as the last line, newest transaction first (12 of 18, 67%). No amount was in the wrong
+    column in any set. Narrations exactly as printed: 1,040 of 1,296 (80%), the number at the end still dropped. Set 3 and the first
+    layouts were not in this run. The text rules read that opening balance on the digital pages; a scan has the model alone.
 
 ## Libraries
 pypdfium2 (BSD-3-Clause or Apache-2.0) to open, draw and split; pyHanko (MIT) for signatures; ReportLab (BSD) draws the synthetic
