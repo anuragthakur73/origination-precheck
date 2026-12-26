@@ -44,6 +44,11 @@ sending anything out.
     balances only where the page prints them as such, and leaves the cheque number out of the narration. The Appraisal copilot's
     `statement-v1` was measured on whole one-page statements and is unchanged. When the pages are joined, a page's own months
     or last balance never pass for the statement's.
+15. **An amount the model put in the wrong column is moved, and the statement still gives no figures.** Only if the row's printed
+    balance moved by exactly that amount the other way, and every balance then adds up from the opening to the closing one. The rows
+    are then right as proposals, but a page altered to say credit for debit looks the same, so the officer must look at the row;
+    another reading that adds up by itself still gives the figures. Nothing else is ever worked out: a blank opening balance stays
+    blank, because one computed from the first row would hide a missing row.
 
 ## Libraries
 pypdfium2 (BSD-3-Clause or Apache-2.0) to open, draw and split; pyHanko (MIT) for signatures; ReportLab (BSD) draws the synthetic

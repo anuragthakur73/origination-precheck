@@ -420,6 +420,27 @@ def test_a_missing_last_page_is_still_caught_by_the_printed_closing_balance():
     v = SP.values(SP.join([_pg(one, "2026-10-01", "2026-12-28", "100.00", "60.00")]))
     assert not SP.figures(v)["ready"]
 
+def _three(second: dict, closing="60.00") -> dict:
+    row = lambda d, dr, cr, b: {"date": f"{d} Oct 2026", "narration": "UPI DR X", "debit": dr, "credit": cr, "balance": b}
+    rows = [row("01", "10.00", None, "90.00"), {**row("02", "20.00", None, "70.00"), **second}, row("03", "10.00", None, "60.00")]
+    return R.from_printed("bank_statement", [{"period_from": "Oct 2026", "period_to": "Oct 2026", "opening_balance": "100.00", "closing_balance": closing, "rows": rows}])
+
+def test_an_amount_the_model_put_in_the_wrong_column_is_moved_but_the_statement_gives_no_figures():
+    good, v = _three({}), _three({"debit": None, "credit": "20.00"})
+    assert "moved" not in good and SP.figures(good)["ready"]
+    assert v["rows"] == good["rows"] and v["moved"] == ["row 2 (2026-10-02)"]
+    f = SP.figures(v)
+    assert not f["ready"] and "row 2 (2026-10-02)" in f["problems"][0]
+
+@pytest.mark.parametrize("second, closing", [
+    ({"debit": None, "credit": "21.00"}, "60.00"),     # the amount is wrong as well
+    ({"debit": None, "credit": "20.00", "balance": "110.00"}, "60.00"),        # its balance fits: the next one does not
+    ({"debit": None, "credit": "20.00"}, "61.00"),     # the closing balance is not the last row's
+    ({"debit": None, "credit": "20.00"}, None)])       # nothing to close on
+def test_nothing_is_moved_unless_every_balance_then_adds_up(second, closing):
+    v = _three(second, closing)
+    assert "moved" not in v and v["rows"][1]["credit"] and not SP.figures(v)["ready"]
+
 def test_a_signed_amount_is_an_amount():
     assert X.paise("+71,980.00") == 7198000 and X.paise("-71,980.00") == -7198000 and X.paise("+-5") is None
 

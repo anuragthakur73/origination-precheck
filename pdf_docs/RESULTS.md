@@ -281,7 +281,7 @@ Not right:
 
 ### Held-out set 4
 
-Values right 305, wrong 8, blank 2; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document.
+Values right 309, wrong 4, blank 2; documents not sent because no name was found to hide: 0. Median cost USD 0.00032 a document.
 
 | Document | Field | Right | Wrong | Blank | Right % |
 |---|---|---|---|---|---|
@@ -299,15 +299,13 @@ Values right 305, wrong 8, blank 2; documents not sent because no name was found
 | bank statement | period_to | 15 | 0 | 0 | 100% |
 | bank statement | opening_balance | 13 | 0 | 2 | 87% |
 | bank statement | closing_balance | 15 | 0 | 0 | 100% |
-| bank statement | rows | 7 | 8 | 0 | 47% |
+| bank statement | rows | 11 | 4 | 0 | 73% |
 
 Meets the bar: no.
 
 Not right:
 
-- X05 document 1 (stmt_m) rows: wrong
 - X06 document 1 (stmt_n) opening_balance: blank
 - X06 document 1 (stmt_n) rows: wrong
-- X07 document 4 (stmt_m) rows: wrong
 - X08 document 3 (stmt_n) opening_balance: blank
 - X08 document 3 (stmt_n) rows: wrong

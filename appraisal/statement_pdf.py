@@ -75,6 +75,25 @@ def values(printed: dict) -> dict:
     return {"period_from": _month(printed.get("period_from")), "period_to": _month(printed.get("period_to")),
             "opening_balance": paise(printed.get("opening_balance")), "closing_balance": paise(printed.get("closing_balance")), "rows": rows}
 
+def sides(v: dict) -> dict:
+    """The model's rows, with an amount it put in the wrong one of the debit and credit columns moved to the other. Only the
+    printed balances decide: the row's balance must have moved by exactly that amount the other way, and with the moves every
+    balance must add up from the opening to the closing one; otherwise nothing is moved. `moved` names the rows, and figures()
+    gives none for such a statement: a page altered to say credit for debit looks just the same."""
+    rows, bal, moved = v["rows"], v["opening_balance"], []
+    if not rows or None in rows or bal is None or v["closing_balance"] != rows[-1]["balance"]:
+        return v
+    out = []
+    for i, r in enumerate(rows, 1):
+        step = r["balance"] - bal
+        if step == r["debit"] - r["credit"]:
+            r = r | {"debit": r["credit"], "credit": r["debit"]}
+            moved.append(f"row {i} ({r['date']})")
+        elif step != r["credit"] - r["debit"]:
+            return v
+        out.append(r); bal = r["balance"]
+    return v | {"rows": out, "moved": moved} if moved else v
+
 def _months(a: str, b: str) -> list[str]:
     i, j = (int(x[:4]) * 12 + int(x[5:]) - 1 for x in (a, b))
     return [f"{n // 12}-{n % 12 + 1:02d}" for n in range(i, j + 1)]
@@ -85,6 +104,8 @@ def figures(v: dict) -> dict:
     if not s.ready:                                    # its messages hold paise figures; say where, not how much
         why = re.sub(r": expected .*", "", s.problems[0])
         return {"ready": False, "problems": [re.sub(r"closing balance .*", "closing balance is not the last row's", why)]}
+    if v.get("moved"):
+        return {"ready": False, "problems": ["debit and credit as read do not fit the balance at " + ", ".join(v["moved"])]}
     rows = v["rows"]
     seen = sorted({r["date"][:7] for r in rows})
     a, b = v["period_from"], v["period_to"]

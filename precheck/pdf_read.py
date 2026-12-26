@@ -53,7 +53,7 @@ class Result:
         out = asdict(self)
         for d in out["documents"]:
             for r in d["reads"].values():
-                r.pop("printed"); r["where"].pop("rows", None)
+                r.pop("printed"); r["where"].pop("rows", None); r["values"].pop("moved", None)
                 for k in ("opening_balance", "closing_balance"):
                     if r["values"].get(k) is not None:
                         r["values"][k] = r["values"][k] / 100
@@ -92,7 +92,7 @@ def _one(values: list):
 def from_printed(kind: str, printed: list[dict]) -> dict:
     """A document's values from what a reader copied from each of its pages."""
     if kind == "bank_statement":
-        return SP.values(SP.join(printed))
+        return SP.sides(SP.values(SP.join(printed)))
     vals = [(slip_values if kind == "salary_slip" else itr_values)(p) for p in printed]
     return {f: _one([v[f] for v in vals]) for f in FIELDS[kind]}
 
