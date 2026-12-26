@@ -242,7 +242,7 @@ async def _incidents_hourly(store, every: float = 3600, sleep=asyncio.sleep):
 def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer=None,
                images: Images | None = None, readers: dict | None = None, bureau=None,
                itr_readers: dict | None = None, users: dict | None = None, statement_readers: dict | None = None,
-               business_readers: dict | None = None, report_readers: dict | None = None, case_client=None) -> FastAPI:
+               business_readers: dict | None = None, report_readers: dict | None = None, case_client=None, papers: frozenset | None = None) -> FastAPI:
     gate = auth.Gate(auth.load_users() if users is None else users)     # refuses to start if required and none are set
     if store is None:
         LOGS.mkdir(exist_ok=True)
@@ -967,7 +967,7 @@ def create_app(store: A.Store | None = None, rules=None, onea=None, checkpointer
     from appraisal import service as appraisal_service
     appraisal_service.add(api, gate=gate, db=store)   # the sanctioning authority's routes and page (Project 2C S10-12)
     from appraisal import case_service
-    case_service.add(api, gate=gate, db=store, images=images, readers=pdf_readers, bureau=bureau, rules=rules, client=case_client)     # ADR-034
+    case_service.add(api, gate=gate, db=store, images=images, readers=pdf_readers, bureau=bureau, rules=rules, client=case_client, papers=papers)     # ADR-034; papers: ADR-040
     from appraisal import closing_service
     closing_service.add(api, gate=gate, db=store, rules=rules, client=case_client)     # ADR-036
     return api

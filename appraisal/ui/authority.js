@@ -73,15 +73,15 @@ $("#submit").addEventListener("click", async () => {
                  deviation_approved_by: $("#approver").value.trim() || null };
   try {
     const r = await call("POST", `/appraisals/${encodeURIComponent(CUR.id)}/decision`, body);
+    await open(CUR.id); await list();                    // opening clears the message, so it comes last
     show(`Recorded: ${r.status.replaceAll("_", " ")}${r.agrees ? ", as recommended" : ", an override"}`, true);
-    await open(CUR.id); await list();
   } catch (e) { show(e.message); }
 });
 for (const [id, agree] of [["#ragree", true], ["#rback", false]]) {
   $(id).addEventListener("click", async () => {
     try {
       const r = await call("POST", `/appraisals/${encodeURIComponent(CUR.id)}/review`, { agree, text: $("#rtext").value.trim() });
-      show(`Recorded: ${r.status.replaceAll("_", " ")}`, true); await open(CUR.id); await list();
+      await open(CUR.id); await list(); show(`Recorded: ${r.status.replaceAll("_", " ")}`, true);
     } catch (e) { show(e.message); }
   });
 }

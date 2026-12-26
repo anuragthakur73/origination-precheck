@@ -11,7 +11,7 @@
 #   POST   /cases/{id}/facts|heads|checks|bureau|loans|letter-sent|go-on|try-agent|reopen
 #
 # Makers are officers and admins. The authority may look at a case and send it back; an agent's key reaches none of these routes.
-import base64, binascii, copy, datetime, threading
+import base64, binascii, copy, datetime, hashlib, threading
 from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException, Request
@@ -93,7 +93,8 @@ def view(case: dict, w: dict) -> dict:
                                  "appraisal", "events")} | {"documents": docs, "todo": w["todo"], "mismatches": w["mismatches"], "runs": runs, "tally": CM.tally(case),
                                                             "letter": CM.letter(case, w) if case["status"] == "open" else None}
 
-def add(api: FastAPI, *, gate, db, images, readers, bureau, rules, client=None) -> None:
+def add(api: FastAPI, *, gate, db, images, readers, bureau, rules, client=None, papers=None) -> None:
+    """papers: the SHA-256 of every file that may be added; None = any (ADR-040: the hosted demo takes its own papers only)."""
     locks: dict[str, threading.RLock] = {}
     guard = threading.Lock()
 
@@ -185,6 +186,8 @@ def add(api: FastAPI, *, gate, db, images, readers, bureau, rules, client=None) 
             data = [(base64.b64decode(f.data, validate=True), f.password or None) for f in body.files]
         except (ValidationError, binascii.Error):
             raise HTTPException(422, f"send the case's version and 1 to {R.MAX_FILES} files, each with its data in base64") from None
+        if papers is not None and any(hashlib.sha256(d).hexdigest() not in papers for d, _ in data):        # before the file is opened
+            raise HTTPException(403, "only the demo's own sample papers can be added here; nothing was read or kept")
         who = auth.by()
         return await run_in_threadpool(change, cid, body.version, lambda c: CM.add_files(c, data, images, readers, who, body.assume))
 

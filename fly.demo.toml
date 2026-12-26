@@ -1,0 +1,47 @@
+# Fly.io config for the live demo of the loan agents (ADR-040). Steps: docs/live-demo.md. A second app beside origination-precheck, from the same image.
+#   fly deploy -c fly.demo.toml
+app = "loan-agents-demo"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+  [build.args]
+    DEMO = "1"
+
+[env]
+  LOANPRECHECK_APP = "hosted_demo.app:create_app"
+  DEMO_DATA = "/data"
+  DEMO_SAMPLES = "/app/demo-samples"
+  DEMO_DAILY_USD = "2"                    # all guests together, a day in India
+  DEMO_GUEST_DAILY_USD = "1"              # one guest
+  DEMO_MONTHLY_USD = "10"
+  # DEMO_AGENTS = "off" runs it without the live agents
+  OMP_THREAD_LIMIT = "1"
+
+# Secrets (fly secrets import, never in this file): DEMO_GUESTS (python -m hosted_demo.keys secret) and ANTHROPIC_API_KEY.
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"             # nobody there: it stops, and the next visit starts it. Loans and the spending ledger are on the volume
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.http_options]
+    idle_timeout = 600                    # an agent can work for minutes before the page gets its answer
+
+  [[http_service.checks]]
+    grace_period = "30s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
+[[mounts]]
+  source = "demo_data"
+  destination = "/data"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

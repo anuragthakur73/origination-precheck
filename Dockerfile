@@ -12,6 +12,9 @@ WORKDIR /app
 COPY requirements.txt .
 RUN python3 -m venv /venv && /venv/bin/pip install --no-cache-dir -r requirements.txt
 COPY . .
+# the hosted demo of the agents (ADR-040, fly.demo.toml) is built with its sample loans worked out; the service itself is not touched
+ARG DEMO=
+RUN [ -z "$DEMO" ] || /venv/bin/python -m hosted_demo.samples /app/demo-samples
 
 # Data lives on the volume (fly.toml mounts it at /data); the image itself holds no application or image.
 ENV PATH=/venv/bin:$PATH \
@@ -23,4 +26,4 @@ RUN useradd --system --uid 10001 --user-group app && mkdir -p /data /app/logs &&
 
 # The volume is mounted owned by root: take it for the app user, then drop root for good (setpriv, util-linux).
 EXPOSE 8080
-CMD ["sh", "-c", "chown app:app /data && exec setpriv --reuid=app --regid=app --init-groups uvicorn --factory precheck.api:create_app --host 0.0.0.0 --port 8080 --proxy-headers --forwarded-allow-ips '*'"]
+CMD ["sh", "-c", "chown app:app /data && exec setpriv --reuid=app --regid=app --init-groups uvicorn --factory ${LOANPRECHECK_APP:-precheck.api:create_app} --host 0.0.0.0 --port 8080 --proxy-headers --forwarded-allow-ips '*'"]
