@@ -344,5 +344,130 @@ Not right:
 
 ## The model readers
 
-Not measured yet: this needs a live run with an API key (`python -m eval.business_pdfs --record --repeat 3 --env ..\bank-policy-qa\.env`). Until then the bar, which is
-judged on both readers together, has no result, and a scan, which only the model can read, has no score at all.
+live, 2026-12-26, claude-haiku-5-5, 3 run(s), prompts certificates-v1, financials-v1. Median cost USD 0.00045 a document, USD 0.05 in all.
+
+| Set | Model alone | Both together | Wrong | Blank | Model alone met the bar | Both met the bar |
+|---|---|---|---|---|---|---|
+| held-out set 4 | 615 of 732 (84%) | 711 of 732 (97%) | 0 | 21 | no | no |
+
+### Held-out set 4: both together
+
+| Document | Field | Right | Wrong | Blank |
+|---|---|---|---|---|
+| profit and loss account | unit | 15 | 0 | 0 |
+| profit and loss account | year_ended | 15 | 0 | 0 |
+| profit and loss account | previous_year_ended | 15 | 0 | 0 |
+| profit and loss account | certified_by | 15 | 0 | 0 |
+| profit and loss account | income | 15 | 0 | 0 |
+| profit and loss account | expenses | 15 | 0 | 0 |
+| profit and loss account | net_profit | 15 | 0 | 0 |
+| profit and loss account | net_profit_previous | 15 | 0 | 0 |
+| balance sheet | unit | 17 | 0 | 1 |
+| balance sheet | year_ended | 12 | 0 | 6 |
+| balance sheet | previous_year_ended | 12 | 0 | 6 |
+| balance sheet | certified_by | 18 | 0 | 0 |
+| balance sheet | liabilities | 17 | 0 | 1 |
+| balance sheet | assets | 17 | 0 | 1 |
+| balance sheet | opening_capital | 17 | 0 | 1 |
+| balance sheet | opening_capital_previous | 17 | 0 | 1 |
+| balance sheet | profit_to_capital | 17 | 0 | 1 |
+| balance sheet | profit_to_capital_previous | 17 | 0 | 1 |
+| balance sheet | drawings | 17 | 0 | 1 |
+| balance sheet | drawings_previous | 17 | 0 | 1 |
+| computation of income | assessment_year | 24 | 0 | 0 |
+| computation of income | added | 24 | 0 | 0 |
+| computation of income | deducted | 24 | 0 | 0 |
+| computation of income | other_income | 24 | 0 | 0 |
+| computation of income | net_profit | 24 | 0 | 0 |
+| computation of income | business_income | 24 | 0 | 0 |
+| computation of income | gross_total_income | 24 | 0 | 0 |
+| computation of income | deductions | 24 | 0 | 0 |
+| computation of income | total_income | 24 | 0 | 0 |
+| GST certificate | constitution | 15 | 0 | 0 |
+| GST certificate | registration_type | 15 | 0 | 0 |
+| GST certificate | liability_from | 15 | 0 | 0 |
+| GST certificate | valid_from | 15 | 0 | 0 |
+| GST certificate | valid_to | 15 | 0 | 0 |
+| GST certificate | issued_on | 15 | 0 | 0 |
+| Udyam certificate | enterprise_type | 15 | 0 | 0 |
+| Udyam certificate | classification_year | 15 | 0 | 0 |
+| Udyam certificate | major_activity | 15 | 0 | 0 |
+| Udyam certificate | incorporated_on | 15 | 0 | 0 |
+| Udyam certificate | commenced_on | 15 | 0 | 0 |
+| Udyam certificate | registered_on | 15 | 0 | 0 |
+
+Not right:
+
+- M08 document 2 (bs_i) assets: blank
+- M08 document 2 (bs_i) drawings: blank
+- M08 document 2 (bs_i) drawings_previous: blank
+- M08 document 2 (bs_i) liabilities: blank
+- M08 document 2 (bs_i) opening_capital: blank
+- M08 document 2 (bs_i) opening_capital_previous: blank
+- M08 document 2 (bs_i) previous_year_ended: blank
+- M08 document 2 (bs_i) profit_to_capital: blank
+- M08 document 2 (bs_i) profit_to_capital_previous: blank
+- M08 document 2 (bs_i) unit: blank
+- M08 document 2 (bs_i) year_ended: blank
+- M09 document 1 (bs_i) previous_year_ended: blank
+- M09 document 1 (bs_i) year_ended: blank
+
+The model alone, not right:
+
+- M01 document 2 (bs_i) assets: blank
+- M01 document 2 (bs_i) drawings: blank
+- M01 document 2 (bs_i) drawings_previous: blank
+- M01 document 2 (bs_i) liabilities: blank
+- M01 document 2 (bs_i) opening_capital: blank
+- M01 document 2 (bs_i) opening_capital_previous: blank
+- M01 document 2 (bs_i) previous_year_ended: blank
+- M01 document 2 (bs_i) profit_to_capital: blank
+- M01 document 2 (bs_i) profit_to_capital_previous: blank
+- M01 document 2 (bs_i) unit: blank
+- M01 document 2 (bs_i) year_ended: blank
+- M02 document 2 (bs_i) assets: blank
+- M02 document 2 (bs_i) drawings: blank
+- M02 document 2 (bs_i) drawings_previous: blank
+- M02 document 2 (bs_i) liabilities: blank
+- M02 document 2 (bs_i) opening_capital: blank
+- M02 document 2 (bs_i) opening_capital_previous: blank
+- M02 document 2 (bs_i) previous_year_ended: blank
+- M02 document 2 (bs_i) profit_to_capital: blank
+- M02 document 2 (bs_i) profit_to_capital_previous: blank
+- M02 document 2 (bs_i) unit: blank
+- M02 document 2 (bs_i) year_ended: blank
+- M03 document 2 (bs_i) assets: blank
+- M03 document 2 (bs_i) drawings: blank
+- M03 document 2 (bs_i) drawings_previous: blank
+- M03 document 2 (bs_i) liabilities: blank
+- M03 document 2 (bs_i) opening_capital: blank
+- M03 document 2 (bs_i) opening_capital_previous: blank
+- M03 document 2 (bs_i) previous_year_ended: blank
+- M03 document 2 (bs_i) profit_to_capital: blank
+- M03 document 2 (bs_i) profit_to_capital_previous: blank
+- M03 document 2 (bs_i) unit: blank
+- M03 document 2 (bs_i) year_ended: blank
+- M06 document 2 (bs_i) assets: blank
+- M06 document 2 (bs_i) drawings: blank
+- M06 document 2 (bs_i) drawings_previous: blank
+- M06 document 2 (bs_i) liabilities: blank
+- M06 document 2 (bs_i) opening_capital: blank
+- M06 document 2 (bs_i) opening_capital_previous: blank
+- M06 document 2 (bs_i) previous_year_ended: blank
+- M06 document 2 (bs_i) profit_to_capital: blank
+- M06 document 2 (bs_i) profit_to_capital_previous: blank
+- M06 document 2 (bs_i) unit: blank
+- M06 document 2 (bs_i) year_ended: blank
+- M08 document 2 (bs_i) assets: blank
+- M08 document 2 (bs_i) drawings: blank
+- M08 document 2 (bs_i) drawings_previous: blank
+- M08 document 2 (bs_i) liabilities: blank
+- M08 document 2 (bs_i) opening_capital: blank
+- M08 document 2 (bs_i) opening_capital_previous: blank
+- M08 document 2 (bs_i) previous_year_ended: blank
+- M08 document 2 (bs_i) profit_to_capital: blank
+- M08 document 2 (bs_i) profit_to_capital_previous: blank
+- M08 document 2 (bs_i) unit: blank
+- M08 document 2 (bs_i) year_ended: blank
+- M09 document 1 (bs_i) previous_year_ended: blank
+- M09 document 1 (bs_i) year_ended: blank

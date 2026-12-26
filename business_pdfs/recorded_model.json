@@ -1,0 +1,4518 @@
+{
+ "source": "live, 2026-12-26",
+ "model": "claude-haiku-5-5",
+ "versions": [
+  "certificates-v1",
+  "financials-v1"
+ ],
+ "rules": "business-text-v5",
+ "repeat": 3,
+ "reads": {
+  "ac64a4b6fc8082783a9d2abdd2a07ba2ccd3e5a91fdd8c9b5b1381a3910c2885": [
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Amount in Rs.",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "for Example & Associates Chartered Accountants",
+       "income": [
+        {
+         "label": "By Sales (net of GST)",
+         "amount": "2,17,22,000",
+         "previous": "1,83,62,000"
+        },
+        {
+         "label": "By Closing stock",
+         "amount": "26,07,000",
+         "previous": "21,12,000"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "5,000",
+         "previous": "29,000"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Opening stock",
+         "amount": "21,12,000",
+         "previous": "20,20,000"
+        },
+        {
+         "label": "To Purchases",
+         "amount": "1,77,71,000",
+         "previous": "1,43,83,000"
+        },
+        {
+         "label": "To Salaries and wages",
+         "amount": "7,60,000",
+         "previous": "6,43,000"
+        },
+        {
+         "label": "To Rent",
+         "amount": "2,61,000",
+         "previous": "2,20,000"
+        },
+        {
+         "label": "To General expenses",
+         "amount": "4,34,000",
+         "previous": "3,67,000"
+        },
+        {
+         "label": "To Interest on cash credit",
+         "amount": "1,09,000",
+         "previous": "1,01,000"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "65,000",
+         "previous": "77,000"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "1,06,000",
+         "previous": "1,29,000"
+        }
+       ],
+       "net_profit": "27,16,000",
+       "net_profit_previous": "25,63,000"
+      }
+     ],
+     "error": null,
+     "ms": 15037,
+     "tokens_in": 3441,
+     "tokens_out": 481,
+     "cost_usd": 0.000585
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "(Rupees)",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "45,56,000",
+         "previous": "31,20,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "5,32,000",
+         "previous": "6,52,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Cash credit from bank",
+         "amount": "10,86,000",
+         "previous": "10,10,000"
+        },
+        {
+         "label": "Trade payables",
+         "amount": "13,03,000",
+         "previous": "11,94,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "1,74,000",
+         "previous": "1,47,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "17,12,000",
+         "previous": "14,11,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Closing stock",
+         "amount": "26,07,000",
+         "previous": "21,12,000"
+        },
+        {
+         "label": "Trade receivables",
+         "amount": "28,24,000",
+         "previous": "22,03,000"
+        },
+        {
+         "label": "Cash and balance with bank",
+         "amount": "4,78,000",
+         "previous": "3,67,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rupees)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "31,20,000",
+       "opening_capital_previous": "23,51,000",
+       "profit_to_capital": "27,16,000",
+       "profit_to_capital_previous": "25,63,000",
+       "drawings": "12,80,000",
+       "drawings_previous": "17,94,000"
+      }
+     ],
+     "error": null,
+     "ms": 7199,
+     "tokens_in": 7258,
+     "tokens_out": 1149,
+     "cost_usd": 0.0013
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,06,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "8,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,27,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "32,000"
+        }
+       ],
+       "net_profit": "27,16,000",
+       "business_income": "27,03,000",
+       "gross_total_income": "27,35,000",
+       "deductions": "1,50,000",
+       "total_income": "25,85,000"
+      }
+     ],
+     "error": null,
+     "ms": 4043,
+     "tokens_in": 3430,
+     "tokens_out": 207,
+     "cost_usd": 0.000447
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      5
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2025-26",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,29,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "6,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,55,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "38,000"
+        }
+       ],
+       "net_profit": "25,63,000",
+       "business_income": "25,43,000",
+       "gross_total_income": "25,81,000",
+       "deductions": "1,75,000",
+       "total_income": "24,06,000"
+      }
+     ],
+     "error": null,
+     "ms": 2213,
+     "tokens_in": 3430,
+     "tokens_out": 207,
+     "cost_usd": 0.000447
+    }
+   ],
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Amount in Rs.",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "for Example & Associates Chartered Accountants",
+       "income": [
+        {
+         "label": "By Sales (net of GST)",
+         "amount": "2,17,22,000",
+         "previous": "1,83,62,000"
+        },
+        {
+         "label": "By Closing stock",
+         "amount": "26,07,000",
+         "previous": "21,12,000"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "5,000",
+         "previous": "29,000"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Opening stock",
+         "amount": "21,12,000",
+         "previous": "20,20,000"
+        },
+        {
+         "label": "To Purchases",
+         "amount": "1,77,71,000",
+         "previous": "1,43,83,000"
+        },
+        {
+         "label": "To Salaries and wages",
+         "amount": "7,60,000",
+         "previous": "6,43,000"
+        },
+        {
+         "label": "To Rent",
+         "amount": "2,61,000",
+         "previous": "2,20,000"
+        },
+        {
+         "label": "To General expenses",
+         "amount": "4,34,000",
+         "previous": "3,67,000"
+        },
+        {
+         "label": "To Interest on cash credit",
+         "amount": "1,09,000",
+         "previous": "1,01,000"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "65,000",
+         "previous": "77,000"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "1,06,000",
+         "previous": "1,29,000"
+        }
+       ],
+       "net_profit": "27,16,000",
+       "net_profit_previous": "25,63,000"
+      }
+     ],
+     "error": null,
+     "ms": 2510,
+     "tokens_in": 3441,
+     "tokens_out": 481,
+     "cost_usd": 0.000585
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "(Rupees)",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "45,56,000",
+         "previous": "31,20,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "5,32,000",
+         "previous": "6,52,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Cash credit from bank",
+         "amount": "10,86,000",
+         "previous": "10,10,000"
+        },
+        {
+         "label": "Trade payables",
+         "amount": "13,03,000",
+         "previous": "11,94,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "1,74,000",
+         "previous": "1,47,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "17,12,000",
+         "previous": "14,11,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Closing stock",
+         "amount": "26,07,000",
+         "previous": "21,12,000"
+        },
+        {
+         "label": "Trade receivables",
+         "amount": "28,24,000",
+         "previous": "22,03,000"
+        },
+        {
+         "label": "Cash and balance with bank",
+         "amount": "4,78,000",
+         "previous": "3,67,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rupees)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "31,20,000",
+       "opening_capital_previous": "23,51,000",
+       "profit_to_capital": "27,16,000",
+       "profit_to_capital_previous": "25,63,000",
+       "drawings": "12,80,000",
+       "drawings_previous": "17,94,000"
+      }
+     ],
+     "error": null,
+     "ms": 5465,
+     "tokens_in": 7258,
+     "tokens_out": 1178,
+     "cost_usd": 0.001315
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,06,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "8,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,27,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "32,000"
+        }
+       ],
+       "net_profit": "27,16,000",
+       "business_income": "27,03,000",
+       "gross_total_income": "27,35,000",
+       "deductions": "1,50,000",
+       "total_income": "25,85,000"
+      }
+     ],
+     "error": null,
+     "ms": 1719,
+     "tokens_in": 3430,
+     "tokens_out": 207,
+     "cost_usd": 0.000447
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      5
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2025-26",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,29,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "6,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,55,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "38,000"
+        }
+       ],
+       "net_profit": "25,63,000",
+       "business_income": "25,43,000",
+       "gross_total_income": "25,81,000",
+       "deductions": "1,75,000",
+       "total_income": "24,06,000"
+      }
+     ],
+     "error": null,
+     "ms": 1722,
+     "tokens_in": 3430,
+     "tokens_out": 207,
+     "cost_usd": 0.000447
+    }
+   ],
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Amount in Rs.",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "for Example & Associates Chartered Accountants",
+       "income": [
+        {
+         "label": "By Sales (net of GST)",
+         "amount": "2,17,22,000",
+         "previous": "1,83,62,000"
+        },
+        {
+         "label": "By Closing stock",
+         "amount": "26,07,000",
+         "previous": "21,12,000"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "5,000",
+         "previous": "29,000"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Opening stock",
+         "amount": "21,12,000",
+         "previous": "20,20,000"
+        },
+        {
+         "label": "To Purchases",
+         "amount": "1,77,71,000",
+         "previous": "1,43,83,000"
+        },
+        {
+         "label": "To Salaries and wages",
+         "amount": "7,60,000",
+         "previous": "6,43,000"
+        },
+        {
+         "label": "To Rent",
+         "amount": "2,61,000",
+         "previous": "2,20,000"
+        },
+        {
+         "label": "To General expenses",
+         "amount": "4,34,000",
+         "previous": "3,67,000"
+        },
+        {
+         "label": "To Interest on cash credit",
+         "amount": "1,09,000",
+         "previous": "1,01,000"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "65,000",
+         "previous": "77,000"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "1,06,000",
+         "previous": "1,29,000"
+        }
+       ],
+       "net_profit": "27,16,000",
+       "net_profit_previous": "25,63,000"
+      }
+     ],
+     "error": null,
+     "ms": 2375,
+     "tokens_in": 3441,
+     "tokens_out": 481,
+     "cost_usd": 0.000585
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "(Rupees)",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "45,56,000",
+         "previous": "31,20,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "5,32,000",
+         "previous": "6,52,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Cash credit from bank",
+         "amount": "10,86,000",
+         "previous": "10,10,000"
+        },
+        {
+         "label": "Trade payables",
+         "amount": "13,03,000",
+         "previous": "11,94,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "1,74,000",
+         "previous": "1,47,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "17,12,000",
+         "previous": "14,11,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Closing stock",
+         "amount": "26,07,000",
+         "previous": "21,12,000"
+        },
+        {
+         "label": "Trade receivables",
+         "amount": "28,24,000",
+         "previous": "22,03,000"
+        },
+        {
+         "label": "Cash and balance with bank",
+         "amount": "4,78,000",
+         "previous": "3,67,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "Rupees",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "31,20,000",
+       "opening_capital_previous": "23,51,000",
+       "profit_to_capital": "27,16,000",
+       "profit_to_capital_previous": "25,63,000",
+       "drawings": "12,80,000",
+       "drawings_previous": "17,94,000"
+      }
+     ],
+     "error": null,
+     "ms": 5450,
+     "tokens_in": 7258,
+     "tokens_out": 1207,
+     "cost_usd": 0.0013289999999999999
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,06,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "8,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,27,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "32,000"
+        }
+       ],
+       "net_profit": "27,16,000",
+       "business_income": "27,03,000",
+       "gross_total_income": "27,35,000",
+       "deductions": "1,50,000",
+       "total_income": "25,85,000"
+      }
+     ],
+     "error": null,
+     "ms": 1645,
+     "tokens_in": 3430,
+     "tokens_out": 207,
+     "cost_usd": 0.000447
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      5
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2025-26",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,29,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "6,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,55,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "38,000"
+        }
+       ],
+       "net_profit": "25,63,000",
+       "business_income": "25,43,000",
+       "gross_total_income": "25,81,000",
+       "deductions": "1,75,000",
+       "total_income": "24,06,000"
+      }
+     ],
+     "error": null,
+     "ms": 1626,
+     "tokens_in": 3430,
+     "tokens_out": 207,
+     "cost_usd": 0.000447
+    }
+   ]
+  ],
+  "bc18e5da6fdcaa1af01642fa52ecd828a335571548827431b2322c1934c33da0": [
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Rs. in Lakhs",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "for Example & Associates Chartered Accountants",
+       "income": [
+        {
+         "label": "By Professional receipts",
+         "amount": "74.11",
+         "previous": "64.14"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "0.04",
+         "previous": "0.30"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Salaries and wages",
+         "amount": "13.34",
+         "previous": "11.55"
+        },
+        {
+         "label": "To Rent",
+         "amount": "5.19",
+         "previous": "4.49"
+        },
+        {
+         "label": "To Office and other expenses",
+         "amount": "20.48",
+         "previous": "17.78"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "0.22",
+         "previous": "0.34"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "1.54",
+         "previous": "0.93"
+        }
+       ],
+       "net_profit": "33.38",
+       "net_profit_previous": "29.35"
+      }
+     ],
+     "error": null,
+     "ms": 2078,
+     "tokens_in": 3441,
+     "tokens_out": 317,
+     "cost_usd": 0.000503
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "Rs. in Lakhs",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "24.58",
+         "previous": "17.99"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "1.02",
+         "previous": "2.22"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1.20",
+         "previous": "1.20"
+        },
+        {
+         "label": "Sundry creditors",
+         "amount": "4.45",
+         "previous": "4.17"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "0.59",
+         "previous": "0.51"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "19.08",
+         "previous": "15.61"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1.50",
+         "previous": "1.50"
+        },
+        {
+         "label": "Sundry debtors",
+         "amount": "9.63",
+         "previous": "7.70"
+        },
+        {
+         "label": "Cash and bank balances",
+         "amount": "1.63",
+         "previous": "1.28"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rs. in Lakhs)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "17.99",
+       "opening_capital_previous": "9.18",
+       "profit_to_capital": "33.38",
+       "profit_to_capital_previous": "29.35",
+       "drawings": "26.79",
+       "drawings_previous": "20.54"
+      }
+     ],
+     "error": null,
+     "ms": 3348,
+     "tokens_in": 7258,
+     "tokens_out": 583,
+     "cost_usd": 0.0010170000000000001
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,54,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "15,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,85,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "20,000"
+        }
+       ],
+       "net_profit": "33,38,000",
+       "business_income": "33,22,000",
+       "gross_total_income": "33,42,000",
+       "deductions": "1,50,000",
+       "total_income": "31,92,000"
+      }
+     ],
+     "error": null,
+     "ms": 1697,
+     "tokens_in": 3430,
+     "tokens_out": 207,
+     "cost_usd": 0.000447
+    }
+   ],
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Rs. in Lakhs",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "for Example & Associates Chartered Accountants",
+       "income": [
+        {
+         "label": "By Professional receipts",
+         "amount": "74.11",
+         "previous": "64.14"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "0.04",
+         "previous": "0.30"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Salaries and wages",
+         "amount": "13.34",
+         "previous": "11.55"
+        },
+        {
+         "label": "To Rent",
+         "amount": "5.19",
+         "previous": "4.49"
+        },
+        {
+         "label": "To Office and other expenses",
+         "amount": "20.48",
+         "previous": "17.78"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "0.22",
+         "previous": "0.34"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "1.54",
+         "previous": "0.93"
+        }
+       ],
+       "net_profit": "33.38",
+       "net_profit_previous": "29.35"
+      }
+     ],
+     "error": null,
+     "ms": 2101,
+     "tokens_in": 3441,
+     "tokens_out": 317,
+     "cost_usd": 0.000503
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "Rs. in Lakhs",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "24.58",
+         "previous": "17.99"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "1.02",
+         "previous": "2.22"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1.20",
+         "previous": "1.20"
+        },
+        {
+         "label": "Sundry creditors",
+         "amount": "4.45",
+         "previous": "4.17"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "0.59",
+         "previous": "0.51"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "19.08",
+         "previous": "15.61"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1.50",
+         "previous": "1.50"
+        },
+        {
+         "label": "Sundry debtors",
+         "amount": "9.63",
+         "previous": "7.70"
+        },
+        {
+         "label": "Cash and bank balances",
+         "amount": "1.63",
+         "previous": "1.28"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rs. in Lakhs)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "17.99",
+       "opening_capital_previous": "9.18",
+       "profit_to_capital": "33.38",
+       "profit_to_capital_previous": "29.35",
+       "drawings": "26.79",
+       "drawings_previous": "20.54"
+      }
+     ],
+     "error": null,
+     "ms": 3223,
+     "tokens_in": 7258,
+     "tokens_out": 583,
+     "cost_usd": 0.0010170000000000001
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,54,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "15,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,85,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "20,000"
+        }
+       ],
+       "net_profit": "33,38,000",
+       "business_income": "33,22,000",
+       "gross_total_income": "33,42,000",
+       "deductions": "1,50,000",
+       "total_income": "31,92,000"
+      }
+     ],
+     "error": null,
+     "ms": 1660,
+     "tokens_in": 3430,
+     "tokens_out": 207,
+     "cost_usd": 0.000447
+    }
+   ],
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Rs. in Lakhs",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "Example & Associates, Chartered Accountants",
+       "income": [
+        {
+         "label": "By Professional receipts",
+         "amount": "74.11",
+         "previous": "64.14"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "0.04",
+         "previous": "0.30"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Salaries and wages",
+         "amount": "13.34",
+         "previous": "11.55"
+        },
+        {
+         "label": "To Rent",
+         "amount": "5.19",
+         "previous": "4.49"
+        },
+        {
+         "label": "To Office and other expenses",
+         "amount": "20.48",
+         "previous": "17.78"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "0.22",
+         "previous": "0.34"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "1.54",
+         "previous": "0.93"
+        }
+       ],
+       "net_profit": "33.38",
+       "net_profit_previous": "29.35"
+      }
+     ],
+     "error": null,
+     "ms": 2050,
+     "tokens_in": 3441,
+     "tokens_out": 317,
+     "cost_usd": 0.000503
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "Rs. in Lakhs",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "24.58",
+         "previous": "17.99"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "1.02",
+         "previous": "2.22"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1.20",
+         "previous": "1.20"
+        },
+        {
+         "label": "Sundry creditors",
+         "amount": "4.45",
+         "previous": "4.17"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "0.59",
+         "previous": "0.51"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "19.08",
+         "previous": "15.61"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1.50",
+         "previous": "1.50"
+        },
+        {
+         "label": "Sundry debtors",
+         "amount": "9.63",
+         "previous": "7.70"
+        },
+        {
+         "label": "Cash and bank balances",
+         "amount": "1.63",
+         "previous": "1.28"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rs. in Lakhs)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "17.99",
+       "opening_capital_previous": "9.18",
+       "profit_to_capital": "33.38",
+       "profit_to_capital_previous": "29.35",
+       "drawings": "26.79",
+       "drawings_previous": "20.54"
+      }
+     ],
+     "error": null,
+     "ms": 3140,
+     "tokens_in": 7258,
+     "tokens_out": 583,
+     "cost_usd": 0.0010170000000000001
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,54,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "15,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,85,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "20,000"
+        }
+       ],
+       "net_profit": "33,38,000",
+       "business_income": "33,22,000",
+       "gross_total_income": "33,42,000",
+       "deductions": "1,50,000",
+       "total_income": "31,92,000"
+      }
+     ],
+     "error": null,
+     "ms": 2432,
+     "tokens_in": 3430,
+     "tokens_out": 207,
+     "cost_usd": 0.000447
+    }
+   ]
+  ],
+  "14d56c30079585526d86fee4d0ba93a5abcb32a1d44656c0066a44ffbcc0049b": [
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Amount in Rs.",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "for Example & Associates, Chartered Accountants",
+       "income": [
+        {
+         "label": "By Professional receipts",
+         "amount": "46,72,000",
+         "previous": "38,79,000"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "27,000",
+         "previous": "10,000"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Salaries and wages",
+         "amount": "8,41,000",
+         "previous": "6,98,000"
+        },
+        {
+         "label": "To Rent",
+         "amount": "3,27,000",
+         "previous": "2,72,000"
+        },
+        {
+         "label": "To Office and other expenses",
+         "amount": "12,49,000",
+         "previous": "9,72,000"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "14,000",
+         "previous": "26,000"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "1,22,000",
+         "previous": "1,33,000"
+        }
+       ],
+       "net_profit": "21,46,000",
+       "net_profit_previous": "17,88,000"
+      }
+     ],
+     "error": null,
+     "ms": 3148,
+     "tokens_in": 3441,
+     "tokens_out": 340,
+     "cost_usd": 0.000514
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "(Rupees)",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "16,30,000",
+         "previous": "11,77,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "20,000",
+         "previous": "1,40,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Sundry creditors",
+         "amount": "2,80,000",
+         "previous": "2,52,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "37,000",
+         "previous": "31,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "12,27,000",
+         "previous": "10,27,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Sundry debtors",
+         "amount": "6,07,000",
+         "previous": "4,65,000"
+        },
+        {
+         "label": "Cash and bank balances",
+         "amount": "1,03,000",
+         "previous": "78,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "Rupees",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "11,77,000",
+       "opening_capital_previous": "6,41,000",
+       "profit_to_capital": "21,46,000",
+       "profit_to_capital_previous": "17,88,000",
+       "drawings": "16,93,000",
+       "drawings_previous": "12,52,000"
+      }
+     ],
+     "error": null,
+     "ms": 3411,
+     "tokens_in": 7258,
+     "tokens_out": 611,
+     "cost_usd": 0.001031
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,22,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "11,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,46,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "24,000"
+        }
+       ],
+       "net_profit": "21,46,000",
+       "business_income": "21,33,000",
+       "gross_total_income": "21,57,000",
+       "deductions": "1,50,000",
+       "total_income": "20,07,000"
+      }
+     ],
+     "error": null,
+     "ms": 1638,
+     "tokens_in": 3430,
+     "tokens_out": 207,
+     "cost_usd": 0.000447
+    }
+   ],
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Amount in Rs.",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "for Example & Associates, Chartered Accountants",
+       "income": [
+        {
+         "label": "By Professional receipts",
+         "amount": "46,72,000",
+         "previous": "38,79,000"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "27,000",
+         "previous": "10,000"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Salaries and wages",
+         "amount": "8,41,000",
+         "previous": "6,98,000"
+        },
+        {
+         "label": "To Rent",
+         "amount": "3,27,000",
+         "previous": "2,72,000"
+        },
+        {
+         "label": "To Office and other expenses",
+         "amount": "12,49,000",
+         "previous": "9,72,000"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "14,000",
+         "previous": "26,000"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "1,22,000",
+         "previous": "1,33,000"
+        }
+       ],
+       "net_profit": "21,46,000",
+       "net_profit_previous": "17,88,000"
+      }
+     ],
+     "error": null,
+     "ms": 2074,
+     "tokens_in": 3441,
+     "tokens_out": 340,
+     "cost_usd": 0.000514
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "Rupees",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "16,30,000",
+         "previous": "11,77,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "20,000",
+         "previous": "1,40,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Sundry creditors",
+         "amount": "2,80,000",
+         "previous": "2,52,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "37,000",
+         "previous": "31,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "12,27,000",
+         "previous": "10,27,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Sundry debtors",
+         "amount": "6,07,000",
+         "previous": "4,65,000"
+        },
+        {
+         "label": "Cash and bank balances",
+         "amount": "1,03,000",
+         "previous": "78,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "Rupees",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "11,77,000",
+       "opening_capital_previous": "6,41,000",
+       "profit_to_capital": "21,46,000",
+       "profit_to_capital_previous": "17,88,000",
+       "drawings": "16,93,000",
+       "drawings_previous": "12,52,000"
+      }
+     ],
+     "error": null,
+     "ms": 3314,
+     "tokens_in": 7258,
+     "tokens_out": 609,
+     "cost_usd": 0.00103
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,22,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "11,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,46,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "24,000"
+        }
+       ],
+       "net_profit": "21,46,000",
+       "business_income": "21,33,000",
+       "gross_total_income": "21,57,000",
+       "deductions": "1,50,000",
+       "total_income": "20,07,000"
+      }
+     ],
+     "error": null,
+     "ms": 1789,
+     "tokens_in": 3430,
+     "tokens_out": 207,
+     "cost_usd": 0.000447
+    }
+   ],
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Amount in Rs.",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "for Example & Associates, Chartered Accountants",
+       "income": [
+        {
+         "label": "By Professional receipts",
+         "amount": "46,72,000",
+         "previous": "38,79,000"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "27,000",
+         "previous": "10,000"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Salaries and wages",
+         "amount": "8,41,000",
+         "previous": "6,98,000"
+        },
+        {
+         "label": "To Rent",
+         "amount": "3,27,000",
+         "previous": "2,72,000"
+        },
+        {
+         "label": "To Office and other expenses",
+         "amount": "12,49,000",
+         "previous": "9,72,000"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "14,000",
+         "previous": "26,000"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "1,22,000",
+         "previous": "1,33,000"
+        }
+       ],
+       "net_profit": "21,46,000",
+       "net_profit_previous": "17,88,000"
+      }
+     ],
+     "error": null,
+     "ms": 2301,
+     "tokens_in": 3441,
+     "tokens_out": 340,
+     "cost_usd": 0.000514
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "Rupees",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "16,30,000",
+         "previous": "11,77,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "20,000",
+         "previous": "1,40,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Sundry creditors",
+         "amount": "2,80,000",
+         "previous": "2,52,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "37,000",
+         "previous": "31,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "12,27,000",
+         "previous": "10,27,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Sundry debtors",
+         "amount": "6,07,000",
+         "previous": "4,65,000"
+        },
+        {
+         "label": "Cash and bank balances",
+         "amount": "1,03,000",
+         "previous": "78,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "Rupees",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "11,77,000",
+       "opening_capital_previous": "6,41,000",
+       "profit_to_capital": "21,46,000",
+       "profit_to_capital_previous": "17,88,000",
+       "drawings": "16,93,000",
+       "drawings_previous": "12,52,000"
+      }
+     ],
+     "error": null,
+     "ms": 3427,
+     "tokens_in": 7258,
+     "tokens_out": 609,
+     "cost_usd": 0.00103
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,22,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "11,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,46,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "24,000"
+        }
+       ],
+       "net_profit": "21,46,000",
+       "business_income": "21,33,000",
+       "gross_total_income": "21,57,000",
+       "deductions": "1,50,000",
+       "total_income": "20,07,000"
+      }
+     ],
+     "error": null,
+     "ms": 1630,
+     "tokens_in": 3430,
+     "tokens_out": 207,
+     "cost_usd": 0.000447
+    }
+   ]
+  ],
+  "1317e588e92c4489f5e4affc2e5b0b886fb018f1ac496a4da1011da6050cc79a": [
+   [
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "constitution": "Proprietorship",
+       "registration_type": "Regular",
+       "liability_from": "01-04-2019",
+       "valid_from": "11-04-2019",
+       "valid_to": "Not Applicable",
+       "issued_on": "11-04-2019"
+      }
+     ],
+     "error": null,
+     "ms": 2048,
+     "tokens_in": 2935,
+     "tokens_out": 79,
+     "cost_usd": 0.000333
+    },
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      2
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Micro",
+       "classification_year": "2025-26",
+       "major_activity": "SERVICES",
+       "incorporated_on": "01/08/2016",
+       "commenced_on": "16/08/2016",
+       "registered_on": "03/09/2020"
+      }
+     ],
+     "error": null,
+     "ms": 2096,
+     "tokens_in": 2971,
+     "tokens_out": 82,
+     "cost_usd": 0.000338
+    }
+   ],
+   [
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "constitution": "Proprietorship",
+       "registration_type": "Regular",
+       "liability_from": "01-04-2019",
+       "valid_from": "11-04-2019",
+       "valid_to": "Not Applicable",
+       "issued_on": "11-04-2019"
+      }
+     ],
+     "error": null,
+     "ms": 1018,
+     "tokens_in": 2935,
+     "tokens_out": 79,
+     "cost_usd": 0.000333
+    },
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      2
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Micro",
+       "classification_year": "2025-26",
+       "major_activity": "SERVICES",
+       "incorporated_on": "01/08/2016",
+       "commenced_on": "16/08/2016",
+       "registered_on": "03/09/2020"
+      }
+     ],
+     "error": null,
+     "ms": 1280,
+     "tokens_in": 2971,
+     "tokens_out": 82,
+     "cost_usd": 0.000338
+    }
+   ],
+   [
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "constitution": "Proprietorship",
+       "registration_type": "Regular",
+       "liability_from": "01-04-2019",
+       "valid_from": "11-04-2019",
+       "valid_to": "Not Applicable",
+       "issued_on": "11-04-2019"
+      }
+     ],
+     "error": null,
+     "ms": 1926,
+     "tokens_in": 2935,
+     "tokens_out": 79,
+     "cost_usd": 0.000333
+    },
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      2
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Micro",
+       "classification_year": "2025-26",
+       "major_activity": "SERVICES",
+       "incorporated_on": "01/08/2016",
+       "commenced_on": "16/08/2016",
+       "registered_on": "03/09/2020"
+      }
+     ],
+     "error": null,
+     "ms": 1130,
+     "tokens_in": 2971,
+     "tokens_out": 82,
+     "cost_usd": 0.000338
+    }
+   ]
+  ],
+  "35fed12ed83cd50ac3a527d27210e6a93266ab5c44abab61ea0499ab9fc51f3c": [
+   [
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "constitution": "Partnership",
+       "registration_type": "Composition",
+       "liability_from": "01-10-2018",
+       "valid_from": "09-10-2018",
+       "valid_to": "Not Applicable",
+       "issued_on": "09-10-2018"
+      }
+     ],
+     "error": null,
+     "ms": 1007,
+     "tokens_in": 2935,
+     "tokens_out": 77,
+     "cost_usd": 0.000332
+    },
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      2
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Medium",
+       "classification_year": "2025-26",
+       "major_activity": "MANUFACTURING",
+       "incorporated_on": "02/04/2014",
+       "commenced_on": "14/04/2014",
+       "registered_on": "11/02/2021"
+      }
+     ],
+     "error": null,
+     "ms": 1089,
+     "tokens_in": 2971,
+     "tokens_out": 85,
+     "cost_usd": 0.00034
+    }
+   ],
+   [
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "constitution": "Partnership",
+       "registration_type": "Composition",
+       "liability_from": "01-10-2018",
+       "valid_from": "09-10-2018",
+       "valid_to": "Not Applicable",
+       "issued_on": "09-10-2018"
+      }
+     ],
+     "error": null,
+     "ms": 977,
+     "tokens_in": 2935,
+     "tokens_out": 77,
+     "cost_usd": 0.000332
+    },
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      2
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Medium",
+       "classification_year": "2025-26",
+       "major_activity": "MANUFACTURING",
+       "incorporated_on": "02/04/2014",
+       "commenced_on": "14/04/2014",
+       "registered_on": "11/02/2021"
+      }
+     ],
+     "error": null,
+     "ms": 1103,
+     "tokens_in": 2971,
+     "tokens_out": 85,
+     "cost_usd": 0.00034
+    }
+   ],
+   [
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "constitution": "Partnership",
+       "registration_type": "Composition",
+       "liability_from": "01-10-2018",
+       "valid_from": "09-10-2018",
+       "valid_to": "Not Applicable",
+       "issued_on": "09-10-2018"
+      }
+     ],
+     "error": null,
+     "ms": 884,
+     "tokens_in": 2935,
+     "tokens_out": 77,
+     "cost_usd": 0.000332
+    },
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      2
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Medium",
+       "classification_year": "2025-26",
+       "major_activity": "MANUFACTURING",
+       "incorporated_on": "02/04/2014",
+       "commenced_on": "14/04/2014",
+       "registered_on": "11/02/2021"
+      }
+     ],
+     "error": null,
+     "ms": 1069,
+     "tokens_in": 2971,
+     "tokens_out": 85,
+     "cost_usd": 0.00034
+    }
+   ]
+  ],
+  "a4048bbb108bc51b328af25d69eda76e186270156fa78b48321daa3f0b50219e": [
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Amount in Rs.",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "for Example & Associates Chartered Accountants",
+       "income": [
+        {
+         "label": "By Sales (net of GST)",
+         "amount": "88,01,000",
+         "previous": "78,42,000"
+        },
+        {
+         "label": "By Closing stock",
+         "amount": "10,56,000",
+         "previous": "9,02,000"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "23,000",
+         "previous": "5,000"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Opening stock",
+         "amount": "9,02,000",
+         "previous": "8,63,000"
+        },
+        {
+         "label": "To Purchases",
+         "amount": "70,96,000",
+         "previous": "61,91,000"
+        },
+        {
+         "label": "To Salaries and wages",
+         "amount": "3,08,000",
+         "previous": "2,74,000"
+        },
+        {
+         "label": "To Rent",
+         "amount": "1,06,000",
+         "previous": "94,000"
+        },
+        {
+         "label": "To General expenses",
+         "amount": "1,76,000",
+         "previous": "1,57,000"
+        },
+        {
+         "label": "To Interest on cash credit",
+         "amount": "44,000",
+         "previous": "43,000"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "26,000",
+         "previous": "38,000"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "94,000",
+         "previous": "1,21,000"
+        }
+       ],
+       "net_profit": "11,28,000",
+       "net_profit_previous": "9,68,000"
+      }
+     ],
+     "error": null,
+     "ms": 2398,
+     "tokens_in": 3441,
+     "tokens_out": 465,
+     "cost_usd": 0.000577
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "Rupees",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates, Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "19,22,000",
+         "previous": "13,67,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "1,44,000",
+         "previous": "2,64,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Cash credit from bank",
+         "amount": "4,40,000",
+         "previous": "4,31,000"
+        },
+        {
+         "label": "Trade payables",
+         "amount": "5,28,000",
+         "previous": "5,10,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "70,000",
+         "previous": "63,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "6,80,000",
+         "previous": "6,05,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Closing stock",
+         "amount": "10,56,000",
+         "previous": "9,02,000"
+        },
+        {
+         "label": "Trade receivables",
+         "amount": "11,44,000",
+         "previous": "9,41,000"
+        },
+        {
+         "label": "Cash and balance with bank",
+         "amount": "1,94,000",
+         "previous": "1,57,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rupees)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "13,67,000",
+       "opening_capital_previous": "10,77,000",
+       "profit_to_capital": "11,28,000",
+       "profit_to_capital_previous": "9,68,000",
+       "drawings": "5,73,000",
+       "drawings_previous": "6,78,000"
+      }
+     ],
+     "error": null,
+     "ms": 4150,
+     "tokens_in": 7258,
+     "tokens_out": 681,
+     "cost_usd": 0.001066
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "94,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "9,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,13,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "39,000"
+        }
+       ],
+       "net_profit": "11,28,000",
+       "business_income": "11,18,000",
+       "gross_total_income": "11,57,000",
+       "deductions": "1,75,000",
+       "total_income": "9,82,000"
+      }
+     ],
+     "error": null,
+     "ms": 1683,
+     "tokens_in": 3430,
+     "tokens_out": 205,
+     "cost_usd": 0.000445
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      5
+     ],
+     "printed": [
+      {
+       "assessment_year": "2025-26",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,21,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "8,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,45,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "23,000"
+        }
+       ],
+       "net_profit": "9,68,000",
+       "business_income": "9,52,000",
+       "gross_total_income": "9,75,000",
+       "deductions": "1,75,000",
+       "total_income": "8,00,000"
+      }
+     ],
+     "error": null,
+     "ms": 1666,
+     "tokens_in": 3430,
+     "tokens_out": 199,
+     "cost_usd": 0.000443
+    },
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      10
+     ],
+     "printed": [
+      {
+       "constitution": "Proprietorship",
+       "registration_type": "Regular",
+       "liability_from": "01-07-2017",
+       "valid_from": "01-07-2017",
+       "valid_to": "Not Applicable",
+       "issued_on": "25-01-2018"
+      }
+     ],
+     "error": null,
+     "ms": 1322,
+     "tokens_in": 2935,
+     "tokens_out": 79,
+     "cost_usd": 0.000333
+    },
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      11
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Micro",
+       "classification_year": "2025-26",
+       "major_activity": "TRADING",
+       "incorporated_on": "02/04/2014",
+       "commenced_on": "14/04/2014",
+       "registered_on": "11/02/2021"
+      }
+     ],
+     "error": null,
+     "ms": 1103,
+     "tokens_in": 2971,
+     "tokens_out": 81,
+     "cost_usd": 0.000338
+    }
+   ],
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Amount in Rs.",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "for Example & Associates Chartered Accountants",
+       "income": [
+        {
+         "label": "By Sales (net of GST)",
+         "amount": "88,01,000",
+         "previous": "78,42,000"
+        },
+        {
+         "label": "By Closing stock",
+         "amount": "10,56,000",
+         "previous": "9,02,000"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "23,000",
+         "previous": "5,000"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Opening stock",
+         "amount": "9,02,000",
+         "previous": "8,63,000"
+        },
+        {
+         "label": "To Purchases",
+         "amount": "70,96,000",
+         "previous": "61,91,000"
+        },
+        {
+         "label": "To Salaries and wages",
+         "amount": "3,08,000",
+         "previous": "2,74,000"
+        },
+        {
+         "label": "To Rent",
+         "amount": "1,06,000",
+         "previous": "94,000"
+        },
+        {
+         "label": "To General expenses",
+         "amount": "1,76,000",
+         "previous": "1,57,000"
+        },
+        {
+         "label": "To Interest on cash credit",
+         "amount": "44,000",
+         "previous": "43,000"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "26,000",
+         "previous": "38,000"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "94,000",
+         "previous": "1,21,000"
+        }
+       ],
+       "net_profit": "11,28,000",
+       "net_profit_previous": "9,68,000"
+      }
+     ],
+     "error": null,
+     "ms": 2590,
+     "tokens_in": 3441,
+     "tokens_out": 465,
+     "cost_usd": 0.000577
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "Rupees",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates, Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "19,22,000",
+         "previous": "13,67,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "1,44,000",
+         "previous": "2,64,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Cash credit from bank",
+         "amount": "4,40,000",
+         "previous": "4,31,000"
+        },
+        {
+         "label": "Trade payables",
+         "amount": "5,28,000",
+         "previous": "5,10,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "70,000",
+         "previous": "63,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "6,80,000",
+         "previous": "6,05,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Closing stock",
+         "amount": "10,56,000",
+         "previous": "9,02,000"
+        },
+        {
+         "label": "Trade receivables",
+         "amount": "11,44,000",
+         "previous": "9,41,000"
+        },
+        {
+         "label": "Cash and balance with bank",
+         "amount": "1,94,000",
+         "previous": "1,57,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rupees)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "13,67,000",
+       "opening_capital_previous": "10,77,000",
+       "profit_to_capital": "11,28,000",
+       "profit_to_capital_previous": "9,68,000",
+       "drawings": "5,73,000",
+       "drawings_previous": "6,78,000"
+      }
+     ],
+     "error": null,
+     "ms": 3744,
+     "tokens_in": 7258,
+     "tokens_out": 681,
+     "cost_usd": 0.001066
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "94,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "9,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,13,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "39,000"
+        }
+       ],
+       "net_profit": "11,28,000",
+       "business_income": "11,18,000",
+       "gross_total_income": "11,57,000",
+       "deductions": "1,75,000",
+       "total_income": "9,82,000"
+      }
+     ],
+     "error": null,
+     "ms": 1667,
+     "tokens_in": 3430,
+     "tokens_out": 205,
+     "cost_usd": 0.000445
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      5
+     ],
+     "printed": [
+      {
+       "assessment_year": "2025-26",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,21,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "8,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,45,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "23,000"
+        }
+       ],
+       "net_profit": "9,68,000",
+       "business_income": "9,52,000",
+       "gross_total_income": "9,75,000",
+       "deductions": "1,75,000",
+       "total_income": "8,00,000"
+      }
+     ],
+     "error": null,
+     "ms": 1623,
+     "tokens_in": 3430,
+     "tokens_out": 199,
+     "cost_usd": 0.000443
+    },
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      10
+     ],
+     "printed": [
+      {
+       "constitution": "Proprietorship",
+       "registration_type": "Regular",
+       "liability_from": "01-07-2017",
+       "valid_from": "01-07-2017",
+       "valid_to": "Not Applicable",
+       "issued_on": "25-01-2018"
+      }
+     ],
+     "error": null,
+     "ms": 998,
+     "tokens_in": 2935,
+     "tokens_out": 79,
+     "cost_usd": 0.000333
+    },
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      11
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Micro",
+       "classification_year": "2025-26",
+       "major_activity": "TRADING",
+       "incorporated_on": "02/04/2014",
+       "commenced_on": "14/04/2014",
+       "registered_on": "11/02/2021"
+      }
+     ],
+     "error": null,
+     "ms": 1099,
+     "tokens_in": 2971,
+     "tokens_out": 81,
+     "cost_usd": 0.000338
+    }
+   ],
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Amount in Rs.",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "for Example & Associates Chartered Accountants",
+       "income": [
+        {
+         "label": "By Sales (net of GST)",
+         "amount": "88,01,000",
+         "previous": "78,42,000"
+        },
+        {
+         "label": "By Closing stock",
+         "amount": "10,56,000",
+         "previous": "9,02,000"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "23,000",
+         "previous": "5,000"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Opening stock",
+         "amount": "9,02,000",
+         "previous": "8,63,000"
+        },
+        {
+         "label": "To Purchases",
+         "amount": "70,96,000",
+         "previous": "61,91,000"
+        },
+        {
+         "label": "To Salaries and wages",
+         "amount": "3,08,000",
+         "previous": "2,74,000"
+        },
+        {
+         "label": "To Rent",
+         "amount": "1,06,000",
+         "previous": "94,000"
+        },
+        {
+         "label": "To General expenses",
+         "amount": "1,76,000",
+         "previous": "1,57,000"
+        },
+        {
+         "label": "To Interest on cash credit",
+         "amount": "44,000",
+         "previous": "43,000"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "26,000",
+         "previous": "38,000"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "94,000",
+         "previous": "1,21,000"
+        }
+       ],
+       "net_profit": "11,28,000",
+       "net_profit_previous": "9,68,000"
+      }
+     ],
+     "error": null,
+     "ms": 2441,
+     "tokens_in": 3441,
+     "tokens_out": 465,
+     "cost_usd": 0.000577
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "Rupees",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "19,22,000",
+         "previous": "13,67,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "1,44,000",
+         "previous": "2,64,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Cash credit from bank",
+         "amount": "4,40,000",
+         "previous": "4,31,000"
+        },
+        {
+         "label": "Trade payables",
+         "amount": "5,28,000",
+         "previous": "5,10,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "70,000",
+         "previous": "63,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "6,80,000",
+         "previous": "6,05,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Closing stock",
+         "amount": "10,56,000",
+         "previous": "9,02,000"
+        },
+        {
+         "label": "Trade receivables",
+         "amount": "11,44,000",
+         "previous": "9,41,000"
+        },
+        {
+         "label": "Cash and balance with bank",
+         "amount": "1,94,000",
+         "previous": "1,57,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rupees)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "13,67,000",
+       "opening_capital_previous": "10,77,000",
+       "profit_to_capital": "11,28,000",
+       "profit_to_capital_previous": "9,68,000",
+       "drawings": "5,73,000",
+       "drawings_previous": "6,78,000"
+      }
+     ],
+     "error": null,
+     "ms": 4051,
+     "tokens_in": 7258,
+     "tokens_out": 680,
+     "cost_usd": 0.001066
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "Assessment Year : 2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "94,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "9,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,13,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "39,000"
+        }
+       ],
+       "net_profit": "11,28,000",
+       "business_income": "11,18,000",
+       "gross_total_income": "11,57,000",
+       "deductions": "1,75,000",
+       "total_income": "9,82,000"
+      }
+     ],
+     "error": null,
+     "ms": 1590,
+     "tokens_in": 3430,
+     "tokens_out": 205,
+     "cost_usd": 0.000445
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      5
+     ],
+     "printed": [
+      {
+       "assessment_year": "2025-26",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,21,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "8,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,45,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "23,000"
+        }
+       ],
+       "net_profit": "9,68,000",
+       "business_income": "9,52,000",
+       "gross_total_income": "9,75,000",
+       "deductions": "1,75,000",
+       "total_income": "8,00,000"
+      }
+     ],
+     "error": null,
+     "ms": 1690,
+     "tokens_in": 3430,
+     "tokens_out": 199,
+     "cost_usd": 0.000443
+    },
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      10
+     ],
+     "printed": [
+      {
+       "constitution": "Proprietorship",
+       "registration_type": "Regular",
+       "liability_from": "01-07-2017",
+       "valid_from": "01-07-2017",
+       "valid_to": "Not Applicable",
+       "issued_on": "25-01-2018"
+      }
+     ],
+     "error": null,
+     "ms": 1079,
+     "tokens_in": 2935,
+     "tokens_out": 79,
+     "cost_usd": 0.000333
+    },
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      11
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Micro",
+       "classification_year": "2025-26",
+       "major_activity": "TRADING",
+       "incorporated_on": "02/04/2014",
+       "commenced_on": "14/04/2014",
+       "registered_on": "11/02/2021"
+      }
+     ],
+     "error": null,
+     "ms": 1110,
+     "tokens_in": 2971,
+     "tokens_out": 81,
+     "cost_usd": 0.000338
+    }
+   ]
+  ],
+  "4e5c7dc97ef9a02a97ca71d7a9b47a5fc9f54df3503ea1ab0c92ec63277705d9": [
+   [
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Micro",
+       "classification_year": "2025-26",
+       "major_activity": "TRADING",
+       "incorporated_on": "02/04/2014",
+       "commenced_on": "14/04/2014",
+       "registered_on": "11/02/2021"
+      }
+     ],
+     "error": null,
+     "ms": 1064,
+     "tokens_in": 2971,
+     "tokens_out": 86,
+     "cost_usd": 0.00034
+    },
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      2
+     ],
+     "printed": [
+      {
+       "constitution": "Proprietorship",
+       "registration_type": "Casual Taxable Person",
+       "liability_from": "20-12-2026",
+       "valid_from": "20-12-2026",
+       "valid_to": "19-03-2027",
+       "issued_on": "15-12-2026"
+      }
+     ],
+     "error": null,
+     "ms": 860,
+     "tokens_in": 2935,
+     "tokens_out": 85,
+     "cost_usd": 0.000336
+    }
+   ],
+   [
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Micro",
+       "classification_year": "2025-26",
+       "major_activity": "TRADING",
+       "incorporated_on": "02/04/2014",
+       "commenced_on": "14/04/2014",
+       "registered_on": "11/02/2021"
+      }
+     ],
+     "error": null,
+     "ms": 1061,
+     "tokens_in": 2971,
+     "tokens_out": 81,
+     "cost_usd": 0.000338
+    },
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      2
+     ],
+     "printed": [
+      {
+       "constitution": "Proprietorship",
+       "registration_type": "Casual Taxable Person",
+       "liability_from": "20-12-2026",
+       "valid_from": "20-12-2026",
+       "valid_to": "19-03-2027",
+       "issued_on": "15-12-2026"
+      }
+     ],
+     "error": null,
+     "ms": 989,
+     "tokens_in": 2935,
+     "tokens_out": 85,
+     "cost_usd": 0.000336
+    }
+   ],
+   [
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Micro",
+       "classification_year": "2025-26",
+       "major_activity": "TRADING",
+       "incorporated_on": "02/04/2014",
+       "commenced_on": "14/04/2014",
+       "registered_on": "11/02/2021"
+      }
+     ],
+     "error": null,
+     "ms": 1061,
+     "tokens_in": 2971,
+     "tokens_out": 81,
+     "cost_usd": 0.000338
+    },
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      2
+     ],
+     "printed": [
+      {
+       "constitution": "Proprietorship",
+       "registration_type": "Casual Taxable Person",
+       "liability_from": "20-12-2026",
+       "valid_from": "20-12-2026",
+       "valid_to": "19-03-2027",
+       "issued_on": "15-12-2026"
+      }
+     ],
+     "error": null,
+     "ms": 954,
+     "tokens_in": 2935,
+     "tokens_out": 85,
+     "cost_usd": 0.000336
+    }
+   ]
+  ],
+  "a2f25470f3b388fe08666a5014ed6e3396c10994c190436767141d4e12d785fe": [
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Amount in Rs.",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "Example & Associates, Chartered Accountants",
+       "income": [
+        {
+         "label": "By Sales (net of GST)",
+         "amount": "88,01,000",
+         "previous": "78,42,000"
+        },
+        {
+         "label": "By Closing stock",
+         "amount": "10,56,000",
+         "previous": "9,02,000"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "23,000",
+         "previous": "5,000"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Opening stock",
+         "amount": "9,02,000",
+         "previous": "8,63,000"
+        },
+        {
+         "label": "To Purchases",
+         "amount": "70,96,000",
+         "previous": "61,91,000"
+        },
+        {
+         "label": "To Salaries and wages",
+         "amount": "3,08,000",
+         "previous": "2,74,000"
+        },
+        {
+         "label": "To Rent",
+         "amount": "1,06,000",
+         "previous": "94,000"
+        },
+        {
+         "label": "To General expenses",
+         "amount": "1,76,000",
+         "previous": "1,57,000"
+        },
+        {
+         "label": "To Interest on cash credit",
+         "amount": "44,000",
+         "previous": "43,000"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "26,000",
+         "previous": "38,000"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "94,000",
+         "previous": "1,21,000"
+        }
+       ],
+       "net_profit": "11,28,000",
+       "net_profit_previous": "9,68,000"
+      }
+     ],
+     "error": null,
+     "ms": 2497,
+     "tokens_in": 3441,
+     "tokens_out": 465,
+     "cost_usd": 0.000577
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "(Rupees)",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "19,22,000",
+         "previous": "13,67,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "1,44,000",
+         "previous": "2,64,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Cash credit from bank",
+         "amount": "4,40,000",
+         "previous": "4,31,000"
+        },
+        {
+         "label": "Trade payables",
+         "amount": "5,28,000",
+         "previous": "5,10,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "70,000",
+         "previous": "63,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "6,80,000",
+         "previous": "6,05,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Closing stock",
+         "amount": "10,56,000",
+         "previous": "9,02,000"
+        },
+        {
+         "label": "Trade receivables",
+         "amount": "11,44,000",
+         "previous": "9,41,000"
+        },
+        {
+         "label": "Cash and balance with bank",
+         "amount": "1,94,000",
+         "previous": "1,57,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rupees)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "13,67,000",
+       "opening_capital_previous": "10,77,000",
+       "profit_to_capital": "11,28,000",
+       "profit_to_capital_previous": "9,68,000",
+       "drawings": "5,73,000",
+       "drawings_previous": "6,78,000"
+      }
+     ],
+     "error": null,
+     "ms": 3863,
+     "tokens_in": 7258,
+     "tokens_out": 682,
+     "cost_usd": 0.001067
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "94,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "9,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,13,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "39,000"
+        }
+       ],
+       "net_profit": "11,28,000",
+       "business_income": "11,18,000",
+       "gross_total_income": "11,57,000",
+       "deductions": "1,75,000",
+       "total_income": "9,82,000"
+      }
+     ],
+     "error": null,
+     "ms": 1638,
+     "tokens_in": 3430,
+     "tokens_out": 197,
+     "cost_usd": 0.000441
+    },
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      5
+     ],
+     "printed": [
+      {
+       "constitution": "Partnership",
+       "registration_type": "Composition",
+       "liability_from": "01-10-2018",
+       "valid_from": "09-10-2018",
+       "valid_to": "Not Applicable",
+       "issued_on": "09-10-2018"
+      }
+     ],
+     "error": null,
+     "ms": 1468,
+     "tokens_in": 2935,
+     "tokens_out": 77,
+     "cost_usd": 0.000332
+    },
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      6
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Medium",
+       "classification_year": "2025-26",
+       "major_activity": "MANUFACTURING",
+       "incorporated_on": "02/04/2014",
+       "commenced_on": "14/04/2014",
+       "registered_on": "11/02/2021"
+      }
+     ],
+     "error": null,
+     "ms": 1149,
+     "tokens_in": 2971,
+     "tokens_out": 85,
+     "cost_usd": 0.00034
+    }
+   ],
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Amount in Rs.",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "Example & Associates, Chartered Accountants",
+       "income": [
+        {
+         "label": "By Sales (net of GST)",
+         "amount": "88,01,000",
+         "previous": "78,42,000"
+        },
+        {
+         "label": "By Closing stock",
+         "amount": "10,56,000",
+         "previous": "9,02,000"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "23,000",
+         "previous": "5,000"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Opening stock",
+         "amount": "9,02,000",
+         "previous": "8,63,000"
+        },
+        {
+         "label": "To Purchases",
+         "amount": "70,96,000",
+         "previous": "61,91,000"
+        },
+        {
+         "label": "To Salaries and wages",
+         "amount": "3,08,000",
+         "previous": "2,74,000"
+        },
+        {
+         "label": "To Rent",
+         "amount": "1,06,000",
+         "previous": "94,000"
+        },
+        {
+         "label": "To General expenses",
+         "amount": "1,76,000",
+         "previous": "1,57,000"
+        },
+        {
+         "label": "To Interest on cash credit",
+         "amount": "44,000",
+         "previous": "43,000"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "26,000",
+         "previous": "38,000"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "94,000",
+         "previous": "1,21,000"
+        }
+       ],
+       "net_profit": "11,28,000",
+       "net_profit_previous": "9,68,000"
+      }
+     ],
+     "error": null,
+     "ms": 4255,
+     "tokens_in": 3441,
+     "tokens_out": 465,
+     "cost_usd": 0.000577
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "Rupees",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "19,22,000",
+         "previous": "13,67,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "1,44,000",
+         "previous": "2,64,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Cash credit from bank",
+         "amount": "4,40,000",
+         "previous": "4,31,000"
+        },
+        {
+         "label": "Trade payables",
+         "amount": "5,28,000",
+         "previous": "5,10,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "70,000",
+         "previous": "63,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "6,80,000",
+         "previous": "6,05,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Closing stock",
+         "amount": "10,56,000",
+         "previous": "9,02,000"
+        },
+        {
+         "label": "Trade receivables",
+         "amount": "11,44,000",
+         "previous": "9,41,000"
+        },
+        {
+         "label": "Cash and balance with bank",
+         "amount": "1,94,000",
+         "previous": "1,57,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rupees)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "13,67,000",
+       "opening_capital_previous": "10,77,000",
+       "profit_to_capital": "11,28,000",
+       "profit_to_capital_previous": "9,68,000",
+       "drawings": "5,73,000",
+       "drawings_previous": "6,78,000"
+      }
+     ],
+     "error": null,
+     "ms": 3844,
+     "tokens_in": 7258,
+     "tokens_out": 680,
+     "cost_usd": 0.001066
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "94,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "9,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,13,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "39,000"
+        }
+       ],
+       "net_profit": "11,28,000",
+       "business_income": "11,18,000",
+       "gross_total_income": "11,57,000",
+       "deductions": "1,75,000",
+       "total_income": "9,82,000"
+      }
+     ],
+     "error": null,
+     "ms": 1789,
+     "tokens_in": 3430,
+     "tokens_out": 197,
+     "cost_usd": 0.000441
+    },
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      5
+     ],
+     "printed": [
+      {
+       "constitution": "Partnership",
+       "registration_type": "Composition",
+       "liability_from": "01-10-2018",
+       "valid_from": "09-10-2018",
+       "valid_to": "Not Applicable",
+       "issued_on": "09-10-2018"
+      }
+     ],
+     "error": null,
+     "ms": 1153,
+     "tokens_in": 2935,
+     "tokens_out": 77,
+     "cost_usd": 0.000332
+    },
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      6
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Medium",
+       "classification_year": "2025-26",
+       "major_activity": "MANUFACTURING",
+       "incorporated_on": "02/04/2014",
+       "commenced_on": "14/04/2014",
+       "registered_on": "11/02/2021"
+      }
+     ],
+     "error": null,
+     "ms": 1095,
+     "tokens_in": 2971,
+     "tokens_out": 85,
+     "cost_usd": 0.00034
+    }
+   ],
+   [
+    {
+     "kind": "profit_and_loss",
+     "pages": [
+      1
+     ],
+     "printed": [
+      {
+       "unit": "Amount in Rs.",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": "Example & Associates, Chartered Accountants",
+       "income": [
+        {
+         "label": "By Sales (net of GST)",
+         "amount": "88,01,000",
+         "previous": "78,42,000"
+        },
+        {
+         "label": "By Closing stock",
+         "amount": "10,56,000",
+         "previous": "9,02,000"
+        },
+        {
+         "label": "By Miscellaneous income",
+         "amount": "23,000",
+         "previous": "5,000"
+        }
+       ],
+       "expenses": [
+        {
+         "label": "To Opening stock",
+         "amount": "9,02,000",
+         "previous": "8,63,000"
+        },
+        {
+         "label": "To Purchases",
+         "amount": "70,96,000",
+         "previous": "61,91,000"
+        },
+        {
+         "label": "To Salaries and wages",
+         "amount": "3,08,000",
+         "previous": "2,74,000"
+        },
+        {
+         "label": "To Rent",
+         "amount": "1,06,000",
+         "previous": "94,000"
+        },
+        {
+         "label": "To General expenses",
+         "amount": "1,76,000",
+         "previous": "1,57,000"
+        },
+        {
+         "label": "To Interest on cash credit",
+         "amount": "44,000",
+         "previous": "43,000"
+        },
+        {
+         "label": "To Interest on term loan",
+         "amount": "26,000",
+         "previous": "38,000"
+        },
+        {
+         "label": "To Depreciation",
+         "amount": "94,000",
+         "previous": "1,21,000"
+        }
+       ],
+       "net_profit": "11,28,000",
+       "net_profit_previous": "9,68,000"
+      }
+     ],
+     "error": null,
+     "ms": 2961,
+     "tokens_in": 3441,
+     "tokens_out": 465,
+     "cost_usd": 0.000577
+    },
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      2,
+      3
+     ],
+     "printed": [
+      {
+       "unit": "(Rupees)",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "For Example & Associates Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "19,22,000",
+         "previous": "13,67,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "1,44,000",
+         "previous": "2,64,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Cash credit from bank",
+         "amount": "4,40,000",
+         "previous": "4,31,000"
+        },
+        {
+         "label": "Trade payables",
+         "amount": "5,28,000",
+         "previous": "5,10,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "70,000",
+         "previous": "63,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "6,80,000",
+         "previous": "6,05,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Closing stock",
+         "amount": "10,56,000",
+         "previous": "9,02,000"
+        },
+        {
+         "label": "Trade receivables",
+         "amount": "11,44,000",
+         "previous": "9,41,000"
+        },
+        {
+         "label": "Cash and balance with bank",
+         "amount": "1,94,000",
+         "previous": "1,57,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rupees)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "13,67,000",
+       "opening_capital_previous": "10,77,000",
+       "profit_to_capital": "11,28,000",
+       "profit_to_capital_previous": "9,68,000",
+       "drawings": "5,73,000",
+       "drawings_previous": "6,78,000"
+      }
+     ],
+     "error": null,
+     "ms": 3725,
+     "tokens_in": 7258,
+     "tokens_out": 682,
+     "cost_usd": 0.001067
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      4
+     ],
+     "printed": [
+      {
+       "assessment_year": "2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "94,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "9,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,13,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "39,000"
+        }
+       ],
+       "net_profit": "11,28,000",
+       "business_income": "11,18,000",
+       "gross_total_income": "11,57,000",
+       "deductions": "1,75,000",
+       "total_income": "9,82,000"
+      }
+     ],
+     "error": null,
+     "ms": 1560,
+     "tokens_in": 3430,
+     "tokens_out": 197,
+     "cost_usd": 0.000441
+    },
+    {
+     "kind": "gst_certificate",
+     "pages": [
+      5
+     ],
+     "printed": [
+      {
+       "constitution": "Partnership",
+       "registration_type": "Composition",
+       "liability_from": "01-10-2018",
+       "valid_from": "09-10-2018",
+       "valid_to": "Not Applicable",
+       "issued_on": "09-10-2018"
+      }
+     ],
+     "error": null,
+     "ms": 1166,
+     "tokens_in": 2935,
+     "tokens_out": 77,
+     "cost_usd": 0.000332
+    },
+    {
+     "kind": "udyam_certificate",
+     "pages": [
+      6
+     ],
+     "printed": [
+      {
+       "enterprise_type": "Medium",
+       "classification_year": "2025-26",
+       "major_activity": "MANUFACTURING",
+       "incorporated_on": "02/04/2014",
+       "commenced_on": "14/04/2014",
+       "registered_on": "11/02/2021"
+      }
+     ],
+     "error": null,
+     "ms": 1399,
+     "tokens_in": 2971,
+     "tokens_out": 85,
+     "cost_usd": 0.00034
+    }
+   ]
+  ],
+  "f16a10faa72becfe8b927a766ed682890e9e52ed80ccea686794d0805aef299e": [
+   [
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      1,
+      2
+     ],
+     "printed": [
+      {
+       "unit": "(Rupees)",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "Example & Associates, Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "16,30,000",
+         "previous": "11,77,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "20,000",
+         "previous": "1,40,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Sundry creditors",
+         "amount": "2,80,000",
+         "previous": "2,52,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "37,000",
+         "previous": "31,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "12,27,000",
+         "previous": "10,27,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Sundry debtors",
+         "amount": "6,07,000",
+         "previous": "4,65,000"
+        },
+        {
+         "label": "Cash and bank balances",
+         "amount": "1,03,000",
+         "previous": "78,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rupees)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "11,77,000",
+       "opening_capital_previous": "6,41,000",
+       "profit_to_capital": "21,46,000",
+       "profit_to_capital_previous": "17,88,000",
+       "drawings": "16,93,000",
+       "drawings_previous": "12,52,000"
+      }
+     ],
+     "error": null,
+     "ms": 3626,
+     "tokens_in": 7258,
+     "tokens_out": 613,
+     "cost_usd": 0.001032
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      3
+     ],
+     "printed": [
+      {
+       "assessment_year": "2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,22,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "11,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,46,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "24,000"
+        }
+       ],
+       "net_profit": "21,46,000",
+       "business_income": "21,33,000",
+       "gross_total_income": "21,57,000",
+       "deductions": "1,50,000",
+       "total_income": "20,07,000"
+      }
+     ],
+     "error": null,
+     "ms": 1654,
+     "tokens_in": 3430,
+     "tokens_out": 199,
+     "cost_usd": 0.000443
+    }
+   ],
+   [
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      1,
+      2
+     ],
+     "printed": [
+      {
+       "unit": "(Rupees)",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "Example & Associates, Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "16,30,000",
+         "previous": "11,77,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "20,000",
+         "previous": "1,40,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Sundry creditors",
+         "amount": "2,80,000",
+         "previous": "2,52,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "37,000",
+         "previous": "31,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "12,27,000",
+         "previous": "10,27,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Sundry debtors",
+         "amount": "6,07,000",
+         "previous": "4,65,000"
+        },
+        {
+         "label": "Cash and bank balances",
+         "amount": "1,03,000",
+         "previous": "78,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rupees)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "11,77,000",
+       "opening_capital_previous": "6,41,000",
+       "profit_to_capital": "21,46,000",
+       "profit_to_capital_previous": "17,88,000",
+       "drawings": "16,93,000",
+       "drawings_previous": "12,52,000"
+      }
+     ],
+     "error": null,
+     "ms": 3647,
+     "tokens_in": 7258,
+     "tokens_out": 613,
+     "cost_usd": 0.001032
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      3
+     ],
+     "printed": [
+      {
+       "assessment_year": "2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,22,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "11,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,46,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "24,000"
+        }
+       ],
+       "net_profit": "21,46,000",
+       "business_income": "21,33,000",
+       "gross_total_income": "21,57,000",
+       "deductions": "1,50,000",
+       "total_income": "20,07,000"
+      }
+     ],
+     "error": null,
+     "ms": 2310,
+     "tokens_in": 3430,
+     "tokens_out": 199,
+     "cost_usd": 0.000443
+    }
+   ],
+   [
+    {
+     "kind": "balance_sheet",
+     "pages": [
+      1,
+      2
+     ],
+     "printed": [
+      {
+       "unit": "(Rupees)",
+       "year_ended": "As at 31.03.2026",
+       "previous_year_ended": "As at 31.03.2025",
+       "certified_by": "Example & Associates, Chartered Accountants",
+       "liabilities": [
+        {
+         "label": "Proprietor's capital account",
+         "amount": "16,30,000",
+         "previous": "11,77,000"
+        },
+        {
+         "label": "Term loan from bank",
+         "amount": "20,000",
+         "previous": "1,40,000"
+        },
+        {
+         "label": "Term loan instalments due within 12 months",
+         "amount": "1,20,000",
+         "previous": "1,20,000"
+        },
+        {
+         "label": "Sundry creditors",
+         "amount": "2,80,000",
+         "previous": "2,52,000"
+        },
+        {
+         "label": "Expenses payable",
+         "amount": "37,000",
+         "previous": "31,000"
+        }
+       ],
+       "assets": [
+        {
+         "label": "Fixed assets (net of depreciation)",
+         "amount": "12,27,000",
+         "previous": "10,27,000"
+        },
+        {
+         "label": "Security deposits",
+         "amount": "1,50,000",
+         "previous": "1,50,000"
+        },
+        {
+         "label": "Sundry debtors",
+         "amount": "6,07,000",
+         "previous": "4,65,000"
+        },
+        {
+         "label": "Cash and bank balances",
+         "amount": "1,03,000",
+         "previous": "78,000"
+        }
+       ],
+       "opening_capital": null,
+       "opening_capital_previous": null,
+       "profit_to_capital": null,
+       "profit_to_capital_previous": null,
+       "drawings": null,
+       "drawings_previous": null
+      },
+      {
+       "unit": "(Rupees)",
+       "year_ended": "31.03.2026",
+       "previous_year_ended": "31.03.2025",
+       "certified_by": null,
+       "liabilities": [],
+       "assets": [],
+       "opening_capital": "11,77,000",
+       "opening_capital_previous": "6,41,000",
+       "profit_to_capital": "21,46,000",
+       "profit_to_capital_previous": "17,88,000",
+       "drawings": "16,93,000",
+       "drawings_previous": "12,52,000"
+      }
+     ],
+     "error": null,
+     "ms": 3446,
+     "tokens_in": 7258,
+     "tokens_out": 613,
+     "cost_usd": 0.001032
+    },
+    {
+     "kind": "computation",
+     "pages": [
+      3
+     ],
+     "printed": [
+      {
+       "assessment_year": "2026-27",
+       "added": [
+        {
+         "label": "Depreciation as per books",
+         "amount": "1,22,000"
+        },
+        {
+         "label": "Expenses disallowed",
+         "amount": "11,000"
+        }
+       ],
+       "deducted": [
+        {
+         "label": "Depreciation as per Income-tax Act",
+         "amount": "1,46,000"
+        }
+       ],
+       "other_income": [
+        {
+         "label": "Interest on savings and deposits",
+         "amount": "24,000"
+        }
+       ],
+       "net_profit": "21,46,000",
+       "business_income": "21,33,000",
+       "gross_total_income": "21,57,000",
+       "deductions": "1,50,000",
+       "total_income": "20,07,000"
+      }
+     ],
+     "error": null,
+     "ms": 1871,
+     "tokens_in": 3430,
+     "tokens_out": 199,
+     "cost_usd": 0.000443
+    }
+   ]
+  ]
+ }
+}

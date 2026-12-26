@@ -1,0 +1,15 @@
+[
+ {
+  "run": "live, 2026-12-26",
+  "versions": [
+   "certificates-v1",
+   "financials-v1"
+  ],
+  "rules": "business-text-v5",
+  "set": "held_out_4",
+  "right": 615,
+  "wrong": 0,
+  "blank": 117,
+  "meets": false
+ }
+]
