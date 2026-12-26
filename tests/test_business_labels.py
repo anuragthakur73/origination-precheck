@@ -32,3 +32,7 @@ def test_a_wrong_first_proposal_is_counted_even_when_the_officer_puts_it_right(t
 def test_the_budget_stops_the_recording_before_the_next_run(tmp_path, monkeypatch):
     monkeypatch.setattr(E, "RECORDING", tmp_path / "eval.json")
     assert E.record(budget=0.0, make_client=lambda: None)["runs"] == {}
+
+def test_the_first_live_run_scores_as_the_adr_says():
+    m = E.score(json.loads(E.RECORDING.read_text(encoding="utf-8")), "memo-agent-v1")
+    assert (m["runs"], m["right"], m["wrong_outcome"], m["heads_right"], m["heads"]) == (13, 13, 0, 4, 5)

@@ -4,8 +4,7 @@
 #   python -m eval.memo_agent --record --env ..\bank-policy-qa\.env    every case in business/memo_cases.json once: calls Claude Opus 5.5
 #   python -m eval.memo_agent --record --only M04 --repeat 5 --env ..\bank-policy-qa\.env
 #
-# Cost, an estimate until the first run: about USD 2 for the 13 cases, from the Appraisal copilot's median of USD 0.15 a run on the same model
-# and loop. Each run stops once it reaches USD 0.50, and --budget stops the whole recording. The officer is scripted. A --record run adds to
+# Cost: the 13 cases took USD 1.16 on 26 Dec 2026, a median of USD 0.085 a run. Each run stops once it reaches USD 0.50, and --budget stops the whole recording. The officer is scripted. A --record run adds to
 # agent/memo_runs/eval.json and never replaces earlier runs.
 import argparse, collections, dataclasses, datetime, json, pathlib, re, statistics, time
 

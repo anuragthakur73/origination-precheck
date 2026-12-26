@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 logs/
 .env
+key.txt
 /reports/
 /build/
 /web/node_modules/

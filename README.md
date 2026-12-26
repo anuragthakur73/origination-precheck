@@ -259,7 +259,7 @@ after a change to `golden/build.py` ([list of golden files and how to review one
 | `business/` | Three made-up business borrowers worked by hand from the draft business-loan rules, before any calculator ([ADR-025](docs/adr/025-business-loan-cases.md)) |
 | `business/labels_v1/` | 30 made-up business loans reviewed by an outside practitioner (1 year in MSME lending) with the rulebook in view: 27 of 30 agree (`python -m eval.business_labels`) ([results](business/labels_v1/RESULTS.md)) |
 | `appraisal/business_rulebook.py` | Business loans: eight ratios and one recommended outcome from confirmed figures, limits read from the draft policy; not connected to any screen yet ([ADR-032](docs/adr/032-business-rulebook.md)) |
-| `appraisal/memo_agent.py`, `memo.py` | The credit memo assistant for business loans: proposes heads for unusual account lines, asks the officer, drafts the memo; no live run yet ([ADR-033](docs/adr/033-credit-memo-assistant.md)) |
+| `appraisal/memo_agent.py`, `memo.py` | The credit memo assistant for business loans: proposes heads for unusual account lines, asks the officer, drafts the memo; first live run: 13 of 13 outcomes right, 4 of 5 unusual lines ([ADR-033](docs/adr/033-credit-memo-assistant.md)) |
 | `precheck/rules.py`, `rules_snapshot/` | Rules by product and date: saved from 1A, or live |
 | `precheck/report.py`, `docs/reports/` | The officer's report (Markdown + HTML); example reports, rebuilt and checked in CI |
 | `precheck/application.py`, `documents.py`, `api.py` | Project 2: the application record, salary slips with the officer-confirm step, the API |

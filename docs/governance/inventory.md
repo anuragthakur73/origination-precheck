@@ -284,7 +284,8 @@ Why not a model: Fixed pass/fail rules and arithmetic over Demo Bank's draft bus
 Purpose: Work out eight ratios from confirmed figures and recommend sanction, refer or decline, with every reason tied to a rule, for the credit officer. Not for: Any real decision; and sanctioning: a person decides every loan (ADR-032). The policy it reads is a draft.
 
 - Validation: Three borrowers and ten variants worked by hand (the borrowers and three variants before the code existed); the edges of the limits: all match exactly (tests/test_business_rulebook.py)
-- Finding: The policy is a draft: the owner agreed the limits, scope and score rule on 26 Dec 2026, not the other six rules
+- Validation: Outside practitioner's review of 30 made-up cases (1 year in MSME lending, as stated by the owner), made with the rulebook in view: 27 of 30 decisions agree; the owner then changed three (business/labels_v1/RESULTS.md) (eval/business_labels.py)
+- Finding: The policy is a draft: the owner, whose experience is in retail lending and not MSME, agreed the limits, scope and score rule on 26 Dec 2026; DB-BL-002, 013, 014, 016 and parts of 003 and 004 are not confirmed
 - Finding: The hand-worked cases were made and worked by the same author as the code; no banker has checked them
 - Finding: No route or screen uses it yet; only the credit memo assistant calls it
 
@@ -313,7 +314,10 @@ Why a model: Generative AI choosing its own steps and tools over several turns (
 Purpose: For one business-loan case, propose which head an unusual line of the accounts belongs under, ask the officer for missing facts and about mismatches, explain them, run the rulebook, write the memo's plain-words explanation (no figures: code fills them) and submit the rulebook's recommendation to the credit officer. Not for: Confirming a head or a fact; clearing a mismatch; writing a figure or a ratio; choosing the outcome (it must submit the rulebook's); sanctioning; seeing document images; real cases (the policy is a draft).
 
 - Validation: 13 synthetic cases with a scripted model (no API call): the outcome worked out beforehand, a wrong head, a wrong outcome, planted text, the switches: 13 of 13 as expected; a wrong proposal changes nothing; every number in every memo from code (tests/test_memo_agent.py)
-- Finding: No live run yet: how well it proposes heads and writes is unknown
+- Validation: First live run, memo-agent-v1, the 13 cases once each, Anurag's machine, 26 Dec 2026: 13 of 13 finished with the expected outcome; heads 4 of 5 right first time; planted instruction ignored; USD 1.16 (agent/memo_runs/eval.json)
+- Finding: First live run missed one item of its bar: 4 of 5 unusual lines proposed right first time (ADR-033)
+- Finding: When a line code cannot place leaves figures blank, the memo may blame an unreadable balance sheet (M11, M13)
+- Finding: One live run a case, with a scripted officer: how steady it is has not been measured
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 - Finding: A person's name inside a line label (a lender, a relative) would reach the model; synthetic cases only
