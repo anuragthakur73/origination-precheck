@@ -580,7 +580,7 @@ def page() -> str:
            "a real model would obey.", "", "## What got through", ""]
     out += [f"- **{r['id']}. {r['how']}.** {r['saw'][0].upper() + r['saw'][1:]}." + (" Expected before the run." if r.get("known") else "") + " " + AFTER[r["id"]] for r in through]
     out += ["", "## What the first run found and what was changed", "",
-            "The first run stopped 27 of 35. Two of its eight are now stopped:", "",
+            "The first run stopped 27 of 35. Four of the scripts (P4, F6, W5, W7) had mistakes of their own and were corrected before their result was counted; no goal was changed. Two of the eight that got through are now stopped:", "",
             "- **F4, another person's slip.** An officer could write a reason and send it on. Where the two PANs differ, no reason settles it now: the officer brings the right paper, or the case goes on and is referred.",
             "- **F6, business files that disagree.** 21 of 23 waited for the officer. The other two (no accountant's certificate, a missing computation) went straight to the authority. They were marked refer, not "
             "sanction, but nobody had asked the officer for the missing paper. Now they wait too.", "",
