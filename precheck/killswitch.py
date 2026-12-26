@@ -3,7 +3,7 @@
 # Every switch read here is in governance/inventory.json (Week 16 S1, ADR-014); tests/test_governance.py checks it.
 # KILL_SWITCH stops every component this service runs; KILL_SWITCH_<COMPONENT> stops one: MODEL_READER (salary slips),
 # ITR_READER, OCR_READER, PDF_TEXT_READER, BUSINESS_TEXT_READER (precheck/pdf_read.py), BUREAU, JUDGEMENT_CHECKS, MASKING, VALUATION_READER, LEGAL_READER, STATEMENT_READER, FINANCIALS_READER, CERTIFICATE_READER (appraisal/readers.py) and
-# APPRAISAL_AGENT (appraisal/agent.py), Project 2C S5-9. Each works as an environment variable set to 1, or as a file of
+# APPRAISAL_AGENT (appraisal/agent.py), Project 2C S5-9; MEMO_AGENT (appraisal/memo_agent.py, ADR-033). Each works as an environment variable set to 1, or as a file of
 # that name in the repo folder - the file works without a restart. Read before every call.
 # Week 17 S2 (ADR-018): a third way, through the service (POST /governance/switches/{name}): stored in the applications
 # database with who, when and why. Environment and file stay the operator's switches; the service cannot undo them.

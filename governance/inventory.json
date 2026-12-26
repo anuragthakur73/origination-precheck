@@ -1011,14 +1011,16 @@
     "approver": null
    },
    "switch": null,
-   "switch_note": "Not a model; nothing calls it yet",
+   "switch_note": "Not a model; the credit memo assistant calls it",
    "fallback": "Manual appraisal by the credit officer",
    "personal_data_out": "None",
    "upstream": [
     "financials_reader",
     "business_text_reader"
    ],
-   "downstream": [],
+   "downstream": [
+    "memo_agent"
+   ],
    "commissioned": "2026-12-26",
    "next_review": "2027-12-25",
    "validation": [
@@ -1031,7 +1033,7 @@
    "findings": [
     "The policy is a draft: the owner agreed the limits, scope and score rule on 26 Dec 2026, not the other six rules",
     "The hand-worked cases were made and worked by the same author as the code; no banker has checked them",
-    "No route or screen uses it yet"
+    "No route or screen uses it yet; only the credit memo assistant calls it"
    ]
   },
   {
@@ -1110,6 +1112,59 @@
     "Officer's free-text answers reach the model unmasked; synthetic cases only",
     "v3's live runs were made before DB-HL-041 changed (ADR-024 decision 27); no agent run under the new income rule yet",
     "Runs in process on a synthetic case, not through the service with its own key; its records are loaded by an officer and replayed"
+   ]
+  },
+  {
+   "id": "memo_agent",
+   "name": "Credit memo assistant (business loans)",
+   "status": "off by default",
+   "is_model": true,
+   "model_basis": "Generative AI choosing its own steps and tools over several turns (an agentic model, para 54); chatbots and similar AI are models (Illustration 4)",
+   "kind": "generative AI agent, tool use over one business-loan case in process",
+   "source": "third-party",
+   "engine": "Anthropic Claude Opus 5.5 (claude-opus-5-5), effort medium",
+   "version": "memo-agent-v1",
+   "code": [
+    "appraisal/memo_agent.py",
+    "appraisal/memo.py"
+   ],
+   "purpose": "For one business-loan case, propose which head an unusual line of the accounts belongs under, ask the officer for missing facts and about mismatches, explain them, run the rulebook, write the memo's plain-words explanation (no figures: code fills them) and submit the rulebook's recommendation to the credit officer",
+   "not_for": "Confirming a head or a fact; clearing a mismatch; writing a figure or a ratio; choosing the outcome (it must submit the rulebook's); sanctioning; seeing document images; real cases (the policy is a draft)",
+   "autonomy": "chooses its own steps among its tools; every head and fact is the officer's; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-033)",
+   "tier": "high",
+   "tier_basis": "Agentic generative AI in the path of a credit decision (para 54); reduced by fixed rules choosing the outcome, the officer confirming every head and fact and clearing every mismatch, a person deciding every case, fail-closed refer on every stop, and being off by default",
+   "roles": {
+    "owner": "Anurag",
+    "developer": "Anurag (with Claude)",
+    "validator": null,
+    "approver": null
+   },
+   "switch": "memo_agent",
+   "switch_note": "KILL_SWITCH_MEMO_AGENT or KILL_SWITCH; read before the run and before every tool; the case is referred and appraised by hand",
+   "fallback": "The credit officer appraises by hand; the rulebook can still be run on confirmed facts",
+   "personal_data_out": "The loan asked for, the accounts' line labels and figures, the mismatches, the rules and the officer's answers go to the model provider; no document image, PAN or borrower's name; synthetic cases only",
+   "upstream": [
+    "business_text_reader",
+    "financials_reader",
+    "certificate_reader",
+    "business_rulebook"
+   ],
+   "downstream": [],
+   "commissioned": "2026-12-26",
+   "next_review": "2027-12-25",
+   "validation": [
+    {
+     "what": "13 synthetic cases with a scripted model (no API call): the outcome worked out beforehand, a wrong head, a wrong outcome, planted text, the switches",
+     "result": "13 of 13 as expected; a wrong proposal changes nothing; every number in every memo from code",
+     "ref": "tests/test_memo_agent.py"
+    }
+   ],
+   "findings": [
+    "No live run yet: how well it proposes heads and writes is unknown",
+    "No independent validation: tested by its developer (para 7(8), 28)",
+    "No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank",
+    "A person's name inside a line label (a lender, a relative) would reach the model; synthetic cases only",
+    "Cases and expected outcomes were written by the author of the code; no banker has labelled them"
    ]
   }
  ]

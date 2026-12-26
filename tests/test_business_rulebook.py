@@ -13,7 +13,7 @@ POL = B.policy(DOC["policy"]["version"])
 
 def facts(cid="BC2", **over):
     c = CASES[cid]
-    fig = c["figures"] | {"previous_net_profit": 100000} | over.pop("figures", {})
+    fig = c["figures"] | {"previous_net_profit": 100000, "other_interest": 0} | over.pop("figures", {})
     return replace(B.Facts("officer-1", c["borrower"], {k: v for k, v in fig.items() if v is not None}, B.NewLoan(**c["new_term_loan"]),
                            findings=(), npa=False, wilful_defaulter=False, owner_score=750), **over)
 

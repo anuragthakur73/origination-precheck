@@ -63,7 +63,7 @@ def problems(narrative: str, allowed=None, rules=()) -> list[str]:
                    "e.g. {amount}; code fills it; a rule is named by its id, e.g. DB-HL-040")
     unknown = sorted({p for p in PLACEHOLDER.findall(n)} - set(allowed or PLACEHOLDERS))
     if unknown:
-        out.append(f"unknown placeholders: {', '.join(unknown)}; use only {', '.join(PLACEHOLDERS)}")
+        out.append(f"unknown placeholders: {', '.join(unknown)}; use only {', '.join(allowed or PLACEHOLDERS)}")
     if "{" in bare or "}" in bare:
         out.append("a brace that is not a placeholder")
     if NUMBER_WORDS.search(bare):

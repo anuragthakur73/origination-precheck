@@ -343,16 +343,31 @@ def _audit(case: Case, run: Run) -> dict:
             if case.last_eval else None,
             "narrative": case.note[1] if case.note else None, "note": case.note[2] if case.note else None}
 
-def run(case: Case, client=None, model: str = MODEL, max_steps: int = MAX_STEPS, cost_cap: float = COST_CAP_USD) -> Run:
+@dataclasses.dataclass(frozen=True)
+class Spec:
+    """What makes one agent out of the loop below: its switch, words and tools. The stops are the same for every agent."""
+    switch: str
+    name: str
+    version: str
+    system: str
+    tools: list
+    looks: tuple
+    opening: str
+    audit: object                        # (case, run) -> dict
+
+HOME = Spec("appraisal_agent", "the appraisal agent", VERSION, SYSTEM, TOOLS, LOOKS,
+            "Prepare the appraisal for the sanctioning authority.", _audit)
+
+def run(case: Case, client=None, model: str = MODEL, max_steps: int = MAX_STEPS, cost_cap: float = COST_CAP_USD, spec: Spec = HOME) -> Run:
     """One run on one case. `client` is an anthropic.Anthropic (a scripted fake in tests)."""
-    out = Run(case_id=case.case_id, model=model)
-    if killswitch.off("appraisal_agent"):
-        out.stop, out.detail = "switched_off", "the appraisal agent is switched off"
-        return _end(case, out)
+    out = Run(case_id=case.case_id, model=model, version=spec.version)
+    if killswitch.off(spec.switch):
+        out.stop, out.detail = "switched_off", f"{spec.name} is switched off"
+        return _end(case, out, spec)
     if client is None:
         import anthropic
         client = anthropic.Anthropic(timeout=120, max_retries=2)
-    messages = [{"role": "user", "content": f"Case {case.case_id}. Prepare the appraisal for the sanctioning authority."}]
+    messages = [{"role": "user", "content": f"Case {case.case_id}. {spec.opening}"}]
     seen, fails, version = set(), {}, case.version
 
     while out.stop is None:
@@ -360,7 +375,7 @@ def run(case: Case, client=None, model: str = MODEL, max_steps: int = MAX_STEPS,
             out.stop, out.detail = "cost_cap", f"${out.cost_usd:.4f} of ${cost_cap:.2f}"
             break
         try:
-            resp = client.messages.create(model=model, max_tokens=MAX_TOKENS, system=SYSTEM, tools=TOOLS,
+            resp = client.messages.create(model=model, max_tokens=MAX_TOKENS, system=spec.system, tools=spec.tools,
                                           messages=messages, cache_control={"type": "ephemeral"},
                                           thinking={"type": "adaptive"}, output_config={"effort": EFFORT},
                                           tool_choice={"type": "auto", "disable_parallel_tool_use": True})
@@ -387,8 +402,8 @@ def run(case: Case, client=None, model: str = MODEL, max_steps: int = MAX_STEPS,
             if case.version != version:
                 out.stop, out.detail = "file_changed", "the loan file changed during the run"
                 break
-            if killswitch.off("appraisal_agent"):
-                out.stop, out.detail = "switched_off", "the appraisal agent was switched off during the run"
+            if killswitch.off(spec.switch):
+                out.stop, out.detail = "switched_off", f"{spec.name} was switched off during the run"
                 break
             if b.name == "submit_recommendation":
                 out.summary = str(args.get("summary") or "")[:1200]
@@ -414,7 +429,7 @@ def run(case: Case, client=None, model: str = MODEL, max_steps: int = MAX_STEPS,
                      str(args.get("reason") or "")[:300])
             out.steps.append(s)
             before = case.state
-            tool = getattr(case, b.name, None) if b.name in {t["name"] for t in TOOLS} else None
+            tool = getattr(case, b.name, None) if b.name in {t["name"] for t in spec.tools} else None
             try:
                 if tool is None:
                     raise ToolError(f"no tool {b.name!r}")
@@ -426,7 +441,7 @@ def run(case: Case, client=None, model: str = MODEL, max_steps: int = MAX_STEPS,
             except ToolError as e:
                 s.error, s.result = True, str(e)
             if case.state != before:                 # the facts changed: a look at them is new again
-                seen -= {x for x in seen if x.split("{", 1)[0] in LOOKS}
+                seen -= {x for x in seen if x.split("{", 1)[0] in spec.looks}
             if s.error:
                 name = b.name if tool is not None else "a tool it does not have"      # unknown names count together
                 fails[name] = fails.get(name, 0) + 1
@@ -436,13 +451,13 @@ def run(case: Case, client=None, model: str = MODEL, max_steps: int = MAX_STEPS,
             results.append({"type": "tool_result", "tool_use_id": b.id, "content": s.result, "is_error": s.error})
         if out.stop is None:
             messages.append({"role": "user", "content": results})
-    return _end(case, out)
+    return _end(case, out, spec)
 
-def _end(case: Case, out: Run) -> Run:
+def _end(case: Case, out: Run, spec: Spec = HOME) -> Run:
     if out.stop != "submitted":                      # fail closed: the authority appraises by hand
         out.outcome, out.amount = "refer", None
         out.detail = out.detail or out.stop
-    out.audit = _audit(case, out)
+    out.audit = spec.audit(case, out)
     return out
 
 # ---------------------------------------------------------------- synthetic sets (appraisal_docs), for runs and tests

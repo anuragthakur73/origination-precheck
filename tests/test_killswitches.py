@@ -88,11 +88,12 @@ def _run(gid: str, onea, as_on=None) -> dict:
 def test_every_model_in_the_inventory_has_its_own_switch():
     comps = governance.load()["components"]
     assert all(c["switch"] for c in comps if c["is_model"])
-    assert len(SWITCHED) == len(set(SWITCHED)) == 15       # no two share a switch (7th: the agent, Week 19 S3; 8th-10th:
+    assert len(SWITCHED) == len(set(SWITCHED)) == 16       # no two share a switch (7th: the agent, Week 19 S3; 8th-10th:
                                                            # the valuation, legal and statement readers, Project 2C S5-7;
                                                            # 11th: the appraisal agent, S9; 12th: financial statements, ADR-026;
                                                            # 13th: the PDF text rules, ADR-029; 14th, 15th: business
-                                                           # document rules and the certificate reader, ADR-031)
+                                                           # document rules and the certificate reader, ADR-031; 16th: the
+                                                           # credit memo assistant, ADR-033)
 
 # ---------------------------------------------------------------- readers: one switch stops one reader
 @pytest.mark.parametrize("switch", list(READERS))

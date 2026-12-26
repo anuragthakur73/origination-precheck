@@ -258,6 +258,7 @@ after a change to `golden/build.py` ([list of golden files and how to review one
 | `financial_docs/`, `appraisal/financials.py` | Made-up profit and loss accounts, balance sheets and computations of income; the lines read, added up and set against the ITR by code ([ADR-026](docs/adr/026-financial-statements.md)) |
 | `business/` | Three made-up business borrowers worked by hand from the draft business-loan rules, before any calculator ([ADR-025](docs/adr/025-business-loan-cases.md)) |
 | `appraisal/business_rulebook.py` | Business loans: eight ratios and one recommended outcome from confirmed figures, limits read from the draft policy; not connected to any screen yet ([ADR-032](docs/adr/032-business-rulebook.md)) |
+| `appraisal/memo_agent.py`, `memo.py` | The credit memo assistant for business loans: proposes heads for unusual account lines, asks the officer, drafts the memo; no live run yet ([ADR-033](docs/adr/033-credit-memo-assistant.md)) |
 | `precheck/rules.py`, `rules_snapshot/` | Rules by product and date: saved from 1A, or live |
 | `precheck/report.py`, `docs/reports/` | The officer's report (Markdown + HTML); example reports, rebuilt and checked in CI |
 | `precheck/application.py`, `documents.py`, `api.py` | Project 2: the application record, salary slips with the officer-confirm step, the API |

@@ -10,12 +10,12 @@ from appraisal.business_docs import Finding
 from precheck.engine import _rupees as _rs
 from precheck.rules import Policy, SnapshotRules
 
-RULEBOOK_VERSION = "business-rulebook-v2"
+RULEBOOK_VERSION = "business-rulebook-v3"
 MISSING_RULE = "DB-BL-002"                       # a finding under this rule is a missing document, not a disagreement
 HARD_STOPS = (("npa", "currently a non-performing asset"), ("wilful_defaulter", "on a wilful defaulter list"))
 FIGURES = ("sales", "previous_sales", "ebitda", "depreciation", "cash_credit_interest", "term_loan_interest", "net_profit",
            "previous_net_profit", "drawings", "current_assets", "stock", "debtors", "debtors_within_90_days", "current_liabilities",
-           "trade_creditors", "cash_credit", "term_loan_due_12_months", "other_borrowings", "long_term_loans", "tangible_net_worth")
+           "trade_creditors", "cash_credit", "term_loan_due_12_months", "other_borrowings", "other_interest", "long_term_loans", "tangible_net_worth")
 
 @dataclass(frozen=True)
 class NewLoan:
@@ -64,6 +64,7 @@ class Recommendation:
     reasons: list
     working_capital: dict
     notes: list
+    amount: int | None                           # what is recommended: all that was asked for, on a sanction; otherwise None
     policy_version: str
     draft: bool                                  # the policy is not approved: for testing only
     confirmed_by: str
@@ -115,13 +116,13 @@ def _dscr(x, p):
     return profit + dep + interest, bottom
 
 def _cover(x, p):
-    e, d, cc, tl = _need(x.figures, "ebitda", "depreciation", "cash_credit_interest", "term_loan_interest")
-    bottom = cc + tl + _schedule(x)[2]
+    e, d, cc, tl, other = _need(x.figures, "ebitda", "depreciation", "cash_credit_interest", "term_loan_interest", "other_interest")
+    bottom = cc + tl + other + _schedule(x)[2]
     return (e - d, bottom) if bottom else "there is no interest"
 
 def _tol(x, p):
-    cl, long, tnw = _need(x.figures, "current_liabilities", "long_term_loans", "tangible_net_worth")
-    return (cl + long + _amount(x), tnw) if tnw > 0 else "tangible net worth is zero or negative"
+    cl, long, other, tnw = _need(x.figures, "current_liabilities", "long_term_loans", "other_borrowings", "tangible_net_worth")
+    return (cl + long + other + _amount(x), tnw) if tnw > 0 else "tangible net worth is zero or negative"
 
 def _term_debt(x, p):
     due, long, tnw = _need(x.figures, "term_loan_due_12_months", "long_term_loans", "tangible_net_worth")
@@ -247,7 +248,7 @@ def recommend(x: Facts, policy: Policy) -> Recommendation:
     first = next((o for o in P("DB-BL-015")["order"] if o in cause), "sanction")
     reasons.sort(key=lambda r: P("DB-BL-015")["order"].index(r.effect))
     return Recommendation("refer" if first.startswith("refer") else first, cause.get(first), ratios, reasons, working_capital(x, policy), notes,
-                          policy.version, policy.status != "approved", x.confirmed_by)
+                          _amount(x) + x.cash_credit_asked if first == "sanction" else None, policy.version, policy.status != "approved", x.confirmed_by)
 
 def shown(r: Ratio) -> str:
     """The value as the officer sees it. Rounded for reading only: the band was judged on the exact value."""
@@ -258,7 +259,7 @@ def shown(r: Ratio) -> str:
 
 def from_accounts(years: list) -> dict:
     """The figures appraisal/financials.figures took from the two years' accounts, under the rulebook's names. The debtors' age is not in a
-    balance sheet, so it stays unknown; other borrowings are 0 only when every line of the balance sheet has a name."""
+    balance sheet, so it stays unknown; other borrowings and their interest are 0 only when every line of the balance sheet has a name."""
     this, last = years
     out = {k: v for k, v in this.figures.items() if k in FIGURES and v is not None}
     for k, src in (("previous_sales", "sales"), ("previous_net_profit", "net_profit")):
@@ -268,7 +269,7 @@ def from_accounts(years: list) -> dict:
         for k in ("term_loan_due_12_months", "long_term_loans", "cash_credit", "cash_credit_interest", "term_loan_interest", "debtors", "stock", "trade_creditors"):
             out.pop(k, None)
     else:
-        out["other_borrowings"] = 0
+        out["other_borrowings"] = out["other_interest"] = 0
     return out
 
 def policy(version: str | None = None) -> Policy:
