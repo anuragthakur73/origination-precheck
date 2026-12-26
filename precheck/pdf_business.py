@@ -10,7 +10,8 @@
 # no rule here looks for them and they are blacked out with the rest (DB-BL-016).
 #
 # business-text-v1 read 135 of 211 values right on held-out set 1, none wrong. v2 learnt from that set: labels over two lines, a cost of
-# goods worked out inside the account, a capital account on its own page, drawings in brackets, "Rs. P." over a column.
+# goods worked out inside the account, a capital account on its own page, drawings in brackets, "Rs. P." over a column. v2 read 186 of 220 right on set 2, none wrong. v3 learnt from that: roman numerals before a label, a
+# colon in a column of its own, a year printed beside the enterprise type.
 # Change a rule = change BUSINESS_RULES_VERSION, and a new set of layouts is needed for a score that counts (business_pdfs/RESULTS.md).
 import re
 from dataclasses import dataclass, field
@@ -21,7 +22,7 @@ from precheck import slip_text as T
 from precheck.pdf_text import AY, DATE, FORM, PAN, Cell, _is_money, _strip, _unnumbered, day, heads, lines, norm
 from precheck.pdfs import Page
 
-BUSINESS_RULES_VERSION = "business-text-v2"
+BUSINESS_RULES_VERSION = "business-text-v3"
 STATEMENTS = ("profit_and_loss", "balance_sheet", "computation")
 CERTIFICATES = ("gst_certificate", "udyam_certificate")
 KINDS = STATEMENTS + CERTIFICATES
@@ -93,7 +94,7 @@ _NOT_NAME = re.compile(r"\b(tax|pan|gstin|address|road|street|floor|page|annexur
 def person(s: str) -> str | None:
     """A name as it is compared: 'M/s. Sample Traders (Prop.)' -> 'SAMPLE TRADERS'."""
     s = re.sub(r"\([^)]*\)", " ", s.upper())
-    s = re.sub(r"^\s*(M/S\.?|MESSRS\.?|SHRI|SMT\.?|MRS?\.?|MS\.?)\s+", "", s)
+    s = re.sub(r"^\s*(PROP(RIETOR|RIETRIX)?\.?\s*:?|M/S\.?|MESSRS\.?|SHRI|SMT\.?|MRS?\.?|MS\.?)\s+", "", s)
     s = re.sub(r"\bPVT\b", "PRIVATE", re.sub(r"\bLTD\b", "LIMITED", s))
     s = " ".join(re.sub(r"[^A-Z0-9& ]", " ", s).split())
     return s if len(s) > 3 and re.search(r"[A-Z]{3}", s) else None
@@ -216,6 +217,8 @@ def _side_items(ln: list[Cell], cols: list[Col], lo: float, hi: float, page: int
     if got:                                            # a schedule or note number stands between the label and the figures
         while len(rest) > 1 and re.fullmatch(r"\(?[\dA-Z]{1,2}\)?", rest[-1].text) and rest[-1].x0 - rest[-2].x1 > 10:
             rest.pop()
+    if len(rest) > 1 and re.fullmatch(r"\(?[IVX]{1,4}[.)]?", rest[0].text):
+        rest.pop(0)                                    # 'IV  Expenses'
     b = rest or ws
     return Item(" ".join(w.text for w in rest).strip(" :"), got, page, (page, b[0].x0, min(w.top for w in ws), ws[-1].x1, max(w.bottom for w in ws)), side)
 
@@ -580,6 +583,7 @@ def _is_known(s: str) -> bool:
 def _label_value(ln: list[Cell], k: int, under: list[Cell]) -> tuple[str | None, Cell | None]:
     """The label this cell is, and its value: after the colon, else the next cell, else what stands under it."""
     c = _unnumbered(ln[k])
+    ln = ln[:k + 1] + [d for d in ln[k + 1:] if _strip(d)]                           # a colon can have a column of its own
     m = re.search(r"\s*:\s*", c.text)
     if m and m.start() and m.end() < len(c.text):
         at, ws = 0, []
@@ -622,7 +626,7 @@ def certificate(pages: list[Page], kind: str) -> BusinessRead:
                 classed.append((T.assessment_year(m[1]) or "", m[1], m[2], box)); continue
             for k, c in enumerate(ln):
                 label, v = _label_value(ln, k, ls[i + 1] if i + 1 < len(ls) else [])
-                if label and not _is_known(label) and (more := _rest(ls, i, c)):      # a label printed over two lines
+                if label and not any(x.fullmatch(label) for x in _LABELS.values()) and (more := _rest(ls, i, c)):      # a label printed over two lines
                     label = f"{label} {norm(more.text)}"
                 if label and v is None and (m := re.fullmatch(rf"(.*?)\s*[-–]\s*({DATE})", c.text, re.I)):
                     label, v = norm(m[1]), Cell([w for w in c.words if w.x0 > _x_after(c, m.start(2) + 1)], c.page)
@@ -633,6 +637,8 @@ def certificate(pages: list[Page], kind: str) -> BusinessRead:
                     if m := re.search(rf"(?:from\s*:?\s*)?({DATE})\s*(?:[-–]|to|till|upto|valid to)\s*:?\s*(?:to\s*:?\s*)?({DATE}|not applicable|n\.?/?a\.?(?!\w)|nil|-)", rest, re.I):
                         seen.setdefault("valid_from", []).append((m[1], box)); seen.setdefault("valid_to", []).append((m[m.lastindex], box))
                 elif f in ask and v is not None:
+                    if f == "enterprise_type" and (m := re.search(r"\b20\d\d\s?-\s?(?:20)?\d\d\b", v.text)):
+                        seen.setdefault("classification_year", []).append((m[0], v.box))
                     seen.setdefault(f, []).append((v.text, v.box))
     if classed:                                        # one line for each year: the latest year's class is the one in force
         last = max(classed)
@@ -752,7 +758,7 @@ def private(pages: list[Page], kind: str) -> dict[int, list[tuple]] | None:
                             cover(p.n, value.words)
                     elif not (_is_known(c.text) or _CERT_TITLE.search(c.text) or _WANTED.fullmatch(c.text)) or person(c.text) in who:
                         cover(p.n, c.words)
-                for a, b in zip(ln, ln[1:]):           # a wanted-looking word beside a label that is not wanted
+                for a, b in zip(cells := [c for c in ln if _strip(c)], cells[1:]):           # a wanted-looking word beside a label that is not wanted
                     if _private_label(a.text) and not _is_known(b.text):
                         cover(p.n, b.words)
             continue
