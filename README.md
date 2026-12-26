@@ -11,7 +11,9 @@ The pre-check does **not** approve loans or predict the credit decision. A separ
 (Project 2C, [ADR-024](docs/adr/024-appraisal-copilot.md), [evaluation](docs/appraisal-eval.md); built and accepted as
 the project's decision, its AI parts off by default), recommends sanction,
 decline or refer to the sanctioning authority from fixed rules, and a person decides every loan. Nothing here
-disburses. Demo Bank is a fictional bank and every loan file is synthetic; no real customer data is used anywhere.
+disburses. The **loan system** ([ADR-034](docs/adr/034-case-manager.md), [results](docs/case-flow-eval.md)) joins these parts: a home or business
+loan goes from uploaded PDFs to a signed decision, and the officer confirms only what two readers and the checks don't settle. Try it on your machine,
+with no key: `python -m eval.case_demo`. Demo Bank is a fictional bank and every loan file is synthetic; no real customer data is used anywhere.
 
 **[Try it in your browser](https://anuragthakur73.github.io/origination-precheck/demo/)** — pick an example file, change the
 loan amount, income or score, and re-check it. It runs in the browser itself: no install, no key, nothing sent anywhere.

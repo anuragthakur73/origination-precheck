@@ -537,3 +537,14 @@ def test_the_case_page_holds_no_data_and_runs_only_its_own_script(api):
     assert r.status_code == 200 and "script-src 'self'" in r.headers["content-security-policy"] and "innerHTML" not in api.get("/case/ui/app.js").text
     o = api.get("/case/ui/options", headers=H["priya"]).json()
     assert o["purpose"] and o["type"] and o["property_type"] and set(o["kinds"]) == set(CM.R.KINDS)
+
+def test_the_demo_starts_with_its_two_cases_and_takes_the_same_file_twice():
+    from eval import case_demo
+    c = TestClient(case_demo.app(USERS))
+    cases = {x["product"]: x["id"] for x in c.get("/cases", headers=H["priya"]).json()["cases"]}
+    held = c.get(f"/cases/{cases['home_loan']}", headers=H["priya"]).json()
+    assert [t["kind"] for t in held["todo"]] == ["check"] and "Rs 2,32,000" in held["todo"][0]["text"]
+    for cid in (cases["business_loan"], post(c, "/cases", {"product": "business_loan", "as_on": "2026-12-26"}, code=201)["id"]):
+        v = c.get(f"/cases/{cid}", headers=H["priya"]).json()
+        v = post(c, f"/cases/{cid}/files", {"version": v["version"], "files": [{"data": b64(F.BUSINESS.read_bytes())}]})
+        assert v["tally"]["fields"] == 60 and (v["sample"] or v["tally"]["by_checks"] == 50)
