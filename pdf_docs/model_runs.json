@@ -54,5 +54,75 @@
   "wrong": 12,
   "blank": 30,
   "meets": false
+ },
+ {
+  "run": "live, 2026-12-26",
+  "versions": {
+   "salary_slip": "slip-v1",
+   "itr": "itr-v1",
+   "bank_statement": "statement-page-v1"
+  },
+  "rules": "pdf-text-v5",
+  "set": "expected",
+  "right": 333,
+  "wrong": 12,
+  "blank": 0,
+  "meets": false
+ },
+ {
+  "run": "live, 2026-12-26",
+  "versions": {
+   "salary_slip": "slip-v1",
+   "itr": "itr-v1",
+   "bank_statement": "statement-page-v1"
+  },
+  "rules": "pdf-text-v5",
+  "set": "held_out",
+  "right": 393,
+  "wrong": 6,
+  "blank": 6,
+  "meets": false
+ },
+ {
+  "run": "live, 2026-12-26",
+  "versions": {
+   "salary_slip": "slip-v1",
+   "itr": "itr-v1",
+   "bank_statement": "statement-page-v1"
+  },
+  "rules": "pdf-text-v5",
+  "set": "held_out_2",
+  "right": 304,
+  "wrong": 11,
+  "blank": 0,
+  "meets": false
+ },
+ {
+  "run": "live, 2026-12-26",
+  "versions": {
+   "salary_slip": "slip-v1",
+   "itr": "itr-v1",
+   "bank_statement": "statement-page-v1"
+  },
+  "rules": "pdf-text-v5",
+  "set": "held_out_3",
+  "right": 306,
+  "wrong": 9,
+  "blank": 0,
+  "meets": false
+ },
+ {
+  "run": "live, 2026-12-26",
+  "versions": {
+   "salary_slip": "slip-v1",
+   "itr": "itr-v1",
+   "bank_statement": "statement-page-v1"
+  },
+  "rules": "pdf-text-v5",
+  "set": "held_out_4",
+  "right": 305,
+  "wrong": 8,
+  "blank": 2,
+  "meets": false
  }
 ]
