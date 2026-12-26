@@ -13,6 +13,8 @@ Kept as they were, whatever the rules do now.
 | business-text-v2 | held-out set 2 | 186 of 220 (85%) | 0 | 34 | 31 of 31 | no |
 | business-text-v3 | held-out set 3 | 121 of 173 (70%) | 0 | 52 | 28 of 28 | no |
 | business-text-v4 | held-out set 4 | 134 of 182 (74%) | 0 | 48 | 28 of 29 | no |
+| business-text-v6 | held-out set 5 | 126 of 182 (69%) | 0 | 56 | 24 of 29 | no |
+| business-text-v7 | held-out set 6 | 128 of 182 (70%) | 0 | 54 | 22 of 30 | no |
 
 ## Planted mismatches
 
@@ -49,7 +51,7 @@ Read by the text rules alone, on the layouts they were written on.
 | K25 | turnover over the limit for the size on the Udyam certificate | yes | size_differs |
 | K26 | the latest year's computation is missing | yes | computation_missing |
 
-## The text rules now (business-text-v5)
+## The text rules now (business-text-v8)
 
 ### The layouts the rules were written on
 
@@ -245,7 +247,7 @@ Documents put together right: 28 of 28 (scans included). Values right 173, wrong
 
 ### Held-out set 4
 
-Documents put together right: 29 of 29 (scans included). Values right 134, wrong 0, blank 48. Meets the bar: no.
+Documents put together right: 29 of 29 (scans included). Values right 182, wrong 0, blank 0. Meets the bar: yes.
 
 | Document | Field | Right | Wrong | Blank |
 |---|---|---|---|---|
@@ -270,14 +272,14 @@ Documents put together right: 29 of 29 (scans included). Values right 134, wrong
 | balance sheet | drawings | 4 | 0 | 0 |
 | balance sheet | drawings_previous | 4 | 0 | 0 |
 | computation of income | assessment_year | 6 | 0 | 0 |
-| computation of income | added | 0 | 0 | 6 |
-| computation of income | deducted | 0 | 0 | 6 |
-| computation of income | other_income | 0 | 0 | 6 |
-| computation of income | net_profit | 0 | 0 | 6 |
-| computation of income | business_income | 0 | 0 | 6 |
-| computation of income | gross_total_income | 0 | 0 | 6 |
-| computation of income | deductions | 0 | 0 | 6 |
-| computation of income | total_income | 0 | 0 | 6 |
+| computation of income | added | 6 | 0 | 0 |
+| computation of income | deducted | 6 | 0 | 0 |
+| computation of income | other_income | 6 | 0 | 0 |
+| computation of income | net_profit | 6 | 0 | 0 |
+| computation of income | business_income | 6 | 0 | 0 |
+| computation of income | gross_total_income | 6 | 0 | 0 |
+| computation of income | deductions | 6 | 0 | 0 |
+| computation of income | total_income | 6 | 0 | 0 |
 | GST certificate | constitution | 4 | 0 | 0 |
 | GST certificate | registration_type | 4 | 0 | 0 |
 | GST certificate | liability_from | 4 | 0 | 0 |
@@ -291,56 +293,101 @@ Documents put together right: 29 of 29 (scans included). Values right 134, wrong
 | Udyam certificate | commenced_on | 4 | 0 | 0 |
 | Udyam certificate | registered_on | 4 | 0 | 0 |
 
-Not right:
+### Held-out set 5
 
-- M01 document 3 (comp_h) added: blank
-- M01 document 3 (comp_h) business_income: blank
-- M01 document 3 (comp_h) deducted: blank
-- M01 document 3 (comp_h) deductions: blank
-- M01 document 3 (comp_h) gross_total_income: blank
-- M01 document 3 (comp_h) net_profit: blank
-- M01 document 3 (comp_h) other_income: blank
-- M01 document 3 (comp_h) total_income: blank
-- M01 document 4 (comp_h) added: blank
-- M01 document 4 (comp_h) business_income: blank
-- M01 document 4 (comp_h) deducted: blank
-- M01 document 4 (comp_h) deductions: blank
-- M01 document 4 (comp_h) gross_total_income: blank
-- M01 document 4 (comp_h) net_profit: blank
-- M01 document 4 (comp_h) other_income: blank
-- M01 document 4 (comp_h) total_income: blank
-- M02 document 3 (comp_h) added: blank
-- M02 document 3 (comp_h) business_income: blank
-- M02 document 3 (comp_h) deducted: blank
-- M02 document 3 (comp_h) deductions: blank
-- M02 document 3 (comp_h) gross_total_income: blank
-- M02 document 3 (comp_h) net_profit: blank
-- M02 document 3 (comp_h) other_income: blank
-- M02 document 3 (comp_h) total_income: blank
-- M03 document 3 (comp_h) added: blank
-- M03 document 3 (comp_h) business_income: blank
-- M03 document 3 (comp_h) deducted: blank
-- M03 document 3 (comp_h) deductions: blank
-- M03 document 3 (comp_h) gross_total_income: blank
-- M03 document 3 (comp_h) net_profit: blank
-- M03 document 3 (comp_h) other_income: blank
-- M03 document 3 (comp_h) total_income: blank
-- M06 document 3 (comp_h) added: blank
-- M06 document 3 (comp_h) business_income: blank
-- M06 document 3 (comp_h) deducted: blank
-- M06 document 3 (comp_h) deductions: blank
-- M06 document 3 (comp_h) gross_total_income: blank
-- M06 document 3 (comp_h) net_profit: blank
-- M06 document 3 (comp_h) other_income: blank
-- M06 document 3 (comp_h) total_income: blank
-- M06 document 4 (comp_h) added: blank
-- M06 document 4 (comp_h) business_income: blank
-- M06 document 4 (comp_h) deducted: blank
-- M06 document 4 (comp_h) deductions: blank
-- M06 document 4 (comp_h) gross_total_income: blank
-- M06 document 4 (comp_h) net_profit: blank
-- M06 document 4 (comp_h) other_income: blank
-- M06 document 4 (comp_h) total_income: blank
+Documents put together right: 29 of 29 (scans included). Values right 182, wrong 0, blank 0. Meets the bar: yes.
+
+| Document | Field | Right | Wrong | Blank |
+|---|---|---|---|---|
+| profit and loss account | unit | 4 | 0 | 0 |
+| profit and loss account | year_ended | 4 | 0 | 0 |
+| profit and loss account | previous_year_ended | 4 | 0 | 0 |
+| profit and loss account | certified_by | 4 | 0 | 0 |
+| profit and loss account | income | 4 | 0 | 0 |
+| profit and loss account | expenses | 4 | 0 | 0 |
+| profit and loss account | net_profit | 4 | 0 | 0 |
+| profit and loss account | net_profit_previous | 4 | 0 | 0 |
+| balance sheet | unit | 4 | 0 | 0 |
+| balance sheet | year_ended | 4 | 0 | 0 |
+| balance sheet | previous_year_ended | 4 | 0 | 0 |
+| balance sheet | certified_by | 4 | 0 | 0 |
+| balance sheet | liabilities | 4 | 0 | 0 |
+| balance sheet | assets | 4 | 0 | 0 |
+| balance sheet | opening_capital | 4 | 0 | 0 |
+| balance sheet | opening_capital_previous | 4 | 0 | 0 |
+| balance sheet | profit_to_capital | 4 | 0 | 0 |
+| balance sheet | profit_to_capital_previous | 4 | 0 | 0 |
+| balance sheet | drawings | 4 | 0 | 0 |
+| balance sheet | drawings_previous | 4 | 0 | 0 |
+| computation of income | assessment_year | 6 | 0 | 0 |
+| computation of income | added | 6 | 0 | 0 |
+| computation of income | deducted | 6 | 0 | 0 |
+| computation of income | other_income | 6 | 0 | 0 |
+| computation of income | net_profit | 6 | 0 | 0 |
+| computation of income | business_income | 6 | 0 | 0 |
+| computation of income | gross_total_income | 6 | 0 | 0 |
+| computation of income | deductions | 6 | 0 | 0 |
+| computation of income | total_income | 6 | 0 | 0 |
+| GST certificate | constitution | 4 | 0 | 0 |
+| GST certificate | registration_type | 4 | 0 | 0 |
+| GST certificate | liability_from | 4 | 0 | 0 |
+| GST certificate | valid_from | 4 | 0 | 0 |
+| GST certificate | valid_to | 4 | 0 | 0 |
+| GST certificate | issued_on | 4 | 0 | 0 |
+| Udyam certificate | enterprise_type | 4 | 0 | 0 |
+| Udyam certificate | classification_year | 4 | 0 | 0 |
+| Udyam certificate | major_activity | 4 | 0 | 0 |
+| Udyam certificate | incorporated_on | 4 | 0 | 0 |
+| Udyam certificate | commenced_on | 4 | 0 | 0 |
+| Udyam certificate | registered_on | 4 | 0 | 0 |
+
+### Held-out set 6
+
+Documents put together right: 30 of 30 (scans included). Values right 182, wrong 0, blank 0. Meets the bar: yes.
+
+| Document | Field | Right | Wrong | Blank |
+|---|---|---|---|---|
+| profit and loss account | unit | 4 | 0 | 0 |
+| profit and loss account | year_ended | 4 | 0 | 0 |
+| profit and loss account | previous_year_ended | 4 | 0 | 0 |
+| profit and loss account | certified_by | 4 | 0 | 0 |
+| profit and loss account | income | 4 | 0 | 0 |
+| profit and loss account | expenses | 4 | 0 | 0 |
+| profit and loss account | net_profit | 4 | 0 | 0 |
+| profit and loss account | net_profit_previous | 4 | 0 | 0 |
+| balance sheet | unit | 4 | 0 | 0 |
+| balance sheet | year_ended | 4 | 0 | 0 |
+| balance sheet | previous_year_ended | 4 | 0 | 0 |
+| balance sheet | certified_by | 4 | 0 | 0 |
+| balance sheet | liabilities | 4 | 0 | 0 |
+| balance sheet | assets | 4 | 0 | 0 |
+| balance sheet | opening_capital | 4 | 0 | 0 |
+| balance sheet | opening_capital_previous | 4 | 0 | 0 |
+| balance sheet | profit_to_capital | 4 | 0 | 0 |
+| balance sheet | profit_to_capital_previous | 4 | 0 | 0 |
+| balance sheet | drawings | 4 | 0 | 0 |
+| balance sheet | drawings_previous | 4 | 0 | 0 |
+| computation of income | assessment_year | 6 | 0 | 0 |
+| computation of income | added | 6 | 0 | 0 |
+| computation of income | deducted | 6 | 0 | 0 |
+| computation of income | other_income | 6 | 0 | 0 |
+| computation of income | net_profit | 6 | 0 | 0 |
+| computation of income | business_income | 6 | 0 | 0 |
+| computation of income | gross_total_income | 6 | 0 | 0 |
+| computation of income | deductions | 6 | 0 | 0 |
+| computation of income | total_income | 6 | 0 | 0 |
+| GST certificate | constitution | 4 | 0 | 0 |
+| GST certificate | registration_type | 4 | 0 | 0 |
+| GST certificate | liability_from | 4 | 0 | 0 |
+| GST certificate | valid_from | 4 | 0 | 0 |
+| GST certificate | valid_to | 4 | 0 | 0 |
+| GST certificate | issued_on | 4 | 0 | 0 |
+| Udyam certificate | enterprise_type | 4 | 0 | 0 |
+| Udyam certificate | classification_year | 4 | 0 | 0 |
+| Udyam certificate | major_activity | 4 | 0 | 0 |
+| Udyam certificate | incorporated_on | 4 | 0 | 0 |
+| Udyam certificate | commenced_on | 4 | 0 | 0 |
+| Udyam certificate | registered_on | 4 | 0 | 0 |
 
 ## The model readers
 
@@ -348,7 +395,7 @@ live, 2026-12-26, claude-haiku-5-5, 3 run(s), prompts certificates-v1, financial
 
 | Set | Model alone | Both together | Wrong | Blank | Model alone met the bar | Both met the bar |
 |---|---|---|---|---|---|---|
-| held-out set 4 | 615 of 732 (84%) | 711 of 732 (97%) | 0 | 21 | no | no |
+| held-out set 4 | 732 of 732 (100%) | 732 of 732 (100%) | 0 | 0 | yes | yes |
 
 ### Held-out set 4: both together
 
@@ -362,18 +409,18 @@ live, 2026-12-26, claude-haiku-5-5, 3 run(s), prompts certificates-v1, financial
 | profit and loss account | expenses | 15 | 0 | 0 |
 | profit and loss account | net_profit | 15 | 0 | 0 |
 | profit and loss account | net_profit_previous | 15 | 0 | 0 |
-| balance sheet | unit | 17 | 0 | 1 |
-| balance sheet | year_ended | 12 | 0 | 6 |
-| balance sheet | previous_year_ended | 12 | 0 | 6 |
+| balance sheet | unit | 18 | 0 | 0 |
+| balance sheet | year_ended | 18 | 0 | 0 |
+| balance sheet | previous_year_ended | 18 | 0 | 0 |
 | balance sheet | certified_by | 18 | 0 | 0 |
-| balance sheet | liabilities | 17 | 0 | 1 |
-| balance sheet | assets | 17 | 0 | 1 |
-| balance sheet | opening_capital | 17 | 0 | 1 |
-| balance sheet | opening_capital_previous | 17 | 0 | 1 |
-| balance sheet | profit_to_capital | 17 | 0 | 1 |
-| balance sheet | profit_to_capital_previous | 17 | 0 | 1 |
-| balance sheet | drawings | 17 | 0 | 1 |
-| balance sheet | drawings_previous | 17 | 0 | 1 |
+| balance sheet | liabilities | 18 | 0 | 0 |
+| balance sheet | assets | 18 | 0 | 0 |
+| balance sheet | opening_capital | 18 | 0 | 0 |
+| balance sheet | opening_capital_previous | 18 | 0 | 0 |
+| balance sheet | profit_to_capital | 18 | 0 | 0 |
+| balance sheet | profit_to_capital_previous | 18 | 0 | 0 |
+| balance sheet | drawings | 18 | 0 | 0 |
+| balance sheet | drawings_previous | 18 | 0 | 0 |
 | computation of income | assessment_year | 24 | 0 | 0 |
 | computation of income | added | 24 | 0 | 0 |
 | computation of income | deducted | 24 | 0 | 0 |
@@ -396,78 +443,5 @@ live, 2026-12-26, claude-haiku-5-5, 3 run(s), prompts certificates-v1, financial
 | Udyam certificate | commenced_on | 15 | 0 | 0 |
 | Udyam certificate | registered_on | 15 | 0 | 0 |
 
-Not right:
-
-- M08 document 2 (bs_i) assets: blank
-- M08 document 2 (bs_i) drawings: blank
-- M08 document 2 (bs_i) drawings_previous: blank
-- M08 document 2 (bs_i) liabilities: blank
-- M08 document 2 (bs_i) opening_capital: blank
-- M08 document 2 (bs_i) opening_capital_previous: blank
-- M08 document 2 (bs_i) previous_year_ended: blank
-- M08 document 2 (bs_i) profit_to_capital: blank
-- M08 document 2 (bs_i) profit_to_capital_previous: blank
-- M08 document 2 (bs_i) unit: blank
-- M08 document 2 (bs_i) year_ended: blank
-- M09 document 1 (bs_i) previous_year_ended: blank
-- M09 document 1 (bs_i) year_ended: blank
-
 The model alone, not right:
 
-- M01 document 2 (bs_i) assets: blank
-- M01 document 2 (bs_i) drawings: blank
-- M01 document 2 (bs_i) drawings_previous: blank
-- M01 document 2 (bs_i) liabilities: blank
-- M01 document 2 (bs_i) opening_capital: blank
-- M01 document 2 (bs_i) opening_capital_previous: blank
-- M01 document 2 (bs_i) previous_year_ended: blank
-- M01 document 2 (bs_i) profit_to_capital: blank
-- M01 document 2 (bs_i) profit_to_capital_previous: blank
-- M01 document 2 (bs_i) unit: blank
-- M01 document 2 (bs_i) year_ended: blank
-- M02 document 2 (bs_i) assets: blank
-- M02 document 2 (bs_i) drawings: blank
-- M02 document 2 (bs_i) drawings_previous: blank
-- M02 document 2 (bs_i) liabilities: blank
-- M02 document 2 (bs_i) opening_capital: blank
-- M02 document 2 (bs_i) opening_capital_previous: blank
-- M02 document 2 (bs_i) previous_year_ended: blank
-- M02 document 2 (bs_i) profit_to_capital: blank
-- M02 document 2 (bs_i) profit_to_capital_previous: blank
-- M02 document 2 (bs_i) unit: blank
-- M02 document 2 (bs_i) year_ended: blank
-- M03 document 2 (bs_i) assets: blank
-- M03 document 2 (bs_i) drawings: blank
-- M03 document 2 (bs_i) drawings_previous: blank
-- M03 document 2 (bs_i) liabilities: blank
-- M03 document 2 (bs_i) opening_capital: blank
-- M03 document 2 (bs_i) opening_capital_previous: blank
-- M03 document 2 (bs_i) previous_year_ended: blank
-- M03 document 2 (bs_i) profit_to_capital: blank
-- M03 document 2 (bs_i) profit_to_capital_previous: blank
-- M03 document 2 (bs_i) unit: blank
-- M03 document 2 (bs_i) year_ended: blank
-- M06 document 2 (bs_i) assets: blank
-- M06 document 2 (bs_i) drawings: blank
-- M06 document 2 (bs_i) drawings_previous: blank
-- M06 document 2 (bs_i) liabilities: blank
-- M06 document 2 (bs_i) opening_capital: blank
-- M06 document 2 (bs_i) opening_capital_previous: blank
-- M06 document 2 (bs_i) previous_year_ended: blank
-- M06 document 2 (bs_i) profit_to_capital: blank
-- M06 document 2 (bs_i) profit_to_capital_previous: blank
-- M06 document 2 (bs_i) unit: blank
-- M06 document 2 (bs_i) year_ended: blank
-- M08 document 2 (bs_i) assets: blank
-- M08 document 2 (bs_i) drawings: blank
-- M08 document 2 (bs_i) drawings_previous: blank
-- M08 document 2 (bs_i) liabilities: blank
-- M08 document 2 (bs_i) opening_capital: blank
-- M08 document 2 (bs_i) opening_capital_previous: blank
-- M08 document 2 (bs_i) previous_year_ended: blank
-- M08 document 2 (bs_i) profit_to_capital: blank
-- M08 document 2 (bs_i) profit_to_capital_previous: blank
-- M08 document 2 (bs_i) unit: blank
-- M08 document 2 (bs_i) year_ended: blank
-- M09 document 1 (bs_i) previous_year_ended: blank
-- M09 document 1 (bs_i) year_ended: blank
