@@ -74,7 +74,7 @@ the KFS. Both already show them. It is a draft: check the final text.
 
 ## Update, 28 Dec 2026: checked against Annex XIII itself
 
-Status: **proposed**
+Status: **accepted** by Anurag, 28 Dec 2026 IST ("Merge now"), for home loans and business term loans
 
 Anurag downloaded RBI's file (`170MD01102026_AN13.pdf`, two pages). This closes the "not read" point above. The rows and their order are the ones already used: ten in Part 1, six in Part 2.
 Three places differed, and are changed in `kfs-v3`:
