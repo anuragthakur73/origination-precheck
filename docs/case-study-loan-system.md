@@ -72,7 +72,7 @@ everything. The design is in [ADR-030](adr/030-confirm-exceptions.md) and [ADR-0
 
 | Agent | What it decides | What it can't do |
 |---|---|---|
-| Completeness | What is missing from the file. It works in the earlier pre-check, not in this flow yet | Change the file |
+| Completeness | For home loans, which facts on a finished file can't both be right. The fixed checks find what is missing | Change the file |
 | Appraisal copilot (home loans) | Which document to read next, how to explain a conflict | Choose the outcome or clear a conflict |
 | Credit memo assistant (business loans) | Which heading an unusual account line belongs under | Write a figure, a ratio or the outcome |
 | Document agent | What an unknown paper is, whether to read a failed one again | See a figure or a page |

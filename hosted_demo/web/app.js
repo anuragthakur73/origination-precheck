@@ -15,9 +15,9 @@ async function call(method, path) {
 }
 const make = (tag, text, attrs = {}, ...kids) => { const e = document.createElement(tag); e.textContent = text; for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.append(...kids); return e; };
 const WHAT = {                                           // what a visitor sees in each loan, and the agent at work in it
-  differs: ["A salary slip shows Rs 10,000 more than the bank received. Code finds it, you explain it, the AI writes the note, you decide.", "Appraisal copilot"],
+  differs: ["A salary slip shows Rs 10,000 more than the bank received. Code finds it, you explain it, the AI writes the note, you decide.", "Completeness agent and Appraisal copilot"],
   shop: ["One PDF with a small shop's accounts, returns and certificates goes in. Most figures need nobody. The AI writes the credit memo.", "Credit memo assistant"],
-  home: ["The whole way: decision, Key Facts Statement, letter, conditions and payout. No money moves.", "Appraisal copilot and Closing agent"],
+  home: ["The whole way: decision, Key Facts Statement, letter, conditions and payout. No money moves.", "Completeness agent, Appraisal copilot and Closing agent"],
   odd: ["Three awkward papers, one of them with an order to the AI written on it. See what the agent does with each.", "Document agent"],
 };
 function card(k, x) {

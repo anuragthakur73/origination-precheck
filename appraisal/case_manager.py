@@ -2,7 +2,7 @@
 # authority. Fixed code, no model. advance() takes every step that needs nobody, and todo() says what a person has to do before the next one.
 #
 #   files -> sorted and read (precheck/pdf_read.py) -> each figure accepted by checks or sent to the officer (appraisal/accept.py)
-#         -> the documents compared -> the rulebook of the product -> the agent's memo or note, if one is switched on -> an appraisal, which a
+#         -> the documents compared -> (home loan) the completeness agent's last look -> the rulebook of the product -> the agent's memo or note, if one is switched on -> an appraisal, which a
 #         person sanctions or declines (appraisal/service.py)
 #
 # The record is one JSON document: that is the state, so a case can wait for days and any step can be worked out again from it. Nothing worked
@@ -63,7 +63,7 @@ def new(product: str, by: str, as_on: datetime.date | None = None, rules=None, c
     cid = case_id or f"C-{uuid.uuid4().hex[:8]}"
     case = {"id": cid, "product": product, "as_on": as_on.isoformat(), "status": "open", "version": 0, "created_by": by, "sample": K.sampled(cid),
             "docs": [], "typed": {}, "facts": {}, "heads": {}, "cleared": {}, "answers": [], "bureau": None, "requests": [], "runs": [],
-            "proposals": {}, "go_on": None, "without_agent": None, "appraisal": None, "events": []}
+            "proposals": {}, "suggestions": [], "go_on": None, "without_agent": None, "appraisal": None, "events": []}
     event(case, by, "created", product=product, as_on=case["as_on"], manager=VERSION)
     return case
 
@@ -461,6 +461,8 @@ def forget(case: dict, images, by: str = "system") -> None:
         c["reason"] = "(cleared by the retention rule)"
     for r in case["runs"]:
         r["summary"], r["narrative"] = "", None
+    from appraisal import completeness_agent as CO
+    CO.forget(case)
     event(case, by, "pages deleted", documents=len(case["docs"]))
 
 def go_on(case: dict, reason: str, by: str, without_agent: bool = False) -> None:
@@ -615,6 +617,9 @@ def home_case(case: dict, images, give=settled, officer=None, rules=None) -> tup
                                                  for f in C.findings(SimpleNamespace(loan_file=file.model_dump(mode="json", exclude_none=True), documents=[]))]
     if inc and not inc.ready:
         notes += [f"income: {p.text}" for p in inc.problems]
+    if case["go_on"]:                                  # sent on with the agent's point open: referred, as with any other point (ADR-034 decision 10)
+        from appraisal import completeness_agent as CO
+        notes += [f"the completeness agent's point on {s['item']} was not answered" for s in CO.open_points(case)]
     notes += [f.text for f in found if not (f.code in case["cleared"] and _same(case, f.code, found))]
     base = Facts("", None, None, rec.report.pulled_on if rec else None, accounts, (slips,), (itrs,), ((),), tuple(notes))
     # the statement's own documents, already confirmed: the agent looks at them and has nothing to read or ask for
@@ -788,6 +793,10 @@ def work(case: dict, images, rules=None) -> dict:
                 add("check", m["text"], code=m["code"], rule=m["rule"], proposed=case["proposals"].get(m["code"]))
             elif not m["clearable"] and not m["cleared"]:          # nothing the officer writes settles it: another paper does, or the case goes on and is referred
                 add("paper", m["text"] + ": bring the right paper, or send the case on as it is", code=m["code"], rule=m["rule"])
+    if home:
+        from appraisal import completeness_agent as CO
+        for s in CO.open_points(case):
+            add("suggestion", s["text"], id=s["id"], item=s["item"], why=s["why"], before=CO.before(case, s))
     if case["runs"] and (r := case["runs"][-1]) and r["agent"] == AGENT[case["product"]] and r["stop"] != "submitted" and r["purpose"] == "write" \
             and r["on"] == fingerprint(case) and not case["without_agent"]:
         add("agent", f"the assistant stopped ({r['stop'].replace('_', ' ')}): try it again, or go on without it", stop=r["stop"])
@@ -850,6 +859,13 @@ def advance(case: dict, images, *, readers=None, bureau=None, client=None, db=No
     kinds = {t["kind"] for t in w["todo"]}
     if kinds and not (case["go_on"] and kinds != {"agent"}):
         return w
+    if client is not None and not kinds:               # nothing left on the fixed list: one more look, for facts that can't both be right (ADR-041)
+        from appraisal import completeness_agent as CO
+        if CO.due(case):
+            CO.run(case, images, client, rules)
+            w = work(case, images, rules)
+            if w["todo"]:
+                return w
     wrote = next((r for r in reversed(case["runs"]) if r["on"] == fp and r["purpose"] == "write"), None)
     if client is not None and not wrote and len(mine) < MAX_RUNS and not case["without_agent"]:
         run_agent(case, images, client, "write", rules)
@@ -868,7 +884,7 @@ def tally(case: dict) -> dict:
 
 def makers(case: dict) -> set[str]:
     """Everybody who worked on the case. None of them may decide it."""
-    return {e["by"] for e in case["events"]} - {CHECKS, "document_agent", *AGENT.values()}
+    return {e["by"] for e in case["events"]} - {CHECKS, "document_agent", "completeness_agent", *AGENT.values()}
 
 def _trail(case: dict) -> list[str]:
     t = tally(case)
@@ -877,6 +893,8 @@ def _trail(case: dict) -> list[str]:
     for d in case["docs"]:
         n = sum(w == CHECKS for w in d["by"].values())
         out.append(f"- {d['id']}, {NAME.get(d['kind'], 'kind not known')}: {n} by checks, {len(d['by']) - n} by an officer, {len(fields_of(d)) - len(d['by'])} not confirmed")
+    from appraisal import completeness_agent as CO
+    out += CO.trail(case)
     if case["go_on"]:
         out.append(f"- Sent on with points open by {case['go_on']['by']}: {case['go_on']['reason']}")
     if case["without_agent"]:

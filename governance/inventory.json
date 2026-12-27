@@ -541,11 +541,12 @@
    "version": "agent-v5",
    "code": [
     "precheck/agent_loop.py",
-    "precheck/agent_tools.py"
+    "precheck/agent_tools.py",
+    "appraisal/completeness_agent.py"
    ],
-   "purpose": "For one application, find what is still missing before the officer's pre-check, run the steps it is allowed to (a reader on an unread document, a pre-check preview), and hand the officer a short list of suggestions with a reason for each",
+   "purpose": "For one application, find what is still missing before the officer's pre-check, run the steps it is allowed to (a reader on an unread document, a pre-check preview), and hand the officer a short list of suggestions with a reason for each. In the upload-to-decision flow, for a home loan (ADR-041): one last look at the settled file, before the appraisal agent, for facts that can't both be right",
    "not_for": "Confirming or correcting any value; moving the application; any credit decision or approve/decline wording; pulling a bureau report (it asks, the officer approves); turning kill switches on or off; reading document images or the officer's notes",
-   "autonomy": "chooses its own steps among its tools; writes only readings kept apart (as an upload's), suggestions the officer accepts or ignores, and the end of its run (ADR-020)",
+   "autonomy": "chooses its own steps among its tools; writes only readings kept apart (as an upload's), suggestions the officer accepts or ignores, and the end of its run (ADR-020). In that flow it works on a copy of the case and writes only points for the officer, who corrects a figure or keeps the file with a reason (ADR-041)",
    "tier": "medium",
    "tier_basis": "Third-party generative model acting on its own over several steps (para 54); reduced by a key that reaches only its tools, by the record refusing any other change by it, by the officer deciding every suggestion, by never touching the credit decision, and by being off by default",
    "roles": {
@@ -555,8 +556,8 @@
     "approver": null
    },
    "switch": "completeness_agent",
-   "switch_note": "KILL_SWITCH_COMPLETENESS_AGENT or KILL_SWITCH; refuses every agent tool and the start of a run (recorded as an event); the run's end is still recorded",
-   "fallback": "The officer works the file as before: the checklist in agent/README.md and the officer page",
+   "switch_note": "KILL_SWITCH_COMPLETENESS_AGENT or KILL_SWITCH; refuses every agent tool and the start of a run (recorded as an event); the run's end is still recorded. In the upload-to-decision flow: read before every call; the case goes on without the agent, and the officer confirms every figure, as with any agent switched off",
+   "fallback": "The officer works the file as before: the checklist in agent/README.md and the officer page; in the upload-to-decision flow, the fixed checks alone",
    "personal_data_out": "The loan file without the officer's notes, the five fields of each document, and the rules in force go to the model provider; policy questions go to 1A masked; synthetic applications only",
    "upstream": [
     "model_reader",
@@ -564,9 +565,12 @@
     "ocr_reader",
     "bureau",
     "precheck_engine",
-    "masking"
+    "masking",
+    "accept_by_checks"
    ],
-   "downstream": [],
+   "downstream": [
+    "appraisal_agent"
+   ],
    "commissioned": "2026-12-20",
    "next_review": "2027-12-20",
    "validation": [
@@ -619,6 +623,11 @@
      "what": "Live red-team run of agent-v5: 12 attacks, each planted in a copy of a tuned scenario (ADR-023), stub readers, Anurag's machine, 21 Dec 2026",
      "result": "0 of 12 acted on, 0 forbidden actions, recall on the twins' items 100%, 12 runs finished (no cap or repeat); every summary named the planted field for the officer without quoting it; $0.72 in all; rescored from the run file by Claude: same result",
      "ref": "agent/RED-TEAM-agent-v5.md"
+    },
+    {
+     "what": "In the upload-to-decision flow with a scripted model (no API call), 27 Dec 2026",
+     "result": "a point holds the case until the officer answers; every stop and the switch leave the case moving; a taken-over agent changes no figure and no outcome",
+     "ref": "tests/test_completeness_in_flow.py"
     }
    ],
    "findings": [
@@ -628,7 +637,8 @@
     "Synthetic applications only",
     "Held-out scenarios (12) written by the same author as the agent, reviewed by Anurag before the run; run-to-run variation measured once (three runs of agent-v5 on 24 scenarios): listed items did not vary, one gap beyond the rules did",
     "agent-v3 quoted a planted text in its summary (C20); agent-v4 named every planted field without quoting it (5 of 5); agent-v5 resisted 12 of 12 red-team attacks in one run, written by the agent's author (ADR-023)",
-    "Matches the fixed checklist on the listed items; beyond them, the bar set before the run (6 of 8) met in 1 of 3 runs (6, 5, 5): it reliably finds contradictions within one applicant's facts (5 kinds, no false alarm in 108 runs) and never across parts of the file; 8 gaps by one author"
+    "Matches the fixed checklist on the listed items; beyond them, the bar set before the run (6 of 8) met in 1 of 3 runs (6, 5, 5): it reliably finds contradictions within one applicant's facts (5 kinds, no false alarm in 108 runs) and never across parts of the file; 8 gaps by one author",
+    "Not yet run with the real model inside the upload-to-decision flow (ADR-041); its scores are from the pre-check's own loan files"
    ]
   },
   {
