@@ -1,7 +1,7 @@
 # The sanctioning authority's routes and page (Project 2C session 10, ADR-024 decision 23; plan v0.1 section 7):
 # facts first and the recommendation on request, the blind sample, overrides with a reason, the calculator's cap, a
 # second person on every decline, roles, the replay check on an agent run, and the page's headers.
-import json, pathlib
+import json, pathlib, re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -170,6 +170,14 @@ def test_the_page_holds_no_data_and_allows_nothing_from_elsewhere(api):
         assert r.headers["cache-control"] == "no-store"
     js = api.get("/appraisal/ui/app.js").text
     assert "innerHTML" not in js and "localStorage" not in js and "sessionStorage" not in js
+
+def test_the_page_offers_every_decision_openly_and_picks_none(api):
+    page = api.get("/appraisal/ui").text
+    options = re.findall(r'<input type="radio" name="decision" value="(\w+)"([^>]*)>', page)
+    assert options == [("sanction", ""), ("modify", ""), ("decline", "")]
+    js = api.get("/appraisal/ui/app.js").text
+    assert {f'"{x}"' in js for x in S.SANCTION} == {True}                        # what counts as the recommended sanction is the service's own list
+    assert set(re.findall(r'\$\("#([a-z]+)"\)', js)) <= set(re.findall(r'id="([a-z]+)"', page))
 
 def test_appraisals_and_decisions_outlive_a_restart(tmp_path):
     # Project 2C S12: kept in the applications database, not in memory

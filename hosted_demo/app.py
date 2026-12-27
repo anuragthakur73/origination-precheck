@@ -3,9 +3,9 @@
 # In front of the service of precheck/api.py, which is unchanged: a guest signs in with one key and acts as the officer, the authority or the releaser. Each guest
 # has a service of their own (database and pages in a folder of their own), so nobody sees or resets another's loans.
 #
-#   GET  /demo, /demo/app.js, /demo/signin.js      the start page; what is added to the service's three pages (sign-in, the bar on top, the agent's steps)
+#   GET  /demo, /demo/app.js, /demo/signin.js      the start page; what is added to the service's three pages (sign-in, the guide on top, the agent's steps)
 #   GET  /demo/papers/{name}.pdf                   the sample papers (open: they are in the public repository)
-#   GET  /demo/state, /demo/steps?after=           the guest's loans, the limits, the agents' steps
+#   GET  /demo/state, /demo/steps?after=           the guest's loans with what to do next (hosted_demo/guide.py), the limits, the agents' steps
 #   POST /demo/reset                               the guest's loans as they were at the start
 #   everything else                                only what OPEN and ROUTES let through
 #
@@ -20,7 +20,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Resp
 
 from appraisal import agent as A, case_manager as CM, closing_agent as CA, document_agent as DA, memo_agent as MA
 from appraisal.service import UI
-from hosted_demo import keys as K, samples as S, spend
+from hosted_demo import guide as G, keys as K, samples as S, spend
 from precheck import application as AP, auth, killswitch
 from precheck.api import Images, create_app as service
 from precheck.officer_ui import CSP_PAGE, HEADERS
@@ -205,7 +205,9 @@ class Demo:
             with guest.use():
                 now = {c["id"]: c["status"] for c in guest.store.case_all()}
                 runs = [r for c in guest.store.case_all() for r in c["runs"]] + [r for c in guest.store.closing_all() for r in c["runs"]]
-            return {"guest": guest.name, "until": self.list[guest.name]["until"], "live": self.live and not killswitch.global_off(), "spend": self.ledger.view(guest.name), "runs": len(runs),
+                live = self.live and not killswitch.global_off()
+                guide = G.view(self.samples, guest.store, guest.images, live)
+            return {"guest": guest.name, "until": self.list[guest.name]["until"], "live": live, "spend": self.ledger.view(guest.name), "runs": len(runs), "guide": guide,
                     "loans": {k: now.get(v) for k, v in (("shop", S.SHOP), ("home", S.HOME), ("differs", S.DIFFERS), ("odd", S.ODD))},
                     "ids": {"shop": S.SHOP, "home": S.HOME, "differs": S.DIFFERS, "odd": S.ODD}, "papers": {k: v[0] for k, v in S.PAPERS.items()}}
 

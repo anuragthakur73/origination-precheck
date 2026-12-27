@@ -13,6 +13,22 @@ async function call(method, path) {
   if (!r.ok) throw Object.assign(new Error(String(data.detail || `HTTP ${r.status}`)), { status: r.status });
   return data;
 }
+const make = (tag, text, attrs = {}, ...kids) => { const e = document.createElement(tag); e.textContent = text; for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.append(...kids); return e; };
+const WHAT = {                                           // what a visitor sees in each loan, and the agent at work in it
+  differs: ["A salary slip shows Rs 10,000 more than the bank received. Code finds it, you explain it, the AI writes the note, you decide.", "Appraisal copilot"],
+  shop: ["One PDF with a small shop's accounts, returns and certificates goes in. Most figures need nobody. The AI writes the credit memo.", "Credit memo assistant"],
+  home: ["The whole way: decision, Key Facts Statement, letter, conditions and payout. No money moves.", "Appraisal copilot and Closing agent"],
+  odd: ["Three awkward papers, one of them with an order to the AI written on it. See what the agent does with each.", "Document agent"],
+};
+function card(k, x) {
+  const done = x.steps.filter((i) => i.is === "done").length, n = x.now;
+  const kids = [make("h3", `${x.title} `, {}, make("span", !n ? "finished" : x.touched ? `step ${done + 1} of ${x.steps.length}` : `about ${x.minutes} minutes`, { class: "tag" + (!n ? " good" : x.touched ? " warn" : "") })),
+    make("p", WHAT[k][0]), make("p", `AI at work: ${WHAT[k][1]}. Loan number ${x.id}.`, { class: "quiet" })];
+  if (n) kids.push(make("p", "", {}, make("a", x.touched ? "Go on" : "Start", { class: "go", href: `${n.page}?as=${n.who}&loan=${k}`, "aria-label": `${x.touched ? "Go on" : "Start"}: ${x.title}` })), ...(x.touched ? [make("p", `Next, as the ${n.who}: ${n.title}`, { class: "quiet" })] : []));
+  else kids.push(make("p", x.end));
+  kids.push(make("details", "", {}, make("summary", "The steps"), make("ol", "", { class: "steps" }, ...x.steps.map((i) => make("li", `${i.title} (${i.who})${i.is === "done" ? ", done" : ""}`, { class: i.is })))));
+  return make("div", "", { class: "loan" }, ...kids);
+}
 async function load() {
   const s = await call("GET", "/demo/state"), m = s.spend, st = await call("GET", "/demo/steps");
   $("#hello").textContent = `Signed in as ${s.guest}, until ${s.until}`;
@@ -20,8 +36,8 @@ async function load() {
   $("#live").textContent = !s.live ? "agents are off" : left > 0.4 ? "agents are live" : "today's agent budget is nearly used";
   $("#live").className = "tag " + (s.live && left > 0.4 ? "good" : "warn");
   $("#spend").textContent = `Agents today: ${usd(m.yours_today)} of your ${usd(m.your_limit)}, and ${usd(m.today)} of ${usd(m.daily_limit)} for all guests. At a limit the agents stop and people carry on without them.`;
-  for (const e of document.querySelectorAll("[data-loan]")) { const x = s.loans[e.dataset.loan]; e.textContent = x ? words(x) : ""; }
-  for (const e of document.querySelectorAll("[data-id]")) e.textContent = s.ids[e.dataset.id];
+  $("#loans").replaceChildren(...Object.entries(s.guide).map(([k, x]) => card(k, x)));
+  if (!Object.keys(s.guide).length) $("#loans").replaceChildren(make("p", "The guide is not available just now. The loans themselves work: use \"Look around without the guide\" below."));
   $("#steps").replaceChildren(...st.steps.map((x) => { const li = document.createElement("li"); li.textContent = `${x.agent}, ${words(x.tool)}: ${x.reason}`; return li; }));
   $("#nosteps").classList.toggle("hidden", st.steps.length > 0);
   $("#signin").classList.add("hidden"); $("#in").classList.remove("hidden");

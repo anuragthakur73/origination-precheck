@@ -41,7 +41,7 @@ $u = "https://loan-agents-demo.fly.dev"
 curl.exe -s "$u/health"                                       # {"ok":true}
 curl.exe -s -o NUL -w "%{http_code}`n" "$u/cases"             # 401
 ```
-Then open `$u` in a browser, sign in with your own key and take the business loan and the home loan through. **This is the first time the agents run here with
+Then open `$u` in a browser, sign in with your own key and take the business loan and the home loan through: press Start and follow the guide on top. **This is the first time the agents run here with
 the real model, and it costs money**: my estimate is under USD 0.50 for both. The start page shows the amount spent.
 - The step box shows an agent's steps as it works, and each loan reaches the authority with a note.
 - A PDF of your own is refused.

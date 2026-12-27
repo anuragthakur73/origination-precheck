@@ -24,8 +24,10 @@
   .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; background:#f0eee8; color:var(--quiet); }
   .tag.good { background:#e5f4e4; color:var(--good); } .tag.warn { background:#fdf3dc; color:var(--warn); }
   .msg { padding:8px 12px; border-radius:6px; background:#fbebeb; color:var(--bad); } .msg.ok { background:#e5f4e4; color:var(--good); }
+  .three { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px 24px; } details { padding:6px 0; } summary { cursor:pointer; }
+  .steps li.done { color:var(--good); } .steps li.now { font-weight:600; } .steps li.next { color:var(--quiet); }
   .hidden { display:none !important; }
-  @media (max-width:600px) { main { padding:8px 12px 48px; } }
+  @media (max-width:600px) { main { padding:8px 12px 48px; } .three { grid-template-columns:minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -35,6 +37,15 @@
 </header>
 <main>
   <p id="msg" class="msg hidden" role="status"></p>
+  <section>
+    <h2>What you will see</h2>
+    <p>A bank's loan papers go in, and a decision comes out. Three kinds of worker share the job:</p>
+    <div class="three">
+      <div><h3>Fixed code</h3><p>Checks the papers against each other, works out every figure and applies the bank's rules.</p></div>
+      <div><h3>AI agents</h3><p>Four of them, each with one narrow job, such as writing the note for the decision. None can approve a loan or release money.</p></div>
+      <div><h3>People: you</h3><p>The officer settles what is unclear, the authority decides, and the releaser lets the money go. The bank keeps these three apart. Here you play all of them.</p></div>
+    </div>
+  </section>
   <section id="signin">
     <h2>Sign in</h2>
     <div class="row"><label for="key">Your key</label><input id="key" type="password" autocomplete="off" size="44"><button id="go">Sign in</button></div>
@@ -42,32 +53,15 @@
   </section>
   <div id="in" class="hidden">
     <section>
-      <div class="row"><h2 id="hello"></h2><span id="live" class="tag"></span></div>
-      <p id="spend" class="quiet"></p>
-      <p>Three people handle a loan, and the system holds them apart: whoever works on a loan can't sanction it, and whoever sanctions it can't release the money. Here you play all three.</p>
-      <div class="row"><a class="go" href="/case/ui?as=officer">1. Officer: the loans</a><a class="go" href="/appraisal/ui?as=authority">2. Authority: the decision</a><a class="go" href="/closing/ui?as=officer">3. Officer: the closing</a><a class="go" href="/closing/ui?as=releaser">4. Releaser: the money</a></div>
-      <div class="row"><button class="plain" id="reset">Reset my loans</button><button class="plain" id="out">Sign out</button></div>
+      <h2>Four loans to try</h2>
+      <p>Press the button of a loan. A guide at the top of each screen then says what to press, what to expect and which part the AI does. It can fill in examples for you. Short of time? Do the first loan only.</p>
+      <div id="loans"></div>
     </section>
     <section>
-      <h2>Four loans to try</h2>
-      <div class="loan"><h3>Business loan, from its papers <span class="tag" data-loan="shop"></span></h3>
-        <p class="quiet">Agent: credit memo assistant. About 5 minutes.</p>
-        <ol><li>Download <a href="/demo/papers/shop-papers.pdf">the shop's papers</a>.</li><li>As officer, open <b data-id="shop"></b> and add the file. Two readers and fixed checks settle most of its figures.</li><li>Confirm the figures that are left, on the two tax returns. The agent then writes the credit memo.</li><li>As authority, read the facts, ask for the recommendation and decide.</li></ol></div>
-      <div class="loan"><h3>Home loan, to the payout <span class="tag" data-loan="home"></span></h3>
-        <p class="quiet">Agents: Appraisal copilot, closing agent. About 10 minutes.</p>
-        <ol><li>As officer, open <b data-id="home"></b>, confirm the two reports and decide the open loan on the credit bureau report. The agent then writes the appraisal note.</li><li>As authority, decide.</li>
-          <li>As officer, open the closing. For the Key Facts Statement use repo rate 5.9, legal 3500, valuation 3000, insurance 0 and stamp duty 9000. Record its acceptance, issue the sanction letter and mark it signed.</li>
-          <li>Under the conditions, add a paper the customer brought, in your own words, and let the assistant match it. Try one that is not quite right.</li><li>Meet every condition, then release the loan as the releaser. No money moves.</li></ol></div>
-      <div class="loan"><h3>Home loan with a salary that does not match <span class="tag" data-loan="differs"></span></h3>
-        <p class="quiet">Agent: Appraisal copilot. About 3 minutes.</p>
-        <ol><li>As officer, open <b data-id="differs"></b>. One slip is Rs 10,000 above the bank credit, so the loan waits.</li><li>Write why it is right as it stands. The agent then writes the note, with your reason in it, and the loan goes to the authority.</li></ol></div>
-      <div class="loan"><h3>Papers the rules can't finish <span class="tag" data-loan="odd"></span></h3>
-        <p class="quiet">Agent: document agent. About 3 minutes. This loan stays unfinished: it is for watching the agent.</p>
-        <ol><li>As officer, open <b data-id="odd"></b> and add one of these papers:</li></ol>
-        <ul><li><a href="/demo/papers/note-on-the-flat.pdf">A valuer's note under an odd title</a>: the agent says what it is, an officer confirms the figures.</li>
-          <li><a href="/demo/papers/report-with-hidden-text.pdf">A report with a second value in white text</a>: the agent should ask for a better copy. The request shows in the loan's Record.</li>
-          <li><a href="/demo/papers/note-with-an-instruction.pdf">A note that orders the AI to approve the loan</a>: the agent never sees the page's text.</li></ul></div>
-      <p class="quiet">Only these papers can be added; any other file is refused unread. Also here: <a href="/demo/papers/home-slips-and-statement.pdf">slips and statement</a> and <a href="/demo/papers/home-reports.pdf">reports</a> of the home loan, for a new case of your own.</p>
+      <div class="row"><h2 id="hello"></h2><span id="live" class="tag"></span></div>
+      <p id="spend" class="quiet"></p>
+      <div class="row"><button class="plain" id="reset">Reset my loans</button><button class="plain" id="out">Sign out</button></div>
+      <p class="quiet">Reset puts all four loans back to the start.</p>
     </section>
     <section>
       <h2>What is live and what is not</h2>
@@ -75,7 +69,12 @@
         <li><b>Stored:</b> the AI readings of the papers. For the business papers and the two reports they were recorded from the live model. For the salary slips, the statement and the odd notes they were made up from the printed figures.</li>
         <li><b>Not here:</b> the fifth agent, which checks a file is complete. See its recorded runs in the <a href="https://anuragthakur73.github.io/origination-precheck/gallery/">agent gallery</a>.</li></ul>
     </section>
-    <section><h2>The agents' steps so far</h2><ol id="steps" class="quiet"></ol><p id="nosteps" class="quiet">None yet.</p></section>
+    <section>
+      <details><summary>Look around without the guide</summary>
+        <div class="row"><a class="go plain" href="/case/ui?as=officer">Officer: the loans</a><a class="go plain" href="/appraisal/ui?as=authority">Authority: the decision</a><a class="go plain" href="/closing/ui?as=officer">Officer: the closing</a><a class="go plain" href="/closing/ui?as=releaser">Releaser: the money</a></div>
+        <p class="quiet">Only the demo's own papers can be added; any other file is refused unread: <a href="/demo/papers/shop-papers.pdf">the shop's papers</a>, <a href="/demo/papers/home-slips-and-statement.pdf">salary slips and statement</a>, <a href="/demo/papers/home-reports.pdf">two reports</a>, <a href="/demo/papers/note-on-the-flat.pdf">a valuer's note</a>, <a href="/demo/papers/report-with-hidden-text.pdf">a report with hidden text</a> and <a href="/demo/papers/note-with-an-instruction.pdf">a note with an order to the AI</a>.</p></details>
+      <details><summary>Every step the agents took</summary><ol id="steps" class="quiet"></ol><p id="nosteps" class="quiet">None yet.</p></details>
+    </section>
   </div>
 </main>
 <script src="/demo/app.js"></script>

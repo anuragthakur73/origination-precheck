@@ -20,14 +20,21 @@ page with live agents would let anyone spend the API credit.
 7. **Live agents, stored readings.** The four agents call the model. The AI readings of the papers are stored: recorded from the live model for the business papers
    and the two reports, made up from the printed figures for the salary slips, the statement and the odd notes. The start page says so.
 8. **A list of allowed routes.** The switches, the retention job and everything else of the service is refused.
+9. **A guide on every screen** (`hosted_demo/guide.py`, added 27 Dec 2026 after Anurag found the demo unclear). It says what to press next, what to expect and which part the
+   AI does, and lists what the agents did on this loan. It goes by the loan's own record, so it is right after a reload or a detour. It can put example values into the
+   page's fields; sending them stays the visitor's click.
+10. **The authority's page shows its three choices openly** (sanction, a different amount, decline), none picked beforehand, each with only the fields it needs. Anurag had
+   missed them in the list they were in. Declines waiting for a second person have a part of their own; in the demo that person sees nothing else. This is the service's own
+   page, so it changes everywhere. The rules for a decision are unchanged.
 
 ## Checked (27 Dec 2026, on Claude's machine)
 - `tests/test_hosted_demo.py`: keys, separation between guests, limits with calls at the same time, reset, restart, routes.
 - The container, at 512 MB and one CPU: all four loans in a browser, one to its payout; at most about 152 MB in use. A restart kept the loans and the spending.
-- The agents in that walk were **a stand-in that plays fixed steps, not the real model**.
+- The guide: a script that did only what the guide says took all four loans to their end, on a laptop and a phone width, and with the agents off (laptop width).
+- The agents in these walks were **a stand-in that plays fixed steps, not the real model**.
 
 ## Limits
-- Not deployed, and no paid run in this app yet. The agents' scores are from their own evaluations.
+- Deployed on 27 Dec 2026 without the guide. How the agents score is from their own evaluations, not from this app.
 - The dates in the sample loans are fixed (March and April 2027), so the closing shows April 2027.
 - What a guest types can reach the model. The page asks them not to type a real person's details; nothing can enforce that.
 - The fifth agent, for completeness, is not here: it runs from the owner's machine (ADR-020).

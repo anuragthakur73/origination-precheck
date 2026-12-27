@@ -1,12 +1,13 @@
 # The hosted demo (ADR-040), offline: who gets in, what is let through, what it may spend, and each sample loan to its end with a scripted model.
-import base64, datetime, json, re
+import base64, datetime, json, pathlib, re
 from types import SimpleNamespace as NS
 
 import pytest
 from fastapi.testclient import TestClient
 
+from appraisal import kfs as KFS
 from eval import whole_loan as W
-from hosted_demo import app as D, keys as K, samples as S, spend
+from hosted_demo import app as D, guide as G, keys as K, samples as S, spend
 from precheck import auth
 
 DAY = datetime.date(2026, 12, 27)
@@ -294,3 +295,113 @@ def test_no_agent_calls_the_api_behind_the_meter():
     """The front gives every service a metered client or none: nothing in hosted_demo sets the readers' own keys to work."""
     src = "".join(p.read_text(encoding="utf-8") for p in (D.WEB.parent).glob("*.py"))
     assert src.count("anthropic.Anthropic(") == 1 and "live_client" not in src
+
+# ------------------------------------------------------------------ the guide
+SCRIPT = {"Document agent": [("get_documents", {}), ("finish", {"summary": "looked at"})],
+          "Closing agent": [("get_open", {}), ("match_paper", {"condition": "C3", "paper": "P1"})] + [("ask_for", {"condition": c, "text": "Please bring the paper this condition names"}) for c in ("C1", "C2", "C4")]
+          + [("finish", {"summary": "matched"})]}
+
+def _guide(site, loan):
+    return site.must("officer", "GET", "/demo/state")["guide"][loan]
+
+def _follow(site, loan, no_agent=False):
+    """Does what the guide says, step after step, through the routes that its buttons call. -> the titles, in order"""
+    said, v = [], None
+    for _ in range(30):
+        g = _guide(site, loan)
+        n = g["now"]
+        assert [s["is"] for s in g["steps"]].count("now") == (1 if n else 0) and (n is None) == bool(g["end"])
+        if n is None:
+            return said, g
+        assert (n["title"], n["who"]) not in said, "the guide does not move on"
+        said.append((n["title"], n["who"]))
+        do, fill, t = " ".join(n["do"]), [x for f in n["fill"] or [] for x in f.get("values", [])], n["title"]
+        case = lambda: site.must("officer", "GET", f"/cases/{g['id']}")
+        close = lambda name, body=None: site.must(n["who"], "POST", f"/closings/{g['closing']}/{name}", {"version": site.must("officer", "GET", f"/closings/{g['closing']}")["version"]} | (body or {}))
+        if '"Read them"' in do:
+            site.add(g["id"], n["fill"][0]["paper"])
+        elif '"Confirm these fields"' in do:
+            c = case()
+            d = next(d for d in c["documents"] if f"Open {d['id']}" in do)
+            site.on(c, f"documents/{d['id']}/confirm", {"fields": {f: d["values"][f] for f in next(x for x in c["todo"] if x.get("document") == d["id"])["fields"]}})
+        elif '"Save the decisions"' in do:
+            c = case()
+            site.on(c, "loans", {"decisions": [{"ref": x["ref"]} for x in c["todo"][0]["loans"]]})
+        elif '"Clear it"' in do:
+            c = case()
+            site.on(c, "checks", {"code": c["todo"][0]["code"], "reason": fill[0]})
+        elif '"Go on without it"' in do:
+            site.on(case(), "go-on", {"reason": fill[0], "without_agent": True})
+        elif '"Record the decision"' in do:
+            site.must(n["who"], "POST", f"/appraisals/{g['appraisal']}/reveal")
+            site.must(n["who"], "POST", f"/appraisals/{g['appraisal']}/decision", {"decision": "sanction"})
+        elif '"Start"' in do:
+            assert g["appraisal"] in do
+            site.must("officer", "POST", "/closings", {"appraisal": g["appraisal"]})
+        elif '"Issue the statement"' in do:
+            close("kfs", {"benchmark": float(fill[4]), "language": "English", "charges": {k: {"amount": int(a), "basis": "actual"} for k, a in zip(KFS.TYPED, fill)}})
+        elif '"Record the acceptance"' in do:
+            close("kfs-accepted", {"explained": True, "understood": True, "accepted": True})
+        elif '"Issue the sanction letter"' in do:
+            close("letter")
+        elif '"The borrower signed the letter"' in do:
+            close("letter-accepted")
+        elif '"Add to the list"' in do:
+            close("paper", {"text": fill[0]})
+        elif "Let the assistant match" in do:
+            close("agent")
+        elif '"Mark met"' in do:
+            close("met", {"condition": re.search(r"condition (C\d+)", t)[1], "evidence": fill[0]})
+        elif '"Release this loan"' in do:
+            close("handover")
+        else:
+            raise AssertionError(n)
+    raise AssertionError("no end")
+
+@pytest.mark.parametrize("live", [False, True])
+def test_following_the_guide_takes_every_loan_to_its_end(made, live):
+    site = Site(made, client=Model(SCRIPT) if live else None)
+    ends = {k: _follow(site, k) for k in ("differs", "shop", "home", "odd")}
+    assert {k: site.must("officer", "GET", "/demo/state")["loans"][k] for k in ends} == {"differs": "with_authority", "shop": "with_authority", "home": "with_authority", "odd": "open"}
+    said, g = ends["home"]
+    assert "paid out in the mock system" in g["end"] and said[-1] == ("Release the money", "releaser")
+    assert ("Let the agent match the papers", "officer") in said if live else not g["did"]
+    if live:
+        assert "It suggests paper P1 for condition C3" in g["did"] and any("stopped before it finished" in x for x in g["did"])      # the note's agent has no script here
+
+def test_the_guide_names_the_second_person_after_a_decline_and_a_blind_case(site):
+    c = site.settle(site.must("officer", "GET", f"/cases/{S.DIFFERS}"), clears=True)
+    ap = f"/appraisals/{c['appraisal']}"
+    site.must("authority", "POST", f"{ap}/reveal")
+    site.must("authority", "POST", f"{ap}/decision", {"decision": "decline", "reason_code": next(iter(site.must("authority", "GET", ap)["reasons"])), "text": "not convinced by the slip"})
+    n = _guide(site, "differs")["now"]
+    assert (n["who"], n["page"], n["at"]) == ("releaser", "/appraisal/ui", "#reviewbox")
+    site.must("releaser", "POST", f"{ap}/review", {"agree": False, "text": "ask for the employer's letter first"})
+    assert _guide(site, "differs")["now"]["who"] == "authority"                     # the second person never sanctions: the authority decides again
+    site.must("authority", "POST", f"{ap}/decision", {"decision": "decline", "reason_code": "DOCUMENT_ISSUE", "text": "the letter does not settle it"})
+    site.must("releaser", "POST", f"{ap}/review", {"agree": True, "text": "agreed, the reason is thin"})
+    assert "declined" in _guide(site, "differs")["end"]
+    stored = {"status": "awaiting_sanction", "blind": True, "source": "case, no agent", "product": "home_loan"}
+    assert "blind" in " ".join(G._decide(stored, True, "")["do"]) and "no words of an agent" in G._decide(stored, True, "")["ai"]
+
+def test_the_places_the_guide_points_at_are_on_the_pages():
+    """Every selector and every button name in the guide is found in the page or its script."""
+    src = pathlib.Path(G.__file__).read_text(encoding="utf-8")
+    pages = "".join(p.read_text(encoding="utf-8") for p in D.UI.iterdir() if p.suffix in (".html", ".js"))
+    for sel in set(re.findall(r'"#([a-z]+)[ "]', src)):
+        assert f'id="{sel}"' in pages, sel
+    for name in set(re.findall(r'[Pp]ress \\"([^"\\{]+)\\"', src)) - {"Fill in an example"}:
+        assert name in pages, name
+
+def test_a_sanctioned_business_loan_is_not_on_the_closing_page_and_the_pages_say_so(site):
+    c = site.settle(site.add(S.SHOP, "shop-papers"))
+    site.must("authority", "POST", f"/appraisals/{c['appraisal']}/reveal")
+    site.must("authority", "POST", f"/appraisals/{c['appraisal']}/decision", {"decision": "sanction"})
+    assert site.must("officer", "GET", "/closings") == {"closings": [], "ready": []}
+    assert "Only sanctioned home loans come here" in site.http.get("/closing/ui").text and "A business loan ends here" in site.http.get("/appraisal/ui/app.js").text
+    assert "A business loan stops here" in _guide(site, "shop")["end"]
+
+def test_a_guide_that_fails_leaves_the_pages_working(site, monkeypatch):
+    monkeypatch.setattr(G, "_did", lambda *a: 1 / 0)
+    s = site.must("officer", "GET", "/demo/state")
+    assert s["guide"] == {} and s["loans"]["home"] == "open"
