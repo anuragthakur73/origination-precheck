@@ -5,7 +5,7 @@
 #   GET  /closings, /closings/{id}         the list, with the sanctioned loans that have none yet; one, with what blocks its handover worked out afresh
 #   GET  /closings/{id}/kfs, /letter       the texts for the borrower
 #   POST /closings/{id}/kfs|kfs-accepted|letter|letter-accepted|met|open-again|deed|paper|agent|cancel      officer, admin
-#   POST /closings/{id}/stock              a business borrower's stock statement: code works out the drawing power (ADR-041); officer, admin
+#   POST /closings/{id}/stock              a business borrower's stock statement: code works out the drawing power (ADR-043); officer, admin
 #   POST /closings/{id}/condition          the authority's own condition, before the letter
 #   POST /closings/{id}/handover           authority, admin: refused with every reason while anything is open
 #   POST /rc/check                         a car's registration certificate against its loan (DB-VL-015); read, compared, not kept

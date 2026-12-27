@@ -330,6 +330,9 @@ def _follow(site, loan, no_agent=False):
         elif '"Clear it"' in do:
             c = case()
             site.on(c, "checks", {"code": c["todo"][0]["code"], "reason": fill[0]})
+        elif '"Keep it as it is"' in do:
+            c = case()
+            site.on(c, "suggestions", {"id": c["todo"][0]["id"], "reason": fill[0]})
         elif '"Go on without it"' in do:
             site.on(case(), "go-on", {"reason": fill[0], "without_agent": True})
         elif '"Record the decision"' in do:
@@ -372,6 +375,14 @@ def test_following_the_guide_takes_every_loan_to_its_end(made, live):
     assert ("Let the agent match the papers", "officer") in said if live else not g["did"]
     if live:
         assert "It suggests paper P1 for condition C3" in g["did"] and any("stopped before it finished" in x for x in g["did"])      # the note's agent has no script here
+
+def test_the_guide_leads_through_a_point_of_the_completeness_agent(made):
+    ask = [("get_application", {}), ("add_pending_item", {"item": "other:property.cost", "text": "The cost and the stamp duty on the file do not fit together"}), ("finish", {"summary": "One point."})]
+    site = Site(made, client=Model(SCRIPT | {"Completeness agent": ask}))
+    said, g = _follow(site, "differs")
+    assert ("Answer the Completeness agent", "officer") in said and "It asked the officer about other:property.cost: kept as it is" in g["did"]
+    assert any(x.startswith("Completeness agent looked for facts") for x in g["did"])
+    assert ("Completeness agent", "add_pending_item") in [(s["agent"], s["tool"]) for s in site.must("officer", "GET", "/demo/steps")["steps"]]
 
 def test_the_guide_names_the_second_person_after_a_decline_and_a_blind_case(site):
     c = site.settle(site.must("officer", "GET", f"/cases/{S.DIFFERS}"), clears=True)

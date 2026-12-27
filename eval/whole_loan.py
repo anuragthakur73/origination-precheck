@@ -290,7 +290,7 @@ def page() -> str:
         "## Limits", "",
         f"- One home loan and one business loan, in {len(LOANS)} situations, both made by the author of the code.",
         "- The model's readings are replayed or made up from the printed figures, and no AI agent runs in these loans. The agents have their own tests.",
-        "- A business loan is closed under policy v0.2.0, a draft: its rules for rate, fee, letter and security were proposed from published bank terms and are not confirmed ([ADR-041](adr/041-business-loan-closing.md)).",
+        "- A business loan is closed under policy v0.2.0, a draft: its rules for rate, fee, letter and security were proposed from published bank terms and are not confirmed ([ADR-043](adr/043-business-loan-closing.md)).",
         "- B7 stops on purpose: the authority was shown before deciding that such a loan is closed by hand.",
         "- No money moves. The handover is a record for a mock loan system."]) + "\n"
 

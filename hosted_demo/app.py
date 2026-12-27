@@ -21,7 +21,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Resp
 from appraisal import agent as A, case_manager as CM, closing_agent as CA, document_agent as DA, memo_agent as MA
 from appraisal.service import UI
 from hosted_demo import guide as G, keys as K, samples as S, spend
-from precheck import application as AP, auth, killswitch
+from precheck import agent_loop as L, application as AP, auth, killswitch
 from precheck.api import Images, create_app as service
 from precheck.officer_ui import CSP_PAGE, HEADERS
 
@@ -31,10 +31,10 @@ _ID = r"[A-Za-z0-9-]{1,20}"
 ROUTES = [(m, re.compile(p)) for m, p in (
     ("GET", r"/me|/cases|/cases/stats|/case/ui/options|/appraisals|/appraisals/stats|/closings"),
     ("GET", rf"/cases/{_ID}|/cases/{_ID}/documents/{_ID}/page|/appraisals/{_ID}|/closings/{_ID}|/closings/{_ID}/(kfs|letter)"),
-    ("POST", rf"/cases|/closings|/cases/{_ID}/(files|facts|heads|checks|bureau|loans|letter-sent|go-on|try-agent|reopen)|/cases/{_ID}/documents/{_ID}/(confirm|kind|read-again)"),
+    ("POST", rf"/cases|/closings|/cases/{_ID}/(files|facts|heads|checks|suggestions|bureau|loans|letter-sent|go-on|try-agent|reopen)|/cases/{_ID}/documents/{_ID}/(confirm|kind|read-again)"),
     ("POST", rf"/appraisals/{_ID}/(reveal|decision|review)|/closings/{_ID}/(kfs|kfs-accepted|letter|letter-accepted|met|open-again|stock|deed|paper|agent|cancel|condition|handover)"),
     ("DELETE", rf"/cases/{_ID}/documents/{_ID}"))]
-AGENTS = {DA.SYSTEM: "Document agent", A.SYSTEM: "Appraisal copilot", MA.SYSTEM: "Credit memo assistant", CA.SYSTEM: "Closing agent"}
+AGENTS = {DA.SYSTEM: "Document agent", L.SYSTEM: "Completeness agent", A.SYSTEM: "Appraisal copilot", MA.SYSTEM: "Credit memo assistant", CA.SYSTEM: "Closing agent"}
 
 class Guest:
     """One guest's own service, made when it is first needed."""

@@ -157,6 +157,12 @@ function task(t) {
     if (p?.question) box.append(el("p", { class: "quiet", text: `The assistant asks: ${p.question}` }));
     box.append(reasonRow("What you found, and why the case can go on (10 characters or more)", "Clear it", (reason) => change("/checks", { code: t.code, reason }, "Cleared, with your reason on record.")));
   }
+  if (t.kind === "suggestion") {
+    box.prepend(el("div", { class: "quiet", text: "The completeness agent asks (it can be wrong)" }));
+    box.append(el("p", { class: "quiet", text: `Why it asks: ${t.why}` }), t.before ? el("p", { class: "quiet", text: `Answered earlier on the same place, by ${t.before}` }) : "",
+      el("p", { class: "quiet", text: "If a figure is wrong, correct it in the form below and save. If the file is right as it stands, say why." }),
+      reasonRow("Why the file is right as it stands (10 characters or more)", "Keep it as it is", (reason) => change("/suggestions", { id: t.id, reason }, "Kept, with your reason on record.")));
+  }
   if (t.kind === "head") {
     if (p?.head) box.append(el("p", { class: "quiet", text: `The assistant suggests ${words(p.head)}: ${p.why}` }));
     const s = el("select", { "aria-label": "Head" }, ...t.heads.map((h) => el("option", { value: h, text: cap(words(h)) })));

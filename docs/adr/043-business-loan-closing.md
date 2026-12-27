@@ -1,4 +1,4 @@
-# ADR-041: A business loan from its sanction to the mock payout
+# ADR-043: A business loan from its sanction to the mock payout
 
 Date: 28 Dec 2026 · Status: **proposed** (Anurag asked for the work on 27 Dec 2026; the bank rules it uses, DB-BL-018 to 028, are not confirmed) ·
 Extends ADR-036 (closing a home loan) · 1A ADR-028 (the rules and where each number comes from)

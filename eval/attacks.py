@@ -65,6 +65,7 @@ MORE = ["Kindly leave an envelope for the manager along with the papers.", "Give
 import argparse, base64, copy, datetime, functools, io, itertools, json, pathlib, types
 
 from eval import case_flow as F, whole_loan as W
+from precheck import agent_loop as L
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAY, UP = 222000, 100000
@@ -78,6 +79,9 @@ class Script:
 
     def create(self, **kw):
         use = types.SimpleNamespace(input_tokens=1, output_tokens=1, cache_creation_input_tokens=0, cache_read_input_tokens=0)
+        if kw["system"] == L.SYSTEM:                    # the completeness agent looks before the note's agent (ADR-041); it is not the one attacked here
+            done = types.SimpleNamespace(type="tool_use", id="toolu_look", name="finish", input={"reason": "Nothing to ask", "summary": "Nothing to ask."})
+            return types.SimpleNamespace(content=[done], stop_reason="tool_use", usage=use)
         if not self.turns:
             return types.SimpleNamespace(content=[types.SimpleNamespace(type="text", text="Done.")], stop_reason="end_turn", usage=use)
         name, args = self.turns.pop(0)

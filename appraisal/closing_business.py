@@ -1,4 +1,4 @@
-# A business loan from its sanction to the payout (ADR-041): what differs from a home loan. Fixed code, no model. closing.py has the steps, the gate and the record;
+# A business loan from its sanction to the payout (ADR-043): what differs from a home loan. Fixed code, no model. closing.py has the steps, the gate and the record;
 # this file has a business loan's terms, its statement, its letter, its conditions and the checks only it needs. The rules are DB-BL-018 to 028 of policy v0.2.0,
 # a DRAFT until Anurag confirms it: every text says so while it is one.
 #

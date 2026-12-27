@@ -82,7 +82,7 @@ Added on 27 Dec 2026, for the system that takes a loan from its PDFs to its hand
 
 | Control | MRM | In the loan system | Evidence | Status |
 |---|---|---|---|---|
-| Model or not | 7(3), Illus. 3 | The outcome, every figure, the order of work and the handover are fixed code. The readers and four agents are models | [inventory](governance/inventory.md) | met |
+| Model or not | 7(3), Illus. 3 | The outcome, every figure, the order of work and the handover are fixed code. The readers and five agents are models | [inventory](governance/inventory.md) | met |
 | Human oversight | 56 | A person sanctions every loan, and someone else releases it. An officer confirms every figure that five conditions do not clear, and one case in ten in full | [full test](full-test.md): 14 of 14 loans ended where they should | met on synthetic cases |
 | Figures that skip a person | 49(2), 56 | Two readers must agree and every check must pass ([ADR-030](adr/030-confirm-exceptions.md)) | One reader wrong: 0 of 1,220 got past. Both wrong the same way: 18 of 610 did ([page](case-flow-eval.md)) | partial: only the one-in-ten sample guards the second kind |
 | Separation of duties | 56 | Whoever worked on a case can't decide it. A second person reviews a decline. Neither whoever worked on the closing nor whoever sanctioned the loan can release it | attacks W1 to W3, W8 | met on synthetic cases; people who agree to cheat together are not stopped |
@@ -114,6 +114,6 @@ Added on 27 Dec 2026, for the system that takes a loan from its PDFs to its hand
    live run yet.
 7. **The whole loan system.** Five of 35 attacks reach their goal ([list](attack-test.md)). The widest is F2: slips and a statement forged to agree with each other pass every check, because the system
    compares papers and asks nobody outside. A bank would confirm the pay with the employer or fetch the statement from the bank that issued it. The document agent has run live once and missed its goal by one paper (14 of 16 right, goal 15), and a business loan
-   is closed on draft rules that nobody with MSME experience has checked ([ADR-041](adr/041-business-loan-closing.md)).
+   is closed on draft rules that nobody with MSME experience has checked ([ADR-043](adr/043-business-loan-closing.md)).
 8. **Retention**: whether a salary slip is a record the PMLA rules keep for 10 years, and the bank's own period for loan
    documents, are for a bank's compliance team ([ADR-016](adr/016-audit-and-retention.md)).

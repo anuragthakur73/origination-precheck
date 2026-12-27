@@ -72,7 +72,7 @@ everything. The design is in [ADR-030](adr/030-confirm-exceptions.md) and [ADR-0
 
 | Agent | What it decides | What it can't do |
 |---|---|---|
-| Completeness | What is missing from the file. It works in the earlier pre-check, not in this flow yet | Change the file |
+| Completeness | For home loans, which facts on a finished file can't both be right. The fixed checks find what is missing | Change the file |
 | Appraisal copilot (home loans) | Which document to read next, how to explain a conflict | Choose the outcome or clear a conflict |
 | Credit memo assistant (business loans) | Which heading an unusual account line belongs under | Write a figure, a ratio or the outcome |
 | Document agent | What an unknown paper is, whether to read a failed one again | See a figure or a page |
@@ -145,7 +145,7 @@ The goal of each attack was written before the first run. Five of the 35 still r
 - **A full live case.** The whole loans replay stored readings, and no agent runs in them. For the home loan's salary slips and bank statement, the model's readings
   were made up from the printed figures. The document agent has run live once, on short invented papers.
 - **An error rate for the closing agent.** Ten invented cases, run once, are a good start and no more than that.
-- **Business loans after the sanction, on confirmed rules.** They now go to the mock payout, up to Rs 20 lakh, but on draft rules proposed from published bank terms ([ADR-041](adr/041-business-loan-closing.md)).
+- **Business loans after the sanction, on confirmed rules.** They now go to the mock payout, up to Rs 20 lakh, but on draft rules proposed from published bank terms ([ADR-043](adr/043-business-loan-closing.md)).
 - **Time saved.** Fewer fields are confirmed, but no officer has been timed.
 - **Independent review.** The builder tested it and wrote the attacks. No MSME lender has checked the business loan policy, and no bank uses the system.
 

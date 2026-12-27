@@ -1,4 +1,4 @@
-# From a sanction to the handover of a home or business loan (phase 5, ADR-036; business loans ADR-041, closing_business.py). Fixed code, no model: one record per closing, and one gate.
+# From a sanction to the handover of a home or business loan (phase 5, ADR-036; business loans ADR-043, closing_business.py). Fixed code, no model: one record per closing, and one gate.
 #
 # The steps, in the only order the code takes them:
 #   1. the authority has decided (appraisal/service.py)          2. a Key Facts Statement (kfs.py); an officer records that it was explained, understood and accepted in time
