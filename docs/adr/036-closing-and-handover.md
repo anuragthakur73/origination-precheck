@@ -42,7 +42,9 @@ two of them drawn after the rules were frozen.
 - One person records each condition. The second person sees the evidence line, not the paper.
 - KFS Part 2 says that the loan is not transferred, co-lent or digital; Demo Bank has no loan agreement or grievance officer to name.
 
-## Update, 27 Dec 2026: checked against RBI's current text for banks (status: proposed)
+## Update, 27 Dec 2026: checked against RBI's current text for banks
+
+Status: **accepted** by Anurag, 28 Dec 2026 IST ("Merge now")
 
 **Read:** paragraphs 348 to 353 of the [directions for banks](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140), as updated on 1 October 2026, from RBI's own page saved for Project 1A.
 **Not read:** Annex XIII, the format of Parts 1 and 2. RBI's site asks for a code from an image before it shows the file. The rows follow Annex A of the 2024 circular. Paragraph 348 quotes row numbers 2, 4, 5, 6,

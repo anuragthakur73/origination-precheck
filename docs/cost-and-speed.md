@@ -17,14 +17,15 @@ before closing, 44 for a business loan up to its credit memo.
 | Document agent | 14 | 6,800 / 390 | 0.018 | not recorded |
 | Completeness agent | 59 | 43,900 / 1,100 | 0.070 | 15 |
 
-The last two are not in the totals: one runs only for papers the rules can't sort, the other is outside the loan flow.
+The last two are not in the totals: they are not part of every loan.
 
 - **The appraisal agent is over 80% of a home loan's AI cost.** It sends the case again on each of about 17 turns.
 - **It does not change the decision.** All 25 finished runs matched the rules' own outcome. The money buys a written explanation.
 - **Some slow runs are unexplained.** Two of 59 completeness runs took 12 and 16 minutes; the rest took under one.
-- **Hosting is extra:** about USD 16 a month, estimated from [Fly.io's prices](adr/017-hosting-and-auth.md).
+- **The agent costs match the bill.** Recorded runs total USD 31.85; Anthropic's December figure is USD 31.87.
+- **Hosting is extra:** USD 6.24 on Fly.io for 18 to 27 December, so about USD 20 a month (estimate).
 
-**Not known yet:** the real bills, an officer's time saved, and speed on real papers or with many users.
+**Not known yet:** an officer's time saved, and speed on real papers or with many users.
 
-Model costs are token counts at [list prices](https://platform.claude.com/docs/en/about-claude/pricing), not a bill. Runs: [agents](../agent),
+Model costs are token counts at [list prices](https://platform.claude.com/docs/en/about-claude/pricing), before tax. Bills read 27 Dec 2026. Runs: [agents](../agent),
 [PDFs](../pdf_docs/recorded_model.json), [hosted pre-check](demo/live-run-20261219-2003.json).
