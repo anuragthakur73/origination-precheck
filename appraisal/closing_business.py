@@ -115,8 +115,8 @@ def build(t: dict, given: dict, benchmark: float, P) -> dict:
     rate, late, fee = round(benchmark + t["spread"], 4), P("DB-BL-022"), P("DB-BL-020")
     bench = {"name": "RBI policy repo rate", "rate": benchmark, "spread": t["spread"], "reset": P("DB-BL-019")["reset_frequency"], "reset_months": 3}
     penal = f"{late['penal_rate_pa_on_overdue'] * 100:g}% a year on the overdue amount only, for the days it is overdue, because it was not paid by its due date; never added to the loan"
-    bounce = ["Dishonoured cheque or payment mandate", f"{_rs(fee['dishonour'])} plus GST each time", "DB-BL-020"]
-    free = ["Prepaying or closing early", "No charge, at any time and from any source of money", "DB-BL-021"]
+    bounce = ["Dishonoured cheque or payment mandate", f"{_rs(fee['dishonour'])} plus GST each time", "DB-BL-020", "v"]
+    free = ["Prepaying or closing early", "No charge, at any time and from any source of money", "DB-BL-021", "iii"]
     tl = cc = None
     if amount := t["term_loan"]:
         months = t["tenure_months"]
@@ -131,7 +131,7 @@ def build(t: dict, given: dict, benchmark: float, P) -> dict:
               "amount": amount, "tenure_months": months, "rate_pa": rate, "rate_type": "floating", "benchmark": bench, "emi": emi, "instalments": len(rows),
               "up_25": {"emi": K.instalment(amount, rate + K.SHOWN_BPS / 100, months), "instalments": None, "note": "The instalment changes with the rate; the last date does not."}, "charges": ch, "charges_bank": _sum(ch, K.BANK), "charges_third_party": _sum(ch, K.THIRD),
               "net": net, "interest": sum(r["interest"] for r in rows), "total": sum(pays), "apr": K.apr(net, pays), "deposit": 0, "schedule": rows,
-              "contingent": [["Late payment of an instalment", penal, "DB-BL-022"], bounce, free, ["Changing from floating to fixed rate", "Not offered", "DB-BL-018"]]}
+              "contingent": [["Late payment of an instalment", penal, "DB-BL-022", "i"], bounce, free, ["Changing from floating to fixed rate", "Not offered", "DB-BL-018", "iv"]]}
     if limit := t["cash_credit"]:
         ch = _charges(limit, "stock and debtors", None if tl else g, P)
         cc = {"limit": limit, "rate_pa": rate, "benchmark": bench, "months": P("DB-BL-024")["validity_months"], "charges": ch, "charges_bank": _sum(ch, K.BANK), "charges_third_party": _sum(ch, K.THIRD),
@@ -160,7 +160,7 @@ def text(k: dict, about: dict, P) -> str:
              f"4. Your part: a statement of stock, creditors and debtors by the {P('DB-BL-024')['stock_statement_day']}th of each month. If one is more than {P('DB-BL-024')['stop_drawing_after_days_late']} days late, nothing more can be drawn until it comes",
              "5. Charges now:"]
         L += [f"   - {x['name']}: {K.rs(x['amount'])}" + (f" + GST {K.rs(x['gst'])}" if x["gst"] else "") + (", an upper limit" if x["basis"] == "upper limit" else "") + ", once" for x in c["charges"]]
-        L += ["6. Charges that may arise later:"] + [f"   - {a}: {w}" for a, w, _ in c["contingent"]]
+        L += ["6. Charges that may arise later:"] + [f"   - {a}: {w}" for a, w, *_ in c["contingent"]]
         out.append("\n".join(L) + "\n")
     return "\n".join(out)
 

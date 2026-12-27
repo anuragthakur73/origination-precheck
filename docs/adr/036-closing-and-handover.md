@@ -71,3 +71,18 @@ The bank's own DB-HL-019 also wants the use of the dishonour deposit in the KFS.
 
 **Coming:** RBI's [draft Sixth Amendment](https://www.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5245) would, from 1 April 2027, require the benchmark, reset frequency and spread of a floating loan in both the sanction letter and
 the KFS. Both already show them. It is a draft: check the final text.
+
+## Update, 28 Dec 2026: checked against Annex XIII itself
+
+Status: **accepted** by Anurag, 28 Dec 2026 IST ("Merge now"), for home loans and business term loans
+
+Anurag downloaded RBI's file (`170MD01102026_AN13.pdf`, two pages). This closes the "not read" point above. The rows and their order are the ones already used: ten in Part 1, six in Part 2.
+Three places differed, and are changed in `kfs-v3`:
+
+- **Row 1** holds the proposal number, which stood only in the heading.
+- **Row 8** has four fixed rows for each payee: processing, insurance, valuation, any other. A charge that did not apply was left out; it now says "none".
+- **Row 10** has five: late payment, other penal charges, foreclosure, changing between floating and fixed, any other. "Other penal charges: none" was missing. The dishonour charge is under "any other", because
+  the bank's policy treats it as a service charge with GST and not as a penalty. That is my reading, not RBI's text.
+
+It is laid out as numbered lines and not as RBI's ruled table. The clauses on recovery agents and complaints and the grievance officer (Part 2, rows 1 to 3) stay "not given": a real bank has to fill them.
+No figure changed. A closing that is open with an older statement needs a new one.
