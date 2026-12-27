@@ -73,12 +73,22 @@ def test_the_statement_has_every_row_of_the_apr_sheet_and_of_part_2():
     assert rows(part1) == ["1", "2", "3", "4", "5", "6", "7", "8A", "8B", "9", "10"]
     assert rows(part2) == ["1", "2", "3", "4", "5", "6"]
     assert rows(sheet) == ["1", "2", "a", "b", "c", "d", "3", "4", "5", "6", "A", "B", "7", "8", "9", "10", "11"]
+    sub = lambda s: re.findall(r"\(([ivx]+)\)", s)
+    a, b = part1.split("8B. ")[0].split("8A. ")[1], part1.split("8B. ")[1].split("9. ANNUAL")[0]
+    assert set(sub(a)) == set(sub(b)) == {"i", "ii", "iii", "iv"} and sub(part1.split("10. Charges")[1]) == ["i", "ii", "iii", "iv", "v", "v"]      # Annex XIII, rows 8 and 10
+    assert "(ii) Insurance charges: none" in b.replace("(i) Processing fees, ", "") and "(ii) Other penal charges: none" in part1
     assert k["total"] == k["amount"] * 100 + k["interest"] and k["net"] == k["amount"] * 100 - k["charges_bank"] - k["charges_third_party"]      # rows 8 and 7
 
 def test_the_statement_says_what_the_deposit_is_used_for_why_a_penalty_is_charged_and_that_receipts_come():
     t = K.text(K.build(TERMS, GIVEN, 5.9, P), {"number": "KFS-1", "issued_on": "2027-04-15", "valid_until": "2027-04-20"})
     for want in ("Each dishonour charge is taken from it", "because the EMI was not paid by its due date", "you get the receipt", "the spread is not reset"):
         assert want in t
+
+def test_insurance_bought_through_the_bank_is_in_its_own_row_and_entries_without_rows_are_listed_as_they_come():
+    about = {"number": "KFS-1", "issued_on": "2027-04-15", "valid_until": "2027-04-20"}
+    k = K.build(TERMS, GIVEN | {"property_insurance": {"amount": 8000, "basis": "actual"}}, 5.9, P)
+    assert "(ii) Property insurance bought through the bank: Rs 8,000, once" in K.text(k, about)
+    assert "   - Late payment: 3% a year" in K.text(k | {"contingent": [["Late payment", "3% a year", "DB-BL-022"]]}, about)
 
 def test_another_product_brings_its_own_words_and_a_loan_without_a_deposit_has_no_line_on_one():
     about = {"number": "KFS-1", "issued_on": "2027-04-15", "valid_until": "2027-04-20"}
