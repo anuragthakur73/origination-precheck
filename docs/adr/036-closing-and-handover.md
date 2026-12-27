@@ -63,6 +63,8 @@ two of them drawn after the rules were frozen.
 
 The bank's own DB-HL-019 also wants the use of the dishonour deposit in the KFS. It was missing, and is there now. No figure changed: the APR, EMI and schedule are the same.
 
+**Also found, in the sanction letter:** paragraph 356 wants it to say when and where the original property documents come back. It did not. It now does, from DB-HL-028 (`closing-v2`).
+
 **Effect:** the format is now `kfs-v2`. A closing that is open with an older statement needs a new one, because the gate compares the two. An older statement can still be read, under a line saying it is not the original.
 
 **Coming:** RBI's [draft Sixth Amendment](https://www.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5245) would, from 1 April 2027, require the benchmark, reset frequency and spread of a floating loan in both the sanction letter and

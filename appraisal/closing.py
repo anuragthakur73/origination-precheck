@@ -15,7 +15,7 @@ from precheck import killswitch
 from precheck.documents import _IDENTITY
 from precheck.engine import _rupees
 
-VERSION = "closing-v1"
+VERSION = "closing-v2"
 SANCTIONED = ("sanctioned", "sanctioned_modified")
 BEFORE, AFTER = "before", "after"              # before the handover, or after it
 CUSTOMER, OURS = "customer", "bank"
@@ -185,6 +185,7 @@ If the repo rate rises, you may choose a higher EMI, a longer term within the po
 There is no charge for prepaying or closing this loan, at any time and from any source of money.
 A late EMI costs {P("DB-HL-018")["penal_rate_pa_on_overdue"] * 100:g}% a year on the overdue EMI only, for the days it is late. It is never added to the loan and no interest is charged on it.
 You may buy the property insurance from any insurer. Life cover is your choice and never a condition.
+Once the loan is repaid in full, we return your original property documents and remove our charge within {P("DB-HL-028")["demo_bank_target_working_days"]} working days. You collect them at the branch or at another office of ours that you choose.
 
 Before we pay out, these must be met:
 {lst(BEFORE)}

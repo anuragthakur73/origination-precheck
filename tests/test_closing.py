@@ -153,6 +153,7 @@ def test_the_letter_carries_the_statements_figures_and_every_condition(ap):
     c = closing(ap)
     t = C.letter_text(c, RULES)
     assert "Rs 88,40,000" in t and f"{c['kfs'][-1]['apr']:.2f}%" in t and all(x["text"] in t for x in c["conditions"]) and "no charge for prepaying" in t and "never a condition" in t
+    assert "original property documents" in t and "within 15 working days" in t and "another office of ours that you choose" in t      # RBI's paragraph 356: when and where
 
 def test_the_authoritys_own_condition_blocks_like_the_others_and_comes_before_the_letter(ap):
     c = closing(ap, "kfs")
