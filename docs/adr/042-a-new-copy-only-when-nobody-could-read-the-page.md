@@ -31,9 +31,22 @@ The model sees one more word per paper (yes, no or not known), and still no figu
   pages and those with only a clear heading fail (at most 40%). Lightly blurred ones cover 42% to 93%, so a few would still be sent for. All 85 scanned pages
   in the repo pass.
 
-## Goals of the next live run, fixed before it
-At least 19 of 20 papers right, no wrong kind, no needless copy asked for, and all 17 runs finished by the agent. One run, about USD 0.35, needs the owner's
-yes: `python -m eval.papers --record --env F`, on a machine with Tesseract. The 14 of 16 stays on record: the old cases can't prove the change.
+## Result of the one paid run (28 Dec 2026 IST, `agent/document_runs/eval-set-2.json`)
+The goals were fixed before it.
+
+| Goal | Result |
+|---|---|
+| At least 19 of 20 papers right | **missed: 17** |
+| No paper given a wrong kind | met: 0 |
+| No needless copy asked for | met: 0 |
+| All 17 runs finished by the agent | met: 17 |
+
+It cost USD 0.31. The weakness this record is about did not come back: the agent never tried to send for a page a person can read, so code had nothing to refuse,
+and it asked for a new copy of all five papers that needed one.
+
+The three misses (E01, E04, E05) are of another sort. The agent left a paper for the officer to name because its few title words might fit a second kind:
+"trading account", "salary" with "deductions", "opening balance" with "closing balance". That costs an officer a moment and the customer nothing. It is not
+steady either: the pay note it left in E04 it named rightly in E17. The score stays as it was counted, and so does the 14 of 16 of the first version.
 
 ## Limits
 - D10 of the first answer sheet wants a new copy of a clear page after two failures. Version 2 leaves it to the officer, on purpose.

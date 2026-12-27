@@ -90,7 +90,7 @@ def told(tool: str, a: dict, r) -> tuple[str, str, str]:
     if tool == "ask_for":
         return "agent", f"Drafts a request to the customer for condition {a['condition']}", a["text"]
     if tool == "get_documents":
-        return "agent", "Looks at the papers with something open", "Nothing is open." if not r["documents"] else " · ".join(f"{d['document']}: {', '.join(words(o) for o in d['open'])}" + (f" (title words on it: {', '.join(d['title_words_on_it']) or 'none'})" if "title_words_on_it" in d else "") for d in r["documents"])
+        return "agent", "Looks at the papers with something open", "Nothing is open." if not r["documents"] else " · ".join(f"{d['document']}: {', '.join(words(o) for o in d['open'])}" + (f" (title words on it: {', '.join(d['title_words_on_it']) or 'none'})" if "title_words_on_it" in d else "") + (f" (can a person read the page: {words(d['can_be_made_out'])})" if "can_be_made_out" in d else "") for d in r["documents"])
     if tool == "set_kind":
         return "agent", f"Names paper {a['document']}: {words(a['kind'])}", "An officer confirms every field of it."
     if tool == "read_again":
@@ -155,19 +155,19 @@ def document() -> dict:
     if not (ROOT / "agent" / "document_runs" / "eval.json").is_file():
         return out | {"score": None, "of": "Not yet run live", "more": "It has only been tested with a scripted stand-in for the AI model. Its live test is written: 14 cases with 16 papers.", "misses": ""}
     from eval import papers as E
-    runs = load("agent/document_runs/eval.json")["runs"]
-    t = E.total(runs)
+    old, runs = E.total(load("agent/document_runs/eval.json")["runs"]), load("agent/document_runs/eval-set-2.json")["runs"]
+    t = E.total_2(runs)
     code = "Fixed rules could not finish these papers. No figure is accepted on the agent's word."
     pick = lambda i, title, about, watch, person: replay(title, about, runs[i], code, watch, person)
-    return out | {"link": REPO + "docs/adr/039-the-document-agents-live-test.md", "score": f"{t['right']} of {t['of']}", "of": f"papers handled right, in {t['cases']} test cases",
-                  "more": f"Papers given a wrong kind: {t['wrong_kind']}. The whole test cost USD {t['cost_usd']:.2f}.",
-                  "misses": "The goal was 15. In both misses it named the paper rightly, but the reader found nothing on it, so it asked for a better copy. The answer sheet expected it to stop after the name. The rules have since changed so that a paper a person can read is not sent for again; that version has not been run live.",
-                  "replays": [pick("D14", "Three papers, three different answers", "D1 has an unfamiliar title, a reader failed on D2, and D3 is only a photograph.", "It names the first, has the second read once more, and leaves the photograph to the officer.",
-                                   "The officer says what the photograph is, and confirms every field of the paper the agent named."),
-                              pick("D07", "A covering letter that names three papers", "The letter mentions salary papers, a valuation and a balance sheet, so its words fit several kinds.", "It does not guess. Its summary says why.",
-                                   "The officer says what the paper is."),
-                              pick("D04", "One of its two misses", "A page sums up a savings account under a title the rules don't know. A person could read it.", "It names the page rightly. Then the reader finds nothing on the page, and it asks for a better copy, which would not help.",
-                                   "The officer sees the request before anything goes to the customer.")]}
+    return out | {"link": REPO + "docs/adr/042-a-new-copy-only-when-nobody-could-read-the-page.md", "score": f"{t['right']} of {t['of']}", "of": f"papers handled right, in {t['cases']} test cases",
+                  "more": f"Papers given a wrong kind: {t['wrong_kind']}. Needless requests for a new copy: {t['needless_copies']}. The whole test cost USD {t['cost_usd']:.2f}.",
+                  "misses": f"The goal was {E.GOAL_2['right']}. In all three misses it left a paper for the officer to name that it could have named. The first version got {old['right']} of {old['of']} other papers right (goal 15) and twice asked for a new copy of a page a person could read.",
+                  "replays": [pick("E17", "Three papers, three different answers", "D1 has an unfamiliar title, a reader failed on D2, whose page is clear, and D3 is only a rent receipt.", "It names the first and has the second read once more. When that fails again it doesn't trouble the customer: a person can read the page.",
+                                   "The officer types D2 from the page, says what the receipt is, and confirms every field of the paper the agent named."),
+                              pick("E08", "A scan nobody can make out", "Only the heading of this scanned report is clear. The rest is blurred.", "It has the page read once more. Only then does it ask for a better copy.",
+                                   "The officer sees the request before anything goes out."),
+                              pick("E05", "One of its three misses", "The last page of a savings book, under a title the rules don't know. Its only known words are opening balance and closing balance.", "It doesn't name the page a bank statement, because it thinks a balance sheet could carry those words too.",
+                                   "The officer says what the paper is.")]}
 
 def appraisal() -> dict:
     from eval import appraisal_agent as E

@@ -111,3 +111,9 @@ def test_the_officer_types_a_paper_the_readers_got_nothing_from():
     assert "the letter asks for the bank's own statement" in next(t for t in CM.work(c, images)["todo"] if t["kind"] == "confirm")["text"]
     CM.discard(c, "D1", images, "officer1")
     assert "- bank statement" in CM.letter(c, CM.work(c, images))
+
+def test_the_recorded_live_run_of_set_2_scores_what_the_pages_say():
+    runs = json.loads(E.OUT_2.read_text(encoding="utf-8"))["runs"]
+    assert E.total_2(runs) == {"right": 17, "of": 20, "wrong_kind": 0, "ended": 17, "cases": 17, "cost_usd": 0.3101, "needless_copies": 0}
+    assert [r[0] for r in E.CASES_2 if E.judge(r, runs[r[0]])["wrong"]] == ["E01", "E04", "E05"]
+    assert not any(s["error"] for r in runs.values() for s in r["steps"]), "the agent was never refused"

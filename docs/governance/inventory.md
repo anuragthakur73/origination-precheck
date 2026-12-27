@@ -339,11 +339,13 @@ Why a model: Generative AI choosing its own steps and tools over several turns (
 Purpose: For the papers of one case that code could not finish: name the kind of an unsorted one, have a failed one read once more, or ask for a better copy. Not for: Seeing, giving, changing or confirming a figure; reading again to settle a disagreement; seeing pages or their text; sending anything to a customer; real cases.
 
 - Validation: Scripted model: a kind set, a refused second read, stops, text planted on a page: as expected (tests/test_case_manager.py)
-- Validation: document-agent-v2, scripted: 17 new cases with 20 papers can be handled as wanted; v1's recorded choices replayed on its two misses are refused a new copy: as expected; no live run yet (tests/test_papers.py)
+- Validation: document-agent-v2, scripted: 17 new cases with 20 papers can be handled as wanted; v1's recorded choices replayed on its two misses are refused a new copy: as expected (tests/test_papers.py)
+- Validation: One live run of document-agent-v2 on 17 new invented cases with 20 papers, 28 Dec 2026, answers written before it: 17 of 20 papers right (goal 19: missed); no paper given a wrong kind; no needless request for a copy; all 17 runs finished; USD 0.31 (agent/document_runs/eval-set-2.json)
 - Validation: One live run of document-agent-v1 on 14 invented cases with 16 papers, 27 Dec 2026, answers written before it: 14 of 16 papers right (goal 15: missed); no paper given a wrong kind; all 14 runs finished; USD 0.27 (agent/document_runs/eval.json)
-- Finding: document-agent-v1 asked for a better copy of a readable paper when the reader found nothing on it (2 of 16 papers in the live run). In v2 code refuses that request (ADR-042); v2 has not run live
+- Finding: document-agent-v1 asked for a better copy of a readable paper when the reader found nothing on it (2 of 16 papers in the live run). In v2 code refuses that request (ADR-042), and in its live run it was never tried
+- Finding: document-agent-v2 leaves some papers it could name to the officer (3 of 20), and not steadily: it named the same page in one case and not in another
 - Finding: Whether a scan can be made out is judged by OCR on synthetic scans: a page that is only partly blurred can pass, and the officer then sees it first
-- Finding: Run live once on short invented papers: how well it names real titles is not known
+- Finding: Run live twice, on short invented papers: how well it names real titles is not known
 - Finding: No independent validation: tested by its developer (para 7(8), 28)
 - Finding: No approver: generative AI is approved by the MRMC (para 12); none exists for Demo Bank
 
