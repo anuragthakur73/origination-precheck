@@ -13,7 +13,7 @@ the project's decision, its AI parts off by default), recommends sanction,
 decline or refer to the sanctioning authority from fixed rules, and a person decides every loan. Nothing here
 disburses. The **loan system** ([ADR-034](docs/adr/034-case-manager.md), [case study](docs/case-study-loan-system.md), [results](docs/case-flow-eval.md), [whole loans](docs/full-test.md), [attacks](docs/attack-test.md)) joins these parts: a home or business
 loan goes from uploaded PDFs to a signed decision, and the officer confirms only what two readers and the checks don't settle.
-A sanctioned loan then goes through its Key Facts Statement, letter and conditions to a mock handover, which stays shut while anything is open ([ADR-036](docs/adr/036-closing-and-handover.md); business loans up to Rs 20 lakh, on rules still in draft: [ADR-043](docs/adr/043-business-loan-closing.md)). Try it on your machine,
+A sanctioned loan then goes through its Key Facts Statement, letter and conditions to a mock handover, which stays shut while anything is open ([ADR-036](docs/adr/036-closing-and-handover.md); business loans up to Rs 20 lakh: [ADR-043](docs/adr/043-business-loan-closing.md)). Try it on your machine,
 with no key: `python -m eval.case_demo`. Demo Bank is a fictional bank and every loan file is synthetic; no real customer data is used anywhere.
 
 **[See the five AI agents at work](https://anuragthakur73.github.io/origination-precheck/gallery/)** — a map of the loan journey, each

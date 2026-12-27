@@ -1,6 +1,6 @@
 # A business loan from its sanction to the payout (ADR-043): what differs from a home loan. Fixed code, no model. closing.py has the steps, the gate and the record;
 # this file has a business loan's terms, its statement, its letter, its conditions and the checks only it needs. The rules are DB-BL-018 to 028 of policy v0.2.0,
-# a DRAFT until Anurag confirms it: every text says so while it is one.
+# confirmed by Anurag on 28 Dec 2026. Under a version that is still a draft, every text says so.
 #
 # A term loan gets RBI's Key Facts Statement with its APR and schedule. A cash credit limit gets its terms in writing beside it: what is used changes daily, so no APR.
 # Closed here: a term loan for new machinery, a cash credit limit, or both, to a micro or small enterprise, up to Rs 20 lakh in total (no collateral, DB-BL-014 and 025).

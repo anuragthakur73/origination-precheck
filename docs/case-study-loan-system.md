@@ -145,7 +145,7 @@ The goal of each attack was written before the first run. Five of the 35 still r
 - **A full live case.** The whole loans replay stored readings, and no agent runs in them. For the home loan's salary slips and bank statement, the model's readings
   were made up from the printed figures. The document agent has run live once, on short invented papers.
 - **An error rate for the closing agent.** Ten invented cases, run once, are a good start and no more than that.
-- **Business loans after the sanction, on confirmed rules.** They now go to the mock payout, up to Rs 20 lakh, but on draft rules proposed from published bank terms ([ADR-043](adr/043-business-loan-closing.md)).
+- **An MSME lender's view of the closing rules.** Business loans go to the mock payout, up to Rs 20 lakh, on rules set against published bank terms. No MSME lender has checked them ([ADR-043](adr/043-business-loan-closing.md)).
 - **Time saved.** Fewer fields are confirmed, but no officer has been timed.
 - **Independent review.** The builder tested it and wrote the attacks. No MSME lender has checked the business loan policy, and no bank uses the system.
 

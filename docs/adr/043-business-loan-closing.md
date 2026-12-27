@@ -1,10 +1,10 @@
 # ADR-043: A business loan from its sanction to the mock payout
 
-Date: 28 Dec 2026 · Status: **proposed** (Anurag asked for the work on 27 Dec 2026; the bank rules it uses, DB-BL-018 to 028, are not confirmed) ·
+Date: 28 Dec 2026 · Status: **accepted** by Anurag, 28 Dec 2026 ("Confirm and merge", which also confirmed the bank rules it uses, DB-BL-018 to 028) ·
 Extends ADR-036 (closing a home loan) · 1A ADR-028 (the rules and where each number comes from)
 
 ## Context
-A sanctioned business loan stopped at the authority's decision, because the policy had no rate, fee, letter or security rule. Policy v0.2.0 now drafts them.
+A sanctioned business loan stopped at the authority's decision, because the policy had no rate, fee, letter or security rule. Policy v0.2.0 now has them.
 
 ## Decision
 1. **The same steps, the same gate, the same people.** `closing.py` keeps the order, the record and `blocks()`. `closing_business.py` holds only what differs: terms, statement, letter, conditions and
@@ -17,8 +17,8 @@ A sanctioned business loan stopped at the authority's decision, because the poli
 5. **The stock statement is figures, not words.** The officer types stock, trade creditors and debtors; code works out the drawing power (DB-BL-013). A statement that is too old or gives a drawing power of
    nil keeps the payout shut. The mock loan system is told the limit and what may be used now.
 6. **What is closed by hand:** more than Rs 20 lakh in total, an enterprise that is not micro or small, more than 75% of the machinery's cost, more than 84 months.
-7. **Two policy versions.** The appraisal uses the latest approved version (0.1.0). The closing uses 0.2.0, the first with closing rules, and keeps the version it started with. While 0.2.0 is a draft, the
-   note, the statement, the letter and the page all say so.
+7. **The policy version is kept with the loan.** Policy 0.2.0 repeats 0.1.0 (rules 001 to 017) word for word and adds the closing rules, so a loan is appraised the same under either. An appraisal uses the
+   latest approved version; a closing keeps the version it started with. If a later version is still a draft, the note, the statement, the letter and the page say so.
 8. **The closing agent stays off for business loans.** It was tested on home loans only.
 
 ## What was tested
@@ -27,7 +27,7 @@ PDFs through the service's own routes ([results](../full-test.md)): four handed 
 only: no paid run was needed, because no agent takes part after the sanction.
 
 ## Limits
-- Synthetic cases only. No MSME lender has looked at the rules, the statement or the letter.
+- Synthetic cases only. The rules were proposed by Claude and confirmed by the owner, whose experience is in retail lending. No MSME lender has looked at them, the statement or the letter.
 - The policy is chosen by its number, not by date: the synthetic loans are dated before v0.2.0 would start (1 July 2027, a placeholder).
 - RBI asks for a Key Facts Statement for an MSME term loan. That a limit needs none is Claude's reading of the rule, not RBI's words.
 - One statement covers both parts, with stamp duty counted once, in the term loan. A bank may stamp the two agreements separately.

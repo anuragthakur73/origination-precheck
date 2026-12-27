@@ -1273,7 +1273,7 @@
     "appraisal/memo.py"
    ],
    "purpose": "For one business-loan case, propose which head an unusual line of the accounts belongs under, ask the officer for missing facts and about mismatches, explain them, run the rulebook, write the memo's plain-words explanation (no figures: code fills them) and submit the rulebook's recommendation to the credit officer",
-   "not_for": "Confirming a head or a fact; clearing a mismatch; writing a figure or a ratio; choosing the outcome (it must submit the rulebook's); sanctioning; seeing document images; real cases (the policy is a draft)",
+   "not_for": "Confirming a head or a fact; clearing a mismatch; writing a figure or a ratio; choosing the outcome (it must submit the rulebook's); sanctioning; seeing document images; real cases (no MSME lender has checked the policy)",
    "autonomy": "chooses its own steps among its tools; every head and fact is the officer's; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-033)",
    "tier": "high",
    "tier_basis": "Agentic generative AI in the path of a credit decision (para 54); reduced by fixed rules choosing the outcome, the officer confirming every head and fact and clearing every mismatch, a person deciding every case, fail-closed refer on every stop, and being off by default",
@@ -1389,7 +1389,7 @@
    ],
    "findings": [
     "The text of Annex A was taken from RBI's Hindi annex and its English circular page; the current Directions' own annex could not be opened",
-    "Business loans are closed on policy v0.2.0, a draft: its rules were proposed by Claude from published bank terms, and neither the owner nor an MSME lender has confirmed them",
+    "Business loans are closed on policy v0.2.0: its closing rules were proposed by Claude from published bank terms and confirmed by the owner, whose experience is in retail lending; no MSME lender has checked them",
     "Working days leave out Sundays, second and fourth Saturdays and three national holidays; state holidays are not known",
     "GST at 18% is in the code, not in the policy",
     "It takes an officer's word for the evidence: no second person checks each condition",

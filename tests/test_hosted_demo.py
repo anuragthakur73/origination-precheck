@@ -416,7 +416,7 @@ def test_a_sanctioned_business_loan_is_on_the_closing_page_and_the_guide_goes_on
     n = _guide(site, "shop")["now"]
     assert (n["title"], n["who"], n["page"]) == ("Start the closing", "officer", "/closing/ui")
     v = site.must("officer", "POST", "/closings", {"appraisal": c["appraisal"]})
-    assert v["draft_policy"] and list(v["charge_names"]) == ["stamp_duty"] and not v["agent_on"]
+    assert not v["draft_policy"] and list(v["charge_names"]) == ["stamp_duty"] and not v["agent_on"]
 
 def test_a_guide_that_fails_leaves_the_pages_working(site, monkeypatch):
     monkeypatch.setattr(G, "_did", lambda *a: 1 / 0)

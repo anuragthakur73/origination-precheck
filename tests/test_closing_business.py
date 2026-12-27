@@ -1,5 +1,5 @@
 # A business loan from its sanction to the handover (ADR-043). The same promise as for a home loan: no handover opens while anything is open.
-import copy, datetime, itertools
+import copy, dataclasses, datetime, itertools
 
 import pytest
 
@@ -174,11 +174,18 @@ def test_the_texts_say_what_this_loan_is(parts):
     kfs, letter = C.kfs_text(c, RULES), C.letter_text(c, RULES)
     for t in (kfs, letter):
         assert "home loan" not in t.lower() and "property insurance" not in t and "None" not in t and "Refundable deposit" not in t
-        assert ("draft" in t) == (CB.policy("0.2.0").status != "approved")
+        assert "draft" not in t
     assert ("ANNUAL PERCENTAGE RATE" in kfs) == bool(parts[0]) and ("TERMS OF YOUR CASH CREDIT LIMIT" in kfs) == bool(parts[1])
     assert "No charge, at any time and from any source of money" in kfs and "no charge for prepaying" in letter and all(x["text"] in letter for x in c["conditions"])
     if parts[0]:
         assert "business term loan" in kfs and "the last date does not" in kfs and "the last date does not" in letter and "at the same EMI" not in kfs and kfs.count("in one payment to the supplier") == 2
+
+def test_under_a_draft_policy_every_text_says_so(monkeypatch):
+    real = CB.policy
+    monkeypatch.setattr(CB, "policy", lambda v=None: dataclasses.replace(real(v), status="draft"))
+    ap = sanctioned()
+    c = closing(ap)
+    assert "are a draft" in C.kfs_text(c, RULES) and "are a draft" in C.letter_text(c, RULES) and "DRAFT policy" in CB.lines(ap["terms"])[0]
 
 def test_the_drawing_power_is_the_rulebooks():
     s = {"stock": 900_000, "trade_creditors": 300_000, "debtors_within_90_days": 500_000}
@@ -220,9 +227,9 @@ def test_the_payout_date_and_what_is_owed_after_it():
         C.meet(c, x["id"], "seen: registration and visit note", "priya", DAY)
     assert C.after_handover(c, RULES) == []
 
-def test_the_appraisal_uses_the_approved_policy_and_the_closing_the_one_with_closing_rules():
-    assert BR.policy().version == "0.1.0" and BR.policy().status == "approved" and CB.policy().version == "0.2.0"
-    a, b = BR.policy(), CB.policy()
+def test_the_version_with_the_closing_rules_appraises_a_loan_as_the_first_one_did():
+    a, b = BR.policy("0.1.0"), CB.policy()
+    assert BR.policy().version == b.version == "0.2.0" and a.status == b.status == "approved"
     own = {"id", "link", "policy_version", "policy_status", "effective_from", "effective_to"}
     same = lambda r: {k: v for k, v in r.items() if k not in own}
     assert len(a.rules) == 17 and all(same(b.rules[r]) == same(a.rules[r]) for r in a.rules)      # the closing's version changes nothing the loan was appraised by

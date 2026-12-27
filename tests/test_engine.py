@@ -179,9 +179,8 @@ def test_draft_policy_is_flagged():
     assert run(lf(HL_BASE), draft_rules(), as_on=D("2026-12-15")).notices == []
 
 def test_approved_policies_carry_no_notice():
-    assert {p.status for p in RULES.policies if p.product != "business_loan"} == {"approved"}
-    # the only draft is the business loan's 0.2.0, the rules after its sanction (ADR-043), and the pre-check takes no file for it
-    assert [p.status for p in RULES.policies if p.product == "business_loan"] == ["approved", "draft"]
+    assert {p.status for p in RULES.policies} == {"approved"}
+    # the pre-check takes no file for a business loan
     from typing import get_args
     from precheck import schema
     assert "business_loan" not in get_args(schema.Product)

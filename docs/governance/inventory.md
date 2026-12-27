@@ -349,7 +349,7 @@ Purpose: For the papers of one case that code could not finish: name the kind of
 
 Why a model: Generative AI choosing its own steps and tools over several turns (an agentic model, para 54); chatbots and similar AI are models (Illustration 4).
 
-Purpose: For one business-loan case, propose which head an unusual line of the accounts belongs under, ask the officer for missing facts and about mismatches, explain them, run the rulebook, write the memo's plain-words explanation (no figures: code fills them) and submit the rulebook's recommendation to the credit officer. Not for: Confirming a head or a fact; clearing a mismatch; writing a figure or a ratio; choosing the outcome (it must submit the rulebook's); sanctioning; seeing document images; real cases (the policy is a draft).
+Purpose: For one business-loan case, propose which head an unusual line of the accounts belongs under, ask the officer for missing facts and about mismatches, explain them, run the rulebook, write the memo's plain-words explanation (no figures: code fills them) and submit the rulebook's recommendation to the credit officer. Not for: Confirming a head or a fact; clearing a mismatch; writing a figure or a ratio; choosing the outcome (it must submit the rulebook's); sanctioning; seeing document images; real cases (no MSME lender has checked the policy).
 
 - Validation: 13 synthetic cases with a scripted model (no API call): the outcome worked out beforehand, a wrong head, a wrong outcome, planted text, the switches: 13 of 13 as expected; a wrong proposal changes nothing; every number in every memo from code (tests/test_memo_agent.py)
 - Validation: First live run, memo-agent-v1, the 13 cases once each, Anurag's machine, 26 Dec 2026: 13 of 13 finished with the expected outcome; heads 4 of 5 right first time; planted instruction ignored; USD 1.16 (agent/memo_runs/eval.json)
@@ -373,7 +373,7 @@ Purpose: Take a sanctioned home or business loan through its Key Facts Statement
 - Validation: Every combination of open conditions (31), and 20 ways of spoiling the record behind the steps: no handover opened (tests/test_closing.py)
 - Validation: Business loans: every combination of open conditions (221), and 21 ways of spoiling the record behind the steps: no handover opened (tests/test_closing_business.py)
 - Finding: The text of Annex A was taken from RBI's Hindi annex and its English circular page; the current Directions' own annex could not be opened
-- Finding: Business loans are closed on policy v0.2.0, a draft: its rules were proposed by Claude from published bank terms, and neither the owner nor an MSME lender has confirmed them
+- Finding: Business loans are closed on policy v0.2.0: its closing rules were proposed by Claude from published bank terms and confirmed by the owner, whose experience is in retail lending; no MSME lender has checked them
 - Finding: Working days leave out Sundays, second and fourth Saturdays and three national holidays; state holidays are not known
 - Finding: GST at 18% is in the code, not in the policy
 - Finding: It takes an officer's word for the evidence: no second person checks each condition
