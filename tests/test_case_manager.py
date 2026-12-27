@@ -9,6 +9,7 @@ from eval import case_flow as F
 from precheck import application as A, auth, bureau as BU, killswitch, retention
 from precheck.api import Images, create_app
 from test_appraisal_agent import Script
+from test_completeness_in_flow import Both
 
 REASON = "Seen on the original and settled with the customer"
 
@@ -356,7 +357,7 @@ def test_the_home_agent_works_on_a_confirmed_case(ready, db):
     run = [("list_documents", {}), ("check_conflicts", {}), ("evaluate", {}),
            ("draft_appraisal_note", {"narrative": "The rules give {outcome}. The pay on the slips is the pay that reached the bank."}),
            ("submit_recommendation", {"outcome": "sanction", "summary": "Ready."})]
-    F.confirm_all(c, images, client=Script(run), db=db)
+    F.confirm_all(c, images, client=Both([("finish", {"summary": "Nothing to ask."})], run), db=db)
     assert c["runs"][-1]["stop"] == "submitted", c["runs"][-1]
     assert "agent run (" in db.appraisal_get(c["appraisal"])["source"]
 

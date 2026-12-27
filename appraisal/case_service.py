@@ -8,7 +8,7 @@
 #   GET    /cases/{id}/documents/{doc}/page?page=      a picture of a kept page
 #   POST   /cases/{id}/documents/{doc}/confirm|kind|read-again     an officer's values; what an unsorted document is; one more reading
 #   DELETE /cases/{id}/documents/{doc}
-#   POST   /cases/{id}/facts|heads|checks|bureau|loans|letter-sent|go-on|try-agent|reopen
+#   POST   /cases/{id}/facts|heads|checks|suggestions|bureau|loans|letter-sent|go-on|try-agent|reopen
 #
 # Makers are officers and admins. The authority may look at a case and send it back; an agent's key reaches none of these routes.
 import base64, binascii, copy, datetime, hashlib, threading
@@ -19,7 +19,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from appraisal import accept as K, case_manager as CM, memo_agent as MA
+from appraisal import accept as K, case_manager as CM, completeness_agent as CO, memo_agent as MA
 from appraisal.service import DECIDERS, MAKERS, UI
 from precheck import application as AP, auth, bureau as BU, pdf_read as R, pdfs as P
 from precheck.officer_ui import CSP_PAGE, HEADERS
@@ -57,6 +57,10 @@ class Head(_V):
 
 class Clear(_V):
     code: str = Field(max_length=500)
+    reason: str = Field(max_length=300)
+
+class Keep(_V):
+    id: str = Field(max_length=10)
     reason: str = Field(max_length=300)
 
 class Pull(_V):
@@ -216,6 +220,7 @@ def add(api: FastAPI, *, gate, db, images, readers, bureau, rules, client=None, 
     maker("/cases/{cid}/facts", Typed, lambda c, b, did, by: CM.type_facts(c, b.typed, by))
     maker("/cases/{cid}/heads", Head, lambda c, b, did, by: CM.put_head(c, b.line, b.head, by))
     maker("/cases/{cid}/checks", Clear, lambda c, b, did, by: CM.clear(c, b.code, b.reason, by, images))
+    maker("/cases/{cid}/suggestions", Keep, lambda c, b, did, by: CO.keep(c, b.id, b.reason, by))
     maker("/cases/{cid}/loans", Loans, lambda c, b, did, by: CM.decide_loans(c, b.decisions, by))
     maker("/cases/{cid}/letter-sent", _V, lambda c, b, did, by: CM.letter_sent(c, by))
     maker("/cases/{cid}/go-on", Reason, lambda c, b, did, by: CM.go_on(c, b.reason, by, b.without_agent))
