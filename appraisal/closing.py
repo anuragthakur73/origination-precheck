@@ -83,7 +83,7 @@ def start(ap: dict, by: str, rules) -> dict:
         C(f"report_{i}", re.sub(r"^Title \(DB-HL-035\): |; to be met before any disbursement$", "", x).strip(), "DB-HL-035", CUSTOMER)
     C("insurance", "Insurance of the house or flat, without the land, against fire, flood, earthquake and allied perils for at least its rebuilding cost, with the bank as loss payee; "
       "from any insurer", "DB-HL-022", CUSTOMER)
-    C("agreement", "Loan agreement signed, with the Key Facts Statement attached to it", "DB-HL-025", CUSTOMER)
+    C("agreement", "Loan agreement signed, with the Key Facts Statement attached to it as a summary box", "DB-HL-025", CUSTOMER)
     C("charges", "Charges and the refundable deposit paid, as listed in the Key Facts Statement", "DB-HL-015", CUSTOMER)
     C("mortgage", f"Mortgage of the property created within {pol.params('DB-HL-023')['mortgage_deadline_days']} days of the sale deed or possession, whichever is earlier", "DB-HL-023", OURS, AFTER)
     event(c, by, "closing started", amount=c["terms"]["amount"])
@@ -130,7 +130,8 @@ def kfs_text(c: dict, rules, number: str | None = None) -> str:
     k = next((k for k in reversed(c["kfs"]) if number in (None, k["number"])), None)
     if k is None:
         raise ClosingError("no such statement")
-    return K.text(K.build(c["terms"], k["given"], k["benchmark"], _params(c, rules)), k)
+    now = K.build(c["terms"], k["given"], k["benchmark"], _params(c, rules))
+    return ("" if now["hash"] == k["hash"] else "NOT THE STATEMENT AS IT WAS ISSUED: its format, the loan or a charge has changed since. The borrower's own copy counts.\n\n") + K.text(now, k)
 
 def accept_kfs(c: dict, explained: bool, understood: bool, accepted: bool, by: str, on: datetime.date | None = None) -> None:
     """The officer records what the borrower signed: staff explained it in their language, they understood it, and they accept the terms (DB-HL-025)."""

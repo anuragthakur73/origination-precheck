@@ -1,10 +1,11 @@
 # The Key Facts Statement of a home loan (phase 5, ADR-036): every figure by fixed code, no model.
 #
-# Source of the format and of the APR method: RBI circular DOR.STR.REC.13/13.03.00/2024-25, 15 Apr 2024 ("KFS for Loans & Advances"), Annex A (the rows),
-# Annex B (the APR sheet) and Annex C (the schedule); since 28 Nov 2025 inside the Responsible Business Conduct Directions of each kind of lender.
+# Source of the rules, the APR sheet and the schedule: paragraph 348 of RBI's Responsible Business Conduct Directions, 2025, for commercial banks, as updated on 1 Oct 2026.
+# Its Annex XIII (the rows of Parts 1 and 2) could not be opened: they follow Annex A of the KFS circular of 15 Apr 2024 (DOR.STR.REC.13/13.03.00/2024-25), whose
+# Annexes B and C paragraph 348 now holds. The row numbers it quotes from Annex XIII (2, 4, 5, 6, 8A, 8B, 9) are the 2024 ones.
 # The bank's own rule is DB-HL-025; the charges are DB-HL-015, 016, 018 and 019, each read from the policy in force and never typed.
 #
-# APR: the yearly rate, 12 x the monthly internal rate of return, at which the instalments repay the amount left after every charge (Annex B: Rs 20,000,
+# APR: the yearly rate, 12 x the monthly internal rate of return, at which the instalments repay the amount left after every charge (RBI's example: Rs 20,000,
 # 24 months, 15%, charges Rs 400 -> 17.07%; tests/test_kfs.py repeats that example). GST is counted in the charges, which gives the higher, more cautious APR; RBI lets a
 # lender show charges without it. The refundable dishonour deposit is shown and not counted: it comes back.
 import datetime, hashlib, json, math
@@ -12,9 +13,9 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from precheck.engine import _rupees, emi as _emi
 
-VERSION = "kfs-v1"
+VERSION = "kfs-v2"                            # v2, 27 Dec 2026: paragraph 348's whole APR sheet, every row of Part 2, the deposit's use
 GST_PCT = 18                                  # financial services; a tax rate, not in the bank's policy
-SHOWN_BPS = 25                                # Annex A row 7: the effect of a 25 basis point change
+SHOWN_BPS = 25                                # Part 1 row 7: the effect of a 25 basis point change
 BANK, THIRD = "bank", "third_party"
 TYPED = ("legal", "valuation", "property_insurance", "stamp_duty")      # third-party charges the officer gives, at actual cost or as an upper limit
 NAMES = {"legal": "Legal scrutiny", "valuation": "Valuation", "property_insurance": "Property insurance bought through the bank",
@@ -41,7 +42,7 @@ def instalment(amount: int, rate_pa: float, months: int) -> int:
     return math.ceil(round(_emi(amount, rate_pa, months), 6))
 
 def schedule(amount: int, rate_pa: float, months: int, emi_paise: int) -> list[dict]:
-    """Annex C, in paise: interest on the opening balance to the nearest paisa; the last instalment closes the loan."""
+    """Paragraph 348(3)(ii), in paise: interest on the opening balance to the nearest paisa; the last instalment closes the loan."""
     r, open_, rows = Decimal(str(rate_pa)) / 1200, amount * 100, []
     for n in range(1, months + 1):
         interest = _half_up(open_ * r)
@@ -55,7 +56,7 @@ def schedule(amount: int, rate_pa: float, months: int, emi_paise: int) -> list[d
     return rows
 
 def apr(net_paise: int, payments: list[int]) -> float:
-    """Annex B: 12 x the monthly rate at which the payments are worth the amount the borrower keeps, to two decimals."""
+    """Paragraph 348(3)(i): 12 x the monthly rate at which the payments are worth the amount the borrower keeps, to two decimals."""
     if net_paise <= 0 or sum(payments) < net_paise:
         raise KfsError("the charges leave the borrower nothing to repay from")
     lo, hi = 0.0, 1.0
@@ -122,11 +123,11 @@ def build(terms: dict, given: dict, benchmark: float, P) -> dict:
         longer = None                          # the EMI would not cover the interest
     d, s = P("DB-HL-019"), P("DB-HL-018")
     out = {"version": VERSION, "policy": terms["policy_version"], "amount": amount, "tenure_months": months, "rate_pa": rate, "rate_type": "floating",
-           "benchmark": {"name": "RBI policy repo rate", "rate": benchmark, "spread": round(rate - benchmark, 4), "reset": "quarterly"},
+           "benchmark": {"name": "RBI policy repo rate", "rate": benchmark, "spread": round(rate - benchmark, 4), "reset": "quarterly", "reset_months": 3},
            "emi": emi_, "instalments": len(rows), "up_25": {"emi": instalment(amount, up, months), "instalments": longer},
            "charges": ch, "charges_bank": cost[BANK], "charges_third_party": cost[THIRD], "net": net, "interest": sum(r["interest"] for r in rows),
            "total": sum(pays), "apr": apr(net, pays), "deposit": d["dishonour_deposit"]["amount"], "schedule": rows,
-           "contingent": [["Late payment of an EMI", f"{s['penal_rate_pa_on_overdue'] * 100:g}% a year on the overdue EMI only, for the days it is overdue; never added to the loan", "DB-HL-018"],
+           "contingent": [["Late payment of an EMI", f"{s['penal_rate_pa_on_overdue'] * 100:g}% a year on the overdue EMI only, for the days it is overdue, because the EMI was not paid by its due date; never added to the loan", "DB-HL-018"],
                           ["Dishonoured cheque or payment mandate", f"{_rupees(d['dishonour'])} plus GST each time", "DB-HL-019"],
                           ["Prepaying or closing the loan early", "No charge, at any time", "DB-HL-017"],
                           ["Changing from floating to fixed rate", "Not offered", "DB-HL-014"],
@@ -138,29 +139,42 @@ def digest(content: dict) -> str:
     return hashlib.sha256(json.dumps({k: v for k, v in content.items() if k != "hash"}, sort_keys=True).encode()).hexdigest()
 
 def text(k: dict, about: dict) -> str:
-    """The statement as the borrower gets it, in RBI's order of rows. about: number, issued_on, valid_until, language."""
+    """The statement as the borrower gets it, in RBI's order of rows. about: number, issued_on, valid_until, language.
+    Content of another product may bring its own `loan_type`, `disbursal` and `insurance_note`; a loan without a deposit gets no line on one."""
     b, L = k["benchmark"], []
+    kind, disbursal = k.get("loan_type", "home loan"), k.get("disbursal", "in one payment, once every condition in the sanction letter is met")
     line = L.append
     line(f"KEY FACTS STATEMENT\nDemo Bank (fictional). Proposal number {about['number']}. Issued {about['issued_on']}. Valid until {about['valid_until']}.")
     line("If you accept within this period, the bank is bound by these terms.\n\nPART 1: INTEREST RATE AND CHARGES")
-    line(f"1. Type of loan: home loan\n2. Sanctioned amount: {_rupees(k['amount'])}\n3. Disbursal: in one payment, once every condition in the sanction letter is met")
+    line(f"1. Type of loan: {kind}\n2. Sanctioned amount: {_rupees(k['amount'])}\n3. Disbursal: {disbursal}")
     line(f"4. Term: {k['tenure_months']} months\n5. Instalments: {k['instalments']} monthly EMIs of {_rupees(k['emi'])} (the last one {rs(k['schedule'][-1]['instalment'])}), the first one month after disbursal")
     line(f"6. Interest rate: {k['rate_pa']:g}% a year, floating")
-    line(f"7. Floating rate: {b['name']} {b['rate']:g}% + spread {b['spread']:g}% = {k['rate_pa']:g}%, reset every quarter. If the rate rises by 0.25%: EMI "
+    line(f"7. Floating rate: {b['name']} {b['rate']:g}% + spread {b['spread']:g}% = {k['rate_pa']:g}%. The benchmark part is reset every {b['reset_months']} months, on the first day of each calendar quarter; the spread is not reset. If the rate rises by 0.25%: EMI "
          f"{_rupees(k['up_25']['emi'])} for the same term, " + (f"or {k['up_25']['instalments']} instalments at the same EMI, if your maximum term allows it" if k["up_25"]["instalments"] else "and the same EMI would no longer repay the loan"))
     for n, to, name in (("8A", BANK, "Charges payable to the bank"), ("8B", THIRD, "Charges payable to others through the bank")):
         line(f"{n}. {name}:")
         for c in k["charges"]:
             if c["to"] == to:
                 line(f"   - {c['name']}: {rs(c['amount'])}" + (f" + GST {rs(c['gst'])}" if c["gst"] else "") + (", an upper limit" if c["basis"] == "upper limit" else "") + ", once")
-    line(f"   Refundable deposit for dishonour charges: {_rupees(k['deposit'])}. It is returned when the loan closes, so it is not in the APR.")
+    if k.get("deposit"):
+        line(f"   Refundable deposit for dishonour charges: {_rupees(k['deposit'])}. Each dishonour charge is taken from it, and you are told each time. What is left is returned when the loan closes, so the deposit is not in the APR.")
+    line("   For every charge paid to others through the bank you get the receipt and the related papers.")
     line(f"9. ANNUAL PERCENTAGE RATE (APR): {k['apr']:.2f}%\n10. Charges that may arise later:")
     L.extend(f"   - {a}: {w}" for a, w, _ in k["contingent"])
-    line("No charge that is missing from this statement can be taken without your clear consent. You may buy property insurance from any insurer, and life cover is never a condition.")
-    line("\nPART 2: OTHER INFORMATION\n1-3. Recovery agents, complaints and the grievance officer: Demo Bank is fictional and has no loan agreement or officer to name here."
-         "\n4. The loan may be transferred or securitised: no\n5. Co-lending: no\n6. Digital loan: no")
-    line(f"\nHOW THE APR IS WORKED OUT\nSanctioned amount: {_rupees(k['amount'])}\nInterest over the term, at today's rate: {rs(k['interest'])}\nCharges to the bank: {rs(k['charges_bank'])}; to others: {rs(k['charges_third_party'])}"
-         f"\nNet amount you keep: {rs(k['net'])}\nTotal you repay: {rs(k['total'])}\nAPR: {k['apr']:.2f}%, the yearly rate at which the instalments repay the net amount")
-    line("\nREPAYMENT SCHEDULE\nNo. | Opening balance | Principal | Interest | Instalment")
+    line("No charge that is missing from this statement can be taken without your clear consent. " + k.get("insurance_note", "You may buy property insurance from any insurer, and life cover is never a condition."))
+    line("\nPART 2: OTHER INFORMATION\n1. Clause of the loan agreement on recovery agents: not given. Demo Bank is fictional and has no loan agreement"
+         "\n2. Clause of the loan agreement on how to complain: not given, for the same reason\n3. Phone and email of the grievance officer: not given. Demo Bank has no such officer"
+         "\n4. The loan is, or may later be, transferred to another lender or securitised: no\n5. Lent together with another lender: no, so there is no partner, share or blended rate to show"
+         "\n6. Digital loan: no, so there is no cooling-off period or recovery agent of a lending app to show")
+    line(f"\nHOW THE APR IS WORKED OUT\n1. Sanctioned amount: {_rupees(k['amount'])}\n2. Term: {k['tenure_months']} months"
+         f"\n   a. Instalments of principal, where the instalments are not equal: none\n   b. Equal instalments: monthly, {_rupees(k['emi'])} each, {k['instalments']} of them (the last one {rs(k['schedule'][-1]['instalment'])})"
+         "\n   c. Instalments of capitalised interest: none\n   d. Repayment starts: one month after disbursal"
+         f"\n3. Type of interest rate: {k['rate_type']}\n4. Interest rate: {k['rate_pa']:g}% a year\n5. Interest over the term, at today's rate: {rs(k['interest'])}"
+         f"\n6. Charges: {rs(k['charges_bank'] + k['charges_third_party'])}\n   A. To the bank: {rs(k['charges_bank'])}\n   B. To others through the bank: {rs(k['charges_third_party'])}"
+         f"\n7. Net amount you keep (1 less 6): {rs(k['net'])}\n8. Total you repay (1 plus 5): {rs(k['total'])}"
+         f"\n9. APR: {k['apr']:.2f}%, the yearly rate at which the instalments repay the net amount, on the reducing balance"
+         f"\n10. Disbursal: {disbursal}"
+         "\n11. Due dates: the same day of each month as the disbursal, starting one month after it. The dates are fixed on the day of disbursal")
+    line("\nREPAYMENT SCHEDULE\nNo. | Outstanding principal | Principal | Interest | Instalment")
     L.extend(f"{r['n']} | {rs(r['opening'])} | {rs(r['principal'])} | {rs(r['interest'])} | {rs(r['instalment'])}" for r in k["schedule"])
     return "\n".join(L) + "\n"

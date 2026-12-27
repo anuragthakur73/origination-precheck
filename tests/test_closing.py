@@ -136,6 +136,14 @@ def test_a_new_statement_takes_the_letter_with_it(ap):
     C.issue_kfs(c, GIVEN | {"stamp_duty": {"amount": 12_000, "basis": "actual"}}, 5.9, "English", "priya", RULES, DAY)
     assert c["letter"] is None and {"the borrower has not accepted the Key Facts Statement", "there is no sanction letter"} <= set(C.blocks(c, ap, RULES))
 
+def test_a_statement_from_an_earlier_format_opens_no_handover_and_is_shown_as_not_the_original(ap):
+    c = closing(ap)
+    n = c["kfs"][-1]["number"]
+    assert C.kfs_text(c, RULES, n).startswith("KEY FACTS STATEMENT")
+    c["kfs"][-1]["hash"] = "0" * 64
+    assert C.kfs_text(c, RULES, n).startswith("NOT THE STATEMENT AS IT WAS ISSUED")
+    assert "the Key Facts Statement does not match the loan and the policy: issue a new one" in C.blocks(c, ap, RULES)
+
 def test_a_repo_rate_that_does_not_give_the_policys_spread_is_refused(ap):
     c = closing(ap, "started")
     with pytest.raises(C.ClosingError, match="spread"):
