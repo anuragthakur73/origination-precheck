@@ -1,6 +1,6 @@
 # ADR-041: The completeness agent in the upload-to-decision flow
 
-Date: 27 Dec 2026 · Status: **proposed** · Joins [ADR-020](020-completeness-agent.md) and [ADR-034](034-case-manager.md)
+Date: 27 Dec 2026 · Status: **accepted** by Anurag, 28 Dec 2026 ("Merge it") · Joins [ADR-020](020-completeness-agent.md) and [ADR-034](034-case-manager.md)
 
 ## Context
 The completeness agent (agent-v5) worked only on the earlier pre-check's loan files. The case manager of ADR-034 never called it, and the demo page, the gallery and
