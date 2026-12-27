@@ -1338,7 +1338,7 @@
    "kind": "deterministic rules",
    "source": "in-house",
    "engine": "appraisal/closing.py, appraisal/kfs.py",
-   "version": "closing-v2, kfs-v2",
+   "version": "closing-v2, kfs-v3",
    "code": [
     "appraisal/closing.py",
     "appraisal/kfs.py",

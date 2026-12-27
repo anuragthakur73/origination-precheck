@@ -1,8 +1,7 @@
 # The Key Facts Statement of a home loan (phase 5, ADR-036): every figure by fixed code, no model.
 #
 # Source of the rules, the APR sheet and the schedule: paragraph 348 of RBI's Responsible Business Conduct Directions, 2025, for commercial banks, as updated on 1 Oct 2026.
-# Its Annex XIII (the rows of Parts 1 and 2) could not be opened: they follow Annex A of the KFS circular of 15 Apr 2024 (DOR.STR.REC.13/13.03.00/2024-25), whose
-# Annexes B and C paragraph 348 now holds. The row numbers it quotes from Annex XIII (2, 4, 5, 6, 8A, 8B, 9) are the 2024 ones.
+# The rows of Parts 1 and 2 follow its Annex XIII, read in full on 28 Dec 2026 (ADR-036).
 # The bank's own rule is DB-HL-025; the charges are DB-HL-015, 016, 018 and 019, each read from the policy in force and never typed.
 #
 # APR: the yearly rate, 12 x the monthly internal rate of return, at which the instalments repay the amount left after every charge (RBI's example: Rs 20,000,
@@ -13,13 +12,18 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from precheck.engine import _rupees, emi as _emi
 
-VERSION = "kfs-v2"                            # v2, 27 Dec 2026: paragraph 348's whole APR sheet, every row of Part 2, the deposit's use
+VERSION = "kfs-v3"                            # v2: paragraph 348's whole APR sheet, every row of Part 2, the deposit's use; v3, 28 Dec 2026: rows 1, 8 and 10 as in Annex XIII
 GST_PCT = 18                                  # financial services; a tax rate, not in the bank's policy
 SHOWN_BPS = 25                                # Part 1 row 7: the effect of a 25 basis point change
 BANK, THIRD = "bank", "third_party"
 TYPED = ("legal", "valuation", "property_insurance", "stamp_duty")      # third-party charges the officer gives, at actual cost or as an upper limit
 NAMES = {"legal": "Legal scrutiny", "valuation": "Valuation", "property_insurance": "Property insurance bought through the bank",
          "stamp_duty": "Stamp duty on the loan and mortgage papers"}
+
+CHARGE_ROWS = (("i", "Processing fees"), ("ii", "Insurance charges"), ("iii", "Valuation fees"), ("iv", "Any other"))          # Annex XIII, row 8
+CHARGE_ROW = {"processing_fee": "i", "property_insurance": "ii", "valuation": "iii"}                                              # every other charge is in (iv)
+LATER_ROWS = (("i", "Penal charges for late payment"), ("ii", "Other penal charges"), ("iii", "Foreclosure charges"),              # row 10
+              ("iv", "Changing between floating and fixed rate"), ("v", "Any other charges"))
 
 class KfsError(ValueError):
     """What cannot go in a statement, in words for the officer."""
@@ -127,16 +131,34 @@ def build(terms: dict, given: dict, benchmark: float, P) -> dict:
            "emi": emi_, "instalments": len(rows), "up_25": {"emi": instalment(amount, up, months), "instalments": longer},
            "charges": ch, "charges_bank": cost[BANK], "charges_third_party": cost[THIRD], "net": net, "interest": sum(r["interest"] for r in rows),
            "total": sum(pays), "apr": apr(net, pays), "deposit": d["dishonour_deposit"]["amount"], "schedule": rows,
-           "contingent": [["Late payment of an EMI", f"{s['penal_rate_pa_on_overdue'] * 100:g}% a year on the overdue EMI only, for the days it is overdue, because the EMI was not paid by its due date; never added to the loan", "DB-HL-018"],
-                          ["Dishonoured cheque or payment mandate", f"{_rupees(d['dishonour'])} plus GST each time", "DB-HL-019"],
-                          ["Prepaying or closing the loan early", "No charge, at any time", "DB-HL-017"],
-                          ["Changing from floating to fixed rate", "Not offered", "DB-HL-014"],
-                          ["Moving to the bank's current spread", f"{_rupees(d['switch_fee'])} plus GST", "DB-HL-019"]]}
+           "contingent": [["Late payment of an EMI", f"{s['penal_rate_pa_on_overdue'] * 100:g}% a year on the overdue EMI only, for the days it is overdue, because the EMI was not paid by its due date; never added to the loan", "DB-HL-018", "i"],
+                          ["Dishonoured cheque or payment mandate", f"{_rupees(d['dishonour'])} plus GST each time", "DB-HL-019", "v"],
+                          ["Prepaying or closing the loan early", "No charge, at any time", "DB-HL-017", "iii"],
+                          ["Changing from floating to fixed rate, or back", "Not offered", "DB-HL-014", "iv"],
+                          ["Moving to the bank's current spread", f"{_rupees(d['switch_fee'])} plus GST", "DB-HL-019", "v"]]}
     out["hash"] = digest(out)
     return out
 
 def digest(content: dict) -> str:
     return hashlib.sha256(json.dumps({k: v for k, v in content.items() if k != "hash"}, sort_keys=True).encode()).hexdigest()
+
+def _charge_lines(k: dict, to: str) -> list[str]:
+    """Row 8 for one payee: Annex XIII's four rows, the empty ones together."""
+    out, none = [], []
+    for row, name in CHARGE_ROWS:
+        got = [c for c in k["charges"] if c["to"] == to and CHARGE_ROW.get(c["key"], "iv") == row]
+        out += [f"   ({row}) {c['name']}: {rs(c['amount'])}" + (f" + GST {rs(c['gst'])}" if c["gst"] else "") + (", an upper limit" if c["basis"] == "upper limit" else "") + ", once" for c in got]
+        none += [] if got else [f"({row}) {name}"]
+    return out + (["   " + ", ".join(none) + ": none"] if none else [])
+
+def _later_lines(k: dict) -> list[str]:
+    """Row 10: Annex XIII's five rows. An entry is [name, words, rule, row]; content that gives no rows is listed as it comes."""
+    if any(len(x) < 4 for x in k["contingent"]):
+        return [f"   - {x[0]}: {x[1]}" for x in k["contingent"]]
+    out = []
+    for row, name in LATER_ROWS:
+        out += [f"   ({row}) {x[0]}: {x[1]}" for x in k["contingent"] if x[3] == row] or [f"   ({row}) {name}: none"]
+    return out
 
 def text(k: dict, about: dict) -> str:
     """The statement as the borrower gets it, in RBI's order of rows. about: number, issued_on, valid_until, language.
@@ -146,21 +168,19 @@ def text(k: dict, about: dict) -> str:
     line = L.append
     line(f"KEY FACTS STATEMENT\nDemo Bank (fictional). Proposal number {about['number']}. Issued {about['issued_on']}. Valid until {about['valid_until']}.")
     line("If you accept within this period, the bank is bound by these terms.\n\nPART 1: INTEREST RATE AND CHARGES")
-    line(f"1. Type of loan: {kind}\n2. Sanctioned amount: {_rupees(k['amount'])}\n3. Disbursal: {disbursal}")
+    line(f"1. Loan proposal number: {about['number']}. Type of loan: {kind}\n2. Sanctioned amount: {_rupees(k['amount'])}\n3. Disbursal: {disbursal}")
     line(f"4. Term: {k['tenure_months']} months\n5. Instalments: {k['instalments']} monthly EMIs of {_rupees(k['emi'])} (the last one {rs(k['schedule'][-1]['instalment'])}), the first one month after disbursal")
     line(f"6. Interest rate: {k['rate_pa']:g}% a year, floating")
     line(f"7. Floating rate: {b['name']} {b['rate']:g}% + spread {b['spread']:g}% = {k['rate_pa']:g}%. The benchmark part is reset every {b['reset_months']} months, on the first day of each calendar quarter; the spread is not reset. If the rate rises by 0.25%: EMI "
          f"{_rupees(k['up_25']['emi'])} for the same term, " + (f"or {k['up_25']['instalments']} instalments at the same EMI, if your maximum term allows it" if k["up_25"]["instalments"] else "and the same EMI would no longer repay the loan"))
     for n, to, name in (("8A", BANK, "Charges payable to the bank"), ("8B", THIRD, "Charges payable to others through the bank")):
         line(f"{n}. {name}:")
-        for c in k["charges"]:
-            if c["to"] == to:
-                line(f"   - {c['name']}: {rs(c['amount'])}" + (f" + GST {rs(c['gst'])}" if c["gst"] else "") + (", an upper limit" if c["basis"] == "upper limit" else "") + ", once")
+        L.extend(_charge_lines(k, to))
     if k.get("deposit"):
         line(f"   Refundable deposit for dishonour charges: {_rupees(k['deposit'])}. Each dishonour charge is taken from it, and you are told each time. What is left is returned when the loan closes, so the deposit is not in the APR.")
     line("   For every charge paid to others through the bank you get the receipt and the related papers.")
     line(f"9. ANNUAL PERCENTAGE RATE (APR): {k['apr']:.2f}%\n10. Charges that may arise later:")
-    L.extend(f"   - {a}: {w}" for a, w, _ in k["contingent"])
+    L.extend(_later_lines(k))
     line("No charge that is missing from this statement can be taken without your clear consent. " + k.get("insurance_note", "You may buy property insurance from any insurer, and life cover is never a condition."))
     line("\nPART 2: OTHER INFORMATION\n1. Clause of the loan agreement on recovery agents: not given. Demo Bank is fictional and has no loan agreement"
          "\n2. Clause of the loan agreement on how to complain: not given, for the same reason\n3. Phone and email of the grievance officer: not given. Demo Bank has no such officer"
