@@ -24,11 +24,10 @@ def band(p: dict, v: float) -> str:
         return "meets"
     return "refer" if p["refer"] is None or ok(v, p["refer"]) else p["on_fail"]
 
-def test_the_policy_is_still_a_draft_and_the_cases_unchecked_by_a_banker():
-    assert SNAP["status"] == DOC["policy"]["status"] == "draft" and SNAP["version"] == DOC["policy"]["version"]
+def test_the_policy_is_approved_and_the_cases_unchecked_by_a_banker():
+    assert SNAP["status"] == DOC["policy"]["status"] == "approved" and SNAP["version"] == DOC["policy"]["version"]
     assert DOC["checked_by"] is None
-    agreed = {r["rule_id"] for r in SNAP["rules"] if r["review"] == "ok"}                  # by Anurag, 26 Dec 2026
-    assert agreed == {"DB-BL-001", *RATIOS, "DB-BL-015", "DB-BL-017"}
+    assert {r["review"] for r in SNAP["rules"]} == {"ok"} and len(SNAP["rules"]) == 17      # by Anurag, 26 and 28 Dec 2026
 
 @pytest.mark.parametrize("cid", CASES)
 def test_the_figures_hang_together(cid):

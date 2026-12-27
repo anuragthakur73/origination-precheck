@@ -13,7 +13,7 @@
 # Years are compared by the date they end: assessment year 2026-27 is the year ended 31 March 2026. A "Tax Year" label
 # (Income-tax Act, 2025) is never taken for an assessment year.
 #
-# Two numbers here are Claude's defaults, not Anurag's decisions: PROFIT_TOLERANCE (the draft business policy's 1%,
+# Two numbers here are Claude's defaults, not Anurag's decisions: PROFIT_TOLERANCE (the business policy's 1%,
 # DB-BL-003, used for home loans too) and ITR_ROUNDING.
 import re
 from dataclasses import dataclass, field

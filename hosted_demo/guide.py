@@ -3,12 +3,12 @@
 #
 # A step has: who (officer, authority, releaser), title. The one that is due also has: do (what to click), expect, ai (what the AI does here), at (the place on
 # the page, a CSS selector), fill (example values that a button puts into the page's own fields, for the visitor to send).
-import logging
+import datetime, logging
 
 from appraisal import case_manager as CM, closing as C
 from hosted_demo import samples as S
 
-LOANS = {"differs": (S.DIFFERS, "Home loan with a salary that does not match", 3), "shop": (S.SHOP, "Business loan, from its papers", 5),
+LOANS = {"differs": (S.DIFFERS, "Home loan with a salary that does not match", 3), "shop": (S.SHOP, "Business loan, from its papers to the payout", 10),
          "home": (S.HOME, "Home loan, to the payout", 10), "odd": (S.ODD, "Papers the rules can't finish", 4)}
 PAGE = {"officer": "/case/ui", "authority": "/appraisal/ui", "releaser": "/closing/ui"}
 AGENT = {"appraisal_agent": "Appraisal copilot", "memo_agent": "Credit memo assistant", "document_agent": "Document agent", "closing_agent": "Closing agent"}
@@ -20,6 +20,11 @@ KFS = ["3500", "3000", "0", "9000", "5.9"]             # legal, valuation, insur
 PAPERS = ("Home loan agreement signed by the borrower, with the Key Facts Statement attached", "Fire policy for the flat; the loss payee is the customer")
 SEEN = (("sale deed", "Original sale deed and earlier title deeds received, receipt no. 114"), ("Insurance", "Policy no. FP-2201, fire, flood and earthquake, bank named as loss payee"),
         ("agreement", "Signed agreement seen, Key Facts Statement attached"), ("Charges", "Paid by transfer, receipt no. 115"))
+
+SHOP_KFS = ["1000", "6.0"]                              # stamp duty; then the repo rate
+SHOP_STOCK = ["900000", "300000", "500000"]            # stock, owed to suppliers, debtors: the order of the fields after the date
+SHOP_SEEN = (("invoice", "Invoice no. 2291 of the machinery supplier, Rs 7,00,000, in the firm's name"), ("own share", "Supplier's receipt no. 88 for Rs 2,00,000"), ("Hypothecation", "Deed signed at the branch, original kept"),
+             ("Insurance", "Policy no. BP-3310 for machinery and stock, bank named as loss payee"), ("agreement", "Signed agreement seen, statement of terms attached"), ("Charges", "Paid by transfer, receipt no. 216"))
 
 def _now(title, who, do, expect="", ai="", at=None, fill=None, page=None):
     return {"title": title, "who": who, "page": page or PAGE[who], "do": do, "expect": expect, "ai": ai, "at": at, "fill": fill}
@@ -56,6 +61,23 @@ def _decide(ap: dict, live: bool, ending: str) -> dict:
           ["Read the facts. Fixed code worked them out." + (" In them nmi is the net monthly income, and foir the share of it that goes to instalments." if ap["product"] == "home_loan" else ""), "Press \"Show the recommendation\".", "Choose Sanction, Sanction a different amount or Decline. Only a choice against the recommendation needs a reason.", "Press \"Record the decision\"."])
     return _now("Read the note and decide", "authority", do, ending,
                 "Only the paragraph under \"Explanation (written by the agent…)\". The figures and the recommendation come from fixed code; the decision is yours." if wrote else "None: this note has no words of an agent.", "#facts, #decide")
+
+def _shop(ap: dict, c: dict | None) -> tuple[int, dict | None]:
+    """The business loan's closing: as _closing, without the agent's step (the agent was tested on home loans only) and with the stock statement."""
+    n, now = _closing(ap, c, False)
+    n -= n > 3
+    if not now or not c:
+        return n, now
+    if n == 1 and not c["kfs"]:
+        now |= {"expect": "Fixed code works out the instalment and the yearly cost with charges (APR) of the term loan, and the terms of the cash credit limit.", "fill": [{"at": "#kfs input.num", "values": SHOP_KFS}]}
+    if n == 3:
+        x = C.outstanding(c)[0]
+        if x["key"] == "stock_statement":
+            last = C.today(c).replace(day=1) - datetime.timedelta(days=1)          # the last month-end: a statement's day
+            return n, now | {"do": [f"Under \"3. Conditions\", find {x['id']}.", "Give the figures of the shop's stock statement, or press \"Fill in an example\".", "Press \"Record the statement\"."],
+                             "expect": "Fixed code works out the drawing power: how much of the limit the shop may use now.", "fill": [{"at": "#conds .stock input", "values": [last.isoformat(), *SHOP_STOCK]}]}
+        now |= {"fill": [now["fill"][0] | {"values": [next((s for word, s in SHOP_SEEN if word in x["text"]), "Original seen at the branch today")]}]}
+    return n, now
 
 def _closing(ap: dict, c: dict | None, live: bool) -> tuple[int, dict | None]:
     """-> (how many of the closing's steps are done, the one that is due)"""
@@ -120,7 +142,7 @@ def one(name: str, samples: S.Samples, store, images, live: bool) -> dict | None
     ap = store.appraisal_get(case["appraisal"]) if case["appraisal"] else None
     c = next((x for x in store.closing_all() if ap and x["appraisal"] == ap["id"]), None)
     settle, decide = ("officer", "Settle what the checks could not"), ("authority", "Read the note and decide")
-    steps = {"differs": [("officer", "Explain what does not match"), decide], "shop": [("officer", "Add the shop's papers"), settle, decide], "odd": [("officer", t) for _, t, _ in ODD],
+    steps = {"differs": [("officer", "Explain what does not match"), decide], "shop": [("officer", "Add the shop's papers"), settle, decide, ("officer", "Start the closing"), ("officer", "Statement of the terms"), ("officer", "Sanction letter"), ("officer", "Meet the conditions"), ("releaser", "Release the money")], "odd": [("officer", t) for _, t, _ in ODD],
              "home": [settle, decide, ("officer", "Start the closing"), ("officer", "Key Facts Statement"), ("officer", "Sanction letter"), ("officer", "The customer's papers, with the agent"),
                       ("officer", "Meet the conditions"), ("releaser", "Release the money")]}[name]
     todo, now, end = CM.work(case, images)["todo"] if case["status"] == "open" else [], None, ""
@@ -141,15 +163,15 @@ def one(name: str, samples: S.Samples, store, images, live: bool) -> dict | None
         elif case["status"] == "open":
             done, now = [True] * first, _officer(case, todo, live) if todo else _now("Send the loan on", "officer", ["Press \"Save the form\"."], "The checks run again.", at="#formbox")
         elif ap and ap["status"] in ("awaiting_sanction", "decline_awaiting_review"):
-            done, now = [True] * (first + 1), _decide(ap, live, ("If you sanction it, the officer can start the closing." if name == "home" else "If you sanction it, this loan's tour ends.") + " If you decline it, a second person reviews that.")
-        elif name == "home" and ap and ap["status"] in SANCTIONED:
-            n, now = _closing(ap, c, live)
-            done = [True] * (2 + n)
+            done, now = [True] * (first + 1), _decide(ap, live, ("If you sanction it, the officer can start the closing." if name in ("home", "shop") else "If you sanction it, this loan's tour ends.") + " If you decline it, a second person reviews that.")
+        elif name in ("home", "shop") and ap and ap["status"] in SANCTIONED:
+            n, now = _closing(ap, c, live) if name == "home" else _shop(ap, c)
+            done = [True] * (first + 2 + n)
             end = "" if now else {"handed_over": "The loan is paid out in the mock system. Three different people were needed, and no agent took a decision."}.get(c["status"], "This closing was cancelled. Reset your loans to start again.")
         else:
             done = [True] * len(steps)
             end = "This loan has ended." if not ap else f"The loan is {'sanctioned for a different amount' if ap['status'] == 'sanctioned_modified' else ap['status']}. " + (
-                "A business loan stops here: the demo bank has no rules yet for closing one." if name == "shop" else "That is the end of this tour." if name == "differs" else "Without a sanction there is no closing.") + " To try another decision, reset your loans on the start page."
+                "That is the end of this tour." if name == "differs" else "Without a sanction there is no closing.") + " To try another decision, reset your loans on the start page."
     done = (done + [False] * len(steps))[:len(steps)]
     at = done.index(False) if now else None
     return {"id": cid, "title": title, "minutes": minutes, "appraisal": ap["id"] if ap else None, "closing": c["id"] if c else None, "now": now, "end": end, "did": _did(case, c), "touched": any(done) or bool(case["runs"]),

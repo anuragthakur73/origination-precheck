@@ -113,7 +113,7 @@ Added on 27 Dec 2026, for the system that takes a loan from its PDFs to its hand
    and agent v2 stopped on 19 of 62 live runs (a refused note, always referred); v3, which fixes the refusals, has no
    live run yet.
 7. **The whole loan system.** Five of 35 attacks reach their goal ([list](attack-test.md)). The widest is F2: slips and a statement forged to agree with each other pass every check, because the system
-   compares papers and asks nobody outside. A bank would confirm the pay with the employer or fetch the statement from the bank that issued it. The document agent has run live once and missed its goal by one paper (14 of 16 right, goal 15), the business loan policy is a
-   draft, and a business loan stops at the sanction.
+   compares papers and asks nobody outside. A bank would confirm the pay with the employer or fetch the statement from the bank that issued it. The document agent has run live once and missed its goal by one paper (14 of 16 right, goal 15), and a business loan
+   is closed on draft rules that nobody with MSME experience has checked ([ADR-041](adr/041-business-loan-closing.md)).
 8. **Retention**: whether a salary slip is a record the PMLA rules keep for 10 years, and the bank's own period for loan
    documents, are for a bank's compliance team ([ADR-016](adr/016-audit-and-retention.md)).

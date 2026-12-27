@@ -103,7 +103,7 @@ def version_problems(inv: dict) -> list[str]:
     """The reader versions the code runs are the ones the inventory records (a new prompt or rule set is a new entry version)."""
     from precheck import agent_loop as L, readers as R, slip_ocr as O, pdf_text as X, pdf_business as Z
     from precheck import rc as RC
-    from appraisal import accept as K, agent as AA, case_manager as CM, closing as CL, closing_agent as CA, document_agent as DA, kfs as KF, memo_agent as MA, readers as AR
+    from appraisal import accept as K, agent as AA, case_manager as CM, closing as CL, closing_agent as CA, closing_business as CB, document_agent as DA, kfs as KF, memo_agent as MA, readers as AR
     want = {"model_reader": (R.ModelReader.version, R.MODEL), "itr_reader": (R.ItrModelReader.version, R.MODEL),
             "ocr_reader": (O.RULES_VERSION, None), "pdf_text_reader": (X.RULES_VERSION, None), "business_text_reader": (Z.BUSINESS_RULES_VERSION, None), "completeness_agent": (L.VERSION, L.MODEL),
             "valuation_reader": (AR.ValuationModelReader.version, AR.ValuationModelReader.model),
@@ -112,7 +112,7 @@ def version_problems(inv: dict) -> list[str]:
             "financials_reader": (AR.FinancialsModelReader.version, AR.FinancialsModelReader.model),
             "certificate_reader": (AR.CertificateModelReader.version, AR.CertificateModelReader.model),
             "appraisal_agent": (AA.VERSION, AA.MODEL), "memo_agent": (MA.VERSION, AA.MODEL), "document_agent": (DA.VERSION, AA.MODEL),
-            "accept_by_checks": (f"{K.VERSION}, {CM.VERSION}", None), "handover": (f"{CL.VERSION}, {KF.VERSION}", None), "closing_agent": (CA.VERSION, AA.MODEL),
+            "accept_by_checks": (f"{K.VERSION}, {CM.VERSION}", None), "handover": (f"{CL.VERSION}, {CB.VERSION}, {KF.VERSION}", None), "closing_agent": (CA.VERSION, AA.MODEL),
             "rc_reader": (RC.VERSION, None)}
     by = {c["id"]: c for c in inv["components"]}
     out = []

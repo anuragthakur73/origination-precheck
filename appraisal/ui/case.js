@@ -213,6 +213,7 @@ function form() {
     put("property.type", LABEL["property.type"], null);
   } else {
     put("borrower", "Kind of borrower", c.typed.borrower); put("term_loan", "Term loan asked for, Rs", c.typed.term_loan); put("cash_credit", "Cash credit limit asked for, Rs", c.typed.cash_credit);
+    if (c.typed.term_loan) { put("term_months", "Term loan: months to repay it", c.typed.term_months); put("asset_cost", "Term loan: cost of the machinery with taxes, Rs", c.typed.asset_cost); }
     const s = c.facts.repayment_schedule || {}, b = c.facts.credit_bureau || {};
     if (c.typed.term_loan) { put("repayment_schedule.principal", "New loan: principal due in the first year, Rs", s.principal); put("repayment_schedule.interest", "New loan: interest in the first year, Rs", s.interest); }
     put("credit_bureau.score", "Owner's credit score (leave empty if no history)", b.score);
@@ -229,7 +230,7 @@ function typed() {
     }
     return { ...out, documents: codes };
   }
-  for (const k of ["borrower", "term_loan", "cash_credit", "defaulter_search", "debtors_within_90_days"]) if (v[k]?.[0] !== null && v[k] !== undefined) out[k] = v[k][0];
+  for (const k of ["borrower", "term_loan", "cash_credit", "term_months", "asset_cost", "defaulter_search", "debtors_within_90_days"]) if (v[k]?.[0] !== null && v[k] !== undefined) out[k] = v[k][0];
   const s = [v["repayment_schedule.principal"]?.[0], v["repayment_schedule.interest"]?.[0]];
   if (s[0] != null && s[1] != null) out.repayment_schedule = { principal: s[0], interest: s[1] };
   const score = v["credit_bureau.score"][0], npa = v["credit_bureau.npa_bool"][0];

@@ -40,6 +40,7 @@ async function change(path, body, said) {
     if (said) show(said, true);
   } catch (e) { show(e.message); } finally { buttons.forEach((b) => { b.disabled = false; }); }
 }
+const biz = (c) => c.product === "business_loan";
 const officer = () => ME.role !== "authority", decides = () => ME.role !== "officer";
 const button = (t, f, plain) => el("button", { text: t, class: plain ? "plain" : null, on: ["click", f] });
 const field = (label, input) => { input.setAttribute("aria-label", label); return el("div", { class: "field" }, el("label", { text: label }), input); };
@@ -51,10 +52,10 @@ const paper = (title, path) => {                          // a text for the borr
 
 async function list() {
   const data = await call("GET", "/closings");
-  const row = (a, n, s, o, b) => el("tr", {}, el("td", { text: a }), el("td", { class: "num", text: money(n) }), el("td", { text: s }), el("td", { text: o }), el("td", {}, b));
+  const row = (a, p, n, s, o, b) => el("tr", {}, el("td", { text: a }), el("td", { text: p === "business_loan" ? "Business loan" : "Home loan" }), el("td", { class: "num", text: money(n) }), el("td", { text: s }), el("td", { text: o }), el("td", {}, b));
   $("#rows").replaceChildren(
-    ...data.ready.map((r) => row(r.appraisal, r.amount, "Sanctioned", "", officer() ? button("Start", async () => { try { clear(); draw(await call("POST", "/closings", { appraisal: r.appraisal })); } catch (e) { show(e.message); } }) : null)),
-    ...data.closings.map((c) => row(c.appraisal, c.amount, cap(words(c.status)) + (c.overdue ? ", mortgage overdue" : ""), c.status === "open" ? c.open_conditions : "", button("Open", () => open(c.id), true))));
+    ...data.ready.map((r) => row(r.appraisal, r.product, r.amount, "Sanctioned", "", officer() ? button("Start", async () => { try { clear(); draw(await call("POST", "/closings", { appraisal: r.appraisal })); } catch (e) { show(e.message); } }) : null)),
+    ...data.closings.map((c) => row(c.appraisal, c.product, c.amount, cap(words(c.status)) + (c.overdue ? `, ${biz(c) ? "work after the payout" : "mortgage"} overdue` : ""), c.status === "open" ? c.open_conditions : "", button("Open", () => open(c.id), true))));
   $("#none").classList.toggle("hidden", data.ready.length + data.closings.length > 0);
   $("#list").classList.remove("hidden"); $("#rcbox").classList.toggle("hidden", !officer()); $("#closing").classList.add("hidden");
 }
@@ -63,8 +64,8 @@ async function open(id) { try { clear(); draw(await call("GET", `/closings/${enc
 function drawKfs(c, on) {
   const k = c.kfs[c.kfs.length - 1], out = [];
   if (k) {
-    out.push(el("p", { text: `${k.number}. EMI Rs ${money(k.emi)}, APR ${k.apr.toFixed(2)}%. Issued ${k.issued_on}, valid until ${k.valid_until}. ` + (k.accepted ? `Accepted by the borrower on ${k.accepted.on}.` : "Waiting for the borrower.") }));
-    out.push(paper("Read the statement and the repayment schedule", `/closings/${c.id}/kfs`));
+    out.push(el("p", { text: `${k.number}. ${k.emi === null ? "" : `EMI Rs ${money(k.emi)}, APR ${k.apr.toFixed(2)}%. `}Issued ${k.issued_on}, valid until ${k.valid_until}. ` + (k.accepted ? `Accepted by the borrower on ${k.accepted.on}.` : "Waiting for the borrower.") }));
+    out.push(paper(k.emi === null ? "Read the statement" : "Read the statement and the repayment schedule", `/closings/${c.id}/kfs`));
     if (!k.accepted && on) {
       const ticks = [["explained", `Explained to the borrower in ${k.language}`], ["understood", "The borrower said they understood it"], ["accepted", "The borrower signed and accepts the terms"]]
         .map(([n, t]) => { const i = el("input", { type: "checkbox", id: `t-${n}` }); return [n, i, el("div", {}, i, " ", el("label", { for: `t-${n}`, text: t }))]; });
@@ -78,7 +79,7 @@ function drawKfs(c, on) {
       return [key, a, b, el("tr", {}, el("td", { text: name }), el("td", {}, a), el("td", {}, b))];
     });
     rate.value = k ? k.benchmark : ""; lang.value = k ? k.language : "English";
-    const form = el("div", {}, el("p", { class: "quiet", text: "The processing fee and the CERSAI charge come from the policy, and GST is added where it applies. Give the rest in rupees, with 0 where there is none." }),
+    const form = el("div", {}, el("p", { class: "quiet", text: `${biz(c) ? "Every charge but the stamp duty comes" : "The processing fee and the CERSAI charge come"} from the policy, and GST is added where it applies. Give the rest in rupees, with 0 where there is none.` }),
       el("div", { class: "scroll" }, el("table", {}, el("tbody", {}, ...rows.map((r) => r[3])))),
       el("div", { class: "row" }, field("RBI repo rate today, %", rate), field("Language the borrower understands", lang), button(k ? "Issue a new statement" : "Issue the statement", () => {
         const n = (i) => { const s = i.value.trim().replaceAll(",", ""); if (s === "" || !Number.isFinite(Number(s))) throw new Error("Fill every charge and the repo rate; use 0 where there is none."); return Number(s); };
@@ -103,6 +104,17 @@ function drawLetter(c, on) {
   $("#letter").replaceChildren(...out);
 }
 
+function stock(c, x) {
+  const s = c.stock || {}, day = el("input", { type: "date" }), figures = [["stock", "Stock, Rs"], ["trade_creditors", "Owed to suppliers, Rs"], ["debtors_within_90_days", "Debtors not older than 90 days, Rs"]]
+    .map(([k, label]) => { const i = el("input", { size: 12, class: "num", inputmode: "numeric" }); i.value = s[k] ?? ""; return [k, label, i]; });
+  day.value = s.as_at || "";
+  return el("div", { class: "row stock" }, field("Statement as at", day), ...figures.map(([, label, i]) => field(label, i)), button(x.met ? "Record a newer statement" : "Record the statement", () => {
+    const got = Object.fromEntries(figures.map(([k, , i]) => [k, i.value.trim().replaceAll(",", "")]));
+    if (!day.value || Object.values(got).some((v) => !/^\d+$/.test(v))) { show("Give the date and the three amounts in whole rupees; use 0 where there is none."); return; }
+    change("stock", { as_at: day.value, ...Object.fromEntries(Object.entries(got).map(([k, v]) => [k, Number(v)])) }, "Recorded.");
+  }, Boolean(x.met)));
+}
+
 function condition(c, x) {
   const on = officer() && (c.status === "open" || (c.status === "handed_over" && x.stage === "after")), kids = [];
   kids.push(el("div", {}, el("span", { class: "tag " + (x.met ? "good" : "warn"), text: x.met ? "Met" : "Open" }), ` ${x.id}. ${x.text} `, el("span", { class: "quiet", text: [x.rule, x.stage === "after" ? "after payout" : null, x.who === "bank" ? "the bank's own work" : null].filter(Boolean).join(", ") })));
@@ -111,7 +123,9 @@ function condition(c, x) {
   if (x.met) kids.push(el("div", { class: "quiet", text: `${x.met.on}, ${x.met.by}: ${x.met.evidence}` }));
   const m = !x.met && c.matches.find((m) => m.condition === x.id);
   if (m) { const p = c.papers.find((p) => p.id === m.paper); kids.push(el("div", { class: "quiet", text: `The assistant suggests ${p.id}, "${p.text}". Look at the paper before you mark it met.` })); }
-  if (on && (c.letter || x.stage === "after")) {
+  if (x.key === "stock_statement") {                       // figures, not words: the service works out the drawing power from them
+    if (on && c.letter) kids.push(stock(c, x));
+  } else if (on && (c.letter || x.stage === "after")) {
     const t = el("input", { size: 50, maxlength: 300 });
     kids.push(x.met ? (c.status === "open" ? el("div", { class: "row" }, field("Why it is open again", t), button("Open again", () => change("open-again", { condition: x.id, reason: t.value }), true)) : null)
       : el("div", { class: "row" }, field("What you saw: the paper, its date or number", t), button("Mark met", () => change("met", { condition: x.id, evidence: t.value }))));
@@ -123,16 +137,20 @@ function draw(c) {
   CUR = c;
   const on = officer() && c.status === "open";
   $("#list").classList.add("hidden"); $("#rcbox").classList.add("hidden"); $("#closing").classList.remove("hidden");
-  $("#title").textContent = `Home loan ${c.appraisal}: ${words(c.status)}`;
-  const n = (a, b) => el("div", {}, el("dt", { text: a }), el("dd", { text: b })), k = c.kfs[c.kfs.length - 1];
-  $("#numbers").replaceChildren(n("Sanctioned", `Rs ${money(c.terms.amount)}`), n("Term", `${c.terms.tenure_months} months`), n("Rate", `${c.terms.rate_pa}%`), ...(k ? [n("APR", `${k.apr.toFixed(2)}%`)] : []), ...(c.pay_by ? [n("Pay out by", c.pay_by)] : []));
+  $("#title").textContent = `${biz(c) ? "Business" : "Home"} loan ${c.appraisal}: ${words(c.status)}`;
+  $("#draftrules").classList.toggle("hidden", !c.draft_policy);
+  const n = (a, b) => el("div", {}, el("dt", { text: a }), el("dd", { text: b })), k = c.kfs[c.kfs.length - 1], t = c.terms;
+  $("#numbers").replaceChildren(n("Sanctioned", `Rs ${money(t.amount)}`),
+    ...(biz(c) ? [...(t.term_loan ? [n("Term loan", `Rs ${money(t.term_loan)}`)] : []), ...(t.cash_credit ? [n("Cash credit limit", `Rs ${money(t.cash_credit)}`)] : [])] : []),
+    ...(t.tenure_months ? [n("Term", `${t.tenure_months} months`)] : []), n("Rate", biz(c) ? `Repo rate + ${t.spread}%` : `${t.rate_pa}%`), ...(c.stock ? [n("Drawing power", `Rs ${money(c.stock.drawing_power)}`)] : []), ...(k && k.apr !== null ? [n("APR", `${k.apr.toFixed(2)}%`)] : []), ...(c.pay_by ? [n("Pay out by", c.pay_by)] : []));
   const h = c.handover;
   $("#gatehead").textContent = h ? `Handed over on ${h.on}` : c.status !== "open" ? cap(words(c.status)) : c.blocks.length ? `Payout is shut: ${c.blocks.length} point${c.blocks.length > 1 ? "s" : ""} open` : "Nothing is open: this loan can be released";
-  $("#blocks").replaceChildren(...(h ? [`${h.number}: Rs ${money(h.amount)}, released by ${h.by}. This is a mock loan system: no money moved.`] : c.blocks).map((b) => el("li", { text: b })));
+  $("#blocks").replaceChildren(...(h ? [`${h.number}: Rs ${money(h.amount)}, released by ${h.by}. This is a mock loan system: no money moved.`,
+    ...(h.parts || []).map((p) => (p.what === "term_loan" ? `Term loan of Rs ${money(p.amount)}, paid to ${p.to}` : `Cash credit limit of Rs ${money(p.amount)}, ${p.to}; may be used now: Rs ${money(p.may_use_now)}`))] : c.blocks).map((b) => el("li", { text: b })));
   $("#release").replaceChildren(...(c.status === "open" && decides() ? [el("div", { class: "row" }, button("Release this loan", () => change("handover", {}, "Released to the mock loan system.")))] : c.status === "open" && !c.blocks.length ? [el("p", { class: "quiet", text: "The authority, or another person who did not work on it, releases it." })] : []));
   drawKfs(c, on); drawLetter(c, on);
   const deed = el("input", { type: "date" }); deed.value = c.deed_on || "";
-  $("#conds").replaceChildren(...c.conditions.map((x) => condition(c, x)), ...(officer() && c.status !== "cancelled" ? [el("div", { class: "row" }, field("Date of the sale deed or possession, whichever is earlier", deed), button("Save the date", () => (deed.value ? change("deed", { on: deed.value }) : show("Choose the date first.")), true))] : []));
+  $("#conds").replaceChildren(...c.conditions.map((x) => condition(c, x)), ...(officer() && !biz(c) && c.status !== "cancelled" ? [el("div", { class: "row" }, field("Date of the sale deed or possession, whichever is earlier", deed), button("Save the date", () => (deed.value ? change("deed", { on: deed.value }) : show("Choose the date first.")), true))] : []));
   $("#askbox").classList.toggle("hidden", !on || !c.letter);
   if (on && c.letter) {
     const p = el("input", { size: 50, maxlength: 300 }), last = c.runs[c.runs.length - 1];

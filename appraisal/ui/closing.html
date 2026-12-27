@@ -53,10 +53,10 @@
     <div class="row"><div class="field"><label for="key">Your API key (kept in this page only)</label><input id="key" type="password" autocomplete="off" size="44"></div><button id="go">Sign in</button></div>
   </section>
   <section id="list" class="hidden">
-    <h2>Sanctioned home loans</h2>
-    <div class="scroll"><table><thead><tr><th>Appraisal</th><th>Amount, Rs</th><th>Status</th><th>Open conditions</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
-    <p id="none">No home loan is ready yet. One appears here as soon as the authority has sanctioned it; if you had this page open, reload it.</p>
-    <p class="quiet">Only sanctioned home loans come here. A business loan ends at the authority's decision, because the bank's draft policy has no rules yet for closing one. A declined loan does not come here either.</p>
+    <h2>Sanctioned loans</h2>
+    <div class="scroll"><table><thead><tr><th>Appraisal</th><th>Loan</th><th>Amount, Rs</th><th>Status</th><th>Open conditions</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="none">No loan is ready yet. One appears here as soon as the authority has sanctioned it; if you had this page open, reload it.</p>
+    <p class="quiet">Only sanctioned loans come here. A business loan of more than Rs 20 lakh, or outside the bank's other closing rules, is closed by hand: "Start" says why.</p>
   </section>
   <section id="rcbox" class="hidden">
     <h2>Check a car's registration certificate</h2>
@@ -74,6 +74,7 @@
     <section>
       <button class="plain" id="back">All loans</button>
       <h2 id="title"></h2>
+      <p id="draftrules" class="quiet hidden">The rate, fees and conditions of this loan come from a draft of the bank's business loan rules. They are for testing only.</p>
       <dl class="numbers" id="numbers"></dl>
     </section>
     <section id="gate"><h2 id="gatehead"></h2><ul id="blocks"></ul><div id="release"></div></section>

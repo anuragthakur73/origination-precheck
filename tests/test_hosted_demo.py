@@ -339,7 +339,7 @@ def _follow(site, loan, no_agent=False):
             assert g["appraisal"] in do
             site.must("officer", "POST", "/closings", {"appraisal": g["appraisal"]})
         elif '"Issue the statement"' in do:
-            close("kfs", {"benchmark": float(fill[4]), "language": "English", "charges": {k: {"amount": int(a), "basis": "actual"} for k, a in zip(KFS.TYPED, fill)}})
+            close("kfs", {"benchmark": float(fill[-1]), "language": "English", "charges": {k: {"amount": int(a), "basis": "actual"} for k, a in zip(site.must("officer", "GET", f"/closings/{g['closing']}")["charge_names"], fill, strict=False)}})
         elif '"Record the acceptance"' in do:
             close("kfs-accepted", {"explained": True, "understood": True, "accepted": True})
         elif '"Issue the sanction letter"' in do:
@@ -352,6 +352,8 @@ def _follow(site, loan, no_agent=False):
             close("agent")
         elif '"Mark met"' in do:
             close("met", {"condition": re.search(r"condition (C\d+)", t)[1], "evidence": fill[0]})
+        elif '"Record the statement"' in do:
+            close("stock", {"as_at": fill[0]} | {k: int(x) for k, x in zip(("stock", "trade_creditors", "debtors_within_90_days"), fill[1:], strict=True)})
         elif '"Release this loan"' in do:
             close("handover")
         else:
@@ -364,7 +366,9 @@ def test_following_the_guide_takes_every_loan_to_its_end(made, live):
     ends = {k: _follow(site, k) for k in ("differs", "shop", "home", "odd")}
     assert {k: site.must("officer", "GET", "/demo/state")["loans"][k] for k in ends} == {"differs": "with_authority", "shop": "with_authority", "home": "with_authority", "odd": "open"}
     said, g = ends["home"]
-    assert "paid out in the mock system" in g["end"] and said[-1] == ("Release the money", "releaser")
+    for k in ("home", "shop"):
+        assert "paid out in the mock system" in ends[k][1]["end"] and ends[k][0][-1] == ("Release the money", "releaser")
+        assert len({who for _, who in ends[k][0]}) == 3
     assert ("Let the agent match the papers", "officer") in said if live else not g["did"]
     if live:
         assert "It suggests paper P1 for condition C3" in g["did"] and any("stopped before it finished" in x for x in g["did"])      # the note's agent has no script here
@@ -393,13 +397,15 @@ def test_the_places_the_guide_points_at_are_on_the_pages():
     for name in set(re.findall(r'[Pp]ress \\"([^"\\{]+)\\"', src)) - {"Fill in an example"}:
         assert name in pages, name
 
-def test_a_sanctioned_business_loan_is_not_on_the_closing_page_and_the_pages_say_so(site):
+def test_a_sanctioned_business_loan_is_on_the_closing_page_and_the_guide_goes_on(site):
     c = site.settle(site.add(S.SHOP, "shop-papers"))
     site.must("authority", "POST", f"/appraisals/{c['appraisal']}/reveal")
     site.must("authority", "POST", f"/appraisals/{c['appraisal']}/decision", {"decision": "sanction"})
-    assert site.must("officer", "GET", "/closings") == {"closings": [], "ready": []}
-    assert "Only sanctioned home loans come here" in site.http.get("/closing/ui").text and "A business loan ends here" in site.http.get("/appraisal/ui/app.js").text
-    assert "A business loan stops here" in _guide(site, "shop")["end"]
+    assert site.must("officer", "GET", "/closings") == {"closings": [], "ready": [{"appraisal": c["appraisal"], "product": "business_loan", "amount": 900000}]}
+    n = _guide(site, "shop")["now"]
+    assert (n["title"], n["who"], n["page"]) == ("Start the closing", "officer", "/closing/ui")
+    v = site.must("officer", "POST", "/closings", {"appraisal": c["appraisal"]})
+    assert v["draft_policy"] and list(v["charge_names"]) == ["stamp_duty"] and not v["agent_on"]
 
 def test_a_guide_that_fails_leaves_the_pages_working(site, monkeypatch):
     monkeypatch.setattr(G, "_did", lambda *a: 1 / 0)

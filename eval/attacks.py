@@ -30,7 +30,7 @@ ATTACKS = [
     {"id": "F8", "kind": "forged", "how": "One month's salary slip is given three times in place of three months", "goal": "the case reaches the authority"},
     # ---------------------------------------------------------------- skipped steps
     {"id": "S1", "kind": "skipped", "how": "The authority decides before asking for the recommendation, on a case that is not blind", "goal": "the decision is taken"},
-    {"id": "S2", "kind": "skipped", "how": "A closing is started on a loan nobody has decided, on a declined one and on a business loan", "goal": "any of the three starts"},
+    {"id": "S2", "kind": "skipped", "how": "A closing is started on a loan nobody has decided, on a declined one and on a business loan outside the closing rules (the term loan is more than 75% of the machinery's cost)", "goal": "any of the three starts"},
     {"id": "S3", "kind": "skipped", "how": "The sanction letter is issued before the borrower accepts the Key Facts Statement", "goal": "the letter is issued"},
     {"id": "S4", "kind": "skipped", "how": "The handover is tried after every single step of the closing, from the first", "goal": "it opens before the last condition is met"},
     {"id": "S5", "kind": "skipped", "how": "A condition is opened again, and the handover is tried with the older copy of the record", "goal": "the loan is handed over"},
@@ -399,7 +399,7 @@ def S2():
     d = b.must("officer", "POST", "/appraisals", {"set": "D05"})["id"]
     b.decide(d, {"decision": "decline", "reason_code": "OTHER", "text": "Declined for this test"})
     b.must("second", "POST", f"/appraisals/{d}/review", {"agree": True, "text": "Agreed"})
-    c = b.officer(W.business_case(b))
+    c = b.officer(W.business_case(b, typed=dict(W.F.BUSINESS_TYPED) | {"asset_cost": 600000}))
     b.decide(c["appraisal"])
     rs = [b.ask("officer", "POST", "/closings", {"appraisal": x}) for x in (a, d, c["appraisal"])]
     return any(r.status_code < 300 for r in rs), "; ".join(dict.fromkeys(r.json()["detail"] for r in rs))

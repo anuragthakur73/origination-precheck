@@ -32,7 +32,7 @@ def test_the_hand_worked_borrowers_match_exactly(cid):
     w = c["working_capital"]
     assert (r.working_capital["turnover_method"], r.working_capital["drawing_power"], r.working_capital["suggested_limit"]) == (
         w["turnover_method"]["value"], w["drawing_power"]["value"], w["suggested_limit"])
-    assert r.draft and r.policy_version == "0.1.0"
+    assert not r.draft and r.policy_version == "0.1.0"
 
 @pytest.mark.parametrize("v", DOC["variants"], ids=lambda v: v["id"])
 def test_the_hand_worked_variants(v):

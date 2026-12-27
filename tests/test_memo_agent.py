@@ -42,7 +42,7 @@ def test_every_case_comes_to_the_outcome_worked_out_beforehand(cid):
     assert r.stop == "submitted" and (r.outcome, case.last_eval[1].cause) == (c["outcome"], c["cause"]), r.detail
     assert (r.amount is None) == (c["outcome"] != "sanction") and r.version == G.VERSION
     memo = r.audit["memo"]
-    assert M.stray_numbers(memo, *case.code(case.last_eval[1])) == [] and "DRAFT policy" in memo
+    assert M.stray_numbers(memo, *case.code(case.last_eval[1])) == [] and "DRAFT policy" not in memo
     assert memo.index("## Ratios") < memo.index("## Recommendation") < memo.index("## Explanation")
 
 @pytest.mark.parametrize("cid", CASES)

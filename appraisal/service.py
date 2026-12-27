@@ -31,7 +31,7 @@ from precheck import auth
 from precheck.documents import _IDENTITY
 from precheck.engine import _rupees
 from precheck.officer_ui import CSP_PAGE, HEADERS, UI as _UI
-from appraisal import closing as CL, note as N
+from appraisal import closing as CL, closing_business as CB, note as N
 
 UI = _UI.parent.parent / "appraisal" / "ui"
 DECIDERS = {"authority", "admin"}
@@ -57,6 +57,7 @@ class Decision(BaseModel):
     model_config = ConfigDict(extra="forbid")
     decision: Literal["sanction", "modify", "decline"]
     amount: int | None = Field(default=None, ge=0)
+    cash_credit: int | None = Field(default=None, ge=0)          # a business loan with both parts and another amount: how much of it is the limit
     reason_code: str | None = None
     text: str | None = Field(default=None, max_length=300)
     deviation_approved_by: str | None = Field(default=None, max_length=60)
@@ -167,7 +168,7 @@ def add(api: FastAPI, *, gate, db) -> None:
         ap = get(aid)
         shown = bool(ap["decision"]) or (not ap["blind"] and any(e["what"] == "revealed" for e in ap["events"]))
         return {k: ap[k] for k in ("id", "set", "case", "status", "blind", "source", "facts", "decision", "review",
-                                   "events")} | {"product": ap.get("product", "home_loan"), "recommendation_shown": shown,
+                                   "events")} | {"product": ap.get("product", "home_loan"), "recommendation_shown": shown, "two_parts": bool((ap.get("terms") or {}).get("term_loan") and (ap.get("terms") or {}).get("cash_credit")),
                                                  "reasons": {k: v for k, v in OVERRIDE_REASONS.items()}}
 
     @api.post("/appraisals/{aid}/reveal")
@@ -206,6 +207,14 @@ def add(api: FastAPI, *, gate, db) -> None:
                 raise HTTPException(422, "modify needs the amount")
         if amount is not None and cap is not None and amount > cap:
             raise HTTPException(422, f"{_rupees(amount)} is more than {'was asked for' if ap.get('product') == 'business_loan' else 'the calculator allows'} ({_rupees(cap)})")
+        cash_credit = None
+        if ap.get("product") == "business_loan" and (t := ap.get("terms")) and amount:
+            try:
+                cash_credit = CB.split(t, {"amount": amount, "cash_credit": body.cash_credit})[1]
+            except ValueError as e:
+                raise HTTPException(422, str(e)) from None
+        elif body.cash_credit is not None:
+            raise HTTPException(422, "only the sanction of a business loan has a cash credit part")
         agrees = ((body.decision == "sanction" and rec["outcome"] in SANCTION and amount == rec["amount"])
                   or (body.decision == "decline" and rec["outcome"] == "decline"))
         text = (body.text or "").strip()
@@ -223,7 +232,7 @@ def add(api: FastAPI, *, gate, db) -> None:
         ap["decision"] = {"decision": body.decision, "amount": amount, "agrees": agrees,
                           "reason_code": None if agrees else body.reason_code, "text": text or None,
                           "deviation_approved_by": body.deviation_approved_by, "by": auth.by(), "at": _now(),
-                          "recommendation": rec["outcome"], "blind": ap["blind"]}
+                          "recommendation": rec["outcome"], "blind": ap["blind"]} | ({} if cash_credit is None else {"cash_credit": cash_credit})
         ap["status"] = "decline_awaiting_review" if body.decision == "decline" else (
             "sanctioned" if body.decision == "sanction" else "sanctioned_modified")
         event(ap, "decided", decision=body.decision, amount=amount, agrees=agrees)

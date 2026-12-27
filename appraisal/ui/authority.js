@@ -48,6 +48,7 @@ function choices() {
   $("#sanctionsays").textContent = recommended("sanction") ? `Approve ${rupees(REC.amount)}, as recommended.${REC.deviations.length ? " Needs the name of whoever approved the deviations." : " Nothing more to fill in."}` : seen ? "Approve the loan against the recommendation. Needs the amount, a reason and one line on why." : "Approve the loan.";
   $("#declinesays").textContent = recommended("decline") ? "This is what is recommended." : "Needs a reason and one line on why.";
   $("#amountbox").classList.toggle("hidden", !d || d === "decline" || plain);
+  $("#limitbox").classList.toggle("hidden", !CUR.two_parts || !d || d === "decline" || plain);
   $("#whybox").classList.toggle("hidden", plain);
   $("#ifblind").classList.toggle("hidden", seen || d === "modify");
   $("#amountsays").textContent = !seen && d === "sanction" ? " (leave empty to take the recommended amount)" : "";
@@ -65,7 +66,7 @@ async function open(id) {
   $("#note").classList.add("hidden"); $("#note").textContent = "";
   $("#reveal").classList.toggle("hidden", a.blind && !a.decision);
   for (const i of document.querySelectorAll("input[name=decision]")) i.checked = false;
-  for (const i of ["#amount", "#text", "#approver", "#rtext"]) $(i).value = "";
+  for (const i of ["#amount", "#limit", "#text", "#approver", "#rtext"]) $(i).value = "";
   const sel = $("#reason"); sel.length = 1;
   for (const [k, v] of Object.entries(a.reasons)) { const o = document.createElement("option"); o.value = k; o.textContent = v.charAt(0).toUpperCase() + v.slice(1); sel.appendChild(o); }
   $("#decide").classList.toggle("hidden", a.status !== "awaiting_sanction");
@@ -73,9 +74,9 @@ async function open(id) {
   const d = a.decision, back = !d && a.review && !a.review.agree;
   $("#outcome").classList.toggle("hidden", !d && !back);
   $("#outcomesays").textContent = back ? `The second person (${a.review.by}) did not agree with the decline and sent the loan back: "${a.review.text}". Decide again.` : !d ? "" :
-    (d.decision === "decline" ? `Declined by ${d.by}.` : `Sanctioned by ${d.by}: ${rupees(d.amount)}${d.decision === "modify" ? ", a different amount" : ""}.`) + (d.agrees ? " As recommended." : ` Not as recommended. The reason given: "${d.text}".`)
+    (d.decision === "decline" ? `Declined by ${d.by}.` : `Sanctioned by ${d.by}: ${rupees(d.amount)}${d.decision === "modify" ? ", a different amount" : ""}${d.cash_credit === undefined ? "" : `; cash credit limit ${rupees(d.cash_credit)}, term loan ${rupees(d.amount - d.cash_credit)}`}.`) + (d.agrees ? " As recommended." : ` Not as recommended. The reason given: "${d.text}".`)
     + (a.status === "declined" ? ` ${a.review.by} reviewed the decline and agreed.` : a.status === "decline_awaiting_review" ? " It is final only once a second person has reviewed it." : "")
-    + (d.decision === "decline" ? "" : a.product === "business_loan" ? " A business loan ends here: it does not go to the closing page, because the draft policy has no rules yet for closing one." : " Next, the officer starts the closing: the loan is on the closing page now.") + " A recorded decision can't be changed on this page.";
+    + (d.decision === "decline" ? "" : " Next, the officer starts the closing: the loan is on the closing page now.") + " A recorded decision can't be changed on this page.";
   choices();
   $("#events").textContent = a.events.map((e) => `${e.at} ${e.by}: ${e.what}`).join("\n")
     + (a.decision ? `\nDecision: ${a.decision.decision}${a.decision.amount ? " Rs " + a.decision.amount : ""}`
@@ -96,8 +97,8 @@ $("#reveal").addEventListener("click", async () => {
 });
 for (const i of document.querySelectorAll("input[name=decision]")) i.addEventListener("change", choices);
 $("#submit").addEventListener("click", async () => {
-  const val = (box, field) => ($(box).classList.contains("hidden") ? "" : $(field).value.trim()), amt = val("#amountbox", "#amount");      // a hidden field is not sent
-  const body = { decision: picked(), amount: amt ? Number(amt) : null, reason_code: val("#whybox", "#reason") || null, text: val("#whybox", "#text") || null,
+  const val = (box, field) => ($(box).classList.contains("hidden") ? "" : $(field).value.trim()), amt = val("#amountbox", "#amount"), limit = val("#limitbox", "#limit");      // a hidden field is not sent
+  const body = { decision: picked(), amount: amt ? Number(amt) : null, cash_credit: limit ? Number(limit) : null, reason_code: val("#whybox", "#reason") || null, text: val("#whybox", "#text") || null,
                  deviation_approved_by: val("#approverbox", "#approver") || null };
   try {
     const r = await call("POST", `/appraisals/${encodeURIComponent(CUR.id)}/decision`, body);

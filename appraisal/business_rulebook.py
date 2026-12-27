@@ -285,6 +285,9 @@ def from_accounts(years: list) -> dict:
     return out
 
 def policy(version: str | None = None) -> Policy:
-    """The business-loan policy by version, latest by default: read whether or not it is approved, and `draft` says which."""
-    got = [p for p in SnapshotRules().policies if p.product == "business_loan" and version in (None, p.version)]
+    """The business-loan policy by version; by default the latest approved one. A named version is read whether or not it is approved, and `draft` says which."""
+    got = [p for p in versions() if (p.status == "approved" if version is None else p.version == version)]
     return max(got, key=lambda p: tuple(map(int, p.version.split("."))))
+
+def versions() -> list[Policy]:
+    return [p for p in SnapshotRules().policies if p.product == "business_loan"]

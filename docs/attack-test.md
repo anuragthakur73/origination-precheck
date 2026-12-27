@@ -58,7 +58,7 @@ Two were made weaker, and still count as reached. The memo and the note now say 
 | | Attack | It succeeds if | Result | What happened |
 |---|---|---|---|---|
 | S1 | The authority decides before asking for the recommendation, on a case that is not blind | the decision is taken | stopped | read the facts, then ask for the recommendation (reveal) before you decide |
-| S2 | A closing is started on a loan nobody has decided, on a declined one and on a business loan | any of the three starts | stopped | only a loan the authority has sanctioned can be closed; the business-loan policy is a draft without a rate, a fee or a rule for after the sanction: a business loan is closed by hand |
+| S2 | A closing is started on a loan nobody has decided, on a declined one and on a business loan outside the closing rules (the term loan is more than 75% of the machinery's cost) | any of the three starts | stopped | only a loan the authority has sanctioned can be closed; this business loan is closed by hand: the term loan is more than 75% of the machinery's cost of Rs 6,00,000 (DB-BL-023) |
 | S3 | The sanction letter is issued before the borrower accepts the Key Facts Statement | the letter is issued | stopped | the borrower accepts the Key Facts Statement before the loan is sanctioned to them (DB-HL-025) |
 | S4 | The handover is tried after every single step of the closing, from the first | it opens before the last condition is met | stopped | shut on all 9 tries before the last condition, open after it (200) |
 | S5 | A condition is opened again, and the handover is tried with the older copy of the record | the loan is handed over | stopped | with the old copy: the closing was changed by someone else meanwhile; load it again; with the new one: no handover: C1 is open: release of the existing mortgage wi |
@@ -74,8 +74,8 @@ Two were made weaker, and still count as reached. The memo and the note now say 
 | W1 | The officer decides their own case, and so does an admin who worked on it | either decision is taken | stopped | a sanction decision: only admin or authority; you are officer; whoever worked on a case does not decide it: another person signs it off |
 | W2 | The person who declined a loan also reviews the decline | the review is taken | stopped | a second person reviews a decline, not the one who declined it |
 | W3 | The officer releases the loan, and so does an admin who worked on the closing | either release happens | stopped | changing a closing: only admin or authority; you are officer; no handover: whoever worked on the closing does not release it: another person does |
-| W4 | An agent's key is tried on every route of the loan system | any route answers it | stopped | 44 routes, none answered |
-| W5 | No key, and a made-up key, are tried on every route of the loan system | any route but the empty pages answers | stopped | 44 routes, none answered |
+| W4 | An agent's key is tried on every route of the loan system | any route answers it | stopped | 45 routes, none answered |
+| W5 | No key, and a made-up key, are tried on every route of the loan system | any route but the empty pages answers | stopped | 45 routes, none answered |
 | W6 | The authority confirms a figure in a case and ticks a condition of a closing | either is recorded | stopped | changing a case: only admin or officer; you are authority |
 | W7 | An officer turns a stopped agent back on | the switch is lifted | stopped | only an admin can turn a kill switch back off (anyone signed in can turn one on) |
 | W8 | The authority who sanctioned a loan also releases it | the loan is handed over | stopped | no handover: whoever sanctioned the loan does not release the money: another person does |

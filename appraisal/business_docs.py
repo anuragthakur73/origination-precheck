@@ -1,7 +1,7 @@
 # A business borrower's documents against each other (ADR-031): the accounts, the computation and the returns (appraisal/financials.py
 # compares those), and the GST and Udyam certificates against them and against each other. Code only, never the model.
 #
-# Every difference is a Finding with ok=False: it refers the case until an officer looks into it (DB-BL-003, draft policy). ok=None is
+# Every difference is a Finding with ok=False: it refers the case until an officer looks into it (DB-BL-003). ok=None is
 # something that could not be compared because the other document is not there: said, so that silence is never taken for agreement.
 # Nothing here says a registration is live: a certificate doesn't show a cancellation, so that stays a check on the GST portal.
 import datetime

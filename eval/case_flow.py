@@ -88,7 +88,7 @@ def case_id(sample: bool = False, skip: int = 0) -> str:
     from appraisal import accept as K
     return [c for c in (f"C-{i:08x}" for i in range(400)) if K.sampled(c) == sample][skip]
 
-BUSINESS_TYPED = {"borrower": "sole_proprietor", "term_loan": 500000, "cash_credit": 400000, "repayment_schedule": {"principal": 80000, "interest": 50000},
+BUSINESS_TYPED = {"borrower": "sole_proprietor", "term_loan": 500000, "cash_credit": 400000, "term_months": 60, "asset_cost": 700000, "repayment_schedule": {"principal": 80000, "interest": 50000},
                   "credit_bureau": {"score": 760, "npa": False}, "defaulter_search": False, "debtors_within_90_days": 1000000}
 BUSINESS = ROOT / "business_pdfs" / "held_out_6" / "Q06.pdf"
 

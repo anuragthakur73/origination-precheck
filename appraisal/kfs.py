@@ -140,7 +140,7 @@ def digest(content: dict) -> str:
 
 def text(k: dict, about: dict) -> str:
     """The statement as the borrower gets it, in RBI's order of rows. about: number, issued_on, valid_until, language.
-    Content of another product may bring its own `loan_type`, `disbursal` and `insurance_note`; a loan without a deposit gets no line on one."""
+    Content of another product may bring its own `loan_type`, `disbursal`, `insurance_note` and row 7's `note`; a loan without a deposit gets no line on one."""
     b, L = k["benchmark"], []
     kind, disbursal = k.get("loan_type", "home loan"), k.get("disbursal", "in one payment, once every condition in the sanction letter is met")
     line = L.append
@@ -150,7 +150,7 @@ def text(k: dict, about: dict) -> str:
     line(f"4. Term: {k['tenure_months']} months\n5. Instalments: {k['instalments']} monthly EMIs of {_rupees(k['emi'])} (the last one {rs(k['schedule'][-1]['instalment'])}), the first one month after disbursal")
     line(f"6. Interest rate: {k['rate_pa']:g}% a year, floating")
     line(f"7. Floating rate: {b['name']} {b['rate']:g}% + spread {b['spread']:g}% = {k['rate_pa']:g}%. The benchmark part is reset every {b['reset_months']} months, on the first day of each calendar quarter; the spread is not reset. If the rate rises by 0.25%: EMI "
-         f"{_rupees(k['up_25']['emi'])} for the same term, " + (f"or {k['up_25']['instalments']} instalments at the same EMI, if your maximum term allows it" if k["up_25"]["instalments"] else "and the same EMI would no longer repay the loan"))
+         f"{_rupees(k['up_25']['emi'])} for the same term" + (f". {k['up_25']['note']}" if "note" in k["up_25"] else ", " + (f"or {k['up_25']['instalments']} instalments at the same EMI, if your maximum term allows it" if k["up_25"]["instalments"] else "and the same EMI would no longer repay the loan")))
     for n, to, name in (("8A", BANK, "Charges payable to the bank"), ("8B", THIRD, "Charges payable to others through the bank")):
         line(f"{n}. {name}:")
         for c in k["charges"]:

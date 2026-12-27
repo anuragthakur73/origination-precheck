@@ -180,8 +180,8 @@ def test_draft_policy_is_flagged():
 
 def test_approved_policies_carry_no_notice():
     assert {p.status for p in RULES.policies if p.product != "business_loan"} == {"approved"}
-    # the only draft is the business loan (ADR-025), and the pre-check takes no file for it
-    assert [p.status for p in RULES.policies if p.product == "business_loan"] == ["draft"]
+    # the only draft is the business loan's 0.2.0, the rules after its sanction (ADR-041), and the pre-check takes no file for it
+    assert [p.status for p in RULES.policies if p.product == "business_loan"] == ["approved", "draft"]
     from typing import get_args
     from precheck import schema
     assert "business_loan" not in get_args(schema.Product)
@@ -190,6 +190,6 @@ def test_approved_policies_carry_no_notice():
 def test_snapshots_cover_every_version():
     got = {(p.product, p.version) for p in RULES.policies}
     assert got == {("home_loan", "1.0.0"), ("home_loan", "1.1.0"), ("home_loan", "1.2.0"), ("vehicle_loan", "1.0.0"),
-                   ("lap", "1.0.0"), ("business_loan", "0.1.0")}
+                   ("lap", "1.0.0"), ("business_loan", "0.1.0"), ("business_loan", "0.2.0")}
     for p in RULES.policies:
         assert all(r["policy_version"] == p.version for r in p.rules.values())
