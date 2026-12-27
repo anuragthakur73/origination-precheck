@@ -1,5 +1,5 @@
 # The Key Facts Statement's arithmetic (phase 5, ADR-036), against RBI's own worked example and against itself.
-import datetime
+import datetime, re
 
 import pytest
 
@@ -11,7 +11,7 @@ GIVEN = {"legal": {"amount": 3500, "basis": "actual"}, "valuation": {"amount": 3
          "stamp_duty": {"amount": 9000, "basis": "upper_limit"}}
 TERMS = {"amount": 3_000_000, "tenure_months": 240, "rate_pa": 8.5, "policy_version": "1.2.0"}
 
-def test_rbis_own_example_annex_b_of_the_kfs_circular():
+def test_rbis_own_example_in_paragraph_348():
     """Rs 20,000, 24 months, 15%, charges Rs 400: instalment 969.73 (shown as 970), interest 3,274, net 19,600, APR 17.07%."""
     rows = K.schedule(20_000, 15, 24, 96_973)
     assert K.instalment(20_000, 15, 24) == 970 and len(rows) == 24 and rows[-1]["closing"] == 0
@@ -58,9 +58,34 @@ def test_a_charge_left_out_is_refused():
 def test_the_statement_has_rbis_rows_and_the_whole_schedule():
     k = K.build(TERMS, GIVEN, 5.9, P)
     t = K.text(k, {"number": "KFS-1", "issued_on": "2027-04-15", "valid_until": "2027-04-20"})
-    for want in ("Proposal number KFS-1", "ANNUAL PERCENTAGE RATE", "Charges payable to the bank", "Charges payable to others", "reset every quarter", "Net amount you keep", "an upper limit", "No charge, at any time"):
+    for want in ("Proposal number KFS-1", "ANNUAL PERCENTAGE RATE", "Charges payable to the bank", "Charges payable to others", "reset every 3 months", "Net amount you keep", "an upper limit", "No charge, at any time"):
         assert want in t
     assert t.count(" | ") == 4 * 241
+
+def test_the_statement_has_every_row_of_the_apr_sheet_and_of_part_2():
+    """Paragraph 348(3)(i) has eleven rows, with 2a to 2d, 6A and 6B; Part 2 has six. A row with nothing to say says so."""
+    k = K.build(TERMS, GIVEN, 5.9, P)
+    t = K.text(k, {"number": "KFS-1", "issued_on": "2027-04-15", "valid_until": "2027-04-20"})
+    part1, rest = t.split("PART 2: OTHER INFORMATION")
+    part2, rest = rest.split("HOW THE APR IS WORKED OUT")
+    sheet = rest.split("REPAYMENT SCHEDULE")[0]
+    rows = lambda s: re.findall(r"^ *(\d+[AB]?|[a-dAB])\. ", s, re.M)
+    assert rows(part1) == ["1", "2", "3", "4", "5", "6", "7", "8A", "8B", "9", "10"]
+    assert rows(part2) == ["1", "2", "3", "4", "5", "6"]
+    assert rows(sheet) == ["1", "2", "a", "b", "c", "d", "3", "4", "5", "6", "A", "B", "7", "8", "9", "10", "11"]
+    assert k["total"] == k["amount"] * 100 + k["interest"] and k["net"] == k["amount"] * 100 - k["charges_bank"] - k["charges_third_party"]      # rows 8 and 7
+
+def test_the_statement_says_what_the_deposit_is_used_for_why_a_penalty_is_charged_and_that_receipts_come():
+    t = K.text(K.build(TERMS, GIVEN, 5.9, P), {"number": "KFS-1", "issued_on": "2027-04-15", "valid_until": "2027-04-20"})
+    for want in ("Each dishonour charge is taken from it", "because the EMI was not paid by its due date", "you get the receipt", "the spread is not reset"):
+        assert want in t
+
+def test_another_product_brings_its_own_words_and_a_loan_without_a_deposit_has_no_line_on_one():
+    about = {"number": "KFS-1", "issued_on": "2027-04-15", "valid_until": "2027-04-20"}
+    k = K.build(TERMS, GIVEN, 5.9, P)
+    t = K.text(k | {"loan_type": "business term loan", "disbursal": "to the seller of the machine", "insurance_note": "Insure the machine with any insurer.", "deposit": 0}, about)
+    assert "Type of loan: business term loan" in t and t.count("Disbursal: to the seller of the machine") == 2 and "with any insurer" in t
+    assert "home loan" not in t and "deposit" not in t and "life cover" not in t
 
 def test_the_same_input_gives_the_same_statement_and_any_change_another():
     a = K.build(TERMS, GIVEN, 5.9, P)["hash"]

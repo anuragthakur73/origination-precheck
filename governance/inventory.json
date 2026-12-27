@@ -1344,7 +1344,7 @@
    "kind": "deterministic rules",
    "source": "in-house",
    "engine": "appraisal/closing.py, appraisal/kfs.py",
-   "version": "closing-v1, kfs-v1",
+   "version": "closing-v2, kfs-v2",
    "code": [
     "appraisal/closing.py",
     "appraisal/kfs.py",
@@ -1377,7 +1377,7 @@
    "next_review": "2027-12-25",
    "validation": [
     {
-     "what": "RBI's own APR example (Annex B of the KFS circular)",
+     "what": "RBI's own APR example (paragraph 348 of the directions for banks)",
      "result": "17.07%, as RBI gives",
      "ref": "tests/test_kfs.py"
     },

@@ -92,7 +92,7 @@ Added on 27 Dec 2026, for the system that takes a loan from its PDFs to its hand
 | Switches | 50(ii) | One for each reader and agent, for figures accepted by checks and for the handover. With all AI models off, a home loan still reaches its handover, with the officer confirming every figure | loan H7; `tests/test_killswitches.py` | met |
 | Traceability | 23, 34, 52 | Every figure names its document and who or what accepted it; every step has a name and a time | `tests/test_case_manager.py`, `tests/test_closing.py` | met |
 | Third-party model | 43–47 | One provider for every model. Routine tests replay recordings | inventory | partial: no contract, audit rights or exit plan |
-| Customer protection | 24, 55 | A Key Facts Statement with the annual rate before the letter ([ADR-036](adr/036-closing-and-handover.md)); a fixed line in every request that the bank never asks for cash, a PIN or card details | `tests/test_kfs.py`, `tests/test_attacks.py` | partial: built on RBI's 2024 circular; the current format for banks was not opened |
+| Customer protection | 24, 55 | A Key Facts Statement with the annual rate before the letter ([ADR-036](adr/036-closing-and-handover.md)); a fixed line in every request that the bank never asks for cash, a PIN or card details | `tests/test_kfs.py`, `tests/test_attacks.py` | partial: checked against RBI's current paragraph 348 for banks; its format annex (Annex XIII) was not opened, so the rows follow the 2024 circular |
 | Independent validation, approval | 7(8), 12, 28 | None | inventory findings | **gap**: one person; no committee |
 | Bias and fairness | 49(3) | Nothing beyond the home loan checks above | | **gap**: no real population |
 

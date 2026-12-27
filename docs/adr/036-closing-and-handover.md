@@ -8,7 +8,7 @@ a condition is unmet. The bank's rules are DB-HL-014 to 028 and 035. RBI's are i
 
 RBI moved its conduct rules for banks into the [Responsible Business Conduct Directions, 2025](https://www.rbi.org.in/SCRIPTs/BS_ViewMasDirections.aspx?id=13140), updated as on 1 October 2026.
 They define the KFS and carry its format as Annex XIII. The [same directions for NBFCs](https://rbidocs.rbi.org.in/rdocs/notification/PDFs/362MD26CA543937BA439A97E1BCFC08CF5808.PDF), paragraph 29, repeat the
-2024 rules and the same worked example. The banks' KFS paragraphs and Annex XIII themselves could not be opened here. An
+2024 rules and the same worked example. The banks' KFS paragraphs and Annex XIII themselves could not be opened here (the paragraphs were read later: see the update at the end). An
 [amendment of 15 June 2026](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13485&Mode=0), in force from 1 January 2027, is about mis-selling and consent; it changes no KFS figure.
 
 ## Decision
@@ -41,3 +41,33 @@ two of them drawn after the rules were frozen.
 - State bank holidays are not known, so a KFS can lapse a day early for the borrower. The officer then issues a new one.
 - One person records each condition. The second person sees the evidence line, not the paper.
 - KFS Part 2 says that the loan is not transferred, co-lent or digital; Demo Bank has no loan agreement or grievance officer to name.
+
+## Update, 27 Dec 2026: checked against RBI's current text for banks
+
+Status: **accepted** by Anurag, 28 Dec 2026 IST ("Merge now")
+
+**Read:** paragraphs 348 to 353 of the [directions for banks](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140), as updated on 1 October 2026, from RBI's own page saved for Project 1A.
+**Not read:** Annex XIII, the format of Parts 1 and 2. RBI's site asks for a code from an image before it shows the file. The rows follow Annex A of the 2024 circular. Paragraph 348 quotes row numbers 2, 4, 5, 6,
+8A, 8B and 9 of Annex XIII, and they are the 2024 numbers. That is a sign that the format is the same, and not proof.
+
+| RBI's rule | Before | Now |
+|---|---|---|
+| 348(1)-(2): number, language, explained and acknowledged, 3 working days, bank bound | met | no change |
+| 348(3)(i): APR method, and an APR sheet of 11 rows | method met; rows 2 (a to d), 3, 4, 10 and 11 missing from the sheet | every row, in RBI's order |
+| 348(3)(ii): repayment schedule | met; the second column had another name | RBI's name |
+| 348(4): others' charges in the APR, shown apart, with receipts | in the APR and apart; receipts not mentioned | receipts promised in the statement |
+| 348(5): nothing charged that is not in the KFS | met | no change |
+| 348(6): a summary box in the loan agreement | "attached to" the agreement | the condition says "as a summary box" |
+| 351(6): amount and reason of a penal charge | amount given, reason implied | reason stated |
+| 353(8): prepayment charges, or none | met | no change |
+| 2024 Annex A, row 7: reset period in months, for benchmark and spread | "every quarter" | every 3 months; the spread is not reset |
+| 2024 Annex A, Part 2: six rows | rows 1 to 3 in one line | one line each; what Demo Bank does not have is marked "not given" |
+
+The bank's own DB-HL-019 also wants the use of the dishonour deposit in the KFS. It was missing, and is there now. No figure changed: the APR, EMI and schedule are the same.
+
+**Also found, in the sanction letter:** paragraph 356 wants it to say when and where the original property documents come back. It did not. It now does, from DB-HL-028 (`closing-v2`).
+
+**Effect:** the format is now `kfs-v2`. A closing that is open with an older statement needs a new one, because the gate compares the two. An older statement can still be read, under a line saying it is not the original.
+
+**Coming:** RBI's [draft Sixth Amendment](https://www.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5245) would, from 1 April 2027, require the benchmark, reset frequency and spread of a floating loan in both the sanction letter and
+the KFS. Both already show them. It is a draft: check the final text.
