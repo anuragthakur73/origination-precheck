@@ -1,6 +1,6 @@
 # ADR-042: A new copy only when a person couldn't read the page either
 
-Date: 27 Dec 2026 · Status: **proposed** · Changes the document agent of ADR-035 after its live test (ADR-039)
+Date: 27 Dec 2026 · Status: **accepted** by Anurag, 28 Dec 2026 IST ("Accept and merge") · Changes the document agent of ADR-035 after its live test (ADR-039)
 
 ## Context
 In its one live run the document agent got 14 of 16 papers right (goal 15). In both misses it named the paper, the reader found nothing on it, and it

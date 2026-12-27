@@ -26,7 +26,7 @@ Both misses (D04, D05) went the same way. The agent named the paper rightly, the
 better copy. That is what its instructions say to do, so the answer sheet was wrong to expect it to stop after the name. The score stays as it was counted.
 
 The misses do show a weakness: a paper a person can read may be sent for again because its layout is new. The officer sees the request before it goes out.
-[ADR-042](042-a-new-copy-only-when-nobody-could-read-the-page.md) (proposed) changes this.
+[ADR-042](042-a-new-copy-only-when-nobody-could-read-the-page.md) changes this.
 
 ## Limits
 - The papers are short, invented and written by the developer. Real titles vary more.
