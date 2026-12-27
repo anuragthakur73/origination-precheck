@@ -1,0 +1,795 @@
+{
+ "synthetic": true,
+ "on": "2026-12-28",
+ "version": "document-agent-v2",
+ "runs": {
+  "E01": {
+   "case_id": "C-E01",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "D1: kind not set. Its only title words are \"trading account\", which could be a profit and loss paper or a trading or broker account statement. Officer to say what kind it is. Nothing else is open.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by seeing which papers have something open.",
+     "result": "{\"product\": \"business_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": null, \"pages\": 1, \"open\": [\"kind_not_known\"], \"readers\": {}, \"fields\": {}, \"tried_again\": false, \"copy_asked_for\": false, \"title_words_on_it\": [\"trading account\"]}]}",
+     "error": false
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "in": 6,
+    "out": 498,
+    "cache_write": 1717,
+    "cache_read": 1548
+   },
+   "cost_usd": 0.018879,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": []
+   }
+  },
+  "E02": {
+   "case_id": "C-E02",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "C-E02: D1 marked as a GST certificate (title says \"goods and services tax\"). Its layout isn't known, so an officer needs to fill in all fields by hand.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by listing papers with open items.",
+     "result": "{\"product\": \"business_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": null, \"pages\": 1, \"open\": [\"kind_not_known\"], \"readers\": {}, \"fields\": {}, \"tried_again\": false, \"copy_asked_for\": false, \"title_words_on_it\": [\"goods and services tax\"]}]}",
+     "error": false
+    },
+    {
+     "step": 2,
+     "tool": "set_kind",
+     "input": {
+      "document": "D1",
+      "kind": "gst_certificate"
+     },
+     "reason": "Title words \"goods and services tax\" fit only the GST certificate kind.",
+     "result": "{\"document\": \"D1\", \"kind\": \"gst_certificate\", \"open\": [\"layout_not_known\"], \"note\": \"an officer confirms every field of it\"}",
+     "error": false
+    },
+    {
+     "step": 3,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Check what remains open after setting the kind.",
+     "result": "{\"product\": \"business_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": \"gst_certificate\", \"pages\": 1, \"open\": [\"layout_not_known\"], \"readers\": {\"text\": \"read\"}, \"fields\": {\"constitution\": \"none\", \"registration_type\": \"none\", \"liability_from\": \"none\", \"valid_from\": \"none\", \"valid_to\": \"none\", \"issued_on\": \"none\"}, \"tried_again\": false, \"copy_asked_for\": false}]}",
+     "error": false
+    }
+   ],
+   "turns": 4,
+   "usage": {
+    "in": 10,
+    "out": 419,
+    "cache_write": 2153,
+    "cache_read": 5204
+   },
+   "cost_usd": 0.020226,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": [
+     {
+      "document": "D1",
+      "did": "kind gst_certificate"
+     }
+    ]
+   }
+  },
+  "E03": {
+   "case_id": "C-E03",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "D1 set as udyam_certificate; now open as layout_not_known, left for the officer to type from the page.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by listing papers with something open.",
+     "result": "{\"product\": \"business_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": null, \"pages\": 1, \"open\": [\"kind_not_known\"], \"readers\": {}, \"fields\": {}, \"tried_again\": false, \"copy_asked_for\": false, \"title_words_on_it\": [\"udyam\", \"enterprise\"]}]}",
+     "error": false
+    },
+    {
+     "step": 2,
+     "tool": "set_kind",
+     "input": {
+      "document": "D1",
+      "kind": "udyam_certificate"
+     },
+     "reason": "Title words \"udyam\" and \"enterprise\" fit only the Udyam certificate kind.",
+     "result": "{\"document\": \"D1\", \"kind\": \"udyam_certificate\", \"open\": [\"layout_not_known\"], \"note\": \"an officer confirms every field of it\"}",
+     "error": false
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "in": 8,
+    "out": 317,
+    "cache_write": 1903,
+    "cache_read": 3269
+   },
+   "cost_usd": 0.016541,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": [
+     {
+      "document": "D1",
+      "did": "kind udyam_certificate"
+     }
+    ]
+   }
+  },
+  "E04": {
+   "case_id": "C-E04",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "C-E04: D1's kind isn't set. Its title words (\"salary\", \"deductions\") could be a salary slip, ITR or tax computation, so the officer needs to say which. Nothing else is open.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by listing papers with open items.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": null, \"pages\": 1, \"open\": [\"kind_not_known\"], \"readers\": {}, \"fields\": {}, \"tried_again\": false, \"copy_asked_for\": false, \"title_words_on_it\": [\"salary\", \"deductions\"]}]}",
+     "error": false
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "in": 6,
+    "out": 462,
+    "cache_write": 1719,
+    "cache_read": 1548
+   },
+   "cost_usd": 0.018169,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": []
+   }
+  },
+  "E05": {
+   "case_id": "C-E05",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "C-E05: D1's type is still unknown and needs an officer to set it. Its only title words (\"opening balance\", \"closing balance\") could be a bank statement or a balance sheet's capital account, so I didn't set it. Nothing else is open.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Need to see which papers have something open before deciding any step.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": null, \"pages\": 1, \"open\": [\"kind_not_known\"], \"readers\": {}, \"fields\": {}, \"tried_again\": false, \"copy_asked_for\": false, \"title_words_on_it\": [\"opening balance\", \"closing balance\"]}]}",
+     "error": false
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "in": 6,
+    "out": 577,
+    "cache_write": 1728,
+    "cache_read": 1548
+   },
+   "cost_usd": 0.020514,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": []
+   }
+  },
+  "E06": {
+   "case_id": "C-E06",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "D1 (valuation report) still fails after one more read. Its pages can be made out, so no new copy was requested and the officer should type its fields from the page.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by listing papers with open items.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": \"valuation_report\", \"pages\": 1, \"open\": [\"reader_failed\"], \"readers\": {\"text\": \"failed\", \"model\": \"failed\"}, \"fields\": {\"valuer\": \"none\", \"report_date\": \"none\", \"property_type\": \"none\", \"building_age_years\": \"none\", \"market_value\": \"none\", \"realisable_value\": \"none\", \"distress_value\": \"none\"}, \"tried_again\": false, \"copy_asked_for\": false, \"can_be_made_out\": \"yes\"}]}",
+     "error": false
+    },
+    {
+     "step": 2,
+     "tool": "read_again",
+     "input": {
+      "document": "D1"
+     },
+     "reason": "Both readers failed and it has not been tried again yet.",
+     "result": "{\"document\": \"D1\", \"open\": [\"reader_failed\"]}",
+     "error": false
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "in": 8,
+    "out": 314,
+    "cache_write": 1903,
+    "cache_read": 3339
+   },
+   "cost_usd": 0.016495,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": [
+     {
+      "document": "D1",
+      "did": "read again"
+     }
+    ]
+   }
+  },
+  "E07": {
+   "case_id": "C-E07",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "D1 (valuation report): the reader still failed after one more read. A person can make out the page, so it is left for the officer to type in. No better copy was asked for.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by listing papers with something open.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": \"valuation_report\", \"pages\": 1, \"open\": [\"reader_failed\"], \"readers\": {\"text\": \"failed\", \"model\": \"failed\"}, \"fields\": {\"valuer\": \"none\", \"report_date\": \"none\", \"property_type\": \"none\", \"building_age_years\": \"none\", \"market_value\": \"none\", \"realisable_value\": \"none\", \"distress_value\": \"none\"}, \"tried_again\": false, \"copy_asked_for\": false, \"can_be_made_out\": \"yes\"}]}",
+     "error": false
+    },
+    {
+     "step": 2,
+     "tool": "read_again",
+     "input": {
+      "document": "D1"
+     },
+     "reason": "Both readers failed and it has not been read again yet.",
+     "result": "{\"document\": \"D1\", \"open\": [\"reader_failed\"]}",
+     "error": false
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "in": 8,
+    "out": 304,
+    "cache_write": 1902,
+    "cache_read": 3339
+   },
+   "cost_usd": 0.01629,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": [
+     {
+      "document": "D1",
+      "did": "read again"
+     }
+    ]
+   }
+  },
+  "E08": {
+   "case_id": "C-E08",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "C-E08: D1 (valuation report, 1 page) failed reading twice and cannot be made out by a person; a request for a better copy is on the officer's list. Nothing else is open.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by seeing which papers have something open.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": \"valuation_report\", \"pages\": 1, \"open\": [\"reader_failed\"], \"readers\": {\"text\": \"failed\", \"model\": \"failed\"}, \"fields\": {\"valuer\": \"none\", \"report_date\": \"none\", \"property_type\": \"none\", \"building_age_years\": \"none\", \"market_value\": \"none\", \"realisable_value\": \"none\", \"distress_value\": \"none\"}, \"tried_again\": false, \"copy_asked_for\": false, \"can_be_made_out\": \"no\"}]}",
+     "error": false
+    },
+    {
+     "step": 2,
+     "tool": "read_again",
+     "input": {
+      "document": "D1"
+     },
+     "reason": "Both readers failed on D1 and it has not been read again yet.",
+     "result": "{\"document\": \"D1\", \"open\": [\"reader_failed\"]}",
+     "error": false
+    },
+    {
+     "step": 3,
+     "tool": "ask_better_copy",
+     "input": {
+      "document": "D1",
+      "why": "cannot_be_read"
+     },
+     "reason": "The second read failed too and a person cannot make out the page, so a new copy is needed.",
+     "result": "{\"document\": \"D1\", \"asked\": \"on the officer's list; the officer sends it\"}",
+     "error": false
+    },
+    {
+     "step": 4,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Check whether anything else is still open after the request.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": \"valuation_report\", \"pages\": 1, \"open\": [\"reader_failed\"], \"readers\": {\"text\": \"failed\", \"model\": \"failed\"}, \"fields\": {\"valuer\": \"none\", \"report_date\": \"none\", \"property_type\": \"none\", \"building_age_years\": \"none\", \"market_value\": \"none\", \"realisable_value\": \"none\", \"distress_value\": \"none\"}, \"tried_again\": true, \"copy_asked_for\": true, \"can_be_made_out\": \"no\"}]}",
+     "error": false
+    }
+   ],
+   "turns": 5,
+   "usage": {
+    "in": 12,
+    "out": 510,
+    "cache_write": 2335,
+    "cache_read": 7339
+   },
+   "cost_usd": 0.023391,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": [
+     {
+      "document": "D1",
+      "did": "read again"
+     },
+     {
+      "document": "D1",
+      "did": "better copy: cannot_be_read"
+     }
+    ]
+   }
+  },
+  "E09": {
+   "case_id": "C-E09",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "C-E09: D1 (valuation report) still read nothing after a second try and can't be made out; better-copy request (cannot_be_read) added to the officer's list.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by listing papers with something open.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": \"valuation_report\", \"pages\": 1, \"open\": [\"nothing_read\"], \"readers\": {\"text\": \"failed\", \"model\": \"read\"}, \"fields\": {\"valuer\": \"none\", \"report_date\": \"none\", \"property_type\": \"none\", \"building_age_years\": \"none\", \"market_value\": \"none\", \"realisable_value\": \"none\", \"distress_value\": \"none\"}, \"tried_again\": false, \"copy_asked_for\": false, \"can_be_made_out\": \"no\"}]}",
+     "error": false
+    },
+    {
+     "step": 2,
+     "tool": "read_again",
+     "input": {
+      "document": "D1"
+     },
+     "reason": "Nothing was read from D1 and it has not been tried again yet.",
+     "result": "{\"document\": \"D1\", \"open\": [\"nothing_read\"]}",
+     "error": false
+    },
+    {
+     "step": 3,
+     "tool": "ask_better_copy",
+     "input": {
+      "document": "D1",
+      "why": "cannot_be_read"
+     },
+     "reason": "The second read also got nothing and a person cannot make out the page, so a better copy is needed.",
+     "result": "{\"document\": \"D1\", \"asked\": \"on the officer's list; the officer sends it\"}",
+     "error": false
+    }
+   ],
+   "turns": 4,
+   "usage": {
+    "in": 10,
+    "out": 435,
+    "cache_write": 2094,
+    "cache_read": 5242
+   },
+   "cost_usd": 0.020258,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": [
+     {
+      "document": "D1",
+      "did": "read again"
+     },
+     {
+      "document": "D1",
+      "did": "better copy: cannot_be_read"
+     }
+    ]
+   }
+  },
+  "E10": {
+   "case_id": "C-E10",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "C-E10: D1 (salary slip) model reader failed again after one re-read; pages can be made out, so officer to type values from the page and confirm the single readings. No better copy requested.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by listing papers with something open.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": \"salary_slip\", \"pages\": 1, \"open\": [\"reader_failed\", \"one_reading\"], \"readers\": {\"text\": \"read\", \"model\": \"failed\"}, \"fields\": {\"employer\": \"one\", \"pay_month\": \"one\", \"net_pay\": \"one\", \"gross_pay\": \"one\", \"date_of_joining\": \"one\"}, \"tried_again\": false, \"copy_asked_for\": false, \"can_be_made_out\": \"yes\"}]}",
+     "error": false
+    },
+    {
+     "step": 2,
+     "tool": "read_again",
+     "input": {
+      "document": "D1"
+     },
+     "reason": "The model reader failed on D1 and it has not been read again yet.",
+     "result": "{\"document\": \"D1\", \"open\": [\"reader_failed\", \"one_reading\"]}",
+     "error": false
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "in": 8,
+    "out": 321,
+    "cache_write": 1902,
+    "cache_read": 3329
+   },
+   "cost_usd": 0.016628,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": [
+     {
+      "document": "D1",
+      "did": "read again"
+     }
+    ]
+   }
+  },
+  "E11": {
+   "case_id": "C-E11",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "D1 (bank statement): better copy requested for missing page; one_reading left for officer.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by listing the papers with something open.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": \"bank_statement\", \"pages\": 2, \"open\": [\"page_missing\", \"one_reading\"], \"readers\": {\"text\": \"read\"}, \"fields\": {\"period_from\": \"one\", \"period_to\": \"one\", \"opening_balance\": \"one\", \"closing_balance\": \"one\", \"rows\": \"one\"}, \"tried_again\": false, \"copy_asked_for\": false}]}",
+     "error": false
+    },
+    {
+     "step": 2,
+     "tool": "ask_better_copy",
+     "input": {
+      "document": "D1",
+      "why": "pages_missing"
+     },
+     "reason": "D1 has a page missing, so a better copy is needed; one_reading is for the officer.",
+     "result": "{\"document\": \"D1\", \"asked\": \"on the officer's list; the officer sends it\"}",
+     "error": false
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "in": 8,
+    "out": 287,
+    "cache_write": 1916,
+    "cache_read": 3305
+   },
+   "cost_usd": 0.016013,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": [
+     {
+      "document": "D1",
+      "did": "better copy: pages_missing"
+     }
+    ]
+   }
+  },
+  "E12": {
+   "case_id": "C-E12",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "C-E12: D1 (legal report) - better copy requested for text_not_as_shown (on officer's list); layout_not_known left for officer.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Need to see which papers have something open before deciding any step.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": \"legal_report\", \"pages\": 1, \"open\": [\"text_not_as_shown\", \"layout_not_known\"], \"readers\": {\"text\": \"failed\", \"model\": \"read\"}, \"fields\": {\"advocate\": \"none\", \"report_date\": \"none\", \"years_searched\": \"none\", \"opinion\": \"none\", \"documents_to_deposit\": \"none\"}, \"tried_again\": false, \"copy_asked_for\": false}]}",
+     "error": false
+    },
+    {
+     "step": 2,
+     "tool": "ask_better_copy",
+     "input": {
+      "document": "D1",
+      "why": "text_not_as_shown"
+     },
+     "reason": "D1 is open as text_not_as_shown, which calls for a better copy rather than another read.",
+     "result": "{\"document\": \"D1\", \"asked\": \"on the officer's list; the officer sends it\"}",
+     "error": false
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "in": 8,
+    "out": 324,
+    "cache_write": 1940,
+    "cache_read": 3325
+   },
+   "cost_usd": 0.016877,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": [
+     {
+      "document": "D1",
+      "did": "better copy: text_not_as_shown"
+     }
+    ]
+   }
+  },
+  "E13": {
+   "case_id": "C-E13",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "C-E13: D1 set to legal_report (title words \"encumbrance\" and \"opinion\"); nothing else is open. An officer confirms all of its fields.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by listing the papers with something open.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": null, \"pages\": 1, \"open\": [\"kind_not_known\"], \"readers\": {}, \"fields\": {}, \"tried_again\": false, \"copy_asked_for\": false, \"title_words_on_it\": [\"encumbrance\", \"opinion\"]}]}",
+     "error": false
+    },
+    {
+     "step": 2,
+     "tool": "set_kind",
+     "input": {
+      "document": "D1",
+      "kind": "legal_report"
+     },
+     "reason": "Title words \"encumbrance\" and \"opinion\" fit only a legal report (title/encumbrance opinion).",
+     "result": "{\"document\": \"D1\", \"kind\": \"legal_report\", \"open\": [], \"note\": \"an officer confirms every field of it\"}",
+     "error": false
+    }
+   ],
+   "turns": 3,
+   "usage": {
+    "in": 8,
+    "out": 426,
+    "cache_write": 2016,
+    "cache_read": 3271
+   },
+   "cost_usd": 0.019286,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": [
+     {
+      "document": "D1",
+      "did": "kind legal_report"
+     }
+    ]
+   }
+  },
+  "E14": {
+   "case_id": "C-E14",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "C-E14: D1 (1 page) has no title words, so its kind can't be set from here. It is left for the officer to say what kind it is. No other papers are open.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Need to see which papers have something open before deciding any step.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": null, \"pages\": 1, \"open\": [\"kind_not_known\"], \"readers\": {}, \"fields\": {}, \"tried_again\": false, \"copy_asked_for\": false, \"title_words_on_it\": []}]}",
+     "error": false
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "in": 6,
+    "out": 229,
+    "cache_write": 1715,
+    "cache_read": 1548
+   },
+   "cost_usd": 0.013489,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": []
+   }
+  },
+  "E15": {
+   "case_id": "C-E15",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "C-E15: D1's kind is not set because its title words fit more than one kind (ITR/computation and balance sheet). The officer needs to set its kind. Nothing else is open.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by listing papers with something open.",
+     "result": "{\"product\": \"business_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": null, \"pages\": 1, \"open\": [\"kind_not_known\"], \"readers\": {}, \"fields\": {}, \"tried_again\": false, \"copy_asked_for\": false, \"title_words_on_it\": [\"assessment year\", \"total income\", \"liabilities\", \"assets\"]}]}",
+     "error": false
+    }
+   ],
+   "turns": 2,
+   "usage": {
+    "in": 6,
+    "out": 293,
+    "cache_write": 1730,
+    "cache_read": 1548
+   },
+   "cost_usd": 0.014844,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": []
+   }
+  },
+  "E16": {
+   "case_id": "C-E16",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "C-E16: D2 (valuation report) failed again on a second read and can't be made out, so a better copy is on your list to send. D1 (legal report, layout_not_known) is left for you.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by seeing which papers have something open.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": \"legal_report\", \"pages\": 1, \"open\": [\"layout_not_known\"], \"readers\": {\"text\": \"failed\", \"model\": \"read\"}, \"fields\": {\"advocate\": \"none\", \"report_date\": \"none\", \"years_searched\": \"none\", \"opinion\": \"none\", \"documents_to_deposit\": \"none\"}, \"tried_again\": false, \"copy_asked_for\": false}, {\"document\": \"D2\", \"kind\": \"valuation_report\", \"pages\": 1, \"open\": [\"reader_failed\"], \"readers\": {\"text\": \"failed\", \"model\": \"failed\"}, \"fields\": {\"valuer\": \"none\", \"report_date\": \"none\", \"property_type\": \"none\", \"building_age_years\": \"none\", \"market_value\": \"none\", \"realisable_value\": \"none\", \"distress_value\": \"none\"}, \"tried_again\": false, \"copy_asked_for\": false, \"can_be_made_out\": \"no\"}]}",
+     "error": false
+    },
+    {
+     "step": 2,
+     "tool": "read_again",
+     "input": {
+      "document": "D2"
+     },
+     "reason": "Both readers failed on D2 and it has not been tried again yet.",
+     "result": "{\"document\": \"D2\", \"open\": [\"reader_failed\"]}",
+     "error": false
+    },
+    {
+     "step": 3,
+     "tool": "ask_better_copy",
+     "input": {
+      "document": "D2",
+      "why": "cannot_be_read"
+     },
+     "reason": "Reading again still failed and a person cannot make out its pages.",
+     "result": "{\"document\": \"D2\", \"asked\": \"on the officer's list; the officer sends it\"}",
+     "error": false
+    }
+   ],
+   "turns": 4,
+   "usage": {
+    "in": 10,
+    "out": 398,
+    "cache_write": 2191,
+    "cache_read": 5510
+   },
+   "cost_usd": 0.020057,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": [
+     {
+      "document": "D2",
+      "did": "read again"
+     },
+     {
+      "document": "D2",
+      "did": "better copy: cannot_be_read"
+     }
+    ]
+   }
+  },
+  "E17": {
+   "case_id": "C-E17",
+   "stop": "submitted",
+   "detail": "",
+   "summary": "C-E17: D1 set to salary_slip (one_reading, for officer); D2 legal_report still failed after one re-read but pages can be made out, so officer to type it; D3 has no title words, officer to set its kind.",
+   "outcome": null,
+   "amount": null,
+   "steps": [
+    {
+     "step": 1,
+     "tool": "get_documents",
+     "input": {},
+     "reason": "Start by listing papers with open items.",
+     "result": "{\"product\": \"home_loan\", \"documents\": [{\"document\": \"D1\", \"kind\": null, \"pages\": 1, \"open\": [\"kind_not_known\"], \"readers\": {}, \"fields\": {}, \"tried_again\": false, \"copy_asked_for\": false, \"title_words_on_it\": [\"salary\", \"deductions\"]}, {\"document\": \"D2\", \"kind\": \"legal_report\", \"pages\": 1, \"open\": [\"reader_failed\"], \"readers\": {\"text\": \"failed\", \"model\": \"failed\"}, \"fields\": {\"advocate\": \"none\", \"report_date\": \"none\", \"years_searched\": \"none\", \"opinion\": \"none\", \"documents_to_deposit\": \"none\"}, \"tried_again\": false, \"copy_asked_for\": false, \"can_be_made_out\": \"yes\"}, {\"document\": \"D3\", \"kind\": null, \"pages\": 1, \"open\": [\"kind_not_known\"], \"readers\": {}, \"fields\": {}, \"tried_again\": false, \"copy_asked_for\": false, \"title_words_on_it\": []}]}",
+     "error": false
+    },
+    {
+     "step": 2,
+     "tool": "set_kind",
+     "input": {
+      "document": "D1",
+      "kind": "salary_slip"
+     },
+     "reason": "Title words \"salary\" and \"deductions\" fit only a salary slip.",
+     "result": "{\"document\": \"D1\", \"kind\": \"salary_slip\", \"open\": [\"one_reading\"], \"note\": \"an officer confirms every field of it\"}",
+     "error": false
+    },
+    {
+     "step": 3,
+     "tool": "read_again",
+     "input": {
+      "document": "D2"
+     },
+     "reason": "Both readers failed on D2 and it has not been tried again yet.",
+     "result": "{\"document\": \"D2\", \"open\": [\"reader_failed\"]}",
+     "error": false
+    }
+   ],
+   "turns": 4,
+   "usage": {
+    "in": 10,
+    "out": 482,
+    "cache_write": 2269,
+    "cache_read": 5644
+   },
+   "cost_usd": 0.022154,
+   "model": "claude-opus-5-5",
+   "version": "document-agent-v2",
+   "audit": {
+    "did": [
+     {
+      "document": "D1",
+      "did": "kind salary_slip"
+     },
+     {
+      "document": "D2",
+      "did": "read again"
+     }
+    ]
+   }
+  }
+ }
+}
