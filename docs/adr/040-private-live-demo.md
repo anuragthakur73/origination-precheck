@@ -1,6 +1,6 @@
 # ADR-040: A private live demo of the loan agents
 
-Date: 27 Dec 2026 · Status: **proposed** · Builds on ADR-017, 034 to 038 · Steps: [live-demo.md](../live-demo.md)
+Date: 27 Dec 2026 · Status: **accepted** by Anurag, 27 Dec 2026 ("merge") · Builds on ADR-017, 034 to 038 · Steps: [live-demo.md](../live-demo.md)
 
 ## Context
 The [agent gallery](https://anuragthakur73.github.io/origination-precheck/gallery/) replays recorded runs. In an interview a person should be able to work a
@@ -34,7 +34,7 @@ page with live agents would let anyone spend the API credit.
 - The agents in these walks were **a stand-in that plays fixed steps, not the real model**.
 
 ## Limits
-- Deployed on 27 Dec 2026 without the guide. How the agents score is from their own evaluations, not from this app.
+- Live since 27 Dec 2026, with the guide since the same evening. No result of the agents in this app with the real model is recorded here yet. How the agents score is from their own evaluations, not from this app.
 - The dates in the sample loans are fixed (March and April 2027), so the closing shows April 2027.
 - What a guest types can reach the model. The page asks them not to type a real person's details; nothing can enforce that.
 - The fifth agent, for completeness, is not here: it runs from the owner's machine (ADR-020).

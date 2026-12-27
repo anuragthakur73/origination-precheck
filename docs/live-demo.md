@@ -8,7 +8,8 @@ Commands are PowerShell, in this repo's folder with its virtual environment on. 
 ## 1. Once
 ```powershell
 git fetch origin
-git switch live-demo                    # until the branch is merged; then main
+git switch main
+git pull
 fly auth login
 fly apps create loan-agents-demo        # name taken? pick another, and change it in fly.demo.toml and in the commands below
 fly volumes create demo_data -r sin -s 1 -a loan-agents-demo -y
