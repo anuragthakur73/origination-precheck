@@ -161,7 +161,7 @@ def document() -> dict:
     pick = lambda i, title, about, watch, person: replay(title, about, runs[i], code, watch, person)
     return out | {"link": REPO + "docs/adr/039-the-document-agents-live-test.md", "score": f"{t['right']} of {t['of']}", "of": f"papers handled right, in {t['cases']} test cases",
                   "more": f"Papers given a wrong kind: {t['wrong_kind']}. The whole test cost USD {t['cost_usd']:.2f}.",
-                  "misses": "The goal was 15. In both misses it named the paper rightly, but the reader found nothing on it, so it asked for a better copy. The answer sheet expected it to stop after the name.",
+                  "misses": "The goal was 15. In both misses it named the paper rightly, but the reader found nothing on it, so it asked for a better copy. The answer sheet expected it to stop after the name. The rules have since changed so that a paper a person can read is not sent for again; that version has not been run live.",
                   "replays": [pick("D14", "Three papers, three different answers", "D1 has an unfamiliar title, a reader failed on D2, and D3 is only a photograph.", "It names the first, has the second read once more, and leaves the photograph to the officer.",
                                    "The officer says what the photograph is, and confirms every field of the paper the agent named."),
                               pick("D07", "A covering letter that names three papers", "The letter mentions salary papers, a valuation and a balance sheet, so its words fit several kinds.", "It does not guess. Its summary says why.",

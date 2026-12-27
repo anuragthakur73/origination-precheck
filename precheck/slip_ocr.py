@@ -11,6 +11,7 @@ from precheck.documents import Reading, _ms, _now, failed
 from precheck.slip_text import _NAME, money, month, values
 
 RULES_VERSION = "ocr-v1"
+LEGIBLE_WORDS, LEGIBLE_SHARE, CELL = 8, .5, 12         # a scanned page a person can make out (ADR-042); CELL in pixels at pdfs.DPI
 MIN_CONF = 50                                          # a figure or date Tesseract is less sure of than this is left blank
 WINDOWS = pathlib.Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
 
@@ -110,6 +111,24 @@ def page_words(image: bytes, width: float) -> list:
         return []
     return [Word(c[11].strip(), *(round(float(x) * s, 1) for x in (c[6], c[7], int(c[6]) + int(c[8]), int(c[7]) + int(c[9]))))
             for c in rows if len(c) >= 12 and c[0] == "5" and c[11].strip()]
+
+def legible(image: bytes) -> bool:
+    """Can a person make out a scanned page? Tesseract has to be fairly sure (MIN_CONF) of LEGIBLE_WORDS words, and they have to stand on
+    LEGIBLE_SHARE of what is printed on the page: a clear heading over a blurred page is not enough. Set on this repo's own scans, sharp and
+    blurred (ADR-042). No figure is taken from this. Raises if Tesseract fails."""
+    import io
+    from PIL import Image
+    rows = [r.split("\t") for r in OcrReader()._tesseract(image).splitlines()[1:]]
+    sure = [[int(x) for x in c[6:10]] for c in rows if len(c) >= 12 and c[0] == "5" and float(c[10]) >= MIN_CONF and re.search(r"[^\W_]", c[11])]
+    if len(sure) < LEGIBLE_WORDS:
+        return False
+    im = Image.open(io.BytesIO(image)).convert("L")
+    small = im.resize((max(1, im.width // CELL), max(1, im.height // CELL)), Image.Resampling.BOX)
+    px = small.load()
+    ink = {(x, y) for x in range(small.width) for y in range(small.height) if px[x, y] < 235}
+    read = {(x, y) for left, top, w, h in sure for x in range((left - CELL) // CELL, (left + w + CELL) // CELL + 1)
+            for y in range((top - CELL // 2) // CELL, (top + h + CELL // 2) // CELL + 1)}
+    return len(ink & read) >= LEGIBLE_SHARE * len(ink)
 
 class OcrReader:
     version = RULES_VERSION

@@ -83,8 +83,10 @@ def from_read(pdf: P.Pdf, d: R.Doc, sha: str, file_sha: str, n: int) -> dict:
     if d.kind == "bank_statement":
         values["figures"] = _figures(d)
     keep = lambda r: {f: v for f, v in r.values.items() if f not in ("rows", "moved")}
+    unread = d.kind and (any(k != "text" and r.error for k, r in d.reads.items()) or all(a == "none" for a in agree.values()))
     return {"id": f"D{n}", "kind": d.kind, "told": None, "sha": sha, "file": file_sha, "pages": list(d.pages), "locked": pdf.locked,
             "signature": pdf.signature, "notes": list(d.notes), "business": d.business or {}, "agree": agree, "values": values,
+            "legible": R.legible(pdf, d.pages) if unread else None,     # only asked where a reader got nowhere (ADR-042)
             "reads": {k: {"by": r.by, "error": r.error, "values": keep(r), "ms": r.ms, "cost_usd": r.cost_usd} for k, r in d.reads.items()},
             "confirmed": {}, "by": {}}
 
@@ -699,6 +701,14 @@ def accept(case: dict, images, rules=None) -> dict:
     return got
 
 # ------------------------------------------------------------------ what is open
+def _by_hand(d: dict) -> str:
+    """For a document no reader got anything from, though its pages can be made out (ADR-042): what the officer can do."""
+    if d.get("legible") != "yes" or _officers(d) or any(a != "none" for a in d["agree"].values()):
+        return ""
+    if d["kind"] == "bank_statement":
+        return ". Nothing was read from it, though its pages can be made out. Transactions can't be typed in: discard it, and the letter asks for the bank's own statement"
+    return ". Nothing was read from it, though its pages can be made out: type them from the page"
+
 def work(case: dict, images, rules=None) -> dict:
     """Everything that is worked out from the record: the routes, the mismatches, what is missing, and the product's own case."""
     got = routes(case, images, rules)
@@ -711,7 +721,7 @@ def work(case: dict, images, rules=None) -> dict:
             continue
         left = {f: why for f, why in got[d["id"]].items() if why is not None and f not in _officers(d)}
         if ask := {f: why for f, why in left.items() if not why.startswith(K.WAITS)}:
-            add("confirm", f"{d['id']}, {NAME[d['kind']]}: confirm {len(ask)} field{'s' if len(ask) > 1 else ''}", document=d["id"], fields=ask)
+            add("confirm", f"{d['id']}, {NAME[d['kind']]}: confirm {len(ask)} field{'s' if len(ask) > 1 else ''}{_by_hand(d)}", document=d["id"], fields=ask)
     home, facts_left = case["product"] == "home_loan", []
     docs_open = any(t["kind"] in ("confirm", "document_kind") for t in todo)
     if home:

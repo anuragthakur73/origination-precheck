@@ -401,6 +401,10 @@ def test_a_failed_document_is_read_again_once_then_a_copy_is_asked_for(ready):
     c["docs"][4]["reads"]["model"] = {"by": "x", "error": "model call failed (Timeout)", "values": {}, "ms": 1, "cost_usd": 0}
     with pytest.raises(DA.ToolError):
         p.read_again({"document": "D5"})
+    c["docs"][4]["legible"] = "yes"
+    with pytest.raises(DA.ToolError):                     # a person can make it out: no new copy (ADR-042)
+        p.ask_better_copy({"document": "D5", "why": "cannot_be_read"})
+    c["docs"][4]["legible"] = "no"
     p.ask_better_copy({"document": "D5", "why": "cannot_be_read"})
     letter = CM.letter(c, CM.work(c, images))
     assert letter is None                                 # the bank's own valuer is asked, not the customer

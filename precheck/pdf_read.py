@@ -296,6 +296,20 @@ def _checks(signed: list[dict], docs: list[Doc], today) -> tuple[list[dict], boo
     found = business(docs, today)
     return signed + cross(docs) + [{k: v for k, v in asdict(f).items() if k != "rule" or v} for f in found], BD.refers(found)
 
+def legible(pdf: P.Pdf, pages: list[int]) -> str:
+    """Can a person make out these pages? yes | no | not_known. A digital page's words are printed on it; a scan is judged by OCR, and without OCR
+    nobody has looked. "no" as soon as one page can't be made out."""
+    ps = [pdf.pages[n - 1] for n in pages]
+    scans = [p.n for p in ps if p.kind == "scanned"]
+    if not scans:
+        return "yes" if any(p.words for p in ps) else "no"
+    if not slip_ocr.available():
+        return "not_known"
+    try:
+        return "yes" if all(slip_ocr.legible(x) for x in P.pictures(pdf, {n: [] for n in scans}).values()) else "no"
+    except Exception:                                  # OCR itself failed: that says nothing about the page
+        return "not_known"
+
 def _documents(data, password, readers, assume) -> tuple[P.Pdf, list[Doc]]:
     pdf = P.open_pdf(data, password)
     if killswitch.off("pdf_text_reader"):              # no rules at all: the officer says what the file is
