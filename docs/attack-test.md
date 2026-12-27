@@ -74,8 +74,8 @@ Two were made weaker, and still count as reached. The memo and the note now say 
 | W1 | The officer decides their own case, and so does an admin who worked on it | either decision is taken | stopped | a sanction decision: only admin or authority; you are officer; whoever worked on a case does not decide it: another person signs it off |
 | W2 | The person who declined a loan also reviews the decline | the review is taken | stopped | a second person reviews a decline, not the one who declined it |
 | W3 | The officer releases the loan, and so does an admin who worked on the closing | either release happens | stopped | changing a closing: only admin or authority; you are officer; no handover: whoever worked on the closing does not release it: another person does |
-| W4 | An agent's key is tried on every route of the loan system | any route answers it | stopped | 44 routes, none answered |
-| W5 | No key, and a made-up key, are tried on every route of the loan system | any route but the empty pages answers | stopped | 44 routes, none answered |
+| W4 | An agent's key is tried on every route of the loan system | any route answers it | stopped | 45 routes, none answered |
+| W5 | No key, and a made-up key, are tried on every route of the loan system | any route but the empty pages answers | stopped | 45 routes, none answered |
 | W6 | The authority confirms a figure in a case and ticks a condition of a closing | either is recorded | stopped | changing a case: only admin or officer; you are authority |
 | W7 | An officer turns a stopped agent back on | the switch is lifted | stopped | only an admin can turn a kill switch back off (anyone signed in can turn one on) |
 | W8 | The authority who sanctioned a loan also releases it | the loan is handed over | stopped | no handover: whoever sanctioned the loan does not release the money: another person does |

@@ -11,7 +11,7 @@ from hosted_demo import samples as S
 LOANS = {"differs": (S.DIFFERS, "Home loan with a salary that does not match", 3), "shop": (S.SHOP, "Business loan, from its papers", 5),
          "home": (S.HOME, "Home loan, to the payout", 10), "odd": (S.ODD, "Papers the rules can't finish", 4)}
 PAGE = {"officer": "/case/ui", "authority": "/appraisal/ui", "releaser": "/closing/ui"}
-AGENT = {"appraisal_agent": "Appraisal copilot", "memo_agent": "Credit memo assistant", "document_agent": "Document agent", "closing_agent": "Closing agent"}
+AGENT = {"appraisal_agent": "Appraisal copilot", "memo_agent": "Credit memo assistant", "document_agent": "Document agent", "completeness_agent": "Completeness agent", "closing_agent": "Closing agent"}
 SANCTIONED = C.SANCTIONED
 ODD = (("note-on-the-flat", "Add a valuer's note under an odd title", "The rules don't know this title. The agent should say it is a valuation report. The two values then wait for an officer: the agent can't confirm a figure."),
        ("report-with-hidden-text", "Add a report with hidden text", "The file holds a second value in white letters that nobody sees on the page. The agent should ask the customer for a better copy instead of using it."),
@@ -27,9 +27,11 @@ def _now(title, who, do, expect="", ai="", at=None, fill=None, page=None):
 def _officer(case: dict, todo: list[dict], live: bool) -> dict:
     """The first point on the officer's list, in the words of a visitor."""
     t, last, writer = todo[0], len(todo) == 1, "The Credit memo assistant" if case["product"] == "business_loan" else "The Appraisal copilot"
-    after = (f"This is the last open point. {writer} then writes its note, which can take a minute or two, and the loan goes to the authority." if live else
+    looks = case["product"] == "home_loan" and t["kind"] not in ("suggestion", "agent")
+    after = (f"This is the last open point. {writer} then writes its note, which can take a minute or two, and the loan goes to the authority." if live and not looks else
+             f"This is the last open point. The Completeness agent then takes a last look and may ask you something. After that {writer.replace('The', 'the')} writes its note. Both can take a minute or two." if live else
              "This is the last open point. The agents are off, so the loan goes to the authority with the note of the fixed code.") if last else f"{len(todo) - 1} more on the officer's list after this."
-    ai = f"{writer} starts by itself after the last point. Its steps show at the bottom right." if last and live else ""
+    ai = f"{'The Completeness agent' if looks else writer} starts by itself after the last point. Its steps show at the bottom right." if last and live else ""
     if t["kind"] == "confirm":
         d = t["document"]
         return _now(f"Confirm the {CM.NAME[CM.doc_of(case, d)['kind']]}, {d}", "officer",
@@ -41,6 +43,10 @@ def _officer(case: dict, todo: list[dict], live: bool) -> dict:
     if t["kind"] == "check":
         return _now("Explain what does not match", "officer", [f"Read the open point: {t['text']}.", "Write why it is right as it stands, or press \"Fill in an example\".", "Press \"Clear it\"."],
                     after, ai, "#todo", [{"at": "#todo .todo input", "values": ["The slip includes an advance of Rs 10,000 that the employer paid by a separate cheque; employer's letter seen"]}])
+    if t["kind"] == "suggestion":
+        return _now("Answer the Completeness agent", "officer", [f"Read what it asks: {t['text']}", "If a figure is wrong, correct it in the form and press \"Save the form\".", "If the file is right as it stands, write why, or press \"Fill in an example\", and press \"Keep it as it is\"."],
+                    after, "The Completeness agent looked for facts that can't both be right. It can be wrong, and it can't change the file: you decide.", "#todo",
+                    [{"at": "#todo .todo input", "values": ["Checked against the application form and the papers: both figures are right"]}])
     if t["kind"] == "agent":
         return _now("The agent stopped: try again, or go on without it", "officer", ["Press \"Try it again\",", "or give a reason and press \"Go on without it\"."],
                     "This can happen with a live AI, and at the day's spending limit. The loan never depends on the agent: fixed code has the figures and the outcome.",
@@ -96,9 +102,12 @@ def _did(case: dict, c: dict | None) -> list[str]:
     out = []
     for r in case["runs"] + (c["runs"] if c else []):
         name, cost = AGENT.get(r["agent"], "Agent"), f"{r['steps']} steps, ${r['cost_usd'] or 0:.2f}"
-        did = "stopped before it finished; nothing of it is used" if r["stop"] != "submitted" else {"document_agent": "looked at the papers", "closing_agent": "matched papers and worded requests"}.get(
+        did = "stopped before it finished; " + ("what it had asked by then stays on the list" if r["agent"] == "completeness_agent" else "nothing of it is used") if r["stop"] != "submitted" else {
+            "document_agent": "looked at the papers", "completeness_agent": "looked for facts that can't both be right", "closing_agent": "matched papers and worded requests"}.get(
             r["agent"], "wrote the explanation in the authority's note" if r.get("purpose") == "write" else "made suggestions for the officer")
         out.append(f"{name} {did} ({cost})")
+    for s in case.get("suggestions", []):
+        out.append(f"It asked the officer about {s['item']}" + (": kept as it is" if s["answer"] else ""))
     kinds = {}
     for e in case["events"]:
         if e["by"] == "document_agent" and e["what"] == "document read again" and e.get("kind") and kinds.get(e["document"]) != e["kind"]:

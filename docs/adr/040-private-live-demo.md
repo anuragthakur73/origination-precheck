@@ -37,5 +37,5 @@ page with live agents would let anyone spend the API credit.
 - Live since 27 Dec 2026, with the guide since the same evening. No result of the agents in this app with the real model is recorded here yet. How the agents score is from their own evaluations, not from this app.
 - The dates in the sample loans are fixed (March and April 2027), so the closing shows April 2027.
 - What a guest types can reach the model. The page asks them not to type a real person's details; nothing can enforce that.
-- The fifth agent, for completeness, is not here: it runs from the owner's machine (ADR-020).
+- The fifth agent, for completeness, joined the home loans with [ADR-041](041-completeness-agent-in-the-flow.md). The page live since 27 Dec 2026 does not have it until the next deploy.
 - A guest can still use up their own daily limit, and guests together the common one.

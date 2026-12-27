@@ -28,7 +28,7 @@ MET = {"salary_slip": ("pdf-text-v5", "slip-v1"), "itr": ("pdf-text-v5", "itr-v1
 MET_MODEL = "claude-haiku-5-5"
 # ADR-030: "with any of them off, the officer confirms everything". Any reader and any agent that works on a case, and this step's own.
 SWITCHES = ("accept_by_checks", "pdf_text_reader", "business_text_reader", "model_reader", "itr_reader", "statement_reader", "financials_reader", "certificate_reader",
-            "valuation_reader", "legal_reader", "document_agent", "appraisal_agent", "memo_agent")
+            "valuation_reader", "legal_reader", "document_agent", "completeness_agent", "appraisal_agent", "memo_agent")
 
 # Condition 3: the documents a failed cross-check speaks of (appraisal/business_docs.py, precheck/pdf_read.py). A code that is not here involves
 # every document, so a new check can only send more to the officer.
