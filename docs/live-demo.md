@@ -69,5 +69,5 @@ Reset before an interview, and open the page a minute early: the machine stops w
 | The agents | 10 at most | the app's own limit: 2 a day for all, 1 a day for a guest, 10 a month |
 
 Fly prices: [fly.io pricing](https://docs.fly.io/about/pricing), read 27 Dec 2026. Traffic out is extra, at 0.12 a GB to India, which is cents here. The hosting
-rows are arithmetic from the price list, not a bill. The two apps already running are extra (about USD 16 at US rates, ADR-017; Singapore is dearer): see
+rows are arithmetic from the price list, not a bill. The two apps already running are extra ([USD 6.24 of use from 18 to 27 December](cost-and-speed.md), all apps): see
 `fly dashboard`, Billing.

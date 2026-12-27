@@ -201,7 +201,7 @@ What changed it, and the lessons:
 | A hosting claim (an Indian region) came from a secondary site | Checked against the host's own list: there is none; Singapore | Check the primary source before a claim reaches a decision |
 | Notes were stored as typed, names included; masking applied only to what reached a model | Notes are cleared 30 days after closing, and the old text is overwritten on disk | Masking what leaves is not the same as not keeping it |
 
-Still not shown: cost per application from the host's own bill (Week 17, waiting for a few days of usage); independent
+Still not shown: hosting cost per application ([what is known](cost-and-speed.md)); independent
 validation and a bank approver for the models (one person can't be both builder and validator); a bias assessment;
 alerts when a switch is turned on; and, as before, that officers outside one bank want it (section 8).
 
