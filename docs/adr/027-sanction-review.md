@@ -1,6 +1,6 @@
 # ADR-027: Sanction review, a check of loans already sanctioned
 
-Date: 25 Dec 2026 · Status: **proposed** · Builds on ADR-002 (the checks), ADR-010 in 1A (the version by date)
+Date: 25 Dec 2026 · Status: **accepted** by Anurag, 28 Dec 2026 ("Accept the four design records") · Builds on ADR-002 (the checks), ADR-010 in 1A (the version by date)
 
 ## Context
 Anurag asked for a product a bank would pay for and chose two, in order: the Appraisal copilot, then this one. In the first

@@ -36,7 +36,7 @@ decisions. The review was made with the rulebook in view, so it mostly shows tha
 - **The limits and rules are project decisions, not an MSME lender's.** Anurag's 14 years are in retail lending, and the reviewer has 1 year in MSME
   lending. An experienced MSME credit officer should check
   them before anyone relies on them.
-- The policy is still a draft as a whole: DB-BL-002, 013, 014, 016 and the rest of 003 and 004 are not confirmed. No banker has checked the hand-worked cases.
+- Anurag confirmed the remaining rules (DB-BL-002, 013, 014, 016 and the rest of 003 and 004) on 28 Dec 2026, so policy v0.1.0 is approved. No banker has checked the hand-worked cases.
 - Loans from friends or relatives ("other borrowings") count in total outside liabilities and total debt, not in term debt.
 - The ratios count the new term loan but not a rise in the cash credit limit.
 - A balance sheet does not show how old the debtors are, so the working capital suggestion waits for that figure.

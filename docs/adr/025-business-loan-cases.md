@@ -1,7 +1,7 @@
 # ADR-025: Business loans: draft rules and three hand-worked borrowers, before any calculator
 
-Date: 25 Dec 2026 · Status: **proposed** (Anurag asked to go ahead with the combined plan on 25 Dec 2026; the limits are
-Claude's starting values and are not confirmed) · Builds on ADR-024 (the Appraisal copilot), 1A ADR-025 (the draft rules)
+Date: 25 Dec 2026 · Status: **accepted** by Anurag, 28 Dec 2026 ("Accept the four design records"; the limits were agreed on
+26 Dec 2026 and the other rules on 28 Dec 2026, so policy v0.1.0 is approved) · Builds on ADR-024 (the Appraisal copilot), 1A ADR-025 (the draft rules)
 
 ## Context
 The combined plan (Claude Doc, 25 Dec 2026) adds business loans beside home loans in this repo: shared document, evidence

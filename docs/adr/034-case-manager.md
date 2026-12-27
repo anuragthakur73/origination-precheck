@@ -38,4 +38,4 @@ planted, none was accepted. The same mistake planted in both readings got throug
 - The home case gets the fixed-rule checks of the pre-check, not the clause judgement step that calls bank-policy-qa.
 - A salary credit is matched to the slip of the same month (ADR-024); pay credited in the next month goes to the officer.
 - The home case's model readings are made up from its printed figures. No whole case has been run with a live model.
-- The business policy is still a draft (0.1.0), and every document is synthetic.
+- Every document is synthetic. The business policy (0.1.0) was a draft until 28 Dec 2026, when Anurag confirmed it.

@@ -69,6 +69,7 @@
       <label class="choice"><input type="radio" name="decision" value="modify"><span>Sanction a different amount<small>Approve another amount, up to what the rules allow. Needs the amount, a reason and one line on why.</small></span></label>
       <label class="choice"><input type="radio" name="decision" value="decline"><span>Decline<small>Turn the loan down. A second person reviews every decline. <span id="declinesays">Needs a reason and one line on why.</span></small></span></label>
       <div id="amountbox" class="hidden"><label for="amount">Amount to sanction, Rs<span id="amountsays"></span></label><input id="amount" type="number" min="0" step="1000"></div>
+      <div id="limitbox" class="hidden"><label for="limit">How much of it is the cash credit limit, Rs (the rest is the term loan; leave empty if the full amount is sanctioned)</label><input id="limit" type="number" min="0" step="1000"></div>
       <div id="whybox" class="hidden">
         <label for="reason">Reason<span id="ifblind" class="hidden"> (needed if your decision turns out to differ from the recommendation)</span></label>
         <select id="reason"><option value="">Choose a reason</option></select>

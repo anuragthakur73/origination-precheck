@@ -1,7 +1,7 @@
 # ADR-026: A self-employed applicant's financial statements, read by a model and set against the ITR by code
 
-Date: 25 Dec 2026 · Status: **proposed** (Anurag asked to start step 3 of the combined plan on 25 Dec 2026; the numbers
-marked "Claude's default" are not confirmed) · Builds on ADR-009 (the officer confirms), ADR-013 (ITRs), ADR-024 (the
+Date: 25 Dec 2026 · Status: **accepted** by Anurag, 28 Dec 2026 ("Accept the four design records"), with the numbers
+marked "Claude's default" as they stand · Builds on ADR-009 (the officer confirms), ADR-013 (ITRs), ADR-024 (the
 Appraisal copilot)
 
 ## Context

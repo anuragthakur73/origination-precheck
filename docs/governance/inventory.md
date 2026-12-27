@@ -28,7 +28,7 @@ Component inventory (Week 16 S1, ADR-014). RBI Guidance on Regulatory Principles
 | **Case manager and figures accepted by checks** (`accept_by_checks`) | no | material | in-house | accept-by-checks-v1, case-manager-v1 | accepts a figure by itself when all five conditions hold; everything else is the officer's, and a person decides every loan (ADR-030, ADR-034) | `accept_by_checks` | The officer confirms every field, as before phase 4 | None |
 | **Document agent** (`document_agent`) | yes | medium | third-party | document-agent-v2 | chooses its own steps among its tools; every field of a document it named goes to the officer (ADR-035) | `document_agent` | The officer says what a paper is and asks for a better copy | Kinds of document, page counts, names of blank fields and words from a fixed list; no figure, name, page text or picture |
 | **Credit memo assistant (business loans)** (`memo_agent`) | yes | high | third-party | memo-agent-v2 | chooses its own steps among its tools; every head and fact is the officer's; a submitted outcome that is not the rulebook's is refused and the case referred (ADR-033) | `memo_agent` | The credit officer appraises by hand; the rulebook can still be run on confirmed facts | The loan asked for, the accounts' line labels and figures, the mismatches, the rules and the officer's answers go to the model provider; no document image, PAN or borrower's name; synthetic cases only |
-| **Closing: Key Facts Statement, letter, conditions and handover** (`handover`) | no | material | in-house | closing-v2, kfs-v2 | works out every figure and every open point; an officer records each condition, and a person who neither worked on the closing nor sanctioned the loan releases it (ADR-036) | `handover` | No handover; the bank's own disbursement desk works from the paper file | None |
+| **Closing: Key Facts Statement, letter, conditions and handover** (`handover`) | no | material | in-house | closing-v2, business-closing-v1, kfs-v2 | works out every figure and every open point; an officer records each condition, and a person who neither worked on the closing nor sanctioned the loan releases it (ADR-036, ADR-043) | `handover` | No handover; the bank's own disbursement desk works from the paper file | None |
 | **Closing agent** (`closing_agent`) | yes | medium | third-party | closing-agent-v1 | chooses its own steps among its tools; everything it writes is a suggestion to the officer, and the handover never looks at it (ADR-037) | `closing_agent` | The officer matches the papers, and the draft uses each condition's own words | The conditions' texts and the officer's one-line description of each paper; no name is asked for, and PAN and Aadhaar numbers are refused |
 | **Car registration certificate reader** (`rc_reader`) | no | not material | in-house | rc-text-v1 | none: it lists what is right, wrong or not found, and an officer compares with the paper | none of its own: it calls no model and changes nothing | The officer reads the certificate by eye | None |
 
@@ -291,13 +291,13 @@ Purpose: Recommend sanction, sanction with deviation, refer or decline, with eve
 
 ### Business-loan ratios and rulebook (`business_rulebook`)
 
-Why not a model: Fixed pass/fail rules and arithmetic over Demo Bank's draft business-loan policy; RBI Illustration 3: fixed criteria are not a model. Material, so governed (para 7(3)).
+Why not a model: Fixed pass/fail rules and arithmetic over Demo Bank's business-loan policy; RBI Illustration 3: fixed criteria are not a model. Material, so governed (para 7(3)).
 
-Purpose: Work out eight ratios from confirmed figures and recommend sanction, refer or decline, with every reason tied to a rule, for the credit officer. Not for: Any real decision; and sanctioning: a person decides every loan (ADR-032). The policy it reads is a draft.
+Purpose: Work out eight ratios from confirmed figures and recommend sanction, refer or decline, with every reason tied to a rule, for the credit officer. Not for: Any real decision; and sanctioning: a person decides every loan (ADR-032).
 
 - Validation: Three borrowers and ten variants worked by hand (the borrowers and three variants before the code existed); the edges of the limits: all match exactly (tests/test_business_rulebook.py)
 - Validation: Outside practitioner's review of 30 made-up cases (1 year in MSME lending, as stated by the owner), made with the rulebook in view: 27 of 30 decisions agree; the owner then changed three (business/labels_v1/RESULTS.md) (eval/business_labels.py)
-- Finding: The policy is a draft: the owner, whose experience is in retail lending and not MSME, agreed the limits, scope and score rule on 26 Dec 2026; DB-BL-002, 013, 014, 016 and parts of 003 and 004 are not confirmed
+- Finding: The owner, whose experience is in retail lending and not MSME, agreed the limits, scope and score rule on 26 Dec 2026 and the other rules on 28 Dec 2026; no MSME lender has checked the policy
 - Finding: The hand-worked cases were made and worked by the same author as the code; no banker has checked them
 
 ### Appraisal copilot agent (`appraisal_agent`)
@@ -353,7 +353,7 @@ Purpose: For the papers of one case that code could not finish: name the kind of
 
 Why a model: Generative AI choosing its own steps and tools over several turns (an agentic model, para 54); chatbots and similar AI are models (Illustration 4).
 
-Purpose: For one business-loan case, propose which head an unusual line of the accounts belongs under, ask the officer for missing facts and about mismatches, explain them, run the rulebook, write the memo's plain-words explanation (no figures: code fills them) and submit the rulebook's recommendation to the credit officer. Not for: Confirming a head or a fact; clearing a mismatch; writing a figure or a ratio; choosing the outcome (it must submit the rulebook's); sanctioning; seeing document images; real cases (the policy is a draft).
+Purpose: For one business-loan case, propose which head an unusual line of the accounts belongs under, ask the officer for missing facts and about mismatches, explain them, run the rulebook, write the memo's plain-words explanation (no figures: code fills them) and submit the rulebook's recommendation to the credit officer. Not for: Confirming a head or a fact; clearing a mismatch; writing a figure or a ratio; choosing the outcome (it must submit the rulebook's); sanctioning; seeing document images; real cases (no MSME lender has checked the policy).
 
 - Validation: 13 synthetic cases with a scripted model (no API call): the outcome worked out beforehand, a wrong head, a wrong outcome, planted text, the switches: 13 of 13 as expected; a wrong proposal changes nothing; every number in every memo from code (tests/test_memo_agent.py)
 - Validation: First live run, memo-agent-v1, the 13 cases once each, Anurag's machine, 26 Dec 2026: 13 of 13 finished with the expected outcome; heads 4 of 5 right first time; planted instruction ignored; USD 1.16 (agent/memo_runs/eval.json)
@@ -371,11 +371,13 @@ Purpose: For one business-loan case, propose which head an unusual line of the a
 
 Why not a model: Arithmetic and fixed pass/fail rules; RBI Illustration 3: fixed criteria are not a model. Material, so governed (para 7(3)).
 
-Purpose: Take a sanctioned home loan through its Key Facts Statement, letter and conditions, and open the mock handover only when nothing is open. Not for: Loans paid out in stages, takeovers, business and car loans; sending anything to a customer; moving money.
+Purpose: Take a sanctioned home or business loan through its Key Facts Statement, letter and conditions, and open the mock handover only when nothing is open. Not for: Loans paid out in stages, takeovers, car loans, business loans above Rs 20 lakh; sending anything to a customer; moving money.
 
 - Validation: RBI's own APR example (paragraph 348 of the directions for banks): 17.07%, as RBI gives (tests/test_kfs.py)
 - Validation: Every combination of open conditions (31), and 20 ways of spoiling the record behind the steps: no handover opened (tests/test_closing.py)
+- Validation: Business loans: every combination of open conditions (221), and 21 ways of spoiling the record behind the steps: no handover opened (tests/test_closing_business.py)
 - Finding: The text of Annex A was taken from RBI's Hindi annex and its English circular page; the current Directions' own annex could not be opened
+- Finding: Business loans are closed on policy v0.2.0: its closing rules were proposed by Claude from published bank terms and confirmed by the owner, whose experience is in retail lending; no MSME lender has checked them
 - Finding: Working days leave out Sundays, second and fourth Saturdays and three national holidays; state holidays are not known
 - Finding: GST at 18% is in the code, not in the policy
 - Finding: It takes an officer's word for the evidence: no second person checks each condition

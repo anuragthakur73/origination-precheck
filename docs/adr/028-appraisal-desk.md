@@ -1,6 +1,6 @@
 # ADR-028: The Appraisal desk, the copilot as a page a bank can try
 
-Date: 25 Dec 2026 · Status: **proposed** · Builds on ADR-024 (the Appraisal copilot)
+Date: 25 Dec 2026 · Status: **accepted** by Anurag, 28 Dec 2026 ("Accept the four design records") · Builds on ADR-024 (the Appraisal copilot)
 
 ## Context
 The copilot needs a server, a key and a prepared run before anyone can see it work. A buyer should be able to open a link.

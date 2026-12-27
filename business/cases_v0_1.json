@@ -1,9 +1,9 @@
 {
- "about": "Three made-up business borrowers worked by hand from the DRAFT business-loan policy v0.1 (ADR-025), before any calculator existed, and checked again on 26 Dec 2026 against the limits Anurag agreed that day. Figures are whole rupees; workings are in Rs lakh. Every case assumes complete, agreeing documents, no hard stop and an owner's credit score of 750 unless a variant says otherwise. Change a limit, and the bands here must be worked again.",
+ "about": "Three made-up business borrowers worked by hand from the business-loan policy v0.1 while it was a draft (ADR-025), before any calculator existed, and checked again on 26 Dec 2026 against the limits Anurag agreed that day; he confirmed the other rules on 28 Dec 2026. Figures are whole rupees; workings are in Rs lakh. Every case assumes complete, agreeing documents, no hard stop and an owner's credit score of 750 unless a variant says otherwise. Change a limit, and the bands here must be worked again.",
  "policy": {
   "product": "business_loan",
   "version": "0.1.0",
-  "status": "draft"
+  "status": "approved"
  },
  "worked_by": "Claude, 25 Dec 2026; limits of 26 Dec 2026",
  "checked_by": null,

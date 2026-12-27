@@ -163,7 +163,7 @@ def test_the_authoritys_own_condition_blocks_like_the_others_and_comes_before_th
     with pytest.raises(C.Refused, match="conditions stand"):
         C.add_condition(c, "One more after the letter", "rca")
 
-@pytest.mark.parametrize("change", [{"product": "business_loan"}, {"status": "declined"}, {"status": "awaiting_sanction"}, {"terms": None}])
+@pytest.mark.parametrize("change", [{"product": "business_loan"}, {"product": "vehicle_loan"}, {"status": "declined"}, {"status": "awaiting_sanction"}, {"terms": None}])
 def test_what_cannot_be_closed_here(ap, change):
     with pytest.raises(C.Refused):
         C.start(ap | change, "priya", RULES)

@@ -15,10 +15,13 @@ LOANS = [
     {"id": "H8", "product": "home", "what": "Decided blind, before the recommendation is shown", "end": "handed over, Rs 29,90,000"},
     {"id": "H9", "product": "home", "what": "A charge changes after the letter, so the Key Facts Statement and the letter are issued again", "end": "handed over, Rs 29,90,000"},
     {"id": "H10", "product": "home", "what": "The authority adds a condition of their own", "end": "handed over, Rs 29,90,000"},
-    {"id": "B1", "product": "business", "what": "Papers agree", "end": "sanctioned, Rs 9,00,000; closing refused"},
-    {"id": "B2", "product": "business", "what": "In the one-in-ten sample: the officer confirms every figure", "end": "sanctioned, Rs 9,00,000; closing refused"},
+    {"id": "B1", "product": "business", "what": "Papers agree: a term loan and a cash credit limit", "end": "handed over, Rs 9,00,000"},
+    {"id": "B2", "product": "business", "what": "In the one-in-ten sample: the officer confirms every figure", "end": "handed over, Rs 9,00,000"},
     {"id": "B3", "product": "business", "what": "The owner has a loan in default (NPA)", "end": "declined, no closing"},
     {"id": "B4", "product": "business", "what": "The case is sent on with the credit bureau answer missing; the authority declines", "end": "declined, no closing"},
+    {"id": "B5", "product": "business", "what": "The authority sanctions the term loan and only half the limit", "end": "handed over, Rs 7,00,000"},
+    {"id": "B6", "product": "business", "what": "Only a cash credit limit is asked for", "end": "handed over, Rs 4,00,000"},
+    {"id": "B7", "product": "business", "what": "The term loan is more than 75% of the machinery's cost; the authority sanctions it all the same", "end": "sanctioned, Rs 9,00,000; closing refused"},
 ]
 
 import argparse, base64, contextlib, functools, hashlib, os, pathlib
@@ -32,6 +35,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PEOPLE = {"officer": "officer", "authority": "authority", "second": "authority", "boss": "admin", "agent": "agent"}
 CHARGES = {"legal": {"amount": 3500}, "valuation": {"amount": 3000}, "property_insurance": {"amount": 0}, "stamp_duty": {"amount": 9000, "basis": "upper_limit"}}
 REPO = 5.9                                      # with the case's 8.30% this gives the spread the policy asks for
+BUSINESS_REPO, STAMP = 6.0, {"stamp_duty": {"amount": 1000, "basis": "upper_limit"}}
+STOCK = {"as_at": "2026-12-25", "stock": 900000, "trade_creditors": 300000, "debtors_within_90_days": 500000}      # drawing power: 80% of 6,00,000 and 75% of 5,00,000
 WHY = "Seen on the original and settled with the customer"
 
 @contextlib.contextmanager
@@ -132,7 +137,8 @@ class Bank:
         return self.must(who, "POST", f"/closings/{v['id']}/{step}", {"version": v["version"]} | (body or {}))
 
     def kfs(self, v: dict, **change) -> dict:
-        v = self.step(v, "kfs", {"benchmark": REPO, "language": "Hindi", "charges": CHARGES | change})
+        home = v.get("product") != "business_loan"
+        v = self.step(v, "kfs", {"benchmark": REPO if home else BUSINESS_REPO, "language": "Hindi", "charges": (CHARGES if home else STAMP) | change})
         return self.step(v, "kfs-accepted", {"explained": True, "understood": True, "accepted": True})
 
     def letter(self, v: dict) -> dict:
@@ -140,7 +146,7 @@ class Bank:
 
     def conditions(self, v: dict) -> dict:
         for x in [x for x in v["conditions"] if x["stage"] == "before" and not x["met"]]:
-            v = self.step(v, "met", {"condition": x["id"], "evidence": "original seen at the branch"})
+            v = self.step(v, "stock", STOCK) if x["key"] == "stock_statement" else self.step(v, "met", {"condition": x["id"], "evidence": "original seen at the branch"})
         return v
 
 def rupees_of(s: str) -> int:
@@ -199,6 +205,10 @@ def _run(b: Bank, lid: str, home: bool, name: str) -> dict:
             typed["credit_bureau"] = {"score": 760, "npa": True}
         if lid == "B4":
             del typed["credit_bureau"]
+        if lid == "B6":
+            typed = {k: x for k, x in typed.items() if k not in ("term_loan", "term_months", "asset_cost", "repayment_schedule")}
+        if lid == "B7":
+            typed["asset_cost"] = 600000
         c = b.officer(business_case(b, sample=lid == "B2", typed=typed))
         if lid == "B4":
             c = b.on(c, "go-on", {"reason": "The report comes next week, a senior is to look at it"})
@@ -211,6 +221,8 @@ def _run(b: Bank, lid: str, home: bool, name: str) -> dict:
         b.must("second", "POST", f"/appraisals/{aid}/review", {"agree": True, "text": "The reasons hold"})
     elif lid == "H5":
         b.decide(aid, {"decision": "modify", "amount": 2500000, "reason_code": "AMOUNT_REDUCED", "text": "The customer asked for a smaller loan"})
+    elif lid == "B5":
+        b.decide(aid, {"decision": "modify", "amount": 700000, "cash_credit": 200000, "reason_code": "AMOUNT_REDUCED", "text": "Half the limit until the next accounts are in"})
     else:
         b.decide(aid)
     ap = b.store.appraisal_get(aid)
@@ -238,11 +250,15 @@ def checked(b: Bank, v: dict, ap: dict) -> list[str]:
     out, k, h, d = [], v["kfs"][-1], v["handover"], ap["decision"]
     letter = b.http.get(f"/closings/{v['id']}/letter", headers={"X-API-Key": b.key["officer"]}).text
     statement = b.http.get(f"/closings/{v['id']}/kfs", headers={"X-API-Key": b.key["officer"]}).text
-    i, n, p = h["rate_pa"] / 1200, h["tenure_months"], h["amount"]
+    tl = next((x for x in h["parts"] if x["what"] == "term_loan"), None) if "parts" in h else {"amount": h["amount"]}       # what the instalment repays
+    cc = next((x for x in h.get("parts", []) if x["what"] == "cash_credit_limit"), None)
+    i, n = h["rate_pa"] / 1200, h["tenure_months"]
+    parts = [x["amount"] for x in (tl, cc) if x]
     for ok, what in ((h["amount"] == d["amount"], "the amount handed over is not the amount sanctioned"),
-                     (_rupees(d["amount"]) in letter and _rupees(d["amount"]) in statement, "the letter or the statement shows another amount"),
-                     (abs(p * i / (1 - (1 + i) ** -n) - h["emi"]) <= 1, "the EMI is not the formula's"),
-                     (k["apr"] > h["rate_pa"], "the annual rate with charges is not above the interest rate"),
+                     (sum(parts) == d["amount"] and all(_rupees(a) in letter and _rupees(a) in statement for a in parts), "the letter or the statement shows another amount"),
+                     (abs(tl["amount"] * i / (1 - (1 + i) ** -n) - h["emi"]) <= 1 if tl else h["emi"] is None and "EMI" not in letter, "the EMI is not the formula's"),
+                     (k["apr"] > h["rate_pa"] if tl else k["apr"] is None and "no APR" in statement, "the annual rate with charges is not above the interest rate"),
+                     (cc is None or cc["may_use_now"] == min(cc["amount"], 855000), "the borrower may use another amount than the drawing power allows"),
                      (all(x["met"] for x in v["conditions"] if x["stage"] == "before"), "a condition was open"),
                      (len({"officer", d["by"], h["by"]}) == 3, "fewer than three people"),
                      (h["kfs"] == k["number"] == v["letter"]["kfs"], "the statement, the letter and the handover do not belong together")):
@@ -272,9 +288,10 @@ def page() -> str:
         "- **A statement's balance could not always be confirmed.** The page showed the opening and closing balance in rupees while the case kept them in paise. A balance with paise was refused, and any other "
         "was counted as an officer's correction. It showed in the four loans where an officer had to confirm the statement (H2, H3, H6, H7). It is fixed. No figure used for a decision was wrong.", "",
         "## Limits", "",
-        "- One home loan and one business loan, in fourteen situations, both made by the author of the code.",
+        f"- One home loan and one business loan, in {len(LOANS)} situations, both made by the author of the code.",
         "- The model's readings are replayed or made up from the printed figures, and no AI agent runs in these loans. The agents have their own tests.",
-        "- A business loan ends at the sanction: its draft policy has no rate, fee or closing rule.",
+        "- A business loan is closed under policy v0.2.0, whose rules for rate, fee, letter and security were set against published bank terms; no MSME lender has checked them ([ADR-043](adr/043-business-loan-closing.md)).",
+        "- B7 stops on purpose: the authority was shown before deciding that such a loan is closed by hand.",
         "- No money moves. The handover is a record for a mock loan system."]) + "\n"
 
 if __name__ == "__main__":

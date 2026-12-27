@@ -16,7 +16,7 @@ import copy, dataclasses, datetime, hashlib, json, re, uuid
 from types import SimpleNamespace
 
 from appraisal import accept as K, agent as A, business_docs as BD, business_rulebook as B, financials as FN, memo as M, memo_agent as MA, note as N
-from appraisal import closing as CL
+from appraisal import closing as CL, closing_business as CB
 from appraisal import statement_pdf as SP
 from appraisal.eligibility import SlipMonth
 from appraisal.rulebook import Account, Facts, recommend
@@ -34,6 +34,7 @@ NEEDED = {"business_loan": {"profit_and_loss": 1, "balance_sheet": 1, "computati
 HOME_BOTH = {"bank_statement": 1, "valuation_report": 1, "legal_report": 1}
 NAME = BD.NAME | {"salary_slip": "salary slip", "bank_statement": "bank statement", "valuation_report": "valuation report",
                   "legal_report": "legal scrutiny report", "itr": "income tax return"}
+TERM_FACTS = {"term_months": "over how many months the term loan is repaid", "asset_cost": "what the machinery bought with the term loan costs, taxes included"}
 TICKS = {"salary_slip": "salary_slips_3m", "bank_statement": "bank_statement_6m"}     # documents the file's checklist gets from the case itself
 MAX_RUNS = 4                                           # of one agent on one case, whatever changes; Claude's default
 
@@ -290,8 +291,12 @@ def type_facts(case: dict, typed: dict, by: str) -> None:
                 if v not in ("sole_proprietor", "partnership_firm", "llp", "company"):
                     raise CaseError("borrower must be sole_proprietor, partnership_firm, llp or company")
                 t[k] = v
-            elif k in ("term_loan", "cash_credit"):
+            elif k in ("term_loan", "cash_credit", "asset_cost"):
                 t[k] = _whole(k, v)
+            elif k == "term_months":
+                if isinstance(v, bool) or not isinstance(v, int) or not 1 <= v <= 360:
+                    raise CaseError("term loan's months: a whole number, 1 to 360")
+                t[k] = v
             elif k in MA.FACTS:
                 f[k] = _fact(k, v)
                 if f[k] is None:
@@ -775,6 +780,8 @@ def work(case: dict, images, rules=None) -> dict:
             facts_left.append({"field": "borrower", "label": "What kind of borrower it is", "what": "field"})
         if not (case["typed"].get("term_loan") or case["typed"].get("cash_credit")):
             facts_left.append({"field": "term_loan", "label": "What is asked for: a term loan, a cash credit limit, or both", "what": "field"})
+        if case["typed"].get("term_loan"):             # what the closing needs, on record before the authority decides (ADR-043)
+            facts_left += [{"field": k, "label": label, "what": "field"} for k, label in TERM_FACTS.items() if case["typed"].get(k) is None]
         facts_left += [{"field": k, "label": MA.FACTS[k], "what": "field"} for k in bc._missing()]
         for r in bc._lines():
             p = case["proposals"].get(r["line"])
@@ -919,7 +926,8 @@ def hand_over(case: dict, subject, db, narrative: str | None, run: dict | None) 
         code, stray = (lambda n: M.render(n, *args)), (lambda t: M.stray_numbers(t, *args))
         shown, lines = M.facts_section(*args), M.recommendation_section(r)
         rec = {"outcome": r.outcome, "amount": r.amount, "eligible": B._amount(subject.confirmed()) + case["typed"].get("cash_credit", 0), "deviations": [], "approver": None, "conditions": []}
-        terms = None
+        terms = CB.terms(case, subject.confirmed())
+        shown = shown + CB.lines(terms)
     if narrative and run["outcome"] != r.outcome:      # its words are about another outcome: they are left out
         narrative = None
     note = code(narrative)

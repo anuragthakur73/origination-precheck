@@ -1,4 +1,4 @@
-# From a sanction to the handover of a home loan (phase 5, ADR-036). Fixed code, no model: one record per closing, and one gate.
+# From a sanction to the handover of a home or business loan (phase 5, ADR-036; business loans ADR-043, closing_business.py). Fixed code, no model: one record per closing, and one gate.
 #
 # The steps, in the only order the code takes them:
 #   1. the authority has decided (appraisal/service.py)          2. a Key Facts Statement (kfs.py); an officer records that it was explained, understood and accepted in time
@@ -10,7 +10,7 @@
 # The handover is a record in this database, in place of the bank's loan system: no money moves and nothing is sent to anybody.
 import datetime, re, zoneinfo
 
-from appraisal import kfs as K
+from appraisal import closing_business as CB, kfs as K
 from precheck import killswitch
 from precheck.documents import _IDENTITY
 from precheck.engine import _rupees
@@ -64,11 +64,13 @@ def terms(file, r, rules=None) -> dict:
             "under_construction": file.property.under_construction if file.property else None, "spreads": spreads}
 
 def start(ap: dict, by: str, rules) -> dict:
-    """The closing of a sanctioned home loan. A business loan stops here: the draft business policy has no rate, fee, letter or security rule to close it by."""
+    """The closing of a sanctioned loan: a home loan here, a business loan with closing_business.py's terms and conditions."""
     if ap["status"] not in SANCTIONED:
         raise Refused("only a loan the authority has sanctioned can be closed")
+    if ap.get("product") == "business_loan":
+        return _start_business(ap, by)
     if ap.get("product", "home_loan") != "home_loan":
-        raise Refused("the business-loan policy is a draft without a rate, a fee or a rule for after the sanction: a business loan is closed by hand")
+        raise Refused("only home and business loans are closed here")
     t = ap.get("terms")
     if not t or None in (t["tenure_months"], t["rate_pa"]):
         raise Refused("this appraisal does not hold the loan's term and rate: close it by hand")
@@ -88,6 +90,22 @@ def start(ap: dict, by: str, rules) -> dict:
     C("mortgage", f"Mortgage of the property created within {pol.params('DB-HL-023')['mortgage_deadline_days']} days of the sale deed or possession, whichever is earlier", "DB-HL-023", OURS, AFTER)
     event(c, by, "closing started", amount=c["terms"]["amount"])
     return c
+
+def _start_business(ap: dict, by: str) -> dict:
+    try:
+        t = CB.sanctioned(ap)
+    except ValueError as e:
+        raise Refused(str(e)) from None
+    c = {"id": "CL-" + ap["id"], "appraisal": ap["id"], "case": ap["case"], "product": "business_loan", "version": 0, "status": "open", "as_on": ap["terms"]["as_on"],
+         "code": f"{VERSION}, {CB.VERSION}", "terms": t, "spreads": [t["spread"]], "kfs": [], "letter": None, "conditions": [], "deed_on": None, "stock": None, "papers": [], "matches": [],
+         "requests": [], "runs": [], "handover": None, "events": []}
+    for x in CB.conditions(t):
+        _add(c, *x)
+    event(c, by, "closing started", amount=t["amount"])
+    return c
+
+def business(c: dict) -> bool:
+    return c.get("product") == "business_loan"
 
 def _add(c, key, text, rule, who, stage) -> dict:
     x = {"id": f"C{len(c['conditions']) + 1}", "key": key, "text": text, "rule": rule, "who": who, "stage": stage, "met": None}
@@ -110,19 +128,25 @@ def add_condition(c: dict, text: str, by: str) -> None:
 
 # ------------------------------------------------------------------ the Key Facts Statement
 def _params(c, rules):
+    if business(c):                            # by version, not by date: the closing keeps the rules it was started under
+        return CB.policy(c["terms"]["policy_version"]).params
     return rules.in_force("home_loan", datetime.date.fromisoformat(c["as_on"])).params
+
+def _content(c, given, benchmark, rules) -> dict:
+    return (CB if business(c) else K).build(c["terms"], given, benchmark, _params(c, rules))
 
 def issue_kfs(c: dict, given: dict, benchmark: float, language: str, by: str, rules, on: datetime.date | None = None) -> None:
     """A new statement with its own number. An earlier one, its acceptance and the letter made from it fall away."""
     _open(c)
     on, P = on or today(c), _params(c, rules)
     language = words(language, 3)
-    content = K.build(c["terms"], given, benchmark, P)
+    content = _content(c, given, benchmark, rules)
+    valid = P("DB-BL-027" if business(c) else "DB-HL-025")["kfs_validity_working_days"]
     if c["spreads"] and content["benchmark"]["spread"] not in c["spreads"]:
         raise ClosingError(f"a repo rate of {benchmark:g}% leaves a spread of {content['benchmark']['spread']:g}%; for this borrower DB-HL-013 gives "
                            + " or ".join(f"{x:g}%" for x in c["spreads"]) + ". Check the repo rate; if it is right, the loan was sanctioned at a wrong rate")
     c["letter"] = None
-    c["kfs"].append({"number": f"KFS-{c['appraisal']}-{len(c['kfs']) + 1}", "issued_on": on.isoformat(), "valid_until": K.after(on, P("DB-HL-025")["kfs_validity_working_days"]).isoformat(),
+    c["kfs"].append({"number": f"KFS-{c['appraisal']}-{len(c['kfs']) + 1}", "issued_on": on.isoformat(), "valid_until": K.after(on, valid).isoformat(),
                      "language": language, "given": given, "benchmark": benchmark, "hash": content["hash"], "apr": content["apr"], "emi": content["emi"], "by": by, "accepted": None})
     event(c, by, "Key Facts Statement issued", number=c["kfs"][-1]["number"], spread_checked=bool(c["spreads"]))
 
@@ -130,8 +154,9 @@ def kfs_text(c: dict, rules, number: str | None = None) -> str:
     k = next((k for k in reversed(c["kfs"]) if number in (None, k["number"])), None)
     if k is None:
         raise ClosingError("no such statement")
-    now = K.build(c["terms"], k["given"], k["benchmark"], _params(c, rules))
-    return ("" if now["hash"] == k["hash"] else "NOT THE STATEMENT AS IT WAS ISSUED: its format, the loan or a charge has changed since. The borrower's own copy counts.\n\n") + K.text(now, k)
+    now, P = _content(c, k["given"], k["benchmark"], rules), _params(c, rules)
+    return ("" if now["hash"] == k["hash"] else "NOT THE STATEMENT AS IT WAS ISSUED: its format, the loan or a charge has changed since. The borrower's own copy counts.\n\n") \
+        + (CB.text(now, k, P) if business(c) else K.text(now, k))
 
 def accept_kfs(c: dict, explained: bool, understood: bool, accepted: bool, by: str, on: datetime.date | None = None) -> None:
     """The officer records what the borrower signed: staff explained it in their language, they understood it, and they accept the terms (DB-HL-025)."""
@@ -170,6 +195,8 @@ def letter_text(c: dict, rules) -> str:
         raise ClosingError("there is no letter yet")
     t, k, P = c["terms"], c["kfs"][-1], _params(c, rules)
     lst = lambda stage: "\n".join(f"{x['id']}. {x['text']}" for x in c["conditions"] if x["stage"] == stage)
+    if business(c):
+        return CB.letter(c, _content(c, k["given"], k["benchmark"], rules), P, lst)
     return f"""SANCTION LETTER {c['letter']['number']}
 Demo Bank (fictional). {c['letter']['issued_on']}. Synthetic case.
 
@@ -206,6 +233,8 @@ def meet(c: dict, cid: str, evidence: str, by: str, on: datetime.date | None = N
         raise Refused(f"{cid} is already met")
     if x["stage"] == BEFORE and not c["letter"]:
         raise Refused("the conditions are the sanction letter's: issue the letter first")
+    if x["key"] == "stock_statement":
+        raise Refused("give the statement's figures: the drawing power is worked out from them")
     x["met"] = {"evidence": words(evidence), "on": (on or today(c)).isoformat(), "by": by}
     event(c, by, "condition met", condition=cid)
 
@@ -216,6 +245,22 @@ def unmeet(c: dict, cid: str, reason: str, by: str) -> None:
         raise Refused(f"{cid} is open already")
     x["met"] = None
     event(c, by, "condition opened again", condition=cid, reason=words(reason, 10))
+
+def set_stock(c: dict, as_at: datetime.date, stock: int, trade_creditors: int, debtors_within_90_days: int, by: str, rules, on: datetime.date | None = None) -> None:
+    """The borrower's stock statement, typed by the officer; code works out the drawing power and the condition is met with it (DB-BL-024)."""
+    _open(c)
+    x = next((x for x in c["conditions"] if x["key"] == "stock_statement"), None)
+    if x is None:
+        raise Refused("this loan has no cash credit limit")
+    if not c["letter"]:
+        raise Refused("the conditions are the sanction letter's: issue the letter first")
+    on = on or today(c)
+    if as_at > on:
+        raise ClosingError("the statement's date is in the future")
+    s = {"as_at": as_at.isoformat(), "stock": stock, "trade_creditors": trade_creditors, "debtors_within_90_days": debtors_within_90_days}
+    c["stock"] = s | {"drawing_power": CB.drawing_power(s, _params(c, rules))}
+    x["met"] = {"evidence": f"statement as at {c['stock']['as_at']}: drawing power {_rupees(c['stock']['drawing_power'])}", "on": on.isoformat(), "by": by}
+    event(c, by, "stock statement recorded", condition=x["id"], drawing_power=c["stock"]["drawing_power"])
 
 def set_deed(c: dict, day: datetime.date, by: str) -> None:
     """The day of the sale deed or of possession, whichever is earlier: the mortgage's days run from it (DB-HL-023)."""
@@ -246,7 +291,7 @@ def draft(c: dict) -> str | None:
     if not c["letter"] or not want:
         return None
     said = {q["condition"]: q["text"] for q in c["requests"]}
-    return "Before we can pay out your home loan, please give us:\n" + "\n".join(f"{i}. {said.get(x['id'], x['text'])}" for i, x in enumerate(want, 1)) \
+    return f"Before we can pay out your {'business' if business(c) else 'home'} loan, please give us:\n" + "\n".join(f"{i}. {said.get(x['id'], x['text'])}" for i, x in enumerate(want, 1)) \
         + "\nIf you have already given us one of these, tell us when, and we will look for it.\n" + NEVER + "\n"
 
 # ------------------------------------------------------------------ the gate
@@ -260,6 +305,13 @@ def blocks(c: dict, ap: dict | None, rules, by: str | None = None) -> list[str]:
     d = (ap or {}).get("decision") or {}
     if ap is None or ap["status"] not in SANCTIONED or d.get("decision") not in ("sanction", "modify"):
         out.append("the loan is not sanctioned")
+    elif business(c):
+        try:
+            same = CB.sanctioned(ap) == c["terms"]
+        except ValueError:
+            same = False
+        if not same:
+            out.append("the terms are not the ones the authority sanctioned")
     elif d["amount"] != c["terms"]["amount"] or (ap.get("terms") or {}).get("rate_pa") != c["terms"]["rate_pa"] or ap["terms"]["tenure_months"] != c["terms"]["tenure_months"]:
         out.append("the terms are not the ones the authority sanctioned")
     k, letter = c["kfs"][-1] if c["kfs"] else None, c["letter"]
@@ -267,7 +319,7 @@ def blocks(c: dict, ap: dict | None, rules, by: str | None = None) -> list[str]:
         out.append("there is no Key Facts Statement")
     else:
         try:
-            same = K.build(c["terms"], k["given"], k["benchmark"], _params(c, rules))["hash"] == k["hash"]
+            same = _content(c, k["given"], k["benchmark"], rules)["hash"] == k["hash"]
         except K.KfsError:
             same = False
         if not same:
@@ -282,7 +334,10 @@ def blocks(c: dict, ap: dict | None, rules, by: str | None = None) -> list[str]:
         out.append("the sanction letter belongs to another Key Facts Statement")
     elif not letter["accepted"]:
         out.append("the borrower has not accepted the sanction letter")
-    if missing := {"insurance", "agreement", "charges", "mortgage"} - {x["key"] for x in c["conditions"]}:
+    if business(c):
+        out += CB.blocks(c, today(c))
+    need = {x[0] for x in CB.conditions(c["terms"])} if business(c) else {"insurance", "agreement", "charges", "mortgage"}
+    if missing := need - {x["key"] for x in c["conditions"]}:
         out.append("conditions are missing from the record: " + ", ".join(sorted(missing)))
     n = len((ap or {}).get("recommendation", {}).get("conditions", []))
     if {f"report_{i}" for i in range(1, n + 1)} - {x["key"] for x in c["conditions"]}:
@@ -301,22 +356,31 @@ def pay_by(c: dict, rules) -> str | None:
     if outstanding(c) or not c["letter"] or not c["letter"]["accepted"]:
         return None
     last = max([x["met"]["on"] for x in c["conditions"] if x["stage"] == BEFORE] + [c["letter"]["accepted"]["on"]])
-    return K.after(datetime.date.fromisoformat(last), _params(c, rules)("DB-HL-027")["disbursement_tat_working_days"]).isoformat()
+    return K.after(datetime.date.fromisoformat(last), _params(c, rules)("DB-BL-028" if business(c) else "DB-HL-027")["disbursement_tat_working_days"]).isoformat()
 
 def hand_over(c: dict, ap: dict | None, by: str, rules, separate: bool = True, on: datetime.date | None = None) -> None:
     """The one way to a handover. `separate`: whether the service knows who is who (keys are on)."""
     if got := blocks(c, ap, rules, by if separate else None):
         raise Refused("no handover: " + "; ".join(got))
     k = c["kfs"][-1]
+    rate = k["benchmark"] + c["terms"]["spread"] if business(c) else c["terms"]["rate_pa"]
     c["handover"] = {"number": f"HO-{c['appraisal']}", "on": (on or today(c)).isoformat(), "by": by, "amount": c["terms"]["amount"], "tenure_months": c["terms"]["tenure_months"],
-                     "rate_pa": c["terms"]["rate_pa"], "emi": k["emi"], "kfs": k["number"], "kfs_hash": k["hash"], "letter": c["letter"]["number"],
-                     "conditions": [x["id"] for x in c["conditions"] if x["stage"] == BEFORE], "to": "mock loan system: no money moves"}
+                     "rate_pa": round(rate, 4), "emi": k["emi"], "kfs": k["number"], "kfs_hash": k["hash"], "letter": c["letter"]["number"],
+                     "conditions": [x["id"] for x in c["conditions"] if x["stage"] == BEFORE], "to": "mock loan system: no money moves"} | ({"parts": CB.payout(c, round(rate, 4))} if business(c) else {})
     c["status"] = "handed_over"
     event(c, by, "handed over", number=c["handover"]["number"])
 
 def after_handover(c: dict, rules, on: datetime.date | None = None) -> list[dict]:
     """What is still owed after the handover, and by when."""
-    days, now, out = _params(c, rules)("DB-HL-023")["mortgage_deadline_days"], on or today(c), []
+    now, out, P = on or today(c), [], _params(c, rules)
+    if business(c):                            # both run from the payout
+        days = {"cersai": P("DB-BL-025")["cersai_days"], "visit": P("DB-BL-028")["visit_within_days"]}
+        start_ = c["handover"] and datetime.date.fromisoformat(c["handover"]["on"])
+        for x in outstanding(c, AFTER):
+            due = start_ + datetime.timedelta(days=days[x["key"]]) if start_ else None
+            out.append({"id": x["id"], "text": x["text"], "due": due.isoformat() if due else None, "overdue": bool(due and now > due)})
+        return out
+    days = P("DB-HL-023")["mortgage_deadline_days"]
     for x in outstanding(c, AFTER):
         due = datetime.date.fromisoformat(c["deed_on"]) + datetime.timedelta(days=days) if x["key"] == "mortgage" and c["deed_on"] else None
         out.append({"id": x["id"], "text": x["text"], "due": due.isoformat() if due else None, "overdue": bool(due and now > due)})

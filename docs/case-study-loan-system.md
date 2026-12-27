@@ -94,7 +94,7 @@ in fixed rules is this project's reading of it.
 | Reading slips, statements and tax returns | 315 of 315 with both readers, including 30 from scans that only the model reads. The model alone got 309, with 6 blank and none wrong |
 | Reading accounts and GST and Udyam certificates | 750 of 750. How pages are sorted had been corrected on this set before the run |
 | Mismatches planted between business documents | 23 of 23 sent the case to a person, and none of 4 clean files was sent |
-| Whole loans through the service, 10 home and 4 business | 14 of 14 ended where they should |
+| Whole loans through the service, 10 home and 7 business | 17 of 17 ended where they should |
 | Closing agent, one live run on ten invented cases | 19 of 19 conditions right, no paper wrongly matched |
 | Document agent, one live run on 14 invented cases | 14 of 16 papers right, no paper given a wrong kind; the goal was 15 |
 | Document agent, changed, one live run on 17 new invented cases | 17 of 20 papers right, no wrong kind, no needless request for a new copy; the goal was 19 |
@@ -146,9 +146,9 @@ The goal of each attack was written before the first run. Five of the 35 still r
 - **A full live case.** The whole loans replay stored readings, and no agent runs in them. For the home loan's salary slips and bank statement, the model's readings
   were made up from the printed figures. The document agent has run live twice, on short invented papers.
 - **An error rate for the closing agent.** Ten invented cases, run once, are a good start and no more than that.
-- **Business loans after the sanction.** The draft policy has no rate, fee or closing rule, so they stop there.
+- **An MSME lender's view of the closing rules.** Business loans go to the mock payout, up to Rs 20 lakh, on rules set against published bank terms. No MSME lender has checked them ([ADR-043](adr/043-business-loan-closing.md)).
 - **Time saved.** Fewer fields are confirmed, but no officer has been timed.
-- **Independent review.** The builder tested it and wrote the attacks. The business loan policy is still a draft, and no bank uses the system.
+- **Independent review.** The builder tested it and wrote the attacks. No MSME lender has checked the business loan policy, and no bank uses the system.
 
 ## See it
 

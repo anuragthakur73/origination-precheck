@@ -35,7 +35,7 @@ two of them drawn after the rules were frozen.
 
 ## Limits
 - **Only a loan to buy a finished house or flat.** Construction, stages, repairs and takeovers are closed by hand.
-- **Business loans stop at the sanction:** the draft policy has no rate, fee, letter or security rule. RBI's KFS rules cover MSME term loans too, so this is a gap in the policy and not a choice.
+- **Business loans** stopped at the sanction in this phase, because the policy had no rate, fee, letter or security rule. [ADR-043](043-business-loan-closing.md) takes them on.
 - Paying out before the mortgage exists is what the policy allows. A real bank would want cover for that time; DB-HL-023 names interim security only for a delayed mortgage.
 - DB-HL-015 charges the fee only after the sanction, and DB-HL-019 speaks of paying it at login. This follows DB-HL-015.
 - State bank holidays are not known, so a KFS can lapse a day early for the borrower. The officer then issues a new one.

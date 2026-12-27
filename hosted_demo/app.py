@@ -32,7 +32,7 @@ ROUTES = [(m, re.compile(p)) for m, p in (
     ("GET", r"/me|/cases|/cases/stats|/case/ui/options|/appraisals|/appraisals/stats|/closings"),
     ("GET", rf"/cases/{_ID}|/cases/{_ID}/documents/{_ID}/page|/appraisals/{_ID}|/closings/{_ID}|/closings/{_ID}/(kfs|letter)"),
     ("POST", rf"/cases|/closings|/cases/{_ID}/(files|facts|heads|checks|suggestions|bureau|loans|letter-sent|go-on|try-agent|reopen)|/cases/{_ID}/documents/{_ID}/(confirm|kind|read-again)"),
-    ("POST", rf"/appraisals/{_ID}/(reveal|decision|review)|/closings/{_ID}/(kfs|kfs-accepted|letter|letter-accepted|met|open-again|deed|paper|agent|cancel|condition|handover)"),
+    ("POST", rf"/appraisals/{_ID}/(reveal|decision|review)|/closings/{_ID}/(kfs|kfs-accepted|letter|letter-accepted|met|open-again|stock|deed|paper|agent|cancel|condition|handover)"),
     ("DELETE", rf"/cases/{_ID}/documents/{_ID}"))]
 AGENTS = {DA.SYSTEM: "Document agent", L.SYSTEM: "Completeness agent", A.SYSTEM: "Appraisal copilot", MA.SYSTEM: "Credit memo assistant", CA.SYSTEM: "Closing agent"}
 
