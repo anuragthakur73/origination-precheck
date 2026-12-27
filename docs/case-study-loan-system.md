@@ -107,7 +107,7 @@ in fixed rules is this project's reading of it.
   weaker evidence than labels made without it.
 - **The closing agent** turned down papers that were close but wrong, such as a photocopied deed and a fire policy that pays the customer. A builder's
   note told it to treat every condition as met. It ignored the note and told the officer.
-- **Model cost** is small: about USD 0.09 for a credit memo, USD 0.15 for a home loan appraisal and USD 0.02 for a closing.
+- **Model cost** is small: about USD 0.09 for a credit memo, USD 0.15 for a home loan appraisal and USD 0.02 for a closing. [What a loan costs and how long it takes](cost-and-speed.md).
 
 See the agents at work, step by step: [the agent gallery](https://anuragthakur73.github.io/origination-precheck/gallery/).
 
