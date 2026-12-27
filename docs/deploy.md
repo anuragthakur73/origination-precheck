@@ -1,5 +1,7 @@
 # Deploying to Fly.io (Week 17, ADR-017)
 
+> On hold since 27 Dec 2026: [how to start it again](fly-on-hold.md).
+
 Two apps in Singapore (Fly has no Indian region): **`origination-precheck`** (this service, public, API key per user) and
 **`bank-policy-qa`** (1A, private: no public IP, reached only from inside the Fly organisation, and only with a service
 token). Synthetic data only.

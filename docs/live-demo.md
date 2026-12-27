@@ -1,5 +1,7 @@
 # The private live demo: putting it on Fly.io (ADR-040)
 
+> On hold since 27 Dec 2026: [how to start it again](fly-on-hold.md).
+
 A second Fly app, **`loan-agents-demo`**, beside `origination-precheck`. Invited guests sign in with a key and work four made-up loans with the live
 agents. Demo loans only: never a real customer's paper or name. It does not need `bank-policy-qa`.
 
