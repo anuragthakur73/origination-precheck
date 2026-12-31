@@ -81,7 +81,7 @@ everything. The design is in [ADR-030](adr/030-confirm-exceptions.md) and [ADR-0
 Each has its own off switch, step limit and cost limit. If one stops, the case goes to a person. The order of work is fixed code, not a
 sixth agent, so every handover can be traced.
 
-This follows RBI's [model risk guidance of 3 December 2026](https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=5240). It says a loan
+This follows RBI's model risk guidance of 3 December 2026. It says a loan
 eligibility tool that only applies fixed criteria is not a model, and it asks for strong human oversight of AI models. Keeping the decision
 in fixed rules is this project's reading of it.
 

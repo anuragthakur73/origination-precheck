@@ -4,12 +4,12 @@ Date: 27 Dec 2026 · Status: **accepted** by Anurag, 27 Dec 2026 ("Accept and me
 
 ## Context
 After the sanction a home loan still needs a Key Facts Statement (KFS), a letter, its conditions met, and a payout. The plan's test for this phase: no handover opens while
-a condition is unmet. The bank's rules are DB-HL-014 to 028 and 035. RBI's are in the [KFS circular of 15 April 2024](https://www.rbi.org.in/Scripts/FS_Notification.aspx?Id=12663).
+a condition is unmet. The bank's rules are DB-HL-014 to 028 and 035. RBI's are in the KFS circular of 15 April 2024.
 
-RBI moved its conduct rules for banks into the [Responsible Business Conduct Directions, 2025](https://www.rbi.org.in/SCRIPTs/BS_ViewMasDirections.aspx?id=13140), updated as on 1 October 2026.
-They define the KFS and carry its format as Annex XIII. The [same directions for NBFCs](https://rbidocs.rbi.org.in/rdocs/notification/PDFs/362MD26CA543937BA439A97E1BCFC08CF5808.PDF), paragraph 29, repeat the
+RBI moved its conduct rules for banks into the Responsible Business Conduct Directions, 2025, updated as on 1 October 2026.
+They define the KFS and carry its format as Annex XIII. The same directions for NBFCs, paragraph 29, repeat the
 2024 rules and the same worked example. The banks' KFS paragraphs and Annex XIII themselves could not be opened here (the paragraphs were read later: see the update at the end). An
-[amendment of 15 June 2026](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13485&Mode=0), in force from 1 January 2027, is about mis-selling and consent; it changes no KFS figure.
+amendment of 15 June 2026, in force from 1 January 2027, is about mis-selling and consent; it changes no KFS figure.
 
 ## Decision
 1. **One gate, worked out afresh** (`blocks()` in `appraisal/closing.py`). It rebuilds the KFS from the sanctioned terms, compares it with the one the borrower accepted, and looks at the letter and
@@ -46,7 +46,7 @@ two of them drawn after the rules were frozen.
 
 Status: **accepted** by Anurag, 28 Dec 2026 IST ("Merge now")
 
-**Read:** paragraphs 348 to 353 of the [directions for banks](https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140), as updated on 1 October 2026, from RBI's own page saved for Project 1A.
+**Read:** paragraphs 348 to 353 of the directions for banks, as updated on 1 October 2026, from RBI's own page saved for Project 1A.
 **Not read:** Annex XIII, the format of Parts 1 and 2. RBI's site asks for a code from an image before it shows the file. The rows follow Annex A of the 2024 circular. Paragraph 348 quotes row numbers 2, 4, 5, 6,
 8A, 8B and 9 of Annex XIII, and they are the 2024 numbers. That is a sign that the format is the same, and not proof.
 
@@ -69,7 +69,7 @@ The bank's own DB-HL-019 also wants the use of the dishonour deposit in the KFS.
 
 **Effect:** the format is now `kfs-v2`. A closing that is open with an older statement needs a new one, because the gate compares the two. An older statement can still be read, under a line saying it is not the original.
 
-**Coming:** RBI's [draft Sixth Amendment](https://www.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5245) would, from 1 April 2027, require the benchmark, reset frequency and spread of a floating loan in both the sanction letter and
+**Coming:** RBI's draft Sixth Amendment would, from 1 April 2027, require the benchmark, reset frequency and spread of a floating loan in both the sanction letter and
 the KFS. Both already show them. It is a draft: check the final text.
 
 ## Update, 28 Dec 2026: checked against Annex XIII itself

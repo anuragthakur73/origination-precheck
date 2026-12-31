@@ -116,18 +116,18 @@ def test_html_escapes_and_has_no_scripts():
     h = to_html(v)
     assert "<script" not in h and "&lt;script&gt;" in h and "&amp; co" in h
 
-def test_rbi_link_for_cited_paragraphs_only():
+def test_rbi_paragraph_is_named_and_not_linked():
     r, pol = report("F12")
     c = {x["rule_id"]: x for x in view(r, pol)["checks"]}
-    assert c["DB-HL-009"]["rbi"].endswith("para 111") and c["DB-HL-009"]["rbi_url"] == RBI["CF"][1]
-    assert c["DB-HL-011"]["rbi"] == "Bank rule only" and c["DB-HL-011"]["rbi_url"] is None
+    assert c["DB-HL-009"]["rbi"].endswith("para 111") and c["DB-HL-009"]["rbi"].startswith(RBI["CF"])
+    assert c["DB-HL-011"]["rbi"] == "Bank rule only" and "rbi_url" not in c["DB-HL-009"]
 
 @pytest.mark.skipif(not (ROOT.parent / "bank-policy-qa" / "data" / "sources.yaml").is_file(),
                     reason="bank-policy-qa checkout not next to this repo")
-def test_rbi_pages_match_1a_sources():
+def test_rbi_titles_match_1a_sources():
     src = (ROOT.parent / "bank-policy-qa" / "data" / "sources.yaml").read_text(encoding="utf-8")
-    for _, url in RBI.values():
-        assert f'source_url: "{url}"' in src
+    for title in RBI.values():
+        assert title.replace("RBI (", "Reserve Bank of India (") in src
 
 def test_example_reports_are_what_the_code_prints():
     files = B.build()
