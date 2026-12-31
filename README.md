@@ -297,3 +297,8 @@ after a change to `golden/build.py` ([list of golden files and how to review one
 | `pdf_docs/` | Synthetic PDFs and what they hold, three sets of layouts the rules had not seen, and the [scores](pdf_docs/RESULTS.md) (`python -m eval.pdfs`) |
 | `business_pdfs/` | Synthetic business documents, six sets of layouts the rules had not seen, 27 borrower files (23 with a mismatch planted) and the [scores](business_pdfs/RESULTS.md) (`python -m eval.business_pdfs`) |
 | `docs/` | [case study](docs/case-study.md), [ADRs](docs/adr/), [discovery notes](docs/discovery/branch-interviews-2026-11-28.md), example reports |
+
+## Licence
+
+[MIT](LICENSE): free to use, change and share, with the copyright notice kept. It covers this project's own code, documents and made-up data.
+RBI's text and passages quoted from bank websites are not covered and stay under their owners' terms. Installed packages keep their own licences.
