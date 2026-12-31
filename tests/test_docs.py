@@ -29,13 +29,13 @@ def test_readme_golden_figures_are_the_evals():
                    f"| Status accuracy | {m['status_right']} / {m['runs']} |",
                    f"| Results citing the rule version | {m['results_cited']} / {m['results']} |",
                    f"| Options that fail when re-checked | {m['options_failing']} of {m['options_shown']} |",
-                   f"reviewed one by one by a banker ({rv} of {n})",
+                   f"reviewed one by one by the author, a banker ({rv} of {n})",
                    f"{n} files and {m['runs']} expected results"):
         assert figure in README, figure
 
 def test_readme_banker_figures_are_the_banker_scores():
     s = B.score(B.run_all(SnapshotRules(), recorded.RecordedOneA(B.RECORDING)))
-    for figure in (f"{s['files']} files written by a banker",
+    for figure in (f"{s['files']} files written by the author, a banker",
                    f"| Status agrees | {s['status_ok']} of {s['files']} |",
                    f"| Missing items found | {s['missing_found']} of {s['missing_expected']} |",
                    f"| Passed where the banker did not | {len(s['passed_where_banker_did_not'])} |",
