@@ -38,6 +38,15 @@ against the policy of their day (`python -m review --sample --out out`). Both on
 
 https://github.com/user-attachments/assets/870a312a-105b-460d-a617-9364de1fe629
 
+## Who did what
+
+**Anurag Thakur**, a banker with about 14 years' experience, chose the problem, interviewed the branch officers and made the product
+decisions. The banker named in this project is him, so his reviews are the author's own, not an independent check. Claude drafted the
+fictional bank's lending rules; he changed some of them and approved them all. He decided the expected results for the 30 labelled home
+loan cases before the system was run on them.
+
+**Claude** wrote all the code and ran the automated tests. Anurag approved changes on their results and did not review the code line by line.
+
 ---
 
 ## 1. Why this exists
@@ -76,7 +85,7 @@ Example — F36, a home loan with FOIR at 70.1% against a 60% cap:
 | 2 | Close the car loan (EMI Rs 12,000) instead | Eligible – Deviation Approval Required (FOIR) |
 | 3 | Reduce the loan to Rs 46 lakh | Eligible |
 
-The order (what the customer keeps first, then what the bank must approve) came from the banker's review, not from
+The order (what the customer keeps first, then what the bank must approve) came from the review by the author, a banker, not from
 the first design.
 
 ## 3. How it decides
@@ -126,7 +135,7 @@ Design decisions are in [docs/adr](docs/adr/): [001](docs/adr/001-loan-file-sche
 Two test sets, kept apart on purpose.
 
 **Golden files** — 54 files and 59 expected results (13 car, 10 LAP; 5 files run on two policy dates), written by
-hand from the policy and **reviewed one by one by a banker (54 of 54)**. They gate every push in CI.
+hand from the policy and **reviewed one by one by the author, a banker (54 of 54)**. They gate every push in CI.
 
 | Metric (offline, CI) | Result | Target |
 |---|---|---|
@@ -141,7 +150,7 @@ The gate is the two metrics that hurt a branch: a missed pending item and a wron
 running 1A and the model, 3 runs on 8 Dec 2026: 0 missed, 0 wrongly passed, status right on 59 of 59 in two runs and 58
 of 59 in one (F48 went to the officer; see the limits).
 
-**Banker set** — 9 files written by a banker with 14 years in retail lending, each with his expected result written
+**Banker set** — 9 files written by the author, a banker with about 14 years' experience, each with his expected result written
 **before any run**, and never used for tuning ([results](banker/RESULTS.md), [notes](banker/README.md)):
 
 | | Result |
@@ -223,9 +232,9 @@ after a change to `golden/build.py` ([list of golden files and how to review one
 ## 6. Limits — read before relying on it
 
 - **Synthetic and fictional.** Demo Bank's policies were written for this project, with references to RBI directions;
-  "approved" means approved within this project by the banker who reviews it (10 Dec 2026), not by any real bank.
+  "approved" means approved within this project by its author, a banker (10 Dec 2026), not by any real bank.
   No real loan file has been through the tool.
-- **The golden expectations are a reading of the policy written for this project**, checked by one banker. The banker
+- **The golden expectations are a reading of the policy written for this project**, checked by one banker, the author. The banker
   set has 9 files; for 5 of them the situation was suggested to the banker and he gave the verdict.
 - **The model's reading of notes varies.** In 3 live runs (8 Dec 2026), the model gave the same verdict every time
   on 11 of 16 questions about officer's notes. The "let the flat first, move in later" cases (golden F48, banker B06)
