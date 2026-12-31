@@ -3,8 +3,9 @@
 # A person sanctions every loan. The authority sees the facts, calculations and conflicts first and the recommendation
 # only when they ask for it (RBI para 57, automation bias); one case in ten is decided blind, its recommendation shown
 # only after the decision. Sanction, modify or decline: any decision that is not the recommendation needs a reason code
-# and a line of text, a modified amount may not exceed what the calculator allows, and every decline waits for a
-# second person's review before the customer hears. Every step is kept with who and when. Synthetic cases only.
+# and a line of text, no amount may exceed what the calculator allows (and none is sanctioned when it gave no amount),
+# and every decline waits for a second person's review before the customer hears. Every step is kept with who and when,
+# a decline that the second person sent back included. Synthetic cases only.
 #
 #   POST /appraisals                       an appraisal from a synthetic set, with or without the agent's run record
 #                                          (officer, admin); the run is replayed and must give the same outcome
@@ -167,8 +168,10 @@ def add(api: FastAPI, *, gate, db) -> None:
     def one(aid: str):
         ap = get(aid)
         shown = bool(ap["decision"]) or (not ap["blind"] and any(e["what"] == "revealed" for e in ap["events"]))
+        hide = () if shown else ("recommendation", "agrees")       # a blind case sent back: an earlier decline must not give the recommendation away
+        earlier = [{"decision": {k: v for k, v in x["decision"].items() if k not in hide}, "review": x["review"]} for x in ap.get("earlier", [])]
         return {k: ap[k] for k in ("id", "set", "case", "status", "blind", "source", "facts", "decision", "review",
-                                   "events")} | {"product": ap.get("product", "home_loan"), "recommendation_shown": shown, "two_parts": bool((ap.get("terms") or {}).get("term_loan") and (ap.get("terms") or {}).get("cash_credit")),
+                                   "events")} | {"earlier": earlier, "product": ap.get("product", "home_loan"), "recommendation_shown": shown, "two_parts": bool((ap.get("terms") or {}).get("term_loan") and (ap.get("terms") or {}).get("cash_credit")),
                                                  "reasons": {k: v for k, v in OVERRIDE_REASONS.items()}}
 
     @api.post("/appraisals/{aid}/reveal")
@@ -205,7 +208,10 @@ def add(api: FastAPI, *, gate, db) -> None:
         else:
             if amount is None or not 0 < amount:
                 raise HTTPException(422, "modify needs the amount")
-        if amount is not None and cap is not None and amount > cap:
+        if amount is not None and cap is None:
+            raise HTTPException(422, "the calculator gave no amount for this case, so no amount can be sanctioned: send it back to the officer "
+                                     "to settle what is missing, or decline it")
+        if amount is not None and amount > cap:
             raise HTTPException(422, f"{_rupees(amount)} is more than {'was asked for' if ap.get('product') == 'business_loan' else 'the calculator allows'} ({_rupees(cap)})")
         cash_credit = None
         if ap.get("product") == "business_loan" and (t := ap.get("terms")) and amount:
@@ -250,8 +256,9 @@ def add(api: FastAPI, *, gate, db) -> None:
             raise HTTPException(409, "a second person reviews a decline, not the one who declined it")
         ap["review"] = {"agree": body.agree, "text": body.text.strip(), "by": auth.by(), "at": _now()}
         ap["status"] = "declined" if body.agree else "awaiting_sanction"
-        if not body.agree:
-            ap["decision"] = None                # back to the authority, with the review on record
+        if not body.agree:                       # back to the authority, with the decline, its reason and the review on record
+            ap.setdefault("earlier", []).append({"decision": ap["decision"], "review": ap["review"]})
+            ap["decision"] = None
         event(ap, "decline reviewed", agree=body.agree)
         db.appraisal_put(ap)
         return {"status": ap["status"]}
