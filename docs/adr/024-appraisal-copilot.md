@@ -228,6 +228,9 @@ limited actions, least privilege and traceability (54); human oversight must add
     is taken only if replaying its confirmed values gives the same outcome and amount (Anurag's D04 run does). Two
     limits, both in the inventory: appraisals are held in memory (a restart loses them; persistence with session 12),
     and the agent still runs in process on a synthetic case rather than through the service with its own key.
+    **Changed 31 Dec 2026** (two faults found while planning the combined system). When the calculator gives no amount, no
+    amount can be sanctioned: before, D01 (a referred case) took a sanction of Rs 50 crore. A decline that the second person
+    sends back is kept whole under `earlier`, with its reason and the review: before, the reason was lost.
 24. **The evaluation** (session 11; `eval/appraisal_eval.py` writes [docs/appraisal-eval.md](../appraisal-eval.md),
     `eval/appraisal_agent.py` runs and scores the live agent). Every measure of plan v0.1 section 10, offline, against
     the plan's targets: banker agreement 24 of 30 (no disagreement without a named reason), amounts 19 of 19; one
