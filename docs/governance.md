@@ -6,8 +6,8 @@ Indian bank would need map to RBI's guidance, built and tested, and says plainly
 ## The two RBI documents (checked on rbi.org.in, 18 Dec 2026)
 | | Status | What it is |
 |---|---|---|
-| [Guidance on Regulatory Principles for Model Risk Management, 2026](https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5240) ("MRM") | **Final**, 3 Dec 2026 (DoR.ORG.REC.271/26-01-001/2026-27), after a draft of 24 Jun 2026. No effective date found in the text or the press release | Expectations for every model a regulated entity uses, its own, third-party and AI |
-| [Guidance on Responsible Adoption of AI in the Financial Sector, 2026](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0) ("RAAI") | 10 Dec 2026, built on the FREE-AI committee report (Aug 2025). **Voluntary** (para 4) | Principles and practices for AI in financial services |
+| Guidance on Regulatory Principles for Model Risk Management, 2026 ("MRM") | **Final**, 3 Dec 2026 (DoR.ORG.REC.271/26-01-001/2026-27), after a draft of 24 Jun 2026. No effective date found in the text or the press release | Expectations for every model a regulated entity uses, its own, third-party and AI |
+| Guidance on Responsible Adoption of AI in the Financial Sector, 2026 ("RAAI") | 10 Dec 2026, built on the FREE-AI committee report (Aug 2025). **Voluntary** (para 4) | Principles and practices for AI in financial services |
 Paragraph numbers below were checked against both texts on 18 Dec 2026. "Para" means MRM unless marked RAAI.
 
 ## What counts as a model here

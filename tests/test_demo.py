@@ -285,7 +285,7 @@ def test_readme_links_the_demo_and_records_the_rbi_risk():
     first = readme.split("## 1.")[0]
     assert "(https://anuragthakur73.github.io/origination-precheck/demo/)" in first
     limits = readme.split("## 6.")[1].split("## 7.")[0]
-    assert "Links to RBI pages" in limits and "prior permission" in limits and "no permission has been sought" in limits
+    assert "No links to RBI's inner pages" in limits and "RBI said no" in limits      # ADR-045
     assert "edited notes are not read" in limits
     idx = (ROOT / "docs" / "reports" / "index.html").read_text(encoding="utf-8")
     assert '<a href="demo/">Try it in your browser</a>' in idx

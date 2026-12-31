@@ -10,13 +10,11 @@ from precheck.options import co_applicant_hint
 
 PRODUCT = {"home_loan": "Home loan", "vehicle_loan": "Car loan", "lap": "Loan against property"}
 REPO_1A = "https://github.com/anuragthakur73/bank-policy-qa/blob/main/"
-# RBI Master Directions the Demo Bank rules cite (rbi_ref.direction). Titles and pages as in bank-policy-qa
-# data/sources.yaml (tests/test_report.py compares them when that checkout is next to this one). Page-level links:
-# the clause-level links (text fragments) live in 1A's search index, not in /v1/rules (ADR-004 limits).
-RBI = {"CF": ("RBI (Commercial Banks – Credit Facilities) Directions, 2025",
-              "https://www.rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13156"),
-       "RBC": ("RBI (Commercial Banks – Responsible Business Conduct) Directions, 2025",
-               "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140")}
+# RBI Master Directions the Demo Bank rules cite (rbi_ref.direction). Titles as in bank-policy-qa data/sources.yaml
+# (tests/test_report_eval.py compares them when that checkout is next to this one). Named, never linked: RBI does not
+# permit links to its inner pages (ADR-045).
+RBI = {"CF": "RBI (Commercial Banks – Credit Facilities) Directions, 2025",
+       "RBC": "RBI (Commercial Banks – Responsible Business Conduct) Directions, 2025"}
 
 MEANING = {
     Q: "Not ready to submit. Collect the items in section 1, then run the check again.",
@@ -119,14 +117,14 @@ def date(d: str | None) -> str:
     y, m, dd = d.split("-")
     return f"{int(dd)} {('Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec')[int(m) - 1]} {y}"
 
-def rbi(ref: dict | None) -> tuple[str, str | None]:
-    """('RBI CF para 111', page url) or ('Demo Bank rule (no RBI paragraph)', None)."""
+def rbi(ref: dict | None) -> str:
+    """The directions and the paragraph, or 'Bank rule only'."""
     if not ref:
-        return "Bank rule only", None
+        return "Bank rule only"
     d = ref.get("direction")
-    title, url = RBI.get(d, (d, None))
+    title = RBI.get(d, d)
     para = ref.get("para")
-    return f"{title}{', para ' + str(para) if para else ''}", url
+    return f"{title}{', para ' + str(para) if para else ''}"
 
 # what the officer confirms for an undecided judgement check (1 Dec, Anurag's read of F19)
 CONFIRM = {"DB-HL-001": "What the loan will pay for",
@@ -354,7 +352,7 @@ def view(r: dict, pol, answers=(), file: dict | None = None, recorded: str | Non
     checks = []
     for rid, c in r["checks"].items():
         what, unit = WHAT.get(rid, (rid, "n"))
-        rb, rb_url = rbi(c["rbi_ref"])
+        rb = rbi(c["rbi_ref"])
         unit_txt = ""
         if rid in ("DB-HL-005", "DB-LAP-004") and pol and c["limit"] is not None:  # which minimum was applied says the period
             p5 = pol.params(rid)
@@ -375,7 +373,7 @@ def view(r: dict, pol, answers=(), file: dict | None = None, recorded: str | Non
                        "observed": value(c["observed"], unit) + (unit_txt if c["observed"] is not None else ""),
                        "limit": lim, "note": _note(c["note"], gov, allowed), "version": c["policy_version"],
                        "working": c.get("working") or "", "evidence": evidence(rid, file, pol),
-                       "effective": date(c["effective_from"]), "rbi": rb, "rbi_url": rb_url,
+                       "effective": date(c["effective_from"]), "rbi": rb,
                        "rule_url": REPO_1A + c["link"].split("#")[0] if c["link"] else None})
     devs = []
     for rid in r["deviations"]:
@@ -509,7 +507,7 @@ def to_markdown(v: dict) -> str:
           f"| Rule | Check | Result | On the file | Policy limit | Version · in force from | {RBI_COL} |", "|---|---|---|---|---|---|---|"]
     for c in v["checks"]:
         rule = f"[{c['rule_id']}]({c['rule_url']})" if c["rule_url"] else c["rule_id"]
-        rb = f"[{_cell(c['rbi'])}]({c['rbi_url']})" if c["rbi_url"] else _cell(c["rbi"])
+        rb = _cell(c["rbi"])
         res = f"**{c['result']}**" if c["status"] != "pass" else c["result"]
         note = f"<br>{_cell(c['note'])}" if c["note"] else ""
         note += f"<br>Working: {_cell(c['working'])}" if c.get("working") else ""
@@ -620,7 +618,7 @@ def to_html(v: dict) -> str:
         H.append(f"<tr><td class=\"nw\">{a(c['rule_id'], c['rule_url'])}</td><td>{e(c['title'])}{note}</td>"
                  f"<td class=\"r-{c['status']}\">{e(c['result'])}</td><td>{_on_file_html(c, e)}</td>"
                  f"<td class=\"nw\">{e(c['limit'])}</td>"
-                 f"<td>v{e(c['version'])} · {e(c['effective'])}</td><td>{a(c['rbi'], c['rbi_url'])}</td></tr>")
+                 f"<td>v{e(c['version'])} · {e(c['effective'])}</td><td>{e(c['rbi'])}</td></tr>")
     H.append("</table><h2>3. Deviations: approval required</h2>")
     if v["deviations"]:
         H.append("<table><tr><th>Rule</th><th>Check</th><th>On the file</th><th>Policy limit</th>"

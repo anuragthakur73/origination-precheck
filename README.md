@@ -257,10 +257,9 @@ after a change to `golden/build.py` ([list of golden files and how to review one
   Pages. A private live demo of the loan agents, by invitation and with a key per guest, is live since 27 Dec 2026 ([steps](docs/live-demo.md), [ADR-040](docs/adr/040-private-live-demo.md)). With a key, the officer page at `https://origination-precheck.fly.dev/ui` runs a file through the live
   service in a browser: create, change the figures or notes, pre-check, answer its questions, read the report
   ([ADR-019](docs/adr/019-officer-page.md)); slips, the bureau and kill switches stay API-only. Synthetic data only.
-- **Links to RBI pages.** Reports link to the RBI paragraph each rule follows. RBI's website terms (checked
-  11 Dec 2026) ask for written notice before linking to its home page and for prior permission before linking to
-  other pages; no permission has been sought. Decision (10 Dec 2026): keep the links on the public pages and record
-  the risk here.
+- **No links to RBI's inner pages.** RBI's website terms ask for permission before linking to them. Anurag asked and RBI said no
+  (31 Dec 2026), so reports and documents name the directions and the paragraph instead
+  ([ADR-045](docs/adr/045-no-links-to-rbi-pages.md)).
 
 ## 7. What is where
 
