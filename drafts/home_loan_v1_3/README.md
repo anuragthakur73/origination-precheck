@@ -1,9 +1,9 @@
 # Draft test files for home loan policy v1.3
 
-**Draft, for Anurag's review.** Nothing reads this folder yet. The policy is `policy/drafts/home_loan_v1_3.yaml` in bank-policy-qa.
+**Reviewed by Anurag on 31 Dec 2026; the policy itself is still a draft.** Nothing reads this folder yet. The policy is `policy/drafts/home_loan_v1_3.yaml` in bank-policy-qa.
 Expected results were written by Claude from the draft policy text, before any code for v1.3 exists. All facts are made up.
 
-To review: fill `reviewed_by` and `comment` in [reviews.csv](reviews.csv), then run `python -m drafts.home_loan_v1_3.build`.
+His answers are in [reviews.csv](reviews.csv). After a change there, run `python -m drafts.home_loan_v1_3.build`.
 
 "Today" is the pre-check alone; the appraisal step also catches T14 and the settled loan in T15.
 

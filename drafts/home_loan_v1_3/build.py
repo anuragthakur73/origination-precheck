@@ -1,5 +1,5 @@
 # run: python -m drafts.home_loan_v1_3.build     Writes files/T*.json and README.md: 15 test files for the DRAFT home loan policy v1.3 (31 Dec 2026).
-# DRAFT, for Anurag's review: nothing in the service or the evals reads this folder. When v1.3 is approved, stage 3 of the build plan moves them to golden/.
+# Reviewed by Anurag on 31 Dec 2026 (reviews.csv); the policy itself is still a draft. Nothing in the service or the evals reads this folder. When v1.3 is approved, stage 3 of the build plan moves them to golden/.
 #
 # file        the loan file, valid under today's schema          new_facts   what v1.3 needs and the schema cannot hold yet
 # expected    written BY HAND from the draft policy text         numbers     worked out here from the policy text, not by the engine, so a reviewer can check them
@@ -139,9 +139,9 @@ def files():
                "today": {"policy_version": "1.2.0", "status": r.status, "pending": [p["label"] for p in r.pending], "deviations": list(r.deviations)}}
 
 def readme(ts):
-    o = ["# Draft test files for home loan policy v1.3", "", "**Draft, for Anurag's review.** Nothing reads this folder yet. The policy is `policy/drafts/home_loan_v1_3.yaml` in bank-policy-qa.",
+    o = ["# Draft test files for home loan policy v1.3", "", "**Reviewed by Anurag on 31 Dec 2026; the policy itself is still a draft.** Nothing reads this folder yet. The policy is `policy/drafts/home_loan_v1_3.yaml` in bank-policy-qa.",
          "Expected results were written by Claude from the draft policy text, before any code for v1.3 exists. All facts are made up.", "",
-         "To review: fill `reviewed_by` and `comment` in [reviews.csv](reviews.csv), then run `python -m drafts.home_loan_v1_3.build`.", "",
+         "His answers are in [reviews.csv](reviews.csv). After a change there, run `python -m drafts.home_loan_v1_3.build`.", "",
          "\"Today\" is the pre-check alone; the appraisal step also catches T14 and the settled loan in T15.", "", "| File | Case | Expected under v1.3 | Authority | Today (v1.2) |", "|---|---|---|---|---|"]
     for t in ts:
         e = t["expected"]
