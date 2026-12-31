@@ -1,0 +1,93 @@
+{
+  "test_id": "T01",
+  "title": "Self-employed, income up from Rs 12 lakh to Rs 16 lakh, two tax returns",
+  "policy": "home_loan 1.3.0 (draft)",
+  "written_by": "Claude, 31 Dec 2026",
+  "reviewed_by": "Anurag",
+  "review_comment": "agree",
+  "file": {
+    "product": "home_loan",
+    "as_on": "2027-05-15",
+    "loan": {
+      "amount": 4000000,
+      "tenure_months": 240,
+      "rate_pa": 7.95,
+      "purpose": "purchase_resale"
+    },
+    "applicants": [
+      {
+        "role": "primary",
+        "type": "self_employed_non_professional",
+        "constitution": "individual",
+        "age": 40,
+        "annual_income_itr": 1600000,
+        "previous_itr_income": 1200000,
+        "business_vintage_years": 8,
+        "itr_years": 2,
+        "credit_score": 760,
+        "existing_emis": 0,
+        "card_outstanding": 0
+      }
+    ],
+    "property": {
+      "type": "residential_flat",
+      "cost": 6000000,
+      "stamp_duty_registration": 420000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 6100000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+    },
+    "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate",
+      "itr_2y",
+      "financials_2y_ca",
+      "business_proof"
+    ],
+    "file_id": "T01"
+  },
+  "new_facts": {},
+  "numbers": {
+    "emi": 33334,
+    "property_value": 6000000,
+    "ltv_pct": "66.67",
+    "ltv_limit_pct": 80
+  },
+  "expected": {
+    "file_result": "incomplete",
+    "recommendation": "none: the file is not complete",
+    "needed": [
+      {
+        "paper": "Tax return of the third year",
+        "rule": "DB-HL-024",
+        "who_must_act": "customer"
+      }
+    ],
+    "observations": [],
+    "deviations": [],
+    "authority": null,
+    "decline_reasons": [],
+    "why": "Income rose 33.33%, more than 30%, so the average of three returns is needed (DB-HL-041)."
+  },
+  "today": {
+    "policy_version": "1.2.0",
+    "status": "Query – Pending Documents",
+    "pending": [
+      "Annual income in the third year's ITR (income changed by more than 30%)"
+    ],
+    "deviations": []
+  }
+}
