@@ -1,0 +1,117 @@
+{
+  "test_id": "T03",
+  "title": "Passport shows an old address; electricity bill is 1 month old",
+  "policy": "home_loan 1.3.0 (draft)",
+  "written_by": "Claude, 31 Dec 2026",
+  "reviewed_by": null,
+  "review_comment": null,
+  "file": {
+    "product": "home_loan",
+    "as_on": "2027-05-15",
+    "loan": {
+      "amount": 2800000,
+      "tenure_months": 240,
+      "rate_pa": 7.85,
+      "purpose": "purchase_resale"
+    },
+    "applicants": [
+      {
+        "role": "primary",
+        "type": "salaried",
+        "constitution": "individual",
+        "age": 35,
+        "pension_earning": false,
+        "net_monthly_income": 60000,
+        "total_experience_years": 8,
+        "current_employer_months": 36,
+        "credit_score": 760,
+        "existing_emis": 0,
+        "card_outstanding": 0
+      }
+    ],
+    "property": {
+      "type": "residential_flat",
+      "cost": 4000000,
+      "stamp_duty_registration": 280000,
+      "building_age_years": 8,
+      "residual_life_years": 50,
+      "market_value": 4100000,
+      "valuation_report": true,
+      "legal_report": true,
+      "approved_plan_oc": true,
+      "under_construction": false,
+      "colony_authorised": true
+    },
+    "documents": [
+      "application_photo",
+      "kyc",
+      "bank_statement_6m",
+      "existing_loan_statements",
+      "salary_slips_3m",
+      "form16_or_itr_2y",
+      "title_chain",
+      "sanctioned_plan",
+      "encumbrance_certificate",
+      "sale_agreement",
+      "payment_receipts",
+      "occupancy_certificate"
+    ],
+    "file_id": "T03"
+  },
+  "new_facts": {
+    "kyc": [
+      {
+        "pan_or_form_60": true,
+        "identity_document": "passport",
+        "shows_date_of_birth": true,
+        "shows_current_address": false,
+        "address_proof": {
+          "type": "utility_bill",
+          "age_months": 1
+        }
+      }
+    ]
+  },
+  "numbers": {
+    "emi": 23160,
+    "nmi": 60000,
+    "foir_pct": "38.60",
+    "foir_limit_pct": 55,
+    "property_value": 4000000,
+    "ltv_pct": "70.00",
+    "ltv_limit_pct": 90,
+    "from_income": 3989000,
+    "from_ltv": 3200000,
+    "highest_amount": 3200000,
+    "rate_rise": [
+      {
+        "points": 1,
+        "emi": 24923,
+        "foir_pct": "41.54"
+      },
+      {
+        "points": 2,
+        "emi": 26743,
+        "foir_pct": "44.57"
+      }
+    ]
+  },
+  "expected": {
+    "file_result": "complete with observations",
+    "recommendation": "sanction",
+    "needed": [],
+    "observations": [
+      "An identity document with the current address is due within 3 months (DB-HL-042)"
+    ],
+    "deviations": [],
+    "authority": "Branch Credit Manager",
+    "decline_reasons": [],
+    "why": "A utility bill less than 2 months old is accepted for now. The officer clears the observation first."
+  },
+  "today": {
+    "policy_version": "1.2.0",
+    "status": "Eligible",
+    "pending": [],
+    "deviations": []
+  }
+}
