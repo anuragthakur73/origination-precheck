@@ -15,7 +15,7 @@ It was built by a banker with 14 years in retail lending, working with Claude as
 | The same mistake by both readers that got past | 18 of 610 |
 | Live runs of the credit memo assistant with the expected outcome | 13 of 13 |
 | Conditions the closing agent handled right in its one live run | 19 of 19 |
-| Whole loans that ended where they should | 14 of 14 |
+| Whole loans that ended where they should | 17 of 17 |
 | Attacks stopped | 30 of 35 |
 
 ## The problem
