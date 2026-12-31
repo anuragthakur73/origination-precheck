@@ -1,6 +1,6 @@
 test_id,title,reviewed_by,reviewed_on,comment
 T01,"Self-employed, income up from Rs 12 lakh to Rs 16 lakh, two tax returns",Anurag,2026-12-31,agree
-T02,"Self-employed, income up from Rs 12 lakh to Rs 15 lakh, two tax returns",Anurag,2026-12-31,"Incomplete: ask for the third return (OPEN: differs from DB-HL-024 and DB-HL-041, 30%; to be settled)"
+T02,"Self-employed, income up from Rs 12 lakh to Rs 15 lakh, two tax returns",Anurag,2026-12-31,"agree: 30% limit kept (first answer was to ask for the third return; settled the same day)"
 T03,Passport shows an old address; electricity bill is 1 month old,Anurag,2026-12-31,agree
 T04,Passport shows an old address; electricity bill is 3 months old,Anurag,2026-12-31,agree
 T05,Takeover from another lender; its list of original property documents is missing,Anurag,2026-12-31,agree

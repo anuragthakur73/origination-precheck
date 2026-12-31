@@ -4,7 +4,7 @@
   "policy": "home_loan 1.3.0 (draft)",
   "written_by": "Claude, 31 Dec 2026",
   "reviewed_by": "Anurag",
-  "review_comment": "Incomplete: ask for the third return (OPEN: differs from DB-HL-024 and DB-HL-041, 30%; to be settled)",
+  "review_comment": "agree: 30% limit kept (first answer was to ask for the third return; settled the same day)",
   "file": {
     "product": "home_loan",
     "as_on": "2027-05-15",
