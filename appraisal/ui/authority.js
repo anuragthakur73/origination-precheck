@@ -79,6 +79,7 @@ async function open(id) {
     + (d.decision === "decline" ? "" : " Next, the officer starts the closing: the loan is on the closing page now.") + " A recorded decision can't be changed on this page.";
   choices();
   $("#events").textContent = a.events.map((e) => `${e.at} ${e.by}: ${e.what}`).join("\n")
+    + (a.earlier || []).map(({ decision: x, review: r }) => `\nEarlier decline by ${x.by}${x.reason_code ? ` (${x.reason_code}; ${x.text})` : ""}, sent back by ${r.by}: ${r.text}`).join("")
     + (a.decision ? `\nDecision: ${a.decision.decision}${a.decision.amount ? " Rs " + a.decision.amount : ""}`
        + (a.decision.agrees ? " (as recommended)" : ` (override: ${a.decision.reason_code}; ${a.decision.text})`) : "");
   $("#case").classList.remove("hidden");

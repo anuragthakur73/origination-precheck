@@ -89,6 +89,19 @@ def test_no_amount_above_what_the_calculator_allows(api):
                  "reason_code": "OTHER", "text": "Asked for a little more by the branch."}, headers=H["rca"])
     assert r.status_code == 422 and "more than the calculator allows (Rs 29,90,000)" in r.text
 
+@pytest.mark.parametrize("decision", ["sanction", "modify"])
+def test_no_amount_is_sanctioned_when_the_calculator_gave_none(api, decision):
+    aid = _first_seen(api, "D01")                                            # BS01: a salary mismatch nobody resolved, so refer
+    rec = api.post(f"/appraisals/{aid}/reveal", headers=H["rca"]).json()["recommendation"]
+    assert rec["outcome"] == "refer" and rec["eligible"] is None
+    url, why = f"/appraisals/{aid}/decision", {"reason_code": "OWN_APPRAISAL_OF_A_REFER", "text": "Appraised by hand from the papers."}
+    for amount in (100000, 500000000):
+        r = api.post(url, json={"decision": decision, "amount": amount, **why}, headers=H["rca"])
+        assert r.status_code == 422 and "gave no amount" in r.text
+    a = api.get(f"/appraisals/{aid}", headers=H["rca"]).json()
+    assert a["status"] == "awaiting_sanction" and a["decision"] is None
+    assert api.post(url, json={"decision": "decline", **why}, headers=H["rca"]).status_code == 200      # a decline needs no amount
+
 def test_a_decline_waits_for_a_second_person(api):
     aid = _first_seen(api, "D06")                                            # BS20: decline recommended
     api.post(f"/appraisals/{aid}/reveal", headers=H["rca"])
@@ -108,6 +121,31 @@ def test_a_review_that_disagrees_sends_the_decline_back(api):
                     headers=H["rcb"]).json() == {"status": "awaiting_sanction"}
     a = api.get(f"/appraisals/{aid}", headers=H["rca"]).json()
     assert a["decision"] is None and a["review"]["by"] == "rcb"
+
+def test_a_decline_sent_back_keeps_its_reason_and_both_people(api):
+    aid = _first_seen(api)
+    api.post(f"/appraisals/{aid}/reveal", headers=H["rca"])
+    url = f"/appraisals/{aid}"
+    for n, text in enumerate(("The sale deed looks doubtful to me.", "Still doubtful after a second look."), 1):    # sent back twice
+        api.post(f"{url}/decision", json={"decision": "decline", "reason_code": "DOCUMENT_ISSUE", "text": text}, headers=H["rca"])
+        api.post(f"{url}/review", json={"agree": False, "text": f"Review {n}: the deed is in order."}, headers=H["rcb"])
+    assert api.post(f"{url}/decision", json={"decision": "sanction"}, headers=H["rca"]).json()["status"] == "sanctioned"
+    a = api.get(url, headers=H["rca"]).json()
+    assert [(x["decision"]["text"], x["decision"]["by"], x["review"]["by"]) for x in a["earlier"]] == [
+        ("The sale deed looks doubtful to me.", "rca", "rcb"), ("Still doubtful after a second look.", "rca", "rcb")]
+    assert a["earlier"][0]["decision"]["reason_code"] == "DOCUMENT_ISSUE" and a["earlier"][1]["review"]["text"].startswith("Review 2")
+    assert a["decision"]["decision"] == "sanction"
+
+def test_a_blind_decline_sent_back_does_not_give_the_recommendation_away(api):
+    aid = _new(api)
+    while not S.blind(aid):
+        aid = _new(api)
+    url = f"/appraisals/{aid}"
+    why = {"reason_code": "DOCUMENT_ISSUE", "text": "The sale deed looks doubtful to me."}
+    api.post(f"{url}/decision", json={"decision": "decline", **why}, headers=H["rca"])
+    api.post(f"{url}/review", json={"agree": False, "text": "The deed is in order."}, headers=H["rcb"])
+    d = api.get(url, headers=H["rcb"]).json()["earlier"][0]["decision"]
+    assert d["text"] == why["text"] and "recommendation" not in d and "agrees" not in d
 
 def test_a_blind_case_is_decided_before_its_recommendation_is_seen(api):
     aid = _new(api)
